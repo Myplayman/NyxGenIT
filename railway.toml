@@ -1,5 +1,5 @@
 [build]
-buildCommand = "pnpm install --no-frozen-lockfile && bash scripts/railway-build.sh"
+buildCommand = "pnpm install --frozen-lockfile && bash scripts/railway-build.sh"
 
 [deploy]
 startCommand = "bash scripts/railway-start.sh"

@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
@@ -54,6 +54,9 @@ function seoAuditApi(): Plugin {
   };
 }
 export default defineConfig(async ({ command }) => {
+  if (command === "build" && !loadEnv("production", process.cwd(), "VITE_").VITE_CMS_URL) {
+    console.warn("\n  ! VITE_CMS_URL is not set: the blog will not be able to load posts in this build.\n");
+  }
   // PORT and BASE_PATH are only required when running the dev/preview server.
   // During `vite build` these values are irrelevant so we fall back to safe defaults.
   const rawPort = process.env.PORT;
@@ -97,7 +100,6 @@ export default defineConfig(async ({ command }) => {
           manualChunks(id: string) {
             if (!id.includes("node_modules")) return undefined;
             if (/node_modules\/(react|react-dom|scheduler|wouter)\//.test(id)) return "react";
-            if (id.includes("framer-motion") || id.includes("motion-dom") || id.includes("motion-utils")) return "motion";
             if (id.includes("gsap")) return "gsap";
             if (id.includes("@tanstack")) return "query";
             return undefined;

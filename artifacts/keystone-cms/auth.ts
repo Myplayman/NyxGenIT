@@ -6,9 +6,11 @@ const { withAuth } = createAuth({
   identityField: 'email',
   secretField: 'password',
   sessionData: 'id name email',
-  initFirstItem: {
-    fields: ['name', 'email', 'password'],
-  },
+  // The public /init page creates the first admin while the user table is empty, so it is off unless
+  // CMS_ALLOW_INIT=1 is set for that one deploy (a new or restored database).
+  ...(process.env.CMS_ALLOW_INIT === '1' && {
+    initFirstItem: { fields: ['name', 'email', 'password'] },
+  }),
 })
 
 const session = statelessSessions({

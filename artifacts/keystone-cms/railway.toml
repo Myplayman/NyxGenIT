@@ -1,7 +1,7 @@
 [build]
 # Run from repo root so pnpm workspace context is available.
 # Keystone build compiles the Next.js admin UI and generates the Prisma client.
-buildCommand = "pnpm install --no-frozen-lockfile && pnpm --filter @workspace/keystone-cms run build"
+buildCommand = "pnpm install --frozen-lockfile && pnpm --filter @workspace/keystone-cms run build"
 
 [deploy]
 # Push DB schema changes then start the server.

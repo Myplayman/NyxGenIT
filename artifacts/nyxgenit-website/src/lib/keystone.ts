@@ -1,4 +1,5 @@
-const CMS_URL = (import.meta.env.VITE_CMS_URL as string | undefined) ?? 'http://localhost:3001'
+// localhost only while developing: in a production bundle it would point at each visitor's own computer.
+const CMS_URL = (import.meta.env.VITE_CMS_URL as string | undefined) ?? (import.meta.env.DEV ? 'http://localhost:3001' : '')
 
 export async function keystoneQuery<T>(
   query: string,

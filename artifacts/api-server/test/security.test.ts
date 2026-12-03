@@ -31,3 +31,37 @@ test("rate limiter allows max calls per key, then refuses", () => {
 test("contact email values are escaped", () => {
   assert.equal(escapeHtml(`<a href="x">&</a>`), "&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;");
 });
+
+test("page meta: unknown paths are 404 and the requested path can't inject HTML", async () => {
+  // seoMeta.ts uses extensionless imports, which Node can't load directly, so bundle it first.
+  const { build } = await import("esbuild");
+  const { fileURLToPath } = await import("node:url");
+  const out = await build({ entryPoints: [fileURLToPath(new URL("../src/lib/seoMeta.ts", import.meta.url))], bundle: true, format: "esm", write: false });
+  const { injectRouteMeta, routeStatus } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
+
+  assert.equal(routeStatus("/"), 200);
+  assert.equal(routeStatus("/no-such-page"), 404);
+  const template = `<title>x</title><meta name="description" content="x"><link rel="canonical" href="x"><div id="root"></div>`;
+  for (const path of [`/blog/"><img src=x onerror=alert(1)>`, `/"><img src=x onerror=alert(1)>`]) {
+    const html = injectRouteMeta(template, path);
+    assert.doesNotMatch(html, /<img src=x/, path);
+  }
+});
+
+test("blog check: requests together share one CMS call, and an outage is remembered", async () => {
+  process.env.CMS_URL = "http://cms.test";
+  let calls = 0;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async () => {
+    calls++;
+    throw new Error("CMS down");
+  }) as typeof fetch;
+  try {
+    const { blogPostExists } = await import("../src/lib/blogPosts.ts");
+    assert.deepEqual(await Promise.all([blogPostExists("a"), blogPostExists("b")]), [null, null]);
+    assert.equal(await blogPostExists("c"), null);
+    assert.equal(calls, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
