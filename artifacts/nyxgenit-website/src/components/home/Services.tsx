@@ -47,8 +47,8 @@ export function Services() {
               style={{ background: s.color } as CSSProperties}
             >
               <div className="flex items-start justify-between gap-4">
-                {/* Phones: size from the card width (minus padding and arrow) so DEVELOPMENT (13.2em wide) never breaks mid-word. */}
-                <h3 className="nyx-h3 max-sm:text-[min(1.125rem,calc((min(82vw,22rem)_-_7.25rem)/13.6))]">{s.label}</h3>
+                {/* Size from the card width (minus padding and arrow) so DEVELOPMENT (13.2em wide) fits beside the arrow and never pushes it off the card. */}
+                <h3 className="nyx-h3 min-w-0 text-[min(1.125rem,calc((min(82vw,22rem)_-_7.25rem)/13.6))] md:text-[1.125rem]">{s.label}</h3>
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b0b0f] text-[#faf7f2] transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                 </span>

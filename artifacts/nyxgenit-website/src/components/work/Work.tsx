@@ -27,11 +27,6 @@ export function MetricValue({ m, className = "" }: { m: Metric; className?: stri
   );
 }
 
-/** Visible label on illustrative figures, so sample numbers are never read as a client's real results. */
-export function SampleTag({ className = "" }: { className?: string }) {
-  return <span className={`rounded-full border border-current/30 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.08em] opacity-80 ${className}`}>Sample data</span>;
-}
-
 /** Device frame around a real screenshot (`screen`, 16:10) or, without one, an illustrative CSS screen. */
 export function DeviceMockup({ kind, screen }: { kind: CaseStudy["mockup"]; screen?: string }) {
   if (kind === "phone") {
@@ -142,7 +137,6 @@ export function WorkCard({ cs, index = 0, enter = false }: { cs: CaseStudy; inde
           {cs.mockup === "chart" && cs.charts?.[0] ? (
             <div className="flex h-full flex-col justify-center p-[7%] text-[#faf7f2]">
               <StudyChartView chart={cs.charts[0]} />
-              {cs.sample && <SampleTag className="absolute right-4 top-4" />}
             </div>
           ) : (
             <DeviceMockup kind={cs.mockup} screen={cs.screens?.[0].src} />
@@ -252,11 +246,8 @@ export function WorkGrid({ exclude }: { exclude?: string }) {
 export function ResultsBand() {
   return (
     <div className="grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-white/10 sm:grid-cols-2 xl:grid-cols-4">
-      <Stat value={<CountUp to={500} suffix="+" />} label="Projects delivered">
-        <p className="text-[0.75rem] opacity-70">
-          Projects per year: <span className="font-bold text-[var(--orange)] opacity-100">[REAL DATA]</span>
-        </p>
-      </Stat>
+      {/* Projects-per-year chart goes here once the real yearly figures arrive. */}
+      <Stat value={<CountUp to={500} suffix="+" />} label="Projects delivered">{null}</Stat>
       <Stat value={<CountUp to={50} suffix="%" />} label="Faster landing pages">
         <Bars caption="Load time, before = 100" bars={[{ label: "Before", value: 100, display: "100" }, { label: "After", value: 50, display: "50" }]} height={96} className="max-w-[11rem]" />
       </Stat>

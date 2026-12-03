@@ -97,7 +97,7 @@ export function Chapter({
 export function Prose({ lede, children }: { lede?: ReactNode; children?: ReactNode }) {
   return (
     <div className="max-w-2xl" data-reveal="up">
-      {lede && <p className="text-[clamp(1.375rem,2.2vw,2rem)] leading-[1.2] tracking-[-0.03em] font-display font-medium">{lede}</p>}
+      {lede && <p className="text-[clamp(1.375rem,2.2vw,2rem)] leading-[1.2] tracking-[-0.03em] font-sans font-semibold">{lede}</p>}
       <div className="mt-6 space-y-4 nyx-body nyx-muted [&_strong]:text-foreground [&_strong]:font-semibold">{children}</div>
     </div>
   );
@@ -115,7 +115,7 @@ export function KeyList({ title, intro, items }: { title?: string; intro?: strin
       <dl className="border-t" style={{ borderColor: line }} data-reveal="stagger">
         {items.map((it) => (
           <div key={it.k} className="grid grid-cols-12 gap-x-6 gap-y-1 py-4 border-b" style={{ borderColor: line }}>
-            <dt className="col-span-12 sm:col-span-5 font-display font-semibold text-[1.0625rem] tracking-[-0.015em]">{it.k}</dt>
+            <dt className="col-span-12 sm:col-span-5 font-sans font-bold text-[1.0625rem] tracking-[-0.015em]">{it.k}</dt>
             <dd className="col-span-12 sm:col-span-7 nyx-body nyx-muted">{it.v}</dd>
           </div>
         ))}
@@ -207,7 +207,7 @@ export function DeepDive({ items }: { items: DeepDiveItem[] }) {
               <div className="nyx-label tabular-nums nyx-muted">
                 {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
               </div>
-              <h3 className="mt-5 font-display font-semibold text-[clamp(1.5rem,2.6vw,2.75rem)] leading-[0.98] tracking-[-0.04em] max-w-[18ch]">
+              <h3 className="mt-5 font-sans font-extrabold text-[clamp(1.5rem,2.6vw,2.75rem)] leading-[0.98] tracking-[-0.04em] max-w-[18ch]">
                 {it.title}
               </h3>
               {(it.tag || it.kicker) && (
@@ -255,7 +255,7 @@ export function DeepDive({ items }: { items: DeepDiveItem[] }) {
             {it.outcome && (
               <div className="border-l border-[var(--mark)] pl-5">
                 <h4 className="nyx-label nyx-muted mb-2">{it.outcomeLabel ?? "Outcome"}</h4>
-                <p className="font-display font-medium text-[clamp(1.2rem,1.7vw,1.5rem)] leading-[1.25] tracking-[-0.025em] max-w-2xl">{it.outcome}</p>
+                <p className="font-sans font-semibold text-[clamp(1.2rem,1.7vw,1.5rem)] leading-[1.25] tracking-[-0.025em] max-w-2xl">{it.outcome}</p>
               </div>
             )}
           </div>
@@ -317,7 +317,7 @@ export function Comparison({
       </div>
       {rows.map((r) => (
         <div key={r[0]} role="row" className="grid grid-cols-12 gap-x-6 gap-y-2 py-6 border-b" style={{ borderColor: line }}>
-          <span role="rowheader" className="col-span-12 md:col-span-4 font-display font-semibold text-[1.25rem] tracking-[-0.03em]">
+          <span role="rowheader" className="col-span-12 md:col-span-4 font-sans font-bold text-[1.25rem] tracking-[-0.03em]">
             {r[0]}
           </span>
           {[1, 2].map((c) => (

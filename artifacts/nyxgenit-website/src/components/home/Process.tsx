@@ -71,8 +71,8 @@ export function Process() {
                   <Check className="h-9 w-9 md:h-12 md:w-12" strokeWidth={1.5} aria-hidden="true" />
                 )}
               </div>
-              <h3 className="relative z-[1] mt-auto max-w-[70%] pt-10 font-display text-[clamp(1.5rem,3vw,2.75rem)] font-extrabold uppercase leading-[0.95]">{s.title}</h3>
-              <p className="nyx-lede relative z-[1] mt-3 max-w-[70%] text-black/80">{s.text}</p>
+              <h3 className="relative z-[1] mt-auto pt-10 font-display text-[clamp(1.375rem,3vw,2.75rem)] font-extrabold uppercase leading-[0.95] [overflow-wrap:normal] md:max-w-[70%]">{s.title}</h3>
+              <p className="nyx-lede relative z-[1] mt-3 max-w-[85%] text-black/80 md:max-w-[70%]">{s.text}</p>
               {/* Oversized step number, cropped by the card's bottom-right corner. */}
               <span
                 className="pointer-events-none absolute -bottom-[0.18em] -right-[0.04em] font-display text-[clamp(8rem,16vw,15rem)] font-extrabold leading-none tracking-[-0.06em] text-black/15"

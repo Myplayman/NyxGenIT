@@ -77,7 +77,7 @@ export function Footer() {
               { k: "Sales", v: CONTACT.salesEmail, href: `mailto:${CONTACT.salesEmail}` },
               { k: "Direct", v: CONTACT.directEmail, href: `mailto:${CONTACT.directEmail}` },
             ].map((d) => (
-              <div key={d.k} className="min-w-0">
+              <div key={d.k} className={`min-w-0 ${d.href.startsWith("mailto:") ? "max-sm:col-span-2" : ""}`}>
                 <dt className="nyx-label nyx-muted mb-1.5">{d.k}</dt>
                 <dd className="break-words">
                   <a href={d.href} className="nyx-link">

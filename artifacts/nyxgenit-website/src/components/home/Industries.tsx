@@ -73,7 +73,7 @@ export function Industries() {
                 aria-hidden="true"
               />
               <h3
-                className={`font-display font-extrabold uppercase leading-[0.95] transition-transform duration-500 ease-[var(--ease-nyx)] group-hover:translate-x-1 ${SPAN[i] ? "text-[clamp(1.5rem,3.4vw,3.25rem)]" : "text-[clamp(1.375rem,2.1vw,2.25rem)]"}`}
+                className={`font-display font-extrabold uppercase leading-[0.95] transition-transform duration-500 ease-[var(--ease-nyx)] group-hover:translate-x-1 text-[clamp(1.375rem,2.1vw,2.25rem)]`}
               >
                 {ind.name}
               </h3>

@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SplitReveal } from "@/components/nyx/Type";
 import { SectionHead } from "@/components/home/SectionHead";
 import { FinalCta } from "@/components/home/FinalCta";
-import { DeviceMockup, MetricValue, Monogram, SampleTag, WorkCard } from "@/components/work/Work";
+import { DeviceMockup, MetricValue, Monogram, WorkCard } from "@/components/work/Work";
 import { Bars, ChartPlaceholder, LineChart, Rings, StudyChartView } from "@/components/charts/Charts";
 import { CASE_STUDIES, CHART, findCaseStudy } from "@/lib/work";
 import { webPageJsonLd } from "@/lib/seo";
@@ -60,7 +60,6 @@ export default function CaseStudyPage() {
                   {cs.mockup === "chart" && cs.charts?.[0] ? (
                     <div className="flex h-full flex-col justify-center p-[7%] text-[#faf7f2]">
                       <StudyChartView chart={cs.charts[0]} />
-                      {cs.sample && <SampleTag className="absolute right-4 top-4" />}
                     </div>
                   ) : (
                     <DeviceMockup kind={cs.mockup} screen={cs.screens?.[0].src} />
@@ -179,11 +178,6 @@ export default function CaseStudyPage() {
               ))}
             </dl>
 
-            {cs.sample && (
-              <p className="mt-4 flex flex-wrap items-center gap-3 text-[0.875rem] text-black/70">
-                <SampleTag /> Illustrative figures. Real client results replace them once confirmed.
-              </p>
-            )}
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
               {cs.graph?.kind === "bars" && (
                 <div className="surface-ink rounded-[var(--radius-xl)] p-6 md:p-8">

@@ -23,7 +23,7 @@ const MEGA_MAX = 21;
 
 /**
  * Floating pill nav. Transparent over the hero, liquid glass once the page
- * scrolls, tucked away while scrolling down and back on scroll up. Desktop
+ * scrolls, and always on screen. Desktop
  * menus open on hover or click and close on Escape / outside click; on small
  * screens a full-screen index replaces them. "Our Team" scrolls to #team on
  * the home page (or opens /#team) and is active while that section is in view.
@@ -36,7 +36,6 @@ export function Navbar() {
   const closeTimer = useRef<number | null>(null);
   const [location] = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const [tucked, setTucked] = useState(false);
   const [teamInView, setTeamInView] = useState(false);
 
   useEffect(() => {
@@ -44,18 +43,12 @@ export function Navbar() {
     setOpenMenu(null);
   }, [location]);
 
-  // Glass after the first bit of scroll; hide while scrolling down, show on scroll up.
+  // Glass after the first bit of scroll; the bar itself never hides.
   useEffect(() => {
-    let lastY = window.scrollY;
     let raf = 0;
     const update = () => {
       raf = 0;
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      if (Math.abs(y - lastY) > 6) {
-        setTucked(y > lastY && y > 160);
-        lastY = y;
-      }
+      setScrolled(window.scrollY > 24);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -162,9 +155,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-3 z-50 px-3 pointer-events-none transition-transform duration-500 ease-[var(--ease-nyx)] ${
-          tucked && !mobileOpen && !openMenu ? "-translate-y-[140%]" : "translate-y-0"
-        }`}
+        className="fixed inset-x-0 top-3 z-50 px-3 pointer-events-none"
       >
         <div ref={navRef} className="relative mx-auto w-full lg:w-fit max-w-[1100px] pointer-events-auto">
           <nav

@@ -8,7 +8,7 @@ export function ServiceDirectory() {
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14">
       {CATEGORIES.map((c) => (
         <section key={c.key} aria-labelledby={`dir-${c.key}`}>
-          <h3 id={`dir-${c.key}`} className="flex items-center gap-3 font-display font-semibold text-[1.25rem] tracking-[-0.025em]">
+          <h3 id={`dir-${c.key}`} className="flex items-center gap-3 font-sans font-bold text-[1.25rem] tracking-[-0.025em]">
             <span className="h-px w-4 bg-[var(--orange)]" aria-hidden="true" />
             {c.label}
           </h3>
@@ -22,7 +22,7 @@ export function ServiceDirectory() {
         </section>
       ))}
       <section aria-labelledby="dir-industries">
-        <h3 id="dir-industries" className="flex items-center gap-3 font-display font-semibold text-[1.25rem] tracking-[-0.025em]">
+        <h3 id="dir-industries" className="flex items-center gap-3 font-sans font-bold text-[1.25rem] tracking-[-0.025em]">
           <span className="h-px w-4 bg-[var(--orange)]" aria-hidden="true" />
           Industries
         </h3>

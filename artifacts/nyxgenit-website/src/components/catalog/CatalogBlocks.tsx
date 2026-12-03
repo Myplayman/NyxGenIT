@@ -9,7 +9,7 @@ export function IncludedGrid({ points }: { points: readonly string[] }) {
       {points.map((p, i) => (
         <li key={p} className="bg-background p-6 md:p-8 flex gap-5">
           <span className="nyx-label tabular-nums" style={{ color: "var(--mark)" }}>{String(i + 1).padStart(2, "0")}</span>
-          <span className="font-display font-medium text-[1.1875rem] md:text-[1.3125rem] leading-snug tracking-[-0.02em]">{p}</span>
+          <span className="font-sans font-semibold text-[1.1875rem] md:text-[1.3125rem] leading-snug tracking-[-0.02em]">{p}</span>
         </li>
       ))}
     </ol>

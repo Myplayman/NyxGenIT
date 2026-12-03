@@ -41,7 +41,7 @@ export function FAQAccordion({ items, className = "", defaultOpenIndex = 0 }: FA
                 aria-controls={panelId}
               >
                 <span className="nyx-label tabular-nums nyx-muted">{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-display font-semibold text-[1.125rem] md:text-[1.375rem] leading-[1.2] tracking-[-0.025em] transition-colors group-hover:text-foreground/70">
+                <span className="font-sans font-bold text-[1.125rem] md:text-[1.375rem] leading-[1.2] tracking-[-0.025em] transition-colors group-hover:text-foreground/70">
                   {item.q}
                 </span>
                 <span className="relative h-4 w-4 self-center justify-self-end" aria-hidden="true">

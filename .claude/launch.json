@@ -4,9 +4,36 @@
     {
       "name": "website",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@workspace/nyxgenit-website", "run", "dev"],
-      "env": { "PORT": "5173", "BASE_PATH": "/" },
+      "runtimeArgs": [
+        "--filter",
+        "@workspace/nyxgenit-website",
+        "run",
+        "dev"
+      ],
+      "env": {
+        "PORT": "5173",
+        "BASE_PATH": "/"
+      },
       "port": 5173
+    },
+    {
+      "name": "website-prod",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--port",
+        "4173",
+        "--strictPort",
+        "--host",
+        "127.0.0.1"
+      ],
+      "cwd": "artifacts/nyxgenit-website",
+      "env": {
+        "PORT": "4173",
+        "BASE_PATH": "/"
+      },
+      "port": 4173
     }
   ]
 }
