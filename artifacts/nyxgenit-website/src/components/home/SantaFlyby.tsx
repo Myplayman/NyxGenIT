@@ -40,11 +40,37 @@ async function openAudio(): Promise<AudioContext | null> {
 }
 
 /**
+ * Optional recorded jingle: drop a sound you have the rights to at
+ * public/seasonal/jingle.mp3 and it plays instead of the built-in synthesized bells.
+ * The file is fetched once; if it is missing, the synthesized bells are used.
+ */
+const JINGLE_URL = "/seasonal/jingle.mp3";
+let jingleBytes: Promise<ArrayBuffer | null> | null = null;
+let jingleBuffer: AudioBuffer | null = null;
+function prefetchJingle() {
+  jingleBytes ??= fetch(JINGLE_URL)
+    .then((r) => (r.ok && (r.headers.get("content-type") ?? "").startsWith("audio") ? r.arrayBuffer() : null))
+    .catch(() => null);
+}
+async function loadJingle(ctx: AudioContext): Promise<AudioBuffer | null> {
+  if (jingleBuffer) return jingleBuffer;
+  prefetchJingle();
+  const bytes = await jingleBytes;
+  if (!bytes) return null;
+  try {
+    jingleBuffer = await ctx.decodeAudioData(bytes.slice(0));
+  } catch {
+    jingleBytes = Promise.resolve(null);
+  }
+  return jingleBuffer;
+}
+
+/**
  * Sleigh bells for the whole pass, panned left to right with the sleigh, plus the
  * "Jingle Bells" opening (public domain, 1857) as he crosses the middle.
  * `left` is how much of the pass is still to come (0..1), so a late start stays in sync.
  */
-function playJingle(ctx: AudioContext, dur: number, left = 1) {
+function playJingle(ctx: AudioContext, dur: number, left = 1, recorded: AudioBuffer | null = null) {
   const out = ctx.createGain();
   out.gain.value = 0.11;
   const pan = ctx.createStereoPanner?.();
@@ -56,6 +82,19 @@ function playJingle(ctx: AudioContext, dur: number, left = 1) {
     out.connect(pan).connect(ctx.destination);
   } else out.connect(ctx.destination);
   // Volume swells as he passes the middle and fades as he leaves.
+  if (recorded) {
+    // The supplied recording: plays from its start for the pass, fading out as Santa leaves.
+    const src = ctx.createBufferSource();
+    src.buffer = recorded;
+    src.connect(out);
+    out.gain.setValueAtTime(0.6, t0);
+    out.gain.linearRampToValueAtTime(0.9, t0 + secs * 0.45);
+    out.gain.setValueAtTime(0.9, t0 + secs * 0.75);
+    out.gain.linearRampToValueAtTime(0.0001, t0 + secs + 0.6);
+    src.start(t0);
+    src.stop(t0 + secs + 0.7);
+    return;
+  }
   out.gain.setValueAtTime(0.08, t0);
   out.gain.linearRampToValueAtTime(0.22, t0 + secs * 0.45);
   out.gain.linearRampToValueAtTime(0.0001, t0 + secs);
@@ -123,7 +162,7 @@ export function SantaFlyby() {
         if (!c || cancelled) return void c?.close();
         audio = c;
         const p = progress?.();
-        if (p !== undefined && p < 0.85) playJingle(c, dur, 1 - p);
+        if (p !== undefined && p < 0.85) playJingle(c, dur, 1 - p, await loadJingle(c));
         else if (p === undefined && !encoreUsed) {
           encoreUsed = true;
           clearTimeout(timer);
@@ -138,7 +177,10 @@ export function SantaFlyby() {
     const sound = async (dur: number) => {
       if (!audio) audio = await openAudio();
       if (cancelled) return;
-      if (audio) playJingle(audio, dur, 1 - (progress?.() ?? 0));
+      if (audio) {
+        const rec = await loadJingle(audio);
+        if (!cancelled) playJingle(audio, dur, 1 - (progress?.() ?? 0), rec);
+      }
       else waitForGesture(dur);
     };
 
@@ -275,6 +317,7 @@ export function SantaFlyby() {
       timer = window.setTimeout(endPass, 3200);
     };
 
+    prefetchJingle();
     // Fetch the sleigh now so it is decoded by the time the loading screen fades.
     const pre = new Image();
     pre.src = window.innerWidth < 640 ? "/seasonal/santa-sleigh-520.webp" : "/seasonal/santa-sleigh-960.webp";
