@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { motionAllowed } from "@/lib/motion";
 
 /**
- * Seasonal easter egg on the home hero: about 3s after the page loads, Santa's
+ * Seasonal easter egg on the home hero: as soon as the loading screen fades, Santa's
  * sleigh crosses the viewport once (left to right, about 4s) through the middle
  * of the screen, trailing a little snow and synthesized sleigh bells that pan
  * with him (or start on the first click/key press if the browser blocks sound). It runs once per page load (not again when
@@ -15,7 +15,7 @@ import { motionAllowed } from "@/lib/motion";
  */
 
 let flownThisLoad = false;
-const START_DELAY = 3000;
+const START_DELAY = 250; // after the loading screen has gone
 
 export function inSeason(d = new Date()) {
   const m = d.getMonth();
@@ -275,14 +275,28 @@ export function SantaFlyby() {
       timer = window.setTimeout(endPass, 3200);
     };
 
+    // Fetch the sleigh now so it is decoded by the time the loading screen fades.
+    const pre = new Image();
+    pre.src = window.innerWidth < 640 ? "/seasonal/santa-sleigh-520.webp" : "/seasonal/santa-sleigh-960.webp";
+
+    // Start as soon as the boot screen (index.html #nyx-boot, removed in main.tsx) is fading or gone.
+    let poll = 0;
+    const booted = () => {
+      const boot = document.getElementById("nyx-boot");
+      return !boot || boot.classList.contains("done");
+    };
     const arm = () => {
+      if (cancelled) return;
+      if (!booted()) {
+        poll = window.setTimeout(arm, 100);
+        return;
+      }
       timer = window.setTimeout(() => void fly(), START_DELAY);
     };
-    if (document.readyState === "complete") arm();
-    else window.addEventListener("load", arm, { once: true });
+    arm();
 
     return () => {
-      window.removeEventListener("load", arm);
+      clearTimeout(poll);
       cleanup();
     };
   }, []);
