@@ -7,6 +7,7 @@ import { CountUp } from "@/components/shared/CountUp";
 import { SplitReveal } from "@/components/nyx/Type";
 import { openBooking } from "@/lib/popups";
 import { SantaFlyby } from "./SantaFlyby";
+import { HeadlineDecor } from "./HeadlineDecor";
 
 const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
 
@@ -34,7 +35,7 @@ export function Hero() {
         </p>
 
         <div className="mt-6 grid flex-1 grid-cols-12 content-end items-end gap-x-6 gap-y-6 md:mt-8">
-          <div className="col-span-12">
+          <div className="relative col-span-12">
             {/* Sized so the widest line ("INNOVATE.", about 8.7em in Syne 800) fits the width, and capped by
                 screen height so the call to action is visible on first load on short laptop screens. */}
             <SplitReveal
@@ -45,6 +46,7 @@ export function Hero() {
               className="nyx-display-xl text-[clamp(2.25rem,min(10.2vw,12.5svh),9.5rem)] !leading-[0.88]"
               lines={["Idea.", "Innovate.", { text: "Grow.", className: "nyx-grad-words" }]}
             />
+            <HeadlineDecor titleId="hero-title" />
           </div>
           <div className="col-span-12 md:col-span-7 lg:col-span-6">
             <p className="nyx-load flex flex-wrap items-center gap-x-3 gap-y-1 text-[1.0625rem] font-bold" style={d(320)}>

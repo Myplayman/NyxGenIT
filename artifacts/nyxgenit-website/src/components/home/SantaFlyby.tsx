@@ -3,30 +3,32 @@ import { motionAllowed } from "@/lib/motion";
 
 /**
  * Seasonal easter egg on the home hero: about 3s after the page loads, Santa's
- * sleigh crosses the viewport once (left to right) at a random height in the
- * empty band above "Idea. Innovate. Grow.", trailing a little snow and a short
- * synthesized sleigh-bell jingle. It runs once per browser session, from
- * 1 December to 6 January only, and never with reduced motion.
+ * sleigh crosses the viewport once (left to right, about 4s) through the middle
+ * of the screen, trailing a little snow and synthesized sleigh bells that pan
+ * with him (or start on the first click/key press if the browser blocks sound). It runs once per page load (not again when
+ * the visitor navigates back to home inside the site), 1 December to 6 January.
+ * With reduced motion (or on low-power devices) Santa does not fly: he fades in
+ * and out in place, with no snow.
  * Everything is a transform/opacity animation on a fixed, click-through layer;
  * the image is only fetched when the flight starts, and every node, timer and
  * the audio context are removed when it ends or the page unmounts.
  */
 
-const KEY = "nyx-santa-flown";
+let flownThisLoad = false;
 const START_DELAY = 3000;
 
-function inSeason(d = new Date()) {
+export function inSeason(d = new Date()) {
   const m = d.getMonth();
   return m === 11 || (m === 0 && d.getDate() <= 6);
 }
 
-/** Short "Jingle Bells" opening (public domain, 1857) over a sleigh-bell shimmer. Silent if the browser blocks audio. */
-async function playJingle(): Promise<AudioContext | null> {
+/** Audio context, or null when the browser has not allowed sound yet (no click or key press on the page so far). */
+async function openAudio(): Promise<AudioContext | null> {
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AC) return null;
   const ctx = new AC();
   try {
-    await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 250))]);
+    await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 200))]);
   } catch {
     /* blocked */
   }
@@ -34,57 +36,66 @@ async function playJingle(): Promise<AudioContext | null> {
     void ctx.close();
     return null;
   }
-  const out = ctx.createGain();
-  out.gain.value = 0.07;
-  out.connect(ctx.destination);
-  const t0 = ctx.currentTime + 0.05;
+  return ctx;
+}
 
-  // Melody: E E E, E E E, E G C D E  (soft bell-like tone: sine + quiet octave, fast decay).
-  const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33;
-  const notes: [number, number][] = [
-    [E5, 0], [E5, 0.16], [E5, 0.32], [E5, 0.64], [E5, 0.8], [E5, 0.96],
-    [E5, 1.28], [G5, 1.44], [C5, 1.6], [D5, 1.76], [E5, 1.92],
-  ];
-  for (const [f, at] of notes) {
-    const len = at === 1.92 ? 0.9 : 0.32;
-    for (const [mul, vol] of [[1, 1], [2, 0.18]] as const) {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = "sine";
-      o.frequency.value = f * mul;
-      g.gain.setValueAtTime(0, t0 + at);
-      g.gain.linearRampToValueAtTime(vol, t0 + at + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
-      o.connect(g).connect(out);
-      o.start(t0 + at);
-      o.stop(t0 + at + len + 0.05);
-    }
-  }
-  // Sleigh bells: tiny high pings scattered through the phrase.
-  for (let i = 0; i < 26; i++) {
-    const at = (i / 26) * 2.6 + Math.random() * 0.05;
+/**
+ * Sleigh bells for the whole pass, panned left to right with the sleigh, plus the
+ * "Jingle Bells" opening (public domain, 1857) as he crosses the middle.
+ * `left` is how much of the pass is still to come (0..1), so a late start stays in sync.
+ */
+function playJingle(ctx: AudioContext, dur: number, left = 1) {
+  const out = ctx.createGain();
+  out.gain.value = 0.11;
+  const pan = ctx.createStereoPanner?.();
+  const t0 = ctx.currentTime + 0.03;
+  const secs = (dur / 1000) * left;
+  if (pan) {
+    pan.pan.setValueAtTime(-0.9 + 1.8 * (1 - left), t0);
+    pan.pan.linearRampToValueAtTime(0.9, t0 + secs);
+    out.connect(pan).connect(ctx.destination);
+  } else out.connect(ctx.destination);
+  // Volume swells as he passes the middle and fades as he leaves.
+  out.gain.setValueAtTime(0.04, t0);
+  out.gain.linearRampToValueAtTime(0.12, t0 + secs * 0.45);
+  out.gain.linearRampToValueAtTime(0.0001, t0 + secs);
+
+  const tone = (f: number, at: number, len: number, vol: number, type: OscillatorType) => {
     const o = ctx.createOscillator();
     const g = ctx.createGain();
-    o.type = "triangle";
-    o.frequency.value = 3400 + Math.random() * 1800;
+    o.type = type;
+    o.frequency.value = f;
     g.gain.setValueAtTime(0, t0 + at);
-    g.gain.linearRampToValueAtTime(0.05 + Math.random() * 0.05, t0 + at + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + 0.12);
+    g.gain.linearRampToValueAtTime(vol, t0 + at + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
     o.connect(g).connect(out);
     o.start(t0 + at);
-    o.stop(t0 + at + 0.15);
+    o.stop(t0 + at + len + 0.05);
+  };
+  // Bells shaken in pairs, about eight times a second, for the whole pass.
+  for (let at = 0; at < secs - 0.1; at += 0.12 + Math.random() * 0.05) {
+    tone(3200 + Math.random() * 1600, at, 0.11, 0.35 + Math.random() * 0.25, "triangle");
+    tone(4600 + Math.random() * 1400, at + 0.02, 0.08, 0.2, "sine");
   }
-  return ctx;
+  // Melody: E E E, E E E, E G C D E (bell-like: sine plus a quiet octave), centred on the pass.
+  const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33;
+  const notes: [number, number][] = [
+    [E5, 0], [E5, 0.15], [E5, 0.3], [E5, 0.6], [E5, 0.75], [E5, 0.9],
+    [E5, 1.2], [G5, 1.35], [C5, 1.5], [D5, 1.65], [E5, 1.8],
+  ];
+  const start = Math.max(0, secs * 0.5 - 1.2);
+  for (const [f, at] of notes) {
+    if (start + at > secs - 0.2) break;
+    const len = at === 1.8 ? 0.7 : 0.3;
+    tone(f, start + at, len, 1, "sine");
+    tone(f * 2, start + at, len, 0.18, "sine");
+  }
 }
 
 export function SantaFlyby() {
   useEffect(() => {
-    if (!inSeason() || !motionAllowed()) return;
-    try {
-      if (sessionStorage.getItem(KEY)) return;
-    } catch {
-      /* storage blocked: still fine to show once per load */
-    }
+    if (!inSeason() || flownThisLoad) return;
+    const still = !motionAllowed();
 
     let cancelled = false;
     let timer = 0;
@@ -92,9 +103,35 @@ export function SantaFlyby() {
     let layer: HTMLDivElement | null = null;
     let audio: AudioContext | null = null;
     const anims: Animation[] = [];
+    let unlisten = () => {};
+
+    /** Jingle for the pass. If the browser blocks sound, start it on the visitor's first click, tap or key press while Santa is still crossing. */
+    const sound = async (dur: number, progress: () => number) => {
+      const ctx = await openAudio();
+      if (cancelled) return void ctx?.close();
+      if (ctx) {
+        audio = ctx;
+        playJingle(ctx, dur, 1 - progress());
+        return;
+      }
+      const evs = ["pointerdown", "keydown", "touchstart"] as const;
+      const onGesture = async () => {
+        unlisten();
+        const p = progress();
+        if (cancelled || audio || p > 0.85) return;
+        const c = await openAudio();
+        if (!c) return;
+        if (cancelled) return void c.close();
+        audio = c;
+        playJingle(c, dur, 1 - p);
+      };
+      evs.forEach((e) => window.addEventListener(e, onGesture, { passive: true }));
+      unlisten = () => evs.forEach((e) => window.removeEventListener(e, onGesture));
+    };
 
     const cleanup = () => {
       cancelled = true;
+      unlisten();
       clearTimeout(timer);
       clearInterval(spawn);
       anims.forEach((a) => a.cancel());
@@ -111,22 +148,11 @@ export function SantaFlyby() {
       const tr = title.getBoundingClientRect();
       if (tr.bottom < 0) return; // visitor already scrolled past the hero
 
-      // Empty horizontal bands above the headline: navbar -> eyebrow label, and label -> headline.
-      // Fly in a random band that fits. On short screens where neither fits, use the whole strip above
-      // the headline (crossing only the small eyebrow label, never the headline or buttons).
-      const NAV = 68; // bottom of the floating navbar pill
-      const PAD = 8;
-      const ROOM = 16; // bob and climb
-      const label = title.closest("section")?.querySelector(".nyx-label")?.getBoundingClientRect();
-      const ideal = Math.round(Math.min(340, Math.max(170, vw * 0.22)));
-      const fits = (label ? [[NAV, label.top], [label.bottom, tr.top]] : [[NAV, tr.top]])
-        .map(([a, b]) => [a + PAD, b - PAD] as const)
-        .filter(([a, b]) => b - a >= ideal * 0.4 + ROOM);
-      const [a, b] = fits.length ? fits[Math.floor(Math.random() * fits.length)] : ([NAV + PAD, tr.top - PAD] as const);
-      if (b - a < 90 * 0.4 + ROOM) return; // no room even for a small sleigh: skip rather than cover the headline
-      const w = Math.min(ideal, Math.round((b - a - ROOM) / 0.4));
+      // Across the middle of the screen, at a slightly different height each load.
+      const vh = window.innerHeight;
+      const w = Math.round(Math.min(360, Math.max(150, vw * 0.24)));
       const h = Math.round(w * 0.4); // cutout is 1602 x 642
-      const y = a + 8 + Math.random() * Math.max(0, b - a - 16 - h);
+      const y = Math.round(vh * (0.36 + Math.random() * 0.14) - h / 2);
 
       const img = new Image();
       img.src = vw < 640 ? "/seasonal/santa-sleigh-520.webp" : "/seasonal/santa-sleigh-960.webp";
@@ -154,14 +180,21 @@ export function SantaFlyby() {
       layer.appendChild(ship);
       document.body.appendChild(layer);
 
-      try {
-        sessionStorage.setItem(KEY, "1");
-      } catch {
-        /* ignore */
+      flownThisLoad = true;
+
+      if (still) {
+        // Reduced motion: appear in place, hold, fade away. Opacity only.
+        ship.style.transform = `translate3d(${Math.round(vw * 0.6 - w / 2)}px, 0, 0)`;
+        const fade = ship.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 4500, fill: "forwards" });
+        anims.push(fade);
+        void sound(4500, () => Number(fade.currentTime ?? 0) / 4500);
+        await fade.finished.catch(() => undefined);
+        cleanup();
+        return;
       }
 
-      const dur = Math.round(Math.min(8200, Math.max(5600, 4200 + vw * 2.4)));
-      // Slight climb across the screen (kept within the band); a soft ease so it glides in and out rather than sliding at constant speed.
+      const dur = Math.round(Math.min(4800, Math.max(3200, 2400 + vw * 1.2)));
+      // Slight climb across the screen; a soft ease so it glides in and out rather than sliding at constant speed.
       const flight = ship.animate(
         [
           { transform: `translate3d(${-w - 20}px, 6px, 0)` },
@@ -180,10 +213,7 @@ export function SantaFlyby() {
       );
       anims.push(flight, sway);
 
-      void playJingle().then((ctx) => {
-        if (cancelled) void ctx?.close();
-        else audio = ctx;
-      });
+      void sound(dur, () => Number(flight.currentTime ?? 0) / dur);
 
       // Snow trail: a few small flakes shed from behind the sleigh while it is on screen.
       let shed = 0;
