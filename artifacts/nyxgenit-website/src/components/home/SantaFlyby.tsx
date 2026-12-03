@@ -114,7 +114,7 @@ export function SantaFlyby() {
       // Empty horizontal bands above the headline: navbar -> eyebrow label, and label -> headline.
       // Fly in a random band that fits. On short screens where neither fits, use the whole strip above
       // the headline (crossing only the small eyebrow label, never the headline or buttons).
-      const NAV = 76;
+      const NAV = 68; // bottom of the floating navbar pill
       const PAD = 8;
       const ROOM = 16; // bob and climb
       const label = title.closest("section")?.querySelector(".nyx-label")?.getBoundingClientRect();
@@ -123,7 +123,7 @@ export function SantaFlyby() {
         .map(([a, b]) => [a + PAD, b - PAD] as const)
         .filter(([a, b]) => b - a >= ideal * 0.4 + ROOM);
       const [a, b] = fits.length ? fits[Math.floor(Math.random() * fits.length)] : ([NAV + PAD, tr.top - PAD] as const);
-      if (b - a < 110 * 0.4 + ROOM) return; // no room even for a small sleigh: skip rather than cover the headline
+      if (b - a < 90 * 0.4 + ROOM) return; // no room even for a small sleigh: skip rather than cover the headline
       const w = Math.min(ideal, Math.round((b - a - ROOM) / 0.4));
       const h = Math.round(w * 0.4); // cutout is 1602 x 642
       const y = a + 8 + Math.random() * Math.max(0, b - a - 16 - h);
