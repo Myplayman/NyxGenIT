@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      /* Device tier: sets <html data-perf="lite|full"> before first paint. See src/lib/perf.ts */
+      (function () {
+        try {
+          var d = document.documentElement, n = navigator, c = n.connection || {};
+          var q = (location.search.match(/[?&]perf=(lite|full|auto)/) || [])[1], f = null;
+          try {
+            if (q === "auto") localStorage.removeItem("nyxPerf");
+            else if (q) localStorage.setItem("nyxPerf", q);
+            f = localStorage.getItem("nyxPerf");
+          } catch (e) {}
+          var touch = matchMedia("(pointer: coarse)").matches;
+          var mem = n.deviceMemory || 8, cores = n.hardwareConcurrency || 8;
+          var oldAndroid = /Android [2-8][.;]/.test(n.userAgent);
+          var lite = f ? f === "lite" :
+            !!(c.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches || mem <= 2 ||
+               (touch && (mem <= 4 || cores <= 4 || oldAndroid)));
+          d.dataset.perf = lite ? "lite" : "full";
+        } catch (e) { document.documentElement.dataset.perf = "full"; }
+      })();
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NST52NBN');</script>
+<!-- End Google Tag Manager -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Nyxgen IT | Digital Marketing &amp; Custom Software Agency</title>
+    <meta name="description" content="Digital marketing, custom software, CRM implementation and AI automation from one senior team. Based in India, serving clients in the US and worldwide." data-seo-static />
+    <link rel="canonical" href="https://nyxgenit.com" data-seo-static />
+    <meta name="robots" content="index, follow" data-seo-static />
+    <meta name="theme-color" content="#0b0b0f" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png" />
+    <meta property="og:site_name" content="Nyxgen IT" data-seo-static />
+    <meta property="og:title" content="Nyxgen IT | Digital Marketing &amp; Custom Software Agency" data-seo-static />
+    <meta property="og:description" content="Digital marketing, custom software, CRM implementation and AI automation from one senior team. Based in India, serving clients in the US and worldwide." data-seo-static />
+    <meta property="og:type" content="website" data-seo-static />
+    <meta property="og:url" content="https://nyxgenit.com" data-seo-static />
+    <meta property="og:image" content="https://nyxgenit.com/opengraph.jpg" data-seo-static />
+    <meta property="og:image:width" content="1200" data-seo-static />
+    <meta property="og:image:height" content="630" data-seo-static />
+    <meta name="twitter:card" content="summary_large_image" data-seo-static />
+    <meta name="twitter:title" content="Nyxgen IT | Digital Marketing &amp; Custom Software Agency" data-seo-static />
+    <meta name="twitter:description" content="Digital marketing, custom software, CRM implementation and AI automation from one senior team. Based in India, serving clients in the US and worldwide." data-seo-static />
+    <meta name="twitter:image" content="https://nyxgenit.com/opengraph.jpg" data-seo-static />
+    <link rel="preload" href="/fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      #nyx-boot{position:fixed;inset:0;z-index:2147483600;background:#0b0b0f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .45s ease,visibility .45s}
+      #nyx-boot.done{opacity:0;visibility:hidden;pointer-events:none}
+      .nyx-boot-icon{width:64px;height:64px;border-radius:50%;box-shadow:0 0 38px rgba(255,103,30,.45);animation:nyx-boot-spin 1.1s linear infinite;will-change:transform}
+      .nyx-boot-label{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,241,234,.6)}
+      .nyx-boot-label i{font-style:normal;animation:nyx-boot-dot 1.2s infinite both}
+      .nyx-boot-label i:nth-child(2){animation-delay:.2s}.nyx-boot-label i:nth-child(3){animation-delay:.4s}
+      @keyframes nyx-boot-spin{to{transform:rotate(360deg)}}
+      @keyframes nyx-boot-dot{0%,80%,100%{opacity:.2}40%{opacity:1}}
+      html{background:#000}
+    </style>
+    <noscript><style>#nyx-boot{display:none}</style></noscript>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NST52NBN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <div id="nyx-boot" role="status" aria-live="polite" aria-label="Loading">
+      <img class="nyx-boot-icon" src="/loader-icon.webp" width="64" height="64" alt="" />
+      <div class="nyx-boot-label">Loading<i>.</i><i>.</i><i>.</i></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

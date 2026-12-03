@@ -1,0 +1,121 @@
+uploads = []
+
+[[generated]]
+id = "6GJ2uwNPerZVAu224CVjp"
+uri = "file://artifacts/nyxgenit-website/src/assets/backgrounds/section-organic.png"
+type = "image"
+title = "section organic"
+
+[[generated]]
+id = "o3zT1pqAjxlpI_zY5_28G"
+uri = "file://artifacts/nyxgenit-website/src/assets/backgrounds/section-soft.png"
+type = "image"
+title = "section soft"
+
+[[generated]]
+id = "ivtKH3ctq8aGM1lrmWt5b"
+uri = "file://artifacts/nyxgenit-website/src/assets/backgrounds/section-tech.png"
+type = "image"
+title = "section tech"
+
+[[generated]]
+id = "Bi9cmICIkN4YBGA2pt2kF"
+uri = "file://artifacts/nyxgenit-website/src/assets/backgrounds/footer-cta.png"
+type = "image"
+title = "footer cta dark forest"
+
+[[generated]]
+id = "jdE6Omw-LA7Txq0x1UnGH"
+uri = "file://artifacts/nyxgenit-website/src/assets/backgrounds/hero-banner.png"
+type = "image"
+title = "hero banner"
+
+[[generated]]
+id = "tLKLnAb6khAp8kD7yQWQP"
+uri = "file://artifacts/nyxgenit-website/src/assets/editorial/hero-studio.png"
+type = "image"
+title = "studio editorial hero"
+
+[[generated]]
+id = "R3FAAMbJld1JgTK8msTWf"
+uri = "file://artifacts/nyxgenit-website/src/assets/editorial/studio-life.png"
+type = "image"
+title = "studio life editorial"
+
+[[generated]]
+id = "50OXClhAu5BB9v6rFyEzE"
+uri = "file://artifacts/nyxgenit-mobile/assets/images/icon.png"
+type = "image"
+title = "nyxgen icon"
+
+[[generated]]
+id = "OtnOWAvLZ1a5cYK5z60Wm"
+uri = "file://artifacts/nyxgenit-website/src/assets/editorial/hero-brand.png"
+type = "image"
+title = "hero digital agency dashboards"
+
+[[generated]]
+id = "nzxUPgteEk-fq1ppe3Nsb"
+uri = "file://attached_assets/generated_images/bg_warm.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "WcCDrca80y0Si1LR5LrkK"
+uri = "file://attached_assets/generated_images/bg_soft.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "nUvzUMYACd0T5j1kM0tNd"
+uri = "file://attached_assets/generated_images/bg_tech.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Tf0pqfyJsacwe8bKv_HJj"
+uri = "file://attached_assets/generated_images/bg_footer.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "7KhNTp92DM2i39ztSMdN3"
+uri = "file://attached_assets/generated_images/bg_hero.png"
+type = "image"
+title = "generated_image"
+
+[[outputs]]
+id = "tmhdrwlxizgAVgXC9nMM0"
+uri = "file://artifacts/nyxgenit-website/public/opengraph.jpg"
+type = "image"
+title = "New opengraph.jpg"
+
+[[outputs]]
+id = "Vh-PHHmfKDIOYqzAu5hx8"
+uri = "file://artifacts/nyxgenit-website/public/apple-touch-icon.png"
+type = "image"
+title = "New apple-touch-icon.png"
+
+[[outputs]]
+id = "Gi0th36IMEH0TjLkM_DBY"
+uri = "file://attached_assets/image_search/team-software.jpg"
+type = "image"
+title = "A — Team software (chosen)"
+
+[[outputs]]
+id = "W0zqMCXldujCi8MojmkJB"
+uri = "file://attached_assets/image_search/dev-dark-screens.jpg"
+type = "image"
+title = "B — Dev dark screens"
+
+[[outputs]]
+id = "ZH-BfTJc7Z-ZD9Vdq8LFE"
+uri = "file://attached_assets/image_search/team-cloud-discuss.jpg"
+type = "image"
+title = "C — Team cloud discuss"
+
+[[outputs]]
+id = "bn1xbZT0qN5Z_fOM8Cr_y"
+uri = "file://attached_assets/image_search/businesspeople-late.jpg"
+type = "image"
+title = "D — Businesspeople late"

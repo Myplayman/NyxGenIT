@@ -1,0 +1,156 @@
+import { Switch, Route, Router as WouterRouter, Redirect } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { HelmetProvider } from "react-helmet-async";
+import { Analytics } from "@/components/shared/Analytics";
+import { hasFinePointer, isLite } from "@/lib/perf";
+import { WhatsAppWidget } from "@/components/shared/WhatsAppWidget";
+import { Cursor } from "@/components/shared/Cursor";
+import { scrollToId, scrollToTop, startSmoothScroll } from "@/lib/motion";
+
+import Home from "@/pages/Home";
+const NotFound = lazy(() => import("@/pages/not-found"));
+const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
+const CatalogServicePage = lazy(() => import("@/pages/CatalogServicePage"));
+const IndustryPage = lazy(() => import("@/pages/IndustryPage"));
+const IndustriesPage = lazy(() => import("@/pages/IndustriesPage"));
+const ContactPage = lazy(() => import("@/pages/ContactPage"));
+const SeoAuditPage = lazy(() => import("@/pages/SeoAuditPage"));
+const DigitalMarketingPage = lazy(() => import("@/pages/services/DigitalMarketingPage"));
+const WebSoftwarePage = lazy(() => import("@/pages/services/WebSoftwarePage"));
+const HubspotCrmPage = lazy(() => import("@/pages/services/HubspotCrmPage"));
+const AiIntegrationPage = lazy(() => import("@/pages/services/AiIntegrationPage"));
+const LeadClosingPage = lazy(() => import("@/pages/services/LeadClosingPage"));
+const CustomerSupportPage = lazy(() => import("@/pages/services/CustomerSupportPage"));
+const PrivacyPolicyPage = lazy(() => import("@/pages/PrivacyPolicyPage"));
+const TermsPage = lazy(() => import("@/pages/TermsPage"));
+const RefundPolicyPage = lazy(() => import("@/pages/RefundPolicyPage"));
+const CookiePolicyPage = lazy(() => import("@/pages/CookiePolicyPage"));
+const AboutPage = lazy(() => import("@/pages/AboutPage"));
+const TechStackPage = lazy(() => import("@/pages/TechStackPage"));
+const BlogPage = lazy(() => import("@/pages/BlogPage"));
+const BlogArticlePage = lazy(() => import("@/pages/BlogArticlePage"));
+const WorkPage = lazy(() => import("@/pages/WorkPage"));
+const CaseStudyPage = lazy(() => import("@/pages/CaseStudyPage"));
+
+/** Shown while a page chunk downloads. Same spinning favicon as the boot screen. */
+function PageLoader() {
+  return (
+    <div className="fixed inset-0 z-[140] flex flex-col items-center justify-center gap-5 bg-[#0b0b0f]" role="status" aria-label="Loading">
+      <img src="/loader-icon.webp" width={40} height={40} alt="" className="nyx-spin rounded-full" />
+      <span className="nyx-label nyx-muted">Loading</span>
+    </div>
+  );
+}
+
+const queryClient = new QueryClient();
+
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return scrollToTop();
+    // Deep link such as /#team: wait for the page to render, then jump to the section.
+    let tries = 0;
+    const t = window.setInterval(() => {
+      if (scrollToId(decodeURIComponent(id), true) || ++tries > 20) window.clearInterval(t);
+    }, 100);
+    return () => window.clearInterval(t);
+  }, [location]);
+  useEffect(() => startSmoothScroll(), []);
+  return null;
+}
+
+/** Route switch. Each page fades in (CSS `.nyx-page`); no curtain, no transform on the wrapper. */
+function AnimatedRoutes() {
+  const [location] = useLocation();
+  return (
+    <div key={location} className="nyx-page">
+          <Suspense fallback={<PageLoader />}>
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/services" component={ServicesPage} />
+            <Route path="/digital-marketing" component={DigitalMarketingPage} />
+            <Route path="/web-software" component={WebSoftwarePage} />
+            <Route path="/hubspot-crm" component={HubspotCrmPage} />
+            <Route path="/ai-integration" component={AiIntegrationPage} />
+            <Route path="/lead-closing" component={LeadClosingPage} />
+            <Route path="/customer-support" component={CustomerSupportPage} />
+            {/* Legacy redirects — keep old URLs working for any existing backlinks */}
+            <Route path="/services/digital-marketing"><Redirect to="/digital-marketing" /></Route>
+            <Route path="/services/web-software"><Redirect to="/web-software" /></Route>
+            <Route path="/services/hubspot-crm"><Redirect to="/hubspot-crm" /></Route>
+            <Route path="/services/ai-integration"><Redirect to="/ai-integration" /></Route>
+            <Route path="/services/lead-closing"><Redirect to="/lead-closing" /></Route>
+            <Route path="/services/customer-support"><Redirect to="/customer-support" /></Route>
+            <Route path="/services/:slug" component={CatalogServicePage} />
+            <Route path="/industries" component={IndustriesPage} />
+            <Route path="/industries/:slug" component={IndustryPage} />
+            <Route path="/about" component={AboutPage} />
+            <Route path="/tech-stack" component={TechStackPage} />
+            <Route path="/blog" component={BlogPage} />
+            <Route path="/blog/:slug" component={BlogArticlePage} />
+            <Route path="/contact" component={ContactPage} />
+            <Route path="/work" component={WorkPage} />
+            <Route path="/work/:slug" component={CaseStudyPage} />
+            <Route path="/seo-audit" component={SeoAuditPage} />
+            <Route path="/privacy-policy" component={PrivacyPolicyPage} />
+            <Route path="/terms-of-service" component={TermsPage} />
+            <Route path="/refund-policy" component={RefundPolicyPage} />
+            <Route path="/cookie-policy" component={CookiePolicyPage} />
+            <Route component={NotFound} />
+          </Switch>
+          </Suspense>
+    </div>
+  );
+}
+
+const BookingPopup = lazy(() => import("@/components/shared/BookingPopup").then((m) => ({ default: m.BookingPopup })));
+const SeoAuditPopup = lazy(() => import("@/components/shared/SeoAuditPopup").then((m) => ({ default: m.SeoAuditPopup })));
+const LeavingSoon = lazy(() => import("@/components/shared/LeavingSoon").then((m) => ({ default: m.LeavingSoon })));
+
+/** Popups load on demand, so they cost nothing until someone opens one. */
+function PopupHost() {
+  const [booking, setBooking] = useState({ mounted: false, open: false });
+  const [seo, setSeo] = useState({ mounted: false, open: false });
+  useEffect(() => {
+    const b = () => setBooking({ mounted: true, open: true });
+    const s = () => setSeo({ mounted: true, open: true });
+    window.addEventListener("nyx:open-booking", b);
+    window.addEventListener("nyx:open-seo-audit", s);
+    return () => {
+      window.removeEventListener("nyx:open-booking", b);
+      window.removeEventListener("nyx:open-seo-audit", s);
+    };
+  }, []);
+  return (
+    <Suspense fallback={null}>
+      {booking.mounted && <BookingPopup open={booking.open} onClose={() => setBooking((x) => ({ ...x, open: false }))} />}
+      {seo.mounted && <SeoAuditPopup open={seo.open} onClose={() => setSeo((x) => ({ ...x, open: false }))} />}
+      {!isLite() && hasFinePointer() && <LeavingSoon />}
+    </Suspense>
+  );
+}
+
+function App() {
+  return (
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <Analytics />
+          <ScrollToTop />
+          <WhatsAppWidget />
+          <Cursor />
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[#faf7f2] focus:text-black focus:rounded-full focus:px-4 focus:py-3 focus:font-medium">
+            Skip to content
+          </a>
+          <PopupHost />
+          <AnimatedRoutes />
+        </WouterRouter>
+      </QueryClientProvider>
+    </HelmetProvider>
+  );
+}
+
+export default App;

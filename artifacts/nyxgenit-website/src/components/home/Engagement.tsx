@@ -1,0 +1,62 @@
+import { Users, CalendarClock, Timer, Flag } from "lucide-react";
+import { SectionHead } from "./SectionHead";
+
+const MODELS = [
+  {
+    icon: Users,
+    name: "Dedicated Team",
+    text: "Developers, designers, marketers or callers who work only for you, full time, billed monthly.",
+    best: "Long term products and ongoing growth",
+  },
+  {
+    icon: CalendarClock,
+    name: "Monthly Retainer",
+    text: "A fixed monthly fee for a clear scope, like lead generation, SEO, social, video or website care.",
+    best: "Predictable budgets, steady results",
+  },
+  {
+    icon: Timer,
+    name: "Hourly",
+    text: "Pay for the hours you use. Start small and scale up whenever you are ready.",
+    best: "Quick tasks and changing needs",
+  },
+  {
+    icon: Flag,
+    name: "Project Based",
+    text: "A fixed cost and timeline, delivered in clear phases from idea to launch.",
+    best: "Defined scope with a clear finish line",
+  },
+];
+
+/** 08, Engagement models: four ways to work together, each with a "Best for" line. */
+export function Engagement() {
+  return (
+    <section className="surface-yellow nyx-section relative" aria-labelledby="engage-title">
+      <div className="nyx-wrap">
+        <SectionHead
+          n="08"
+          label="Engagement models"
+          id="engage-title"
+          lines={["Work with us", { text: "your way.", className: "text-black/60" }]}
+          lede="Pick the model that fits today and change it as the work grows."
+        />
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-4" data-reveal="stagger">
+          {MODELS.map((m, i) => (
+            <li key={m.name} className="nyx-card nyx-gborder flex flex-col overflow-hidden">
+              <span className="h-1.5 w-full bg-[#0b0b0f]" aria-hidden="true" />
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <m.icon className="h-6 w-6" aria-hidden="true" />
+                <h3 className="nyx-h3 mt-6">{m.name}</h3>
+                <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-black/70">{m.text}</p>
+                <p className="mt-6 border-t border-black/10 pt-4 text-[0.875rem]">
+                  <span className="nyx-label block text-black/55">Best for</span>
+                  <span className="mt-1 block font-bold">{m.best}</span>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

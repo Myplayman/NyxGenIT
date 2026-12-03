@@ -1,0 +1,789 @@
+@import "tailwindcss" source("../");
+/* Explicit sources: automatic detection can miss files on some Windows /
+   OneDrive setups, which leaves the site unstyled. */
+@source "./**/*.{ts,tsx}";
+@source "../index.html";
+@plugin "@tailwindcss/typography";
+
+/*
+ * NyxGen design system
+ * ---------------------------------------------------------------------------
+ * Calm base: near-black #0B0B0F alternating with warm off-white #FAF7F2.
+ * Accent system: the five Pantone 165 C analogous colours, always in this
+ * order for chart series: magenta, red-pink, orange (primary CTA), yellow, lime.
+ * Display: Syne ExtraBold, uppercase, short split lines. Body: Manrope.
+ */
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/syne-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched fallbacks keep layout stable while the web fonts swap in (CLS). */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  size-adjust: 103%;
+  ascent-override: 103%;
+  descent-override: 29%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial Black"), local("Arial");
+  size-adjust: 104%;
+  ascent-override: 90%;
+  descent-override: 26%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  /* Every bg-black / text-black on the site is the brand near-black. */
+  --color-black: #0b0b0f;
+  --color-nyx-black: #0b0b0f;
+  --color-nyx-charcoal: #15151b;
+  --color-nyx-paper: #faf7f2;
+  --color-nyx-orange: #ff671e;
+  --color-nyx-magenta: #d572a9;
+  --color-nyx-red: #cd5f61;
+  --color-nyx-yellow: #b49600;
+  --color-nyx-lime: #85ae47;
+
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+  --font-serif: var(--app-font-serif);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-3xl: 36px;
+
+  /* power3.out */
+  --ease-nyx: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+:root {
+  --background: 240 15% 5%;
+  --foreground: 38 44% 96%;
+  --border: 240 6% 18%;
+  --card: 240 10% 8%;
+  --card-foreground: 38 44% 96%;
+  --popover: 240 10% 7%;
+  --popover-foreground: 38 44% 96%;
+  --primary: 20 100% 56%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 0 0% 9%;
+  --secondary-foreground: 38 44% 96%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 40 6% 70%;
+  --accent: 20 100% 56%;
+  --accent-foreground: 0 0% 0%;
+  --destructive: 4 90% 62%;
+  --destructive-foreground: 0 0% 0%;
+  --input: 0 0% 26%;
+  --ring: 20 100% 56%;
+  --button-outline: hsl(var(--foreground) / 0.28);
+
+  --app-font-sans: "Manrope", "Manrope Fallback", "Helvetica Neue", Arial, sans-serif;
+  --app-font-display: "Syne", "Syne Fallback", "Arial Black", Arial, sans-serif;
+  --app-font-serif: var(--app-font-sans);
+
+  --radius: 14px;
+  --ink: #0b0b0f;
+  --paper: #faf7f2;
+  /* Muted brand colours; orange stays full strength as the one call-to-action accent. */
+  --magenta: #d572a9;
+  --redpink: #cd5f61;
+  --orange: #ff671e;
+  --yellow: #b49600;
+  --lime: #85ae47;
+  /* Accent for fine lines / markers. Black on paper, orange on black. */
+  --mark: var(--orange);
+  --chapter: var(--orange);
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Warm-paper contrast chapter. */
+.surface-paper {
+  --background: 38 44% 96%;
+  --foreground: 240 15% 5%;
+  --border: 40 10% 78%;
+  --card: 43 24% 90%;
+  --card-foreground: 0 0% 4%;
+  --muted: 43 20% 88%;
+  --muted-foreground: 30 5% 30%;
+  --secondary: 43 20% 88%;
+  --secondary-foreground: 0 0% 4%;
+  --input: 40 8% 62%;
+  --button-outline: hsl(0 0% 4% / 0.35);
+  --mark: #0b0b0f;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+/* Flat colour chapters: ink type on one brand colour. */
+/* Light, low-chroma tints of the brand hues (OKLCH L 0.77-0.86, C 0.12-0.13). */
+.surface-yellow { --background: 48 78% 66%; }
+.surface-lime { --background: 86 59% 68%; }
+.surface-pink { --background: 328 83% 79%; }
+.surface-orange { --background: 17 92% 71%; }
+.surface-yellow, .surface-lime, .surface-pink, .surface-orange {
+  --foreground: 240 15% 5%;
+  --border: 240 10% 25%;
+  --muted-foreground: 240 10% 20%;
+  --button-outline: hsl(0 0% 4% / 0.35);
+  --mark: #0b0b0f;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+/* Dark island inside a paper section (e.g. work cards). */
+.surface-ink {
+  --background: 240 15% 5%;
+  --foreground: 38 44% 96%;
+  --border: 240 6% 18%;
+  --mark: #faf7f2;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background: #0b0b0f;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply font-sans bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--app-font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1, h2 { text-transform: uppercase; }
+  p { text-wrap: pretty; }
+  img, video, svg, canvas { max-width: 100%; }
+  ::selection { background: var(--orange); color: #000; }
+  :focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+  }
+  strong, b { font-weight: 700; }
+}
+
+@layer components {
+  /* Page container — one width and one gutter everywhere. */
+  .nyx-wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  /* Vertical rhythm for chapters. */
+  .nyx-section { padding-block: clamp(4.5rem, 11vw, 9rem); }
+
+  /* Small uppercase meta label. */
+  .nyx-label {
+    font-family: var(--app-font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  /* Display scale: Syne ExtraBold, uppercase, set in short lines. */
+  .nyx-display-xl,
+  .nyx-display-lg,
+  .nyx-display-md {
+    font-family: var(--app-font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .nyx-display-xl { font-size: clamp(2.25rem, 9.2vw, 9.5rem); line-height: 0.9; letter-spacing: -0.025em; }
+  .nyx-display-lg { font-size: clamp(1.5rem, 5.2vw, 5.4rem); line-height: 0.94; letter-spacing: -0.02em; }
+  .nyx-display-md { font-size: clamp(1.375rem, 3.4vw, 3.4rem); line-height: 0.98; letter-spacing: -0.015em; }
+  /* Phones: Syne capitals are wide, so very long words may hyphenate rather than overflow. */
+  @media (max-width: 639px) {
+    .nyx-display-xl,
+    .nyx-display-lg,
+    .nyx-display-md {
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      hyphenate-limit-chars: 10 4 4;
+    }
+    /* Fallback where no hyphenation dictionary exists: break a too-long word instead of overflowing. */
+    :is(h1, h2, h3, .font-display, .nyx-display-xl, .nyx-display-lg, .nyx-display-md) { overflow-wrap: anywhere; }
+  }
+  .nyx-h3 {
+    font-family: var(--app-font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(1.125rem, 1.55vw, 1.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+  }
+  /* Big numbered section label (01, 02, ...). */
+  .nyx-index {
+    font-family: var(--app-font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .nyx-lede {
+    font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+    line-height: 1.6;
+  }
+  .nyx-body { font-size: 1.0625rem; line-height: 1.75; }
+  .nyx-muted { color: hsl(var(--foreground) / 0.7); }
+
+  /* Soft half of a headline: same upright face, only muted (no italics). */
+  .nyx-serif { font-style: normal; }
+
+  /* Hairline rule */
+  .nyx-rule { height: 1px; background: hsl(var(--foreground) / 0.16); }
+
+  /* Orange-outlined type (the wordmark treatment). */
+  .nyx-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--mark);
+  }
+
+  /* Animated underline for text links. */
+  .nyx-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-nyx), color 0.3s;
+    padding-bottom: 2px;
+  }
+  .nyx-link:hover,
+  .nyx-link:focus-visible,
+  a:hover > .nyx-link,
+  a:focus-visible > .nyx-link,
+  button:hover > .nyx-link { background-size: 100% 1px; }
+
+  /* Underlined by default; the line runs out and back in on hover. */
+  .nyx-ulink {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.5s var(--ease-nyx);
+  }
+  .nyx-ulink:hover { animation: nyx-uline 0.7s var(--ease-nyx); }
+  @keyframes nyx-uline {
+    0% { background-size: 100% 1px; background-position: 100% 100%; }
+    49% { background-size: 0% 1px; background-position: 100% 100%; }
+    50% { background-size: 0% 1px; background-position: 0 100%; }
+    100% { background-size: 100% 1px; background-position: 0 100%; }
+  }
+
+  /* Masked line used by text reveals. */
+  .nyx-mask {
+    display: inline-block;
+    /* Clip only vertically: glyphs with tight tracking / italics may overhang sideways. */
+    clip-path: inset(-0.25em -0.35em 0 -0.35em);
+    vertical-align: top;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .nyx-mask > span { display: inline-block; }
+
+  /* Simple panel — replaces the old glass. Solid, hairline, no blur. */
+  .nyx-panel {
+    background: hsl(var(--foreground) / 0.035);
+    border: 1px solid hsl(var(--foreground) / 0.14);
+  }
+  /* Legacy class names map to the panel so nothing renders unstyled. */
+  .nyx-glass, .nyx-glass-card {
+    background: #0b0b0b;
+    border: 1px solid hsl(var(--foreground) / 0.14);
+  }
+  .surface-paper .nyx-glass, .surface-paper .nyx-glass-card {
+    background: hsl(var(--foreground) / 0.04);
+  }
+
+  /* Form fields */
+  .nyx-field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid hsl(var(--foreground) / 0.3);
+    padding: 0.85rem 0;
+    font-size: 1.0625rem;
+    color: hsl(var(--foreground));
+    border-radius: 0;
+    transition: border-color 0.3s;
+  }
+  .nyx-field::placeholder { color: hsl(var(--foreground) / 0.45); }
+  .nyx-field:hover { border-color: hsl(var(--foreground) / 0.55); }
+  .nyx-field:focus { outline: none; border-color: var(--orange); }
+  .nyx-field:focus-visible { outline: none; box-shadow: 0 1px 0 0 var(--orange); }
+  .nyx-field[aria-invalid="true"] { border-color: hsl(var(--destructive)); }
+  select.nyx-field { appearance: none; cursor: pointer; }
+  select.nyx-field option { background: #0b0b0b; color: #f4f1ea; }
+}
+
+/* =====================================================================
+   Motion
+   =====================================================================
+   Everything is visible by default. main.tsx adds `.js-motion` to <html>
+   only on full-tier devices without reduced motion; only then are
+   [data-reveal] elements hidden until the shared IntersectionObserver
+   (lib/reveal.ts) marks them `.is-in`. If JS or the observer fails,
+   content simply shows. */
+.js-motion [data-reveal] {
+  transition:
+    opacity 0.8s var(--ease-nyx),
+    transform 0.8s var(--ease-nyx),
+    clip-path 1s var(--ease-nyx);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.js-motion [data-reveal="up"]:not(.is-in) { opacity: 0; transform: translate3d(0, 1.5rem, 0); }
+.js-motion [data-reveal="fade"]:not(.is-in) { opacity: 0; }
+.js-motion [data-reveal="line"] { transform-origin: left center; }
+.js-motion [data-reveal="line"]:not(.is-in) { transform: scaleX(0); }
+/* The clip sits on the child: a target clipped to nothing never reports as intersecting. */
+.js-motion [data-reveal="img"] > * { transition: clip-path 1s var(--ease-nyx); }
+.js-motion [data-reveal="img"]:not(.is-in) > * { clip-path: inset(100% 0 0 0); }
+.js-motion [data-reveal="img"] > img { transition: clip-path 1s var(--ease-nyx), transform 1s var(--ease-nyx); }
+.js-motion [data-reveal="img"]:not(.is-in) > img { transform: scale(1.12); }
+/* Masked headline: each word rises from behind its own clip. */
+.js-motion [data-reveal="mask"] .nyx-mask > span {
+  transition: transform 0.9s var(--ease-nyx);
+  transition-delay: calc(var(--w, 0) * 60ms + var(--d, 0) * 1ms);
+}
+.js-motion [data-reveal="mask"]:not(.is-in) .nyx-mask > span { transform: translate3d(0, 108%, 0); }
+/* Staggered group: direct children rise in sequence. */
+.js-motion [data-reveal="stagger"] > * {
+  transition: opacity 0.7s var(--ease-nyx), transform 0.8s var(--ease-nyx);
+}
+.js-motion [data-reveal="stagger"] > :nth-child(2) { transition-delay: 70ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(3) { transition-delay: 140ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(4) { transition-delay: 210ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(5) { transition-delay: 280ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(6) { transition-delay: 350ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(n + 7) { transition-delay: 420ms; }
+.js-motion [data-reveal="stagger"]:not(.is-in) > * { opacity: 0; transform: translate3d(0, 1.25rem, 0); }
+
+/* Light parallax — CSS scroll-driven, no JS. Browsers without support,
+   lite devices and reduced-motion users see a static element. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-perf="full"] [data-parallax] {
+      animation: nyx-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    html[data-perf="full"] [data-parallax="slow"] { --p: 4rem; }
+    html[data-perf="full"] [data-parallax="drift"] { animation-name: nyx-drift-x; }
+  }
+}
+@keyframes nyx-parallax {
+  from { transform: translate3d(0, calc(var(--p, 2.5rem) * -1), 0); }
+  to { transform: translate3d(0, var(--p, 2.5rem), 0); }
+}
+@keyframes nyx-drift-x {
+  from { transform: translate3d(4%, 0, 0); }
+  to { transform: translate3d(-8%, 0, 0); }
+}
+
+/* Page enter: a short fade, no curtain. */
+.nyx-page { animation: nyx-page-in 0.5s ease-out both; }
+@keyframes nyx-page-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Hero load choreography (no JS). */
+.nyx-load { animation: nyx-load-up 0.9s var(--ease-nyx) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.nyx-load-mask .nyx-mask > span {
+  animation: nyx-load-word 0.9s var(--ease-nyx) both;
+  animation-delay: calc(var(--w, 0) * 110ms + var(--d, 0) * 1ms);
+}
+@keyframes nyx-load-up { from { opacity: 0; transform: translate3d(0, 1.25rem, 0); } to { opacity: 1; transform: none; } }
+/* Opacity is part of the rise so Chrome counts the headline for LCP (it ignores transform-only reveals). */
+@keyframes nyx-load-word { from { opacity: 0; transform: translate3d(0, 108%, 0); } to { opacity: 1; transform: none; } }
+
+/* Marquee (CSS only; paused on hover and for reduced motion). */
+@keyframes nyx-marquee { to { transform: translate3d(-50%, 0, 0); } }
+.nyx-marquee {
+  display: flex;
+  width: max-content;
+  animation: nyx-marquee var(--dur, 40s) linear infinite;
+}
+.nyx-marquee-wrap:hover .nyx-marquee,
+.nyx-marquee-wrap[data-paused="true"] .nyx-marquee { animation-play-state: paused; }
+.nyx-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Disclosure (FAQ) — height animates via grid rows, no JS measuring. */
+.nyx-disclose { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-nyx); }
+.nyx-disclose > * { overflow: hidden; }
+[aria-expanded="true"] + .nyx-disclose,
+.nyx-disclose[data-open="true"] { grid-template-rows: 1fr; }
+
+/* Dialogs */
+.nyx-dialog-backdrop { animation: nyx-fade 0.3s ease-out both; }
+.nyx-dialog { animation: nyx-dialog-in 0.6s var(--ease-nyx) both; }
+@keyframes nyx-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nyx-dialog-in { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } to { opacity: 1; transform: none; } }
+
+/* Mobile menu */
+.nyx-menu { animation: nyx-menu-in 0.6s var(--ease-nyx) both; }
+@keyframes nyx-menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Spinner (boot / page loader) */
+.nyx-spin { animation: nyx-spin 1.1s linear infinite; }
+@keyframes nyx-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .nyx-marquee { animation: none; flex-wrap: wrap; width: auto; }
+}
+html[data-perf="lite"] .nyx-marquee { animation: none; flex-wrap: wrap; width: auto; }
+html[data-perf="lite"] .nyx-load,
+html[data-perf="lite"] .nyx-load-mask .nyx-mask > span,
+html[data-perf="lite"] .nyx-page,
+html[data-perf="lite"] .nyx-menu,
+html[data-perf="lite"] .nyx-dialog { animation: none; }
+
+/* Long-form text (legal pages, blog articles). */
+.prose {
+  --tw-prose-body: hsl(var(--foreground) / 0.8);
+  --tw-prose-headings: hsl(var(--foreground));
+  --tw-prose-lead: hsl(var(--foreground) / 0.85);
+  --tw-prose-links: hsl(var(--foreground));
+  --tw-prose-bold: hsl(var(--foreground));
+  --tw-prose-counters: hsl(var(--foreground) / 0.55);
+  --tw-prose-bullets: var(--orange);
+  --tw-prose-hr: hsl(var(--foreground) / 0.15);
+  --tw-prose-quotes: hsl(var(--foreground));
+  --tw-prose-quote-borders: var(--orange);
+  --tw-prose-captions: hsl(var(--foreground) / 0.6);
+  --tw-prose-code: hsl(var(--foreground));
+  --tw-prose-pre-code: hsl(var(--foreground));
+  --tw-prose-pre-bg: #111111;
+  --tw-prose-th-borders: hsl(var(--foreground) / 0.2);
+  --tw-prose-td-borders: hsl(var(--foreground) / 0.12);
+}
+.prose a { text-decoration-color: var(--orange); text-underline-offset: 3px; }
+.prose a:hover { color: var(--orange); }
+.prose :where(h1, h2, h3, h4) { font-family: var(--app-font-sans); font-weight: 800; letter-spacing: -0.015em; text-transform: none; }
+
+/* Legal pages */
+.nyx-legal h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+.nyx-legal h3 { letter-spacing: -0.02em; font-weight: 600; }
+.nyx-legal h2.nyx-callout-h {
+  font-size: revert-layer;
+  line-height: revert-layer;
+  letter-spacing: -0.02em;
+  color: revert-layer;
+}
+.nyx-legal section {
+  border-top: 1px solid hsl(var(--foreground) / 0.15);
+  padding-top: 2.25rem;
+}
+.nyx-legal a { color: hsl(var(--foreground)); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+.nyx-legal a:hover { color: var(--orange); }
+
+@layer utilities {
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Floating liquid-glass navbar: a small capsule with continuous rounded ends. */
+.nyx-pill {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)), rgba(11, 11, 15, 0.74);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+.nyx-pill-panel {
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(12, 12, 13, 0.92);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+}
+[data-perf="lite"] .nyx-pill,
+[data-perf="lite"] .nyx-pill-panel {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(14, 14, 15, 0.96);
+}
+
+.nyx-legal :where(h2, h3) { font-family: var(--app-font-sans); font-weight: 800; letter-spacing: -0.015em; text-transform: none; }
+
+/* =====================================================================
+   NyxGen components
+   ===================================================================== */
+/* Accent: one flat colour, no gradients. */
+.nyx-grad-text { color: var(--orange); }
+.nyx-grad-bg { background: var(--orange); }
+
+/* Cards: the border turns orange on hover (.nyx-gborder). */
+.nyx-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: hsl(var(--foreground) / 0.035);
+  border: 1px solid hsl(var(--foreground) / 0.1);
+  transition: border-color 0.4s, background-color 0.4s;
+}
+.nyx-gborder::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--orange);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.nyx-gborder:hover::after,
+.nyx-gborder:focus-within::after { opacity: 1; }
+
+/* Pill tag */
+.nyx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid hsl(var(--foreground) / 0.16);
+}
+
+/* Custom cursor: one fixed element moved with transform from a single rAF loop. */
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+html.has-cursor :is(input, textarea, [contenteditable="true"]) { cursor: text !important; }
+html.has-cursor :is(input[type="checkbox"], input[type="radio"], input[type="submit"], select) { cursor: pointer !important; }
+.nyx-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+.nyx-cursor-dot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--orange);
+  opacity: 0.9;
+  transition: transform 0.45s var(--ease-nyx), opacity 0.3s;
+}
+.nyx-cursor[data-state="hover"] .nyx-cursor-dot { transform: scale(3.6); opacity: 0.3; }
+.nyx-cursor[data-state="view"] .nyx-cursor-dot { transform: scale(4.3); opacity: 0.95; }
+.nyx-cursor[data-state="text"] .nyx-cursor-dot,
+.nyx-cursor[data-hidden="true"] .nyx-cursor-dot { transform: scale(0); opacity: 0; }
+.nyx-cursor-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  font: 800 0.6875rem/1 var(--app-font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0b0b0f;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.nyx-cursor[data-state="view"] .nyx-cursor-label { opacity: 1; }
+
+/* Logo marquee: greyscale logos that turn full colour on hover. */
+.nyx-logo { filter: grayscale(1); opacity: 0.9; transition: filter 0.4s, opacity 0.4s; }
+.nyx-logo:hover { filter: none; opacity: 1; }
+
+/* Team photos: greyscale until hover, with an orange ring. */
+.nyx-portrait { position: relative; border-radius: var(--radius-xl); padding: 3px; isolation: isolate; }
+.nyx-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--orange);
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: -1;
+}
+.nyx-portrait img { filter: grayscale(1); transition: filter 0.6s var(--ease-nyx), transform 0.8s var(--ease-nyx); }
+.group:hover .nyx-portrait::before,
+.group:focus-within .nyx-portrait::before { opacity: 1; }
+.group:hover .nyx-portrait img,
+.group:focus-within .nyx-portrait img { filter: none; }
+
+/* Charts draw in when their [data-reveal="chart"] ancestor is revealed. */
+.nyx-bar-v { transform-origin: 50% 100%; transform-box: fill-box; }
+.nyx-bar-h { transform-origin: 0 50%; transform-box: fill-box; }
+.nyx-draw { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.nyx-arc { stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--v, 0)); }
+.js-motion [data-reveal="chart"] .nyx-bar-v,
+.js-motion [data-reveal="chart"] .nyx-bar-h { transition: transform 0.9s var(--ease-nyx); transition-delay: calc(var(--i, 0) * 90ms + 150ms); }
+.js-motion [data-reveal="chart"] .nyx-draw { transition: stroke-dashoffset 1.4s var(--ease-nyx) 0.15s; }
+.js-motion [data-reveal="chart"] .nyx-arc { transition: stroke-dashoffset 1.2s var(--ease-nyx); transition-delay: calc(var(--i, 0) * 150ms + 150ms); }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-bar-v { transform: scaleY(0); }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-bar-h { transform: scaleX(0); }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-draw { stroke-dashoffset: 1; }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-arc { stroke-dashoffset: 100; }
+.js-motion [data-reveal="chart"] .nyx-chart-fade { transition: opacity 0.6s 0.9s; }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-chart-fade { opacity: 0; }
+
+/* Work grid: filtered cards re-enter with a short rise. */
+.nyx-work-enter { animation: nyx-load-up 0.6s var(--ease-nyx) both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+/* Device mockup screen zooms slightly on card hover. */
+.nyx-zoom { transition: transform 0.8s var(--ease-nyx); }
+.group:hover .nyx-zoom { transform: scale(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nyx-work-enter { animation: none; }
+  .group:hover .nyx-zoom { transform: none; }
+}
+html[data-perf="lite"] .nyx-work-enter { animation: none; }
+
+/* Lenis smooth scroll (desktop only) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Marquee pause buttons are hidden where the strip is already static. */
+@media (prefers-reduced-motion: reduce) { .nyx-marquee-ctl { display: none; } }
+html[data-perf="lite"] .nyx-marquee-ctl { display: none; }
+
+/* Process: horizontal pinned track on desktop with motion; a vertical stack elsewhere. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .js-motion .nyx-hscroll { height: 420vh; }
+  .js-motion .nyx-hscroll-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .js-motion .nyx-hscroll-track { display: flex; flex-direction: row; flex-wrap: nowrap; width: max-content; }
+  .js-motion .nyx-hscroll-track > * { flex: none; width: min(64vw, 50rem); }
+  .js-motion .nyx-hscroll-progress { display: block; }
+}
+
+.nyx-hscroll-progress { display: none; }
+
+/* Nav pill: fully transparent while it sits over the top of a page. */
+.nyx-pill-nav { transition: background-color 0.4s, box-shadow 0.4s, -webkit-backdrop-filter 0.4s, backdrop-filter 0.4s; }
+.nyx-pill-nav.is-clear {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Touch screens have no hover: show team photos in colour. */
+@media (hover: none) {
+  .nyx-portrait img { filter: none; }
+  .nyx-portrait::before { opacity: 1; }
+}
+
+/* Service cards: a sideways row lined up with the page grid; no visible scrollbar (arrows and swipe move it). */
+.nyx-cards {
+  padding-inline: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
+  scroll-padding-inline: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
+  scrollbar-width: none;
+}
+.nyx-cards::-webkit-scrollbar { display: none; }
+
+/* Hover tiles (Who we are, Why NyxGen): the text opens on hover or keyboard focus; touch screens always show it. */
+.nyx-tile-desc {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s var(--ease-nyx), opacity 0.4s;
+}
+.nyx-tile-desc > * { min-height: 0; overflow: hidden; }
+.nyx-tile:hover .nyx-tile-desc,
+.nyx-tile:focus-visible .nyx-tile-desc,
+.nyx-tile:focus-within .nyx-tile-desc { grid-template-rows: 1fr; opacity: 1; }
+@media (hover: none) {
+  .nyx-tile-desc { grid-template-rows: 1fr; opacity: 1; }
+  /* Text is always open here, so keep it clear of the number (and icon) pinned at the top. */
+  .nyx-tile { padding-top: 4.5rem; }
+  .nyx-tile[data-icon] { padding-top: 6.5rem; }
+}
+@media (hover: none) and (min-width: 768px) { .nyx-tile[data-icon] { padding-top: 8.5rem; } }
+
+/* Static marquees (reduced motion, lite): show one copy only. */
+@media (prefers-reduced-motion: reduce) { .nyx-marquee > [aria-hidden="true"], .nyx-marquee [data-repeat] { display: none; } }
+html[data-perf="lite"] .nyx-marquee > [aria-hidden="true"],
+html[data-perf="lite"] .nyx-marquee [data-repeat] { display: none; }
+
+/* A headline line set in the accent colour. */
+.nyx-grad-words { color: var(--orange); }

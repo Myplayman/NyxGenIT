@@ -1,0 +1,13 @@
+[build]
+# Run from repo root so pnpm workspace context is available.
+# Keystone build compiles the Next.js admin UI and generates the Prisma client.
+buildCommand = "pnpm install --no-frozen-lockfile && pnpm --filter @workspace/keystone-cms run build"
+
+[deploy]
+# Push DB schema changes then start the server.
+# DATABASE_URL, PORT, and SESSION_SECRET must be set in Railway environment.
+startCommand = "pnpm --filter @workspace/keystone-cms run db:push && pnpm --filter @workspace/keystone-cms run seed && pnpm --filter @workspace/keystone-cms run start"
+healthcheckPath = "/api/healthz"
+healthcheckTimeout = 60
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/mobile/"
+title = "Nyxgen IT Mobile"
+version = "1.0.0"
+id = "artifacts/nyxgenit-mobile"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/mobile/" ]
+localPort = 23611
+
+[services.development]
+run = "pnpm --filter @workspace/nyxgenit-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nyxgenit-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/nyxgenit-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "23611"
+BASE_PATH = "/mobile/"

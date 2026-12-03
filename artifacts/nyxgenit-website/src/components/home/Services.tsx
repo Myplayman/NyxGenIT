@@ -1,0 +1,69 @@
+import { useRef, type CSSProperties } from "react";
+import { Link } from "wouter";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { SERVICES } from "@/lib/brand";
+import { motionAllowed } from "@/lib/motion";
+import { SectionHead } from "./SectionHead";
+
+/**
+ * 02, Services: tall cards in a sideways row (names, copy, links and colours
+ * unchanged). Each card is a flat field in its service colour with an
+ * oversized number. Swipe or trackpad on touch; arrow buttons for a mouse.
+ */
+export function Services() {
+  const track = useRef<HTMLUListElement>(null);
+  const step = (dir: 1 | -1) => {
+    const el = track.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    el?.scrollBy({ left: dir * ((card?.offsetWidth ?? 320) + 20), behavior: motionAllowed() ? "smooth" : "auto" });
+  };
+  const arrow = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-[var(--orange)] hover:text-[var(--orange)]";
+
+  return (
+    <section id="services" className="nyx-section relative bg-[#0b0b0f] text-[#faf7f2]" aria-labelledby="services-title">
+      <div className="nyx-wrap">
+        <SectionHead
+          n="02"
+          label="What we do"
+          id="services-title"
+          lines={["Six services.", { text: "One growth team.", className: "text-white/60" }]}
+          lede="Pick one service or combine them. Every project gets one team that plans the marketing, the software and the follow-up together."
+        />
+        <div className="mt-10 flex justify-end gap-3 md:mt-14">
+          <button type="button" onClick={() => step(-1)} aria-label="Previous services" className={arrow}>
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => step(1)} aria-label="Next services" className={arrow}>
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <ul ref={track} className="nyx-cards mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2" data-reveal="stagger">
+        {SERVICES.map((s) => (
+          <li key={s.href} className="w-[min(82vw,22rem)] shrink-0 snap-start md:w-[23rem]">
+            <Link
+              href={s.href}
+              className="group relative flex h-[28rem] flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 text-[#0b0b0f] md:h-[32rem] md:p-8"
+              style={{ background: s.color } as CSSProperties}
+            >
+              <div className="flex items-start justify-between gap-4">
+                {/* Phones: size from the card width (minus padding and arrow) so DEVELOPMENT (13.2em wide) never breaks mid-word. */}
+                <h3 className="nyx-h3 max-sm:text-[min(1.125rem,calc((min(82vw,22rem)_-_7.25rem)/13.6))]">{s.label}</h3>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b0b0f] text-[#faf7f2] transition-transform duration-500 group-hover:rotate-45">
+                  <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+              <p className="mt-4 max-w-[18rem] text-[0.9375rem] leading-relaxed text-black/80">{s.desc}</p>
+              <span
+                className="pointer-events-none mt-auto -mb-8 -ml-1 font-display text-[10rem] font-extrabold leading-[0.8] tracking-[-0.06em] transition-transform duration-700 ease-[var(--ease-nyx)] group-hover:-translate-y-3 md:text-[12rem]"
+                aria-hidden="true"
+              >
+                {s.index}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

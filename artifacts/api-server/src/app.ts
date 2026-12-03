@@ -1,0 +1,104 @@
+import express, { type Express } from "express";
+import cors from "cors";
+import pinoHttp from "pino-http";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import router from "./routes";
+import { logger } from "./lib/logger";
+import { injectRouteMeta, routeStatus } from "./lib/seoMeta";
+import { blogPostExists } from "./lib/blogPosts";
+
+const app: Express = express();
+// Behind exactly one proxy (Railway): req.ip is the address that proxy saw, not a client-written header.
+app.set("trust proxy", 1);
+app.use((_req, res, next) => {
+  res.setHeader("Strict-Transport-Security", "max-age=31536000");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  // Only blocks other sites from framing ours; script/style rules would need GTM and every CDN listed.
+  res.setHeader("Content-Security-Policy", "frame-ancestors 'self'");
+  next();
+});
+
+app.use(
+  pinoHttp({
+    logger,
+    serializers: {
+      req(req) {
+        return {
+          id: req.id,
+          method: req.method,
+          url: req.url?.split("?")[0],
+        };
+      },
+      res(res) {
+        return {
+          statusCode: res.statusCode,
+        };
+      },
+    },
+  }),
+);
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use("/api", router);
+
+// In production the Express server also serves the compiled frontend.
+// The frontend build outputs to artifacts/nyxgenit-website/dist/public which is
+// two levels up from this bundle's directory (artifacts/api-server/dist/).
+if (process.env.NODE_ENV === "production") {
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const staticDir = path.resolve(__dirname, "../../nyxgenit-website/dist/public");
+  const indexHtmlPath = path.join(staticDir, "index.html");
+  let indexHtmlTemplate: string | null = null;
+
+  const getIndexTemplate = (): string | null => {
+    if (indexHtmlTemplate !== null) return indexHtmlTemplate;
+    try {
+      indexHtmlTemplate = fs.readFileSync(indexHtmlPath, "utf-8");
+      return indexHtmlTemplate;
+    } catch (err) {
+      logger.error({ err }, "Failed to read compiled index.html template");
+      return null;
+    }
+  };
+
+  app.use(express.static(staticDir, { index: false }));
+
+  // 301 redirects for old /services/* URLs → clean top-level slugs
+  const serviceRedirects: Record<string, string> = {
+    "/services/digital-marketing": "/digital-marketing",
+    "/services/web-software":      "/web-software",
+    "/services/hubspot-crm":       "/hubspot-crm",
+    "/services/ai-integration":    "/ai-integration",
+    "/services/lead-closing":      "/lead-closing",
+    "/services/customer-support":  "/customer-support",
+  };
+  for (const [from, to] of Object.entries(serviceRedirects)) {
+    app.get(from, (_req, res) => res.redirect(301, to));
+  }
+
+  // SPA fallback — injects per-route SEO meta tags and a crawlable outline into
+  // index.html. Unknown paths get a real 404 status (the app still renders its
+  // not-found page) so search engines don't index them as soft 404s.
+  app.get("/{*path}", async (req, res) => {
+    let status = routeStatus(req.path);
+    const blogSlug = /^\/blog\/([^/]+)\/?$/.exec(req.path)?.[1];
+    if (blogSlug && (await blogPostExists(blogSlug)) === false) status = 404;
+
+    const template = getIndexTemplate();
+    if (!template) {
+      res.status(status).sendFile(indexHtmlPath);
+      return;
+    }
+    const html = injectRouteMeta(template, req.path);
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache");
+    res.status(status).send(html);
+  });
+}
+
+export default app;

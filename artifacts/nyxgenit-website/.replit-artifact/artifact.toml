@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Nyxgen IT Website"
+version = "1.0.0"
+id = "artifacts/nyxgenit-website"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19879
+
+[services.development]
+run = "pnpm --filter @workspace/nyxgenit-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nyxgenit-website", "run", "build" ]
+publicDir = "artifacts/nyxgenit-website/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19879"
+BASE_PATH = "/"
