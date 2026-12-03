@@ -40,9 +40,10 @@ async function openAudio(): Promise<AudioContext | null> {
 }
 
 /**
- * Optional recorded jingle: drop a sound you have the rights to at
- * public/seasonal/jingle.mp3 and it plays instead of the built-in synthesized bells.
- * The file is fetched once; if it is missing, the synthesized bells are used.
+ * Recorded jingle at public/seasonal/jingle.mp3: "Sleigh bells.wav" by The Midnite Wolf,
+ * Wikimedia Commons, CC0 (public domain, no attribution needed), trimmed to the bell
+ * section, layered with a 330ms offset copy and normalised. Replace the file to change
+ * the sound; if it is missing, the built-in synthesized bells play instead.
  */
 const JINGLE_URL = "/seasonal/jingle.mp3";
 let jingleBytes: Promise<ArrayBuffer | null> | null = null;
