@@ -64,7 +64,8 @@ if (process.env.NODE_ENV === "production") {
     }
   };
 
-  app.use(express.static(staticDir, { index: false }));
+  // redirect: false so /work (a page) is not bounced to /work/ just because public/work/ holds images.
+  app.use(express.static(staticDir, { index: false, redirect: false }));
 
   // 301 redirects for old /services/* URLs → clean top-level slugs
   const serviceRedirects: Record<string, string> = {
