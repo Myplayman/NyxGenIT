@@ -787,3 +787,23 @@ html[data-perf="lite"] .nyx-marquee [data-repeat] { display: none; }
 
 /* A headline line set in the accent colour. */
 .nyx-grad-words { color: var(--orange); }
+
+/* Seasonal headline dressing (components/home/HeadlineDecor.tsx). Each piece arrives once, after the headline rises in. */
+.nyx-deco-wear { transform-origin: 50% 85%; transform: rotate(var(--r)); animation: nyx-deco-wear 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d) both; }
+.nyx-deco-top { transform-origin: 50% 100%; transform: rotate(var(--r)); animation: nyx-deco-top 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both; }
+.nyx-deco-dot { transform-origin: 50% 55%; transform: rotate(var(--r)); animation: nyx-deco-dot 0.8s cubic-bezier(0.3, 1.3, 0.5, 1) var(--d) both; }
+.nyx-deco-swing { animation: nyx-deco-swing-in 1.6s ease-out var(--d) both, nyx-deco-sway 3.6s ease-in-out calc(var(--d) + 1.6s) infinite; }
+.nyx-deco-fade { transform: rotate(var(--r, 0deg)); animation: nyx-deco-fade 0.5s ease-out var(--d) both; }
+@keyframes nyx-deco-wear { from { opacity: 0; transform: translateY(-55%) rotate(calc(var(--r) - 10deg)); } 30% { opacity: 1; } to { opacity: 1; transform: rotate(var(--r)); } }
+@keyframes nyx-deco-top { from { opacity: 0; transform: scale(0.4) rotate(calc(var(--r) - 30deg)); } to { opacity: 1; transform: rotate(var(--r)); } }
+@keyframes nyx-deco-dot { from { opacity: 0; transform: scale(0.5) rotate(calc(var(--r) - 25deg)); } to { opacity: 1; transform: rotate(var(--r)); } }
+@keyframes nyx-deco-swing-in {
+  0% { opacity: 0; transform: rotate(16deg); }
+  15% { opacity: 1; }
+  35% { transform: rotate(-9deg); }
+  55% { transform: rotate(5deg); }
+  75% { transform: rotate(-2.5deg); }
+  100% { opacity: 1; transform: rotate(0deg); }
+}
+@keyframes nyx-deco-sway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
+@keyframes nyx-deco-fade { from { opacity: 0; } to { opacity: 1; } }

@@ -56,8 +56,8 @@ function playJingle(ctx: AudioContext, dur: number, left = 1) {
     out.connect(pan).connect(ctx.destination);
   } else out.connect(ctx.destination);
   // Volume swells as he passes the middle and fades as he leaves.
-  out.gain.setValueAtTime(0.04, t0);
-  out.gain.linearRampToValueAtTime(0.12, t0 + secs * 0.45);
+  out.gain.setValueAtTime(0.08, t0);
+  out.gain.linearRampToValueAtTime(0.22, t0 + secs * 0.45);
   out.gain.linearRampToValueAtTime(0.0001, t0 + secs);
 
   const tone = (f: number, at: number, len: number, vol: number, type: OscillatorType) => {
@@ -102,46 +102,66 @@ export function SantaFlyby() {
     let spawn = 0;
     let layer: HTMLDivElement | null = null;
     let audio: AudioContext | null = null;
-    const anims: Animation[] = [];
+    let anims: Animation[] = [];
     let unlisten = () => {};
+    /** Share of the current pass already flown (0..1), or null between passes. */
+    let progress: (() => number) | null = null;
+    let encoreUsed = false;
 
-    /** Jingle for the pass. If the browser blocks sound, start it on the visitor's first click, tap or key press while Santa is still crossing. */
-    const sound = async (dur: number, progress: () => number) => {
-      const ctx = await openAudio();
-      if (cancelled) return void ctx?.close();
-      if (ctx) {
-        audio = ctx;
-        playJingle(ctx, dur, 1 - progress());
-        return;
-      }
+    /**
+     * Browsers keep a page silent until the visitor clicks, taps or presses a key.
+     * If the jingle was blocked: a gesture during the pass starts the bells for the
+     * rest of it; a gesture after the pass brings Santa back once, with sound.
+     */
+    const waitForGesture = (dur: number) => {
+      unlisten();
       const evs = ["pointerdown", "keydown", "touchstart"] as const;
       const onGesture = async () => {
         unlisten();
-        const p = progress();
-        if (cancelled || audio || p > 0.85) return;
-        const c = await openAudio();
-        if (!c) return;
-        if (cancelled) return void c.close();
+        if (cancelled) return;
+        const c = audio ?? (await openAudio());
+        if (!c || cancelled) return void c?.close();
         audio = c;
-        playJingle(c, dur, 1 - p);
+        const p = progress?.();
+        if (p !== undefined && p < 0.85) playJingle(c, dur, 1 - p);
+        else if (p === undefined && !encoreUsed) {
+          encoreUsed = true;
+          clearTimeout(timer);
+          endPass();
+          timer = window.setTimeout(() => void fly(), 600);
+        }
       };
       evs.forEach((e) => window.addEventListener(e, onGesture, { passive: true }));
       unlisten = () => evs.forEach((e) => window.removeEventListener(e, onGesture));
+    };
+
+    const sound = async (dur: number) => {
+      if (!audio) audio = await openAudio();
+      if (cancelled) return;
+      if (audio) playJingle(audio, dur, 1 - (progress?.() ?? 0));
+      else waitForGesture(dur);
+    };
+
+    /** Remove this pass (sleigh, snow, animations); keep listening for an encore. */
+    const endPass = () => {
+      progress = null;
+      clearInterval(spawn);
+      anims.forEach((a) => a.cancel());
+      anims = [];
+      layer?.remove();
+      layer = null;
     };
 
     const cleanup = () => {
       cancelled = true;
       unlisten();
       clearTimeout(timer);
-      clearInterval(spawn);
-      anims.forEach((a) => a.cancel());
-      layer?.remove();
-      layer = null;
+      endPass();
       if (audio && audio.state !== "closed") void audio.close();
     };
 
     const fly = async () => {
-      if (cancelled || document.hidden) return;
+      if (cancelled || document.hidden || layer) return;
       const vw = window.innerWidth;
       const title = document.getElementById("hero-title");
       if (!title) return;
@@ -150,7 +170,7 @@ export function SantaFlyby() {
 
       // Across the middle of the screen, at a slightly different height each load.
       const vh = window.innerHeight;
-      const w = Math.round(Math.min(360, Math.max(150, vw * 0.24)));
+      const w = Math.round(Math.min(250, Math.max(120, vw * 0.16)));
       const h = Math.round(w * 0.4); // cutout is 1602 x 642
       const y = Math.round(vh * (0.36 + Math.random() * 0.14) - h / 2);
 
@@ -187,9 +207,10 @@ export function SantaFlyby() {
         ship.style.transform = `translate3d(${Math.round(vw * 0.6 - w / 2)}px, 0, 0)`;
         const fade = ship.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 4500, fill: "forwards" });
         anims.push(fade);
-        void sound(4500, () => Number(fade.currentTime ?? 0) / 4500);
+        progress = () => Number(fade.currentTime ?? 0) / 4500;
+        void sound(4500);
         await fade.finished.catch(() => undefined);
-        cleanup();
+        endPass();
         return;
       }
 
@@ -213,7 +234,8 @@ export function SantaFlyby() {
       );
       anims.push(flight, sway);
 
-      void sound(dur, () => Number(flight.currentTime ?? 0) / dur);
+      progress = () => Number(flight.currentTime ?? 0) / dur;
+      void sound(dur);
 
       // Snow trail: a few small flakes shed from behind the sleigh while it is on screen.
       let shed = 0;
@@ -247,9 +269,10 @@ export function SantaFlyby() {
       }, 80);
 
       await flight.finished.catch(() => undefined);
+      progress = null;
       clearInterval(spawn);
-      // Let the last flakes settle, then remove everything.
-      timer = window.setTimeout(cleanup, 3200);
+      // Let the last flakes settle, then remove this pass.
+      timer = window.setTimeout(endPass, 3200);
     };
 
     const arm = () => {
