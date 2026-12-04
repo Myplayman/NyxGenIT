@@ -15,6 +15,7 @@ const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
 const CatalogServicePage = lazy(() => import("@/pages/CatalogServicePage"));
 const IndustryPage = lazy(() => import("@/pages/IndustryPage"));
 const IndustriesPage = lazy(() => import("@/pages/IndustriesPage"));
+const MarketPage = lazy(() => import("@/pages/MarketPage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const SeoAuditPage = lazy(() => import("@/pages/SeoAuditPage"));
 const DigitalMarketingPage = lazy(() => import("@/pages/services/DigitalMarketingPage"));
@@ -87,6 +88,7 @@ function AnimatedRoutes() {
             <Route path="/services/:slug" component={CatalogServicePage} />
             <Route path="/industries" component={IndustriesPage} />
             <Route path="/industries/:slug" component={IndustryPage} />
+            <Route path="/markets/:slug" component={MarketPage} />
             <Route path="/about" component={AboutPage} />
             <Route path="/tech-stack" component={TechStackPage} />
             <Route path="/blog" component={BlogPage} />

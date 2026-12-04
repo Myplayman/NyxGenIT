@@ -50,6 +50,7 @@ test("page meta: unknown paths are 404 and the requested path can't inject HTML"
 
   assert.equal(routeStatus("/"), 200);
   assert.equal(routeStatus("/no-such-page"), 404);
+  assert.equal(routeStatus("/markets/canada"), 200);
   const template = `<title>x</title><meta name="description" content="x"><link rel="canonical" href="x"><div id="root"></div>`;
   for (const path of [`/blog/"><img src=x onerror=alert(1)>`, `/"><img src=x onerror=alert(1)>`]) {
     const html = injectRouteMeta(template, path);

@@ -30,6 +30,10 @@ ROUTES += ["/industries/" + m for m in re.findall(r's\("([a-z0-9-]+)"', _src[_sp
 # Case studies (src/lib/work.ts): /work and /work/<slug>.
 WORK = os.path.join(os.path.dirname(__file__), "..", "artifacts", "nyxgenit-website", "src", "lib", "work.ts")
 ROUTES += ["/work"] + ["/work/" + m for m in re.findall(r'slug: "([a-z0-9-]+)"', open(WORK, encoding="utf-8").read())]
+# Markets (src/components/home/Markets.tsx): /markets/<slug>, India first, then the tuple list.
+MARKETS = os.path.join(os.path.dirname(__file__), "..", "artifacts", "nyxgenit-website", "src", "components", "home", "Markets.tsx")
+_m = open(MARKETS, encoding="utf-8").read()
+ROUTES += ["/markets/" + m for m in re.findall(r'slug: "([a-z0-9-]+)"', _m) + re.findall(r'^\s*\["([a-z0-9-]+)", "[A-Z]', _m, re.M)]
 NAV = [["/", "Home"], ["/services", "Services"], ["/digital-marketing", "Digital marketing"],
        ["/web-software", "Web & software development"], ["/hubspot-crm", "HubSpot, Salesforce & Marketo"],
        ["/ai-integration", "AI integration"], ["/lead-closing", "Lead closing"], ["/customer-support", "Customer support"],
