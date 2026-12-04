@@ -114,10 +114,10 @@ const LeavingSoon = lazy(() => import("@/components/shared/LeavingSoon").then((m
 /** Popups load on demand, so they cost nothing until someone opens one. */
 function PopupHost() {
   const [booking, setBooking] = useState({ mounted: false, open: false });
-  const [seo, setSeo] = useState({ mounted: false, open: false });
+  const [seo, setSeo] = useState({ mounted: false, open: false, n: 0 });
   useEffect(() => {
     const b = () => setBooking({ mounted: true, open: true });
-    const s = () => setSeo({ mounted: true, open: true });
+    const s = () => setSeo((x) => ({ mounted: true, open: true, n: x.n + 1 }));
     window.addEventListener("nyx:open-booking", b);
     window.addEventListener("nyx:open-seo-audit", s);
     return () => {
@@ -128,7 +128,8 @@ function PopupHost() {
   return (
     <Suspense fallback={null}>
       {booking.mounted && <BookingPopup open={booking.open} onClose={() => setBooking((x) => ({ ...x, open: false }))} />}
-      {seo.mounted && <SeoAuditPopup open={seo.open} onClose={() => setSeo((x) => ({ ...x, open: false }))} />}
+      {/* key: each opening starts a fresh audit (closing clears the last report) */}
+      {seo.mounted && <SeoAuditPopup key={seo.n} open={seo.open} onClose={() => setSeo((x) => ({ ...x, open: false }))} />}
       <LeavingSoon />
     </Suspense>
   );
