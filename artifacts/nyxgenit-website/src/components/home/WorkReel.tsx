@@ -43,8 +43,8 @@ function Glass({ r, video, row, className = "" }: { r: (typeof REELS)[number]; v
 
 /**
  * Selected work. On desktop with motion the section pins and scrolling browses the
- * reels: a coverflow of glass cards (the moving card refracts, an SVG displacement
- * plus a colour split, strength following scroll speed), a project index on the
+ * reels: one glass card that morphs from project to project (an SVG displacement
+ * plus a colour split that peaks mid-change), a project index on the
  * right and Play / All work / Skip work controls. Elsewhere it is a swipeable row.
  * Both open the same viewer, which plays each reel with sound.
  */
@@ -109,27 +109,29 @@ export function WorkReel() {
       const sig = `${f.toFixed(4)} ${px.toFixed(3)} ${py.toFixed(3)}`;
       if (sig === last) return; // settled: nothing to redraw
       last = sig;
-      const w = window.innerWidth;
-      // Refraction: only while the cards move, on the cards passing the middle.
-      const k = Math.min(1, Math.abs(v) * 30);
-      if (k > 0.02) {
-        disp.setAttribute("scale", String(k * 36));
-        split.setAttribute("dx", String(Math.sign(v) * k * 5));
+      // Morph: every card sits in the same spot; between two projects both cross-fade
+      // through the glass, whose bend peaks halfway (m) and grows with scroll speed.
+      const t = f - Math.floor(f);
+      const m = Math.min(1, 4 * t * (1 - t) + Math.abs(v) * 12);
+      if (m > 0.02) {
+        disp.setAttribute("scale", String(m * 110));
+        split.setAttribute("dx", String((v < 0 ? -1 : 1) * m * 10));
       }
       cards.forEach((c, i) => {
         const d = i - f;
         const a = Math.abs(d);
-        media[i].style.filter = a < 1 && k > 0.02 ? "url(#reel-refract)" : "";
-        if (a > 1.8) {
+        media[i].style.filter = a < 1 && m > 0.02 ? "url(#reel-refract)" : "";
+        if (a >= 1) {
           c.style.visibility = "hidden";
           return;
         }
         c.style.visibility = "";
-        const ry = Math.max(-38, Math.min(38, -d * 30)) + (a < 1 ? px * 6 * (1 - a) : 0) - v * 140;
-        const rx = 5 - (a < 1 ? py * 5 * (1 - a) : 0);
-        c.style.transform = `translate(-50%, -50%) translate3d(${d * w * 0.72}px, ${a * 18}px, ${-a * 220}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - Math.min(a, 1.5) * 0.16})`;
-        c.style.opacity = String(Math.max(0, Math.min(1, 1.9 - a)));
-        c.style.setProperty("--shine", `${50 + d * 60 + px * 12}%`);
+        c.style.zIndex = String(a < 0.5 ? 2 : 1);
+        const ry = px * 6 - d * 14 - v * 60;
+        const rx = 5 - py * 5 + m * 4;
+        c.style.transform = `translate(-50%, -50%) translate3d(${d * 60}px, 0, ${-m * 160}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - m * 0.05})`;
+        c.style.opacity = String(Math.min(1, (1 - a) * 1.8));
+        c.style.setProperty("--shine", `${50 + d * 80 + px * 12}%`);
       });
 
       const idx = Math.round(f);
