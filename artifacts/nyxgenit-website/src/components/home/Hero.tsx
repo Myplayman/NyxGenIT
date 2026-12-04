@@ -8,6 +8,7 @@ import { SplitReveal } from "@/components/nyx/Type";
 import { openBooking } from "@/lib/popups";
 import { SantaFlyby } from "./SantaFlyby";
 import { HeadlineDecor } from "./HeadlineDecor";
+import { Mascot } from "./Mascot";
 
 const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
 
@@ -29,6 +30,7 @@ export function Hero() {
       aria-labelledby="hero-title"
     >
       <SantaFlyby />
+      <Mascot />
       <div className="nyx-wrap relative flex flex-1 flex-col">
         <p className="nyx-label nyx-load" style={d(60)}>
           NyxGen Transitions, digital growth studio
