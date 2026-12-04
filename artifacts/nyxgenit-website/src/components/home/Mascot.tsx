@@ -140,11 +140,30 @@ export function Mascot() {
   const cta = line === TOUCH || line === ENOUGH;
   const zone = "absolute cursor-pointer";
   return (
-    <div className="absolute bottom-[31%] right-[3vw] top-20 z-[1] hidden lg:block">
+    // He stands centred in the free space between the end of the headline (8.7em wide at the
+    // hero's font size) and the content's right edge, feet just above the call to action, and
+    // shrinks to fit that space so he never covers the headline.
+    <div
+      className="absolute top-20 z-[1] hidden items-end justify-center [container-type:size] xl:flex"
+      style={{
+        left: "calc(max(var(--gutter), (100vw - 1440px) / 2 + var(--gutter)) + 8.75 * min(10.2vw, 12.5svh, 9.5rem) + 1.5rem)",
+        right: "max(var(--gutter), (100vw - 1440px) / 2 + var(--gutter))",
+        bottom: "max(31%, 16.5rem)",
+      }}
+    >
+      <div
+        className="guy relative aspect-[300/860] select-none"
+        style={{ width: "min(100cqw, 100cqh * 300 / 860)" }}
+        data-act={act ?? undefined}
+        onClick={touch}
+        onPointerEnter={enter}
+        role="img"
+        aria-label="The NyxGen mascot in a Santa hat"
+      >
       {line && (
         <div
           role="status"
-          className="guy-glass reel-in absolute right-[78%] top-[1%] z-10 w-max max-w-[15rem] rounded-[1.25rem] px-4 py-3 text-[0.875rem] font-semibold leading-snug text-[#faf7f2]"
+          className="guy-glass reel-in absolute right-[82%] top-[1%] z-10 w-max max-w-[15rem] rounded-[1.25rem] px-4 py-3 text-[0.875rem] font-semibold leading-snug text-[#faf7f2]"
           onPointerEnter={() => clearTimeout(hide.current)}
           onPointerLeave={() => cta && (hide.current = setTimeout(() => setLine(null), 1500))}
         >
@@ -156,15 +175,6 @@ export function Mascot() {
           )}
         </div>
       )}
-
-      <div
-        className="guy relative aspect-[300/860] h-full select-none"
-        data-act={act ?? undefined}
-        onClick={touch}
-        onPointerEnter={enter}
-        role="img"
-        aria-label="The NyxGen mascot in a Santa hat"
-      >
         <span aria-hidden="true" className="absolute -inset-x-1/2 inset-y-[5%] rounded-full bg-[radial-gradient(closest-side,rgb(255_106_26/0.2),transparent)]" />
         <span aria-hidden="true" className="guy-shadow absolute bottom-[-1%] left-[8%] h-[2%] w-[84%] rounded-[50%] bg-black/70 blur-[3px]" />
         <div className="guy-all absolute inset-0">
