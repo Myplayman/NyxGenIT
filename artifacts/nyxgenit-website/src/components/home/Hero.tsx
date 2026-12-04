@@ -29,6 +29,7 @@ export function Hero() {
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#0b0b0f] pt-28 pb-10 text-[#faf7f2] md:pb-12"
       aria-labelledby="hero-title"
     >
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 overflow-hidden" />
       <SantaFlyby />
       <div className="nyx-wrap relative flex flex-1 flex-col">
         <p className="nyx-label nyx-load" style={d(60)}>

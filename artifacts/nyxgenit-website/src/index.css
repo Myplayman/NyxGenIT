@@ -623,11 +623,27 @@ html[data-perf="lite"] .nyx-dialog { animation: none; }
   border: 1px solid hsl(var(--foreground) / 0.16);
 }
 
+/* Hero backdrop: a faint 64px grid fading out from the middle. Static CSS, so it costs nothing on low-end devices. */
+.hero-grid {
+  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: 50% 0;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
 /* Custom cursor: one fixed element moved with transform from a single rAF loop. */
 html.has-cursor,
 html.has-cursor * { cursor: none !important; }
 html.has-cursor :is(input, textarea, [contenteditable="true"]) { cursor: text !important; }
 html.has-cursor :is(input[type="checkbox"], input[type="radio"], input[type="submit"], select) { cursor: pointer !important; }
+/* A modal dialog (reel viewer, booking) or a fullscreen video sits in the browser's top layer, above the
+   drawn cursor, so hand back the system cursor while one is open. */
+html.has-cursor:has(dialog:modal) :is(*, *::before),
+html.has-cursor :fullscreen :is(*, *::before),
+html.has-cursor :fullscreen { cursor: auto !important; }
+html.has-cursor:has(dialog:modal) :is(a, button, [role="button"], summary, label, video),
+html.has-cursor :fullscreen :is(a, button, [role="button"]) { cursor: pointer !important; }
+html:has(dialog:modal) .nyx-cursor { display: none; }
 .nyx-cursor {
   position: fixed;
   left: 0;
