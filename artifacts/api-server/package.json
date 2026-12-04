@@ -12,12 +12,14 @@
   },
   "dependencies": {
     "@workspace/api-zod": "workspace:*",
+    "compression": "^1.8.1",
     "express": "^5",
     "nodemailer": "^6",
     "pino": "^9",
     "pino-http": "^10"
   },
   "devDependencies": {
+    "@types/compression": "^1.8.1",
     "@types/express": "^5.0.6",
     "@types/node": "catalog:",
     "@types/nodemailer": "^6",

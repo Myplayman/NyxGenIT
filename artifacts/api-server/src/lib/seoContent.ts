@@ -20,7 +20,7 @@ export const NAV_LINKS: [string, string][] = [["/", "Home"], ["/services", "Serv
 
 export const ROUTE_CONTENT: Record<string, RouteContent> = {
   "/": {
-    title: "Nyxgen IT | Digital Marketing & Custom Software Agency",
+    title: "Nyxgen IT | Digital Growth Services, Software & Lead Generation",
     description: "Digital marketing, custom software, CRM implementation and AI automation from one senior team. Based in India, serving clients in the US and worldwide.",
     h1: "IDEA. INNOVATE. GROW.",
     lede: "Digital marketing, web and software, CRM, AI and lead closing from one team. Based in India, working with clients worldwide.",

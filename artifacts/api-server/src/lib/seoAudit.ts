@@ -221,7 +221,7 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
   const linksTags = tagsOf(html, "link");
   const imgs = tagsOf(bodyHtml, "img");
   const anchors = tagsOf(bodyHtml, "a").map((a) => a.href).filter(Boolean) as string[];
-  const title = (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "").replace(/\s+/g, " ").trim();
+  const title = decode(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "").replace(/\s+/g, " ").trim(); // "&amp;" counts as one character
   const desc = metaBy(metas, "name", "description") ?? "";
   const h1 = textsOf(bodyHtml, "h1").filter(Boolean);
   const h2n = textsOf(bodyHtml, "h2").length;

@@ -23,7 +23,7 @@ export default function Home() {
   return (
     <div className="min-h-screen w-full bg-[#0b0b0f] text-foreground">
       <SeoHead
-        title="Nyxgen IT | Digital Marketing & Custom Software Agency"
+        title="Nyxgen IT | Digital Growth Services, Software & Lead Generation"
         description="Digital marketing, custom software, CRM implementation and AI automation from one senior team. Based in India, serving clients in the US and worldwide."
         path="/"
       />
