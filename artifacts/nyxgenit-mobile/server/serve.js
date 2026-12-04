@@ -65,10 +65,15 @@ function serveManifest(platform, res) {
   res.end(manifest);
 }
 
+function escapeHtml(value) {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 function serveLandingPage(req, res, landingPageTemplate, appName) {
   const forwardedProto = req.headers["x-forwarded-proto"];
-  const protocol = forwardedProto || "https";
-  const host = req.headers["x-forwarded-host"] || req.headers["host"];
+  const protocol = forwardedProto === "http" ? "http" : "https";
+  // Headers are written by the client: escape before they go into the page.
+  const host = escapeHtml(String(req.headers["x-forwarded-host"] || req.headers["host"] || ""));
   const baseUrl = `${protocol}://${host}`;
   const expsUrl = `${host}`;
 

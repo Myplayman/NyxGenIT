@@ -71,7 +71,7 @@ router.post("/contact", async (req, res) => {
     await transport.sendMail({
       from: getFromAddress(),
       to: getToAddress(),
-      replyTo: `${name} <${email}>`,
+      replyTo: { name, address: email }, // an object, so a crafted name can't add a second address
       subject: `[NyxGen IT] New Inquiry — ${service}`,
       html,
       text,

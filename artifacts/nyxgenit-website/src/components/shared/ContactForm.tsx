@@ -5,30 +5,26 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { submitContact, ApiError } from "@workspace/api-client-react";
+import * as L from "@workspace/api-zod";
 import { CONTACT } from "@/lib/brand";
 
+// Limits come from the server's own rules (lib/api-zod), so the two can't drift apart; only the wording is ours.
 const schema = z.object({
   name: z
     .string()
-    .min(2, "Name must be at least 2 characters")
-    .max(120, "Name must be 120 characters or fewer"),
-  company: z
-    .string()
-    .max(200, "Company must be 200 characters or fewer")
-    .optional(),
+    .min(L.submitContactBodyNameMin, `Name must be at least ${L.submitContactBodyNameMin} characters`)
+    .max(L.submitContactBodyNameMax, `Name must be ${L.submitContactBodyNameMax} characters or fewer`),
+  company: z.string().max(L.submitContactBodyCompanyMax, `Company must be ${L.submitContactBodyCompanyMax} characters or fewer`).optional(),
   email: z
     .string()
     .email("Please enter a valid email address")
-    .max(200, "Email must be 200 characters or fewer"),
-  phone: z
-    .string()
-    .max(50, "Phone must be 50 characters or fewer")
-    .optional(),
-  service: z.string().min(1, "Please select a service"),
+    .max(L.submitContactBodyEmailMax, `Email must be ${L.submitContactBodyEmailMax} characters or fewer`),
+  phone: z.string().max(L.submitContactBodyPhoneMax, `Phone must be ${L.submitContactBodyPhoneMax} characters or fewer`).optional(),
+  service: z.string().min(1, "Please select a service").max(L.submitContactBodyServiceMax),
   message: z
     .string()
-    .min(10, "Message must be at least 10 characters")
-    .max(5000, "Message must be 5000 characters or fewer"),
+    .min(L.submitContactBodyMessageMin, `Message must be at least ${L.submitContactBodyMessageMin} characters`)
+    .max(L.submitContactBodyMessageMax, `Message must be ${L.submitContactBodyMessageMax} characters or fewer`),
 });
 
 type FormData = z.infer<typeof schema>;

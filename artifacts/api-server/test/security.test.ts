@@ -76,14 +76,31 @@ test("blog check: requests together share one CMS call, and an outage is remembe
   }
 });
 
-test("every sitemap page is a known route (else the server answers 404 and Google drops it)", async () => {
-  // Fails when a page is added without re-running scripts/generate-seo-content.py.
+test("every page, in the sitemap and in the site's own lists, is a known route and is in the sitemap", async () => {
+  // Fails when a page is added without re-running scripts/generate-seo-content.py (the server
+  // would answer 404 and Google drops the page) or without adding it to the sitemap.
   const { readFile } = await import("node:fs/promises");
   const { routeStatus } = await load("../src/lib/seoMeta.ts");
-  const xml = await readFile(new URL("../../nyxgenit-website/public/sitemap.xml", import.meta.url), "utf8");
-  const paths = [...xml.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
-  assert.ok(paths.length > 100, "sitemap looks empty");
-  assert.deepEqual(paths.filter((p) => routeStatus(p) !== 200), []);
+  const read = (p: string) => readFile(new URL(`../../nyxgenit-website/${p}`, import.meta.url), "utf8");
+  const xml = await read("public/sitemap.xml");
+  const sitemap = [...xml.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  assert.ok(sitemap.length > 100, "sitemap looks empty");
+
+  // The same lists scripts/generate-seo-content.py reads.
+  const catalog = await read("src/lib/catalog.ts");
+  const split = catalog.indexOf("export const INDUSTRIES");
+  const slugs = (src: string, re: RegExp) => [...src.matchAll(re)].map((m) => m[1]);
+  const markets = await read("src/components/home/Markets.tsx");
+  const fromCode = [
+    ...slugs(catalog.slice(0, split), /s\("([a-z0-9-]+)"/g).map((x) => `/services/${x}`),
+    ...slugs(catalog.slice(split), /s\("([a-z0-9-]+)"/g).map((x) => `/industries/${x}`),
+    ...slugs(await read("src/lib/work.ts"), /slug: "([a-z0-9-]+)"/g).map((x) => `/work/${x}`),
+    ...[...slugs(markets, /slug: "([a-z0-9-]+)"/g), ...slugs(markets, /^\s*\["([a-z0-9-]+)", "[A-Z]/gm)].map((x) => `/markets/${x}`),
+  ];
+  assert.ok(fromCode.length > 50, "could not read the page lists");
+
+  assert.deepEqual([...sitemap, ...fromCode].filter((p) => routeStatus(p) !== 200), []);
+  assert.deepEqual(fromCode.filter((p) => !sitemap.includes(p)), [], "pages missing from the sitemap");
 });
 
 test("contact form: bad input is 400, a failed send is 503 (the site then opens the visitor's email app)", async () => {
