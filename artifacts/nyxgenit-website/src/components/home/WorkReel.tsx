@@ -12,6 +12,8 @@ export const REELS = [
 ] as { slug: string; name: string; tags: string[]; wide?: boolean }[];
 
 const N = REELS.length;
+/** Lens map for the refraction filter: neutral in the middle, bending harder toward and past the card edge. */
+const LENS = "data:image/png;base64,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";
 const src = (slug: string, ext: "mp4" | "jpg") => `/videos/work/${slug}.${ext}`;
 const no = (i: number) => `N°${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
 const btn = "inline-flex items-center gap-2 rounded-full font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -73,10 +75,7 @@ export function WorkReel() {
     if (!pinned || !sec) return;
     const cards = [...sec.querySelectorAll<HTMLElement>("[data-card]")];
     const videos = cards.map((c) => c.querySelector("video")!);
-    const media = cards.map((c) => c.querySelector<HTMLElement>("[data-media]")!);
-    const disp = sec.querySelector("feDisplacementMap")!;
-    const water = sec.querySelector("feTurbulence")!;
-    const split = sec.querySelector("feOffset")!;
+    const [wide, narrow] = sec.querySelectorAll("feDisplacementMap");
     let f = 0;
     let shown = -1;
     let raf = 0;
@@ -110,21 +109,19 @@ export function WorkReel() {
       const sig = `${f.toFixed(4)} ${px.toFixed(3)} ${py.toFixed(3)}`;
       if (sig === last) return; // settled: nothing to redraw
       last = sig;
-      // Morph: every card sits in the same spot; between two projects both cross-fade
-      // through the glass, whose bend peaks halfway (m) and grows with scroll speed.
+      // Morph: every card sits in the same spot. While the reel changes, the glass bulges
+      // like a thick lens (red bends more than blue at the edges) and the next reel
+      // cross-fades in under the strongest bend; at rest the card is clean.
       const t = f - Math.floor(f);
-      const m = Math.min(1, 4 * t * (1 - t) + Math.abs(v) * 12);
-      if (m > 0.02) {
-        disp.setAttribute("scale", String(m * 120));
-        // Ripples drift while the change runs, so it reads as water rather than a frozen warp.
-        const w = now / 900;
-        water.setAttribute("baseFrequency", `${(0.009 + Math.sin(w) * 0.002).toFixed(5)} ${(0.026 + Math.cos(w * 1.3) * 0.006).toFixed(5)}`);
-        split.setAttribute("dx", String((v < 0 ? -1 : 1) * m * 10));
+      const m = Math.min(1, 4 * t * (1 - t) + Math.abs(v) * 10);
+      if (m > 0.01) {
+        wide.setAttribute("scale", String(m * 0.17));
+        narrow.setAttribute("scale", String(m * 0.15));
       }
       cards.forEach((c, i) => {
         const d = i - f;
         const a = Math.abs(d);
-        media[i].style.filter = a < 1 && m > 0.02 ? "url(#reel-refract)" : "";
+        c.style.filter = a < 1 && m > 0.01 ? "url(#reel-refract)" : "";
         if (a >= 1) {
           c.style.visibility = "hidden";
           return;
@@ -133,8 +130,8 @@ export function WorkReel() {
         c.style.zIndex = String(a < 0.5 ? 2 : 1);
         const ry = px * 6;
         const rx = 5 - py * 5 + m * 4;
-        c.style.transform = `translate(-50%, -50%) translate3d(0, 0, ${-m * 120}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - m * 0.05})`;
-        c.style.opacity = String(Math.min(1, (1 - a) * 1.8));
+        c.style.transform = `translate(-50%, -50%) translate3d(0, 0, ${-m * 60}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - m * 0.03})`;
+        c.style.opacity = String(Math.max(0, Math.min(1, (0.8 - a) / 0.4)));
         c.style.setProperty("--shine", `${50 + d * 80 + px * 12}%`);
       });
 
@@ -209,13 +206,13 @@ export function WorkReel() {
       {pinned ? (
         <div className="reel-stage sticky top-0 h-screen overflow-hidden">
           <svg width="0" height="0" className="absolute" aria-hidden="true">
-            <filter id="reel-refract" x="-4%" y="-4%" width="108%" height="108%" colorInterpolationFilters="sRGB">
-              <feTurbulence type="fractalNoise" baseFrequency="0.009 0.026" numOctaves={2} seed={4} result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="bent" />
-              <feColorMatrix in="bent" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
-              <feOffset in="red" dx="0" result="redShift" />
-              <feColorMatrix in="bent" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cyan" />
-              <feBlend in="redShift" in2="cyan" mode="screen" />
+            <filter id="reel-refract" x="-0.1" y="-0.1" width="1.2" height="1.2" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+              <feImage href={LENS} x="-0.1" y="-0.1" width="1.2" height="1.2" preserveAspectRatio="none" result="lens" />
+              <feDisplacementMap in="SourceGraphic" in2="lens" scale="0" xChannelSelector="R" yChannelSelector="G" result="wide" />
+              <feDisplacementMap in="SourceGraphic" in2="lens" scale="0" xChannelSelector="R" yChannelSelector="G" result="narrow" />
+              <feColorMatrix in="wide" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
+              <feColorMatrix in="narrow" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cyan" />
+              <feBlend in="red" in2="cyan" mode="screen" />
             </filter>
           </svg>
 
