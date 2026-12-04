@@ -19,7 +19,7 @@ interface MarqueeProps {
 
 /**
  * Infinite strip: pure CSS keyframes on a duplicated track. Pauses on hover and
- * with its pause button; reduced-motion and lite devices get a static, wrapped
+ * with its pause button; reduced-motion users get a static, wrapped
  * row instead (see index.css). The duplicate copy is hidden from assistive tech.
  */
 export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(function Marquee(

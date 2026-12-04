@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { SplitReveal } from "@/components/nyx/Type";
 import { REELS } from "./WorkReel";
 
@@ -13,10 +14,18 @@ const VIDEOS = [
 ];
 
 /**
- * Client videos with native controls; nothing downloads until play. All of
- * them share one frame size in an even grid.
+ * Client videos with native controls; nothing downloads until play, and the
+ * preview images only once the grid is near the screen. All of them share one
+ * frame size in an even grid.
  */
 export function ClientStory() {
+  const list = useRef<HTMLUListElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "800px 0px" });
+    io.observe(list.current!);
+    return () => io.disconnect();
+  }, []);
   return (
     <section className="relative overflow-hidden bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="story-title">
       <div className="nyx-wrap">
@@ -33,7 +42,7 @@ export function ClientStory() {
         </div>
 
         {/* Every video in one even grid, all in the same 9:16 frame (the landscape testimonial is letterboxed, never cropped). */}
-        <ul className="mx-auto mt-12 grid max-w-[24rem] grid-cols-2 gap-x-4 gap-y-8 sm:max-w-none sm:grid-cols-4 md:mt-16 xl:grid-cols-8">
+        <ul ref={list} className="mx-auto mt-12 grid max-w-[24rem] grid-cols-2 gap-x-4 gap-y-8 sm:max-w-none sm:grid-cols-4 md:mt-16 xl:grid-cols-8">
           {[
             ...VIDEOS.map((v) => ({ key: v.src, src: v.src, poster: v.poster, name: v.name, role: v.role })),
             ...REELS.map((r) => ({
@@ -47,7 +56,7 @@ export function ClientStory() {
             <li key={v.key} data-reveal="up">
               <video
                 src={v.src}
-                poster={v.poster}
+                poster={near ? v.poster : undefined}
                 controls
                 playsInline
                 preload="none"

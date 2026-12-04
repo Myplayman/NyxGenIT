@@ -134,7 +134,8 @@ function playJingle(ctx: AudioContext, dur: number, left = 1, recorded: AudioBuf
 
 export function SantaFlyby() {
   useEffect(() => {
-    if (!inSeason() || flownThisLoad) return;
+    // Not on phones and tablets: saves the sleigh image, the jingle and the snow on small devices.
+    if (!inSeason() || flownThisLoad || window.matchMedia("(max-width: 767px), (pointer: coarse)").matches) return;
     const still = !motionAllowed();
 
     let cancelled = false;

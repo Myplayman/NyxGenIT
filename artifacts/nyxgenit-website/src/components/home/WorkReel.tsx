@@ -43,8 +43,7 @@ function Glass({ r, video, row, className = "" }: { r: (typeof REELS)[number]; v
 
 /**
  * Selected work. On desktop with motion the section pins and scrolling browses the
- * reels: a coverflow of glass cards (the moving card refracts, an SVG displacement
- * plus a colour split, strength following scroll speed), a project index on the
+ * reels: a coverflow of glass cards, a project index on the
  * right and Play / All work / Skip work controls. Elsewhere it is a swipeable row.
  * Both open the same viewer, which plays each reel with sound.
  */
@@ -73,9 +72,6 @@ export function WorkReel() {
     if (!pinned || !sec) return;
     const cards = [...sec.querySelectorAll<HTMLElement>("[data-card]")];
     const videos = cards.map((c) => c.querySelector("video")!);
-    const media = cards.map((c) => c.querySelector<HTMLElement>("[data-media]")!);
-    const disp = sec.querySelector("feDisplacementMap")!;
-    const split = sec.querySelector("feOffset")!;
     let f = 0;
     let shown = -1;
     let raf = 0;
@@ -110,16 +106,10 @@ export function WorkReel() {
       if (sig === last) return; // settled: nothing to redraw
       last = sig;
       const w = window.innerWidth;
-      // Refraction: only while the cards move, on the cards passing the middle.
-      const k = Math.min(1, Math.abs(v) * 30);
-      if (k > 0.02) {
-        disp.setAttribute("scale", String(k * 36));
-        split.setAttribute("dx", String(Math.sign(v) * k * 5));
-      }
+      // Only transform and opacity change per frame, so the cards move on the GPU without repainting.
       cards.forEach((c, i) => {
         const d = i - f;
         const a = Math.abs(d);
-        media[i].style.filter = a < 1 && k > 0.02 ? "url(#reel-refract)" : "";
         if (a > 1.8) {
           c.style.visibility = "hidden";
           return;
@@ -129,7 +119,6 @@ export function WorkReel() {
         const rx = 5 - (a < 1 ? py * 5 * (1 - a) : 0);
         c.style.transform = `translate(-50%, -50%) translate3d(${d * w * 0.72}px, ${a * 18}px, ${-a * 220}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - Math.min(a, 1.5) * 0.16})`;
         c.style.opacity = String(Math.max(0, Math.min(1, 1.9 - a)));
-        c.style.setProperty("--shine", `${50 + d * 60 + px * 12}%`);
       });
 
       const idx = Math.round(f);
@@ -183,10 +172,10 @@ export function WorkReel() {
   const r = REELS[active];
   const controls = (
     <>
-      <button type="button" onClick={() => setView("all")} className={`${btn} border border-white/15 bg-white/[0.06] px-4 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] backdrop-blur hover:bg-white/15`}>
+      <button type="button" onClick={() => setView("all")} className={`${btn} border border-white/15 bg-white/[0.06] px-4 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] hover:bg-white/15`}>
         All work ({N})
       </button>
-      <button type="button" onClick={skip} className={`${btn} border border-white/15 bg-white/[0.06] px-4 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] backdrop-blur hover:bg-white/15`}>
+      <button type="button" onClick={skip} className={`${btn} border border-white/15 bg-white/[0.06] px-4 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] hover:bg-white/15`}>
         Skip work <span aria-hidden="true">↓</span>
       </button>
     </>
@@ -202,17 +191,6 @@ export function WorkReel() {
     >
       {pinned ? (
         <div className="reel-stage sticky top-0 h-screen overflow-hidden">
-          <svg width="0" height="0" className="absolute" aria-hidden="true">
-            <filter id="reel-refract" x="-4%" y="-4%" width="108%" height="108%" colorInterpolationFilters="sRGB">
-              <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.006" numOctaves={1} seed={4} result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="bent" />
-              <feColorMatrix in="bent" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
-              <feOffset in="red" dx="0" result="redShift" />
-              <feColorMatrix in="bent" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cyan" />
-              <feBlend in="redShift" in2="cyan" mode="screen" />
-            </filter>
-          </svg>
-
           {/* The active poster, blown up and blurred, lights the stage. */}
           {REELS.map((x, i) => (
             <img key={x.slug} src={src(x.slug, "jpg")} alt="" aria-hidden="true" className={`reel-glow ${i === active ? "opacity-45" : "opacity-0"}`} />
@@ -264,7 +242,7 @@ export function WorkReel() {
                     aria-current={i === active ? "true" : undefined}
                     className="group flex h-6 items-center gap-3 focus-visible:outline-2 focus-visible:outline-white"
                   >
-                    <span className={`rounded bg-black/55 px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] backdrop-blur transition-opacity ${i === active ? "opacity-100" : "opacity-0 group-hover:opacity-60 group-focus-visible:opacity-60"}`}>
+                    <span className={`rounded bg-black/70 px-1.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] transition-opacity ${i === active ? "opacity-100" : "opacity-0 group-hover:opacity-60 group-focus-visible:opacity-60"}`}>
                       {x.name}
                     </span>
                     <span className={`block h-px transition-all duration-500 ${i === active ? "w-10 bg-white" : "w-4 bg-white/35"}`} />

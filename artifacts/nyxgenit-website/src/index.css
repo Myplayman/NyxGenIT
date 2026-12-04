@@ -492,7 +492,7 @@
   }
   .nyx-marquee { animation: none; flex-wrap: wrap; width: auto; }
 }
-html[data-perf="lite"] .nyx-marquee { animation: none; flex-wrap: wrap; width: auto; }
+/* Marquees keep moving in lite mode: a CSS transform loop runs on the GPU and costs almost nothing. */
 html[data-perf="lite"] .nyx-load,
 html[data-perf="lite"] .nyx-load-mask .nyx-mask > span,
 html[data-perf="lite"] .nyx-page,
@@ -741,7 +741,6 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Marquee pause buttons are hidden where the strip is already static. */
 @media (prefers-reduced-motion: reduce) { .nyx-marquee-ctl { display: none; } }
-html[data-perf="lite"] .nyx-marquee-ctl { display: none; }
 
 /* Process: horizontal pinned track on desktop with motion; a vertical stack elsewhere. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
@@ -796,10 +795,8 @@ html[data-perf="lite"] .nyx-marquee-ctl { display: none; }
 }
 @media (hover: none) and (min-width: 768px) { .nyx-tile[data-icon] { padding-top: 8.5rem; } }
 
-/* Static marquees (reduced motion, lite): show one copy only. */
+/* Static marquees (reduced motion): show one copy only. */
 @media (prefers-reduced-motion: reduce) { .nyx-marquee > [aria-hidden="true"], .nyx-marquee [data-repeat] { display: none; } }
-html[data-perf="lite"] .nyx-marquee > [aria-hidden="true"],
-html[data-perf="lite"] .nyx-marquee [data-repeat] { display: none; }
 
 /* A headline line set in the accent colour. */
 .nyx-grad-words { color: var(--orange); }
@@ -840,11 +837,11 @@ html[data-perf="lite"] .nyx-marquee [data-repeat] { display: none; }
     overflow: hidden;
     border-radius: 28px;
     isolation: isolate;
-    background: rgb(255 255 255 / 0.04);
-    -webkit-backdrop-filter: blur(10px) saturate(1.3);
-    backdrop-filter: blur(10px) saturate(1.3);
+    background: rgb(255 255 255 / 0.04); /* no backdrop blur: the blurred poster plate already fills the glass, and a backdrop blur on moving cards is recomputed every frame */
     box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.1);
   }
+  /* Safari lets blurred children spill past overflow + border-radius (square corners on iPhone); clip the media to the card shape. */
+  .reel-glass > [data-media] { clip-path: inset(0 round 28px); }
   .reel-plate { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; opacity: 0.55; filter: blur(26px) saturate(1.6); }
   .reel-tile { position: relative; flex: none; height: 86%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; background: #000; box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.12); }
   .reel-tile-wide { height: auto; width: 88%; aspect-ratio: 16 / 9; }

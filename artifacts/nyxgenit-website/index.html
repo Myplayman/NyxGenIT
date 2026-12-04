@@ -15,9 +15,10 @@
           var touch = matchMedia("(pointer: coarse)").matches;
           var mem = n.deviceMemory || 8, cores = n.hardwareConcurrency || 8;
           var oldAndroid = /Android [2-8][.;]/.test(n.userAgent);
+          // Budget laptops too (4 GB or 4 threads): the full scroll effects drop them to about 18 fps.
           var lite = f ? f === "lite" :
-            !!(c.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches || mem <= 2 ||
-               (touch && (mem <= 4 || cores <= 4 || oldAndroid)));
+            !!(c.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+               mem <= 4 || cores <= 4 || (touch && oldAndroid));
           d.dataset.perf = lite ? "lite" : "full";
         } catch (e) { document.documentElement.dataset.perf = "full"; }
       })();

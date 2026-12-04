@@ -2,8 +2,9 @@
  * Device performance tier.
  *
  * index.html sets <html data-perf="lite|full"> before first paint. "lite" is
- * picked for touch devices that look low-end (≤4 GB RAM, ≤4 cores, old
- * Android), for Save-Data users and for anyone who prefers reduced motion.
+ * picked for any device that looks low-end (≤4 GB RAM or ≤4 CPU threads,
+ * laptops included; old Android), for Save-Data users and for anyone who
+ * prefers reduced motion.
  * Override for testing: add ?perf=lite, ?perf=full or ?perf=auto to any URL.
  *
  * In lite mode we make the browser report "prefers-reduced-motion" to our
