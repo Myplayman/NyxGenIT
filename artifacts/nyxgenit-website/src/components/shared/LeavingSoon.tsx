@@ -9,41 +9,44 @@ const STORAGE_KEY = "nyx-leaving-soon-shown";
 // Random moment, 25–70 seconds after the page opens.
 const MIN_DELAY = 25_000;
 const MAX_DELAY = 70_000;
+// Once per visit (sessionStorage), so a returning visitor can see it again on a later visit.
 function alreadyShown(): boolean {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "1";
+    return sessionStorage.getItem(STORAGE_KEY) === "1";
   } catch {
     return false;
   }
 }
 function markShown() {
   try {
-    localStorage.setItem(STORAGE_KEY, "1");
+    sessionStorage.setItem(STORAGE_KEY, "1");
   } catch {
-    /* private mode — session flag below still stops repeats */
+    /* private mode: the ref below still stops repeats */
   }
 }
 /**
  * "Leaving so soon?" overlay.
  *
- * Appears at most ONCE per visitor (remembered in localStorage), at a random
- * moment 25–70 seconds after the site opens — or sooner if the pointer leaves
- * through the top of the window (exit intent). Never shown on the contact
- * page, and never while the visitor is already in another dialog.
+ * Appears at most once per visit, at a random moment 25 to 70 seconds after the
+ * site opens, or sooner if a mouse leaves through the top of the window (exit
+ * intent). Phones get the timer only. Never on the contact page, never after the
+ * visitor opened the booking or SEO-audit popup in this visit, and if another
+ * dialog or menu is open when it is due, it waits and tries again.
  */
 export function LeavingSoon() {
   const [open, setOpen] = useState(false);
   const [location] = useLocation();
   const shownThisSession = useRef(false);
   const onContact = location.startsWith("/contact");
-  const show = useCallback(() => {
-    if (shownThisSession.current || alreadyShown()) return;
-    try { if (sessionStorage.getItem("nyx-engaged") === "1") return; } catch { /* ignore */ }
-    if (document.querySelector("[role='dialog']")) return; // another dialog is open
-    if (document.body.style.overflow === "hidden") return; // a popup / menu is locking the page
+  const show = useCallback((): boolean => {
+    if (shownThisSession.current || alreadyShown()) return true;
+    try { if (sessionStorage.getItem("nyx-engaged") === "1") return true; } catch { /* ignore */ }
+    // Busy with another dialog, the reel viewer or a menu: not now, the caller may retry.
+    if (document.querySelector("[role='dialog'], dialog[open]") || document.body.style.overflow === "hidden") return false;
     shownThisSession.current = true;
     markShown();
     setOpen(true);
+    return true;
   }, []);
   useEffect(() => {
     if (alreadyShown() || onContact) return;
@@ -57,7 +60,11 @@ export function LeavingSoon() {
     window.addEventListener("nyx:open-booking", engaged);
     window.addEventListener("nyx:open-seo-audit", engaged);
     const delay = MIN_DELAY + Math.random() * (MAX_DELAY - MIN_DELAY);
-    const timer = window.setTimeout(show, delay);
+    let timer = 0;
+    const attempt = () => {
+      if (!show()) timer = window.setTimeout(attempt, 10_000);
+    };
+    timer = window.setTimeout(attempt, delay);
     // Exit intent: pointer leaves through the top edge of the window.
     const onLeave = (e: MouseEvent) => {
       if (e.clientY <= 0 && !e.relatedTarget) show();

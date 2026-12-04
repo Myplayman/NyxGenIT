@@ -4,7 +4,6 @@ import { useLocation } from "wouter";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { Analytics } from "@/components/shared/Analytics";
-import { hasFinePointer, isLite } from "@/lib/perf";
 import { WhatsAppWidget } from "@/components/shared/WhatsAppWidget";
 import { Cursor } from "@/components/shared/Cursor";
 import { scrollToId, scrollToTop, startSmoothScroll } from "@/lib/motion";
@@ -130,7 +129,7 @@ function PopupHost() {
     <Suspense fallback={null}>
       {booking.mounted && <BookingPopup open={booking.open} onClose={() => setBooking((x) => ({ ...x, open: false }))} />}
       {seo.mounted && <SeoAuditPopup open={seo.open} onClose={() => setSeo((x) => ({ ...x, open: false }))} />}
-      {!isLite() && hasFinePointer() && <LeavingSoon />}
+      <LeavingSoon />
     </Suspense>
   );
 }
