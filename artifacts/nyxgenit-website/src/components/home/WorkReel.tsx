@@ -75,6 +75,7 @@ export function WorkReel() {
     const videos = cards.map((c) => c.querySelector("video")!);
     const media = cards.map((c) => c.querySelector<HTMLElement>("[data-media]")!);
     const disp = sec.querySelector("feDisplacementMap")!;
+    const water = sec.querySelector("feTurbulence")!;
     const split = sec.querySelector("feOffset")!;
     let f = 0;
     let shown = -1;
@@ -114,7 +115,10 @@ export function WorkReel() {
       const t = f - Math.floor(f);
       const m = Math.min(1, 4 * t * (1 - t) + Math.abs(v) * 12);
       if (m > 0.02) {
-        disp.setAttribute("scale", String(m * 110));
+        disp.setAttribute("scale", String(m * 120));
+        // Ripples drift while the change runs, so it reads as water rather than a frozen warp.
+        const w = now / 900;
+        water.setAttribute("baseFrequency", `${(0.009 + Math.sin(w) * 0.002).toFixed(5)} ${(0.026 + Math.cos(w * 1.3) * 0.006).toFixed(5)}`);
         split.setAttribute("dx", String((v < 0 ? -1 : 1) * m * 10));
       }
       cards.forEach((c, i) => {
@@ -127,9 +131,9 @@ export function WorkReel() {
         }
         c.style.visibility = "";
         c.style.zIndex = String(a < 0.5 ? 2 : 1);
-        const ry = px * 6 - d * 14 - v * 60;
+        const ry = px * 6;
         const rx = 5 - py * 5 + m * 4;
-        c.style.transform = `translate(-50%, -50%) translate3d(${d * 60}px, 0, ${-m * 160}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - m * 0.05})`;
+        c.style.transform = `translate(-50%, -50%) translate3d(0, 0, ${-m * 120}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - m * 0.05})`;
         c.style.opacity = String(Math.min(1, (1 - a) * 1.8));
         c.style.setProperty("--shine", `${50 + d * 80 + px * 12}%`);
       });
@@ -206,7 +210,7 @@ export function WorkReel() {
         <div className="reel-stage sticky top-0 h-screen overflow-hidden">
           <svg width="0" height="0" className="absolute" aria-hidden="true">
             <filter id="reel-refract" x="-4%" y="-4%" width="108%" height="108%" colorInterpolationFilters="sRGB">
-              <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.006" numOctaves={1} seed={4} result="noise" />
+              <feTurbulence type="fractalNoise" baseFrequency="0.009 0.026" numOctaves={2} seed={4} result="noise" />
               <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="bent" />
               <feColorMatrix in="bent" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
               <feOffset in="red" dx="0" result="redShift" />
