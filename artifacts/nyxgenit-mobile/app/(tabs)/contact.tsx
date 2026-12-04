@@ -25,6 +25,7 @@ import {
   FONT,
   H1,
 } from "@/components/Brand";
+import { STUDIO_EMAIL } from "@/constants/brandData";
 import { useColors } from "@/hooks/useColors";
 
 const SERVICES = [
@@ -128,7 +129,7 @@ export default function ContactScreen() {
           form.message,
         ].filter(Boolean);
         const mailtoBody = encodeURIComponent(bodyParts.join("\n"));
-        const mailto = `mailto:info@nyxgenit.com?subject=${subject}&body=${mailtoBody}`;
+        const mailto = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${mailtoBody}`;
         Linking.openURL(mailto).catch(() => {});
         setSubmitError(
           "We couldn't reach the server right now — we opened your email app so your message isn't lost.",
@@ -183,7 +184,7 @@ export default function ContactScreen() {
             },
           ]}
           onPress={() =>
-            Linking.openURL("mailto:info@nyxgenit.com").catch(() => {})
+            Linking.openURL(`mailto:${STUDIO_EMAIL}`).catch(() => {})
           }
         >
           <Feather name="mail" size={18} color={colors.primary} />

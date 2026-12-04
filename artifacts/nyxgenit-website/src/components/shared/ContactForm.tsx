@@ -5,6 +5,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { submitContact, ApiError } from "@workspace/api-client-react";
+import { CONTACT } from "@/lib/brand";
 
 const schema = z.object({
   name: z
@@ -50,7 +51,7 @@ function openMailtoFallback(data: FormData) {
   const bodyEncoded = encodeURIComponent(body);
   // Use location.href so the mailto navigation isn't treated as a popup and
   // blocked by browsers after an awaited async request.
-  window.location.href = `mailto:info@nyxgenit.com?subject=${subject}&body=${bodyEncoded}`;
+  window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${bodyEncoded}`;
 }
 
 const services = [

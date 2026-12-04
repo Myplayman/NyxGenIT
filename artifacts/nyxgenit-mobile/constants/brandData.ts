@@ -113,19 +113,22 @@ export interface ContactInfoItem {
   detail: string;
 }
 
+/** The studio inbox: contact info, the contact form's email fallback and the email button all use it. */
+export const STUDIO_EMAIL = "info@nyxgenit.com";
+
 export const CONTACT_INFO: ContactInfoItem[] = [
   {
     kind: "email",
     title: "General enquiries",
-    value: "info@nyxgenit.com",
-    href: "mailto:info@nyxgenit.com",
+    value: STUDIO_EMAIL,
+    href: `mailto:${STUDIO_EMAIL}`,
     detail: "We reply within one business day.",
   },
   {
     kind: "email",
     title: "Sales",
-    value: "info@nyxgenit.com",
-    href: "mailto:info@nyxgenit.com",
+    value: STUDIO_EMAIL,
+    href: `mailto:${STUDIO_EMAIL}`,
     detail: "New projects, scoping and proposals.",
   },
   {

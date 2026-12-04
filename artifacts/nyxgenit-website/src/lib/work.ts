@@ -73,8 +73,6 @@ export interface CaseStudy {
   keywordsTop3?: { before: number; after: number };
   /** Graph-led studies: these charts replace the traffic/keyword pair on the detail page. No points = "[REAL DATA]" placeholder. */
   charts?: StudyChart[];
-  /** Figures are placeholder data until the client's real figures replace them (no longer labelled on the site, at the owner's request). */
-  sample?: boolean;
   builtWith: string[];
   seo: { title: string; description: string };
 }
@@ -85,7 +83,7 @@ export interface StudyChart {
   points?: { label: string; value: number }[];
 }
 
-/** Graph-led study for one service, filled with labelled sample data (the user asked for sample figures) until real ones arrive. */
+/** Graph-led study for one service. Its figures are placeholders (not labelled on the site, at the owner's request) until the client's real ones arrive. */
 function graphStudy(o: {
   slug: string;
   title: string;
@@ -118,7 +116,6 @@ function graphStudy(o: {
     results: o.results,
     kpis: o.kpis,
     charts: o.charts.map(([title, kind, pts]) => ({ title, kind, points: pts.map(([label, value]) => ({ label, value })) })),
-    sample: true,
     builtWith: [],
     seo: { title: `${o.title} Case Study`, description: o.seoDesc },
   };

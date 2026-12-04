@@ -1,3 +1,4 @@
+import { CONTACT } from "@/lib/brand";
 import { webPageJsonLd } from "@/lib/seo";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
@@ -147,7 +148,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-2xl font-bold mb-4">How to Request a Refund</h2>
             <ol className="space-y-4 text-muted-foreground">
               {[
-                "Email us at info@nyxgenit.com with the subject line: 'Refund Request, [Your Invoice Number]'",
+                `Email us at ${CONTACT.email} with the subject line: 'Refund Request, [Your Invoice Number]'`,
                 "Include your full name, company name, invoice number, the service in question, and the reason for your refund request.",
                 "Refund requests must be submitted within 14 days of the transaction or the date of delivery of the work in question.",
                 "We will acknowledge your request within 2 business days and respond with a decision within 7 business days.",
@@ -166,7 +167,7 @@ export default function RefundPolicyPage() {
           <section>
             <h2 className="text-2xl font-bold mb-4">Disputes</h2>
             <p className="text-muted-foreground leading-relaxed">
-              If you are dissatisfied with our services or a refund decision, we encourage you to contact us directly at <a href="mailto:info@nyxgenit.com" className="text-primary hover:underline">info@nyxgenit.com</a>. We are committed to resolving all complaints fairly and promptly. If a resolution cannot be reached through direct discussion, disputes will be escalated to mediation as outlined in our Terms of Service before any legal proceedings are initiated.
+              If you are dissatisfied with our services or a refund decision, we encourage you to contact us directly at <a href={`mailto:${CONTACT.email}`} className="text-primary hover:underline">{CONTACT.email}</a>. We are committed to resolving all complaints fairly and promptly. If a resolution cannot be reached through direct discussion, disputes will be escalated to mediation as outlined in our Terms of Service before any legal proceedings are initiated.
             </p>
           </section>
 
@@ -174,7 +175,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-2xl font-bold mb-4">Contact</h2>
             <p className="text-muted-foreground">
               <strong className="text-foreground">NyxGen Transitions (trading as NyxGen IT)</strong><br />
-              Refund enquiries: <a href="mailto:info@nyxgenit.com" className="text-primary hover:underline">info@nyxgenit.com</a><br />
+              Refund enquiries: <a href={`mailto:${CONTACT.email}`} className="text-primary hover:underline">{CONTACT.email}</a><br />
               Please include your invoice number in all correspondence.
             </p>
           </section>

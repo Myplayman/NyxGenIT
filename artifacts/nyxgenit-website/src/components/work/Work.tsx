@@ -247,7 +247,7 @@ export function ResultsBand() {
   return (
     <div className="grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-white/10 sm:grid-cols-2 xl:grid-cols-4">
       {/* Projects-per-year chart goes here once the real yearly figures arrive. */}
-      <Stat value={<CountUp to={500} suffix="+" />} label="Projects delivered">{null}</Stat>
+      <Stat value={<CountUp to={500} suffix="+" />} label="Projects delivered" />
       <Stat value={<CountUp to={50} suffix="%" />} label="Faster landing pages">
         <Bars caption="Load time, before = 100" bars={[{ label: "Before", value: 100, display: "100" }, { label: "After", value: 50, display: "50" }]} height={96} className="max-w-[11rem]" />
       </Stat>
@@ -264,7 +264,7 @@ export function ResultsBand() {
   );
 }
 
-function Stat({ value, label, children }: { value: ReactNode; label: string; children: ReactNode }) {
+function Stat({ value, label, children }: { value: ReactNode; label: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col gap-4 bg-[#0b0b0f] p-6 md:p-8 text-[#faf7f2]">
       <div className="font-display text-[clamp(2.5rem,4.2vw,4rem)] font-extrabold leading-[0.9] nyx-grad-text">{value}</div>

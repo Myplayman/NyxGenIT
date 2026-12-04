@@ -1,3 +1,4 @@
+import { CONTACT } from "@/lib/brand";
 import { webPageJsonLd } from "@/lib/seo";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
@@ -126,7 +127,7 @@ export default function TermsPage() {
             <h2 className="text-2xl font-bold mb-4">11. Contact</h2>
             <p className="text-muted-foreground">
               <strong className="text-foreground">NyxGen Transitions (trading as NyxGen IT)</strong><br />
-              Email: <a href="mailto:info@nyxgenit.com" className="text-primary hover:underline">info@nyxgenit.com</a>
+              Email: <a href={`mailto:${CONTACT.email}`} className="text-primary hover:underline">{CONTACT.email}</a>
             </p>
           </section>
 

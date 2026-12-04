@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CONTACT } from "@/lib/brand";
 
 interface NewsletterSignupProps {
   className?: string;
@@ -29,10 +30,10 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
       const body = encodeURIComponent(
         `Please add me to the Nyxgen IT Blog mailing list.\n\nEmail: ${email}\n`,
       );
-      window.open(`mailto:info@nyxgenit.com?subject=${subject}&body=${body}`);
+      window.open(`mailto:${CONTACT.email}?subject=${subject}&body=${body}`);
       setState("success");
     } catch {
-      setError("Something went wrong opening your email client. Please email info@nyxgenit.com directly.");
+      setError(`Something went wrong opening your email client. Please email ${CONTACT.email} directly.`);
       setState("error");
     }
   };

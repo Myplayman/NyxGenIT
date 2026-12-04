@@ -1,3 +1,4 @@
+import { CONTACT } from "@/lib/brand";
 import { webPageJsonLd } from "@/lib/seo";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
@@ -116,7 +117,7 @@ export default function CookiePolicyPage() {
             <p className="text-muted-foreground">
               For questions about our use of cookies:<br />
               <strong className="text-foreground">NyxGen Transitions (trading as NyxGen IT)</strong><br />
-              Email: <a href="mailto:info@nyxgenit.com" className="text-primary hover:underline">info@nyxgenit.com</a>
+              Email: <a href={`mailto:${CONTACT.email}`} className="text-primary hover:underline">{CONTACT.email}</a>
             </p>
           </section>
 

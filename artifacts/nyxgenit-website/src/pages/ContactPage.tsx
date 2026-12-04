@@ -1,3 +1,4 @@
+import { CONTACT } from "@/lib/brand";
 import { webPageJsonLd } from "@/lib/seo";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
@@ -12,14 +13,14 @@ import { Clock, Calendar, ShieldCheck, Lock, MapPin } from "lucide-react";
 const contactInfo = [
   {
     title: "General enquiries",
-    value: "info@nyxgenit.com",
-    href: "mailto:info@nyxgenit.com",
+    value: CONTACT.email,
+    href: `mailto:${CONTACT.email}`,
     desc: "We reply within one business day.",
   },
   {
     title: "Sales",
-    value: "info@nyxgenit.com",
-    href: "mailto:info@nyxgenit.com",
+    value: CONTACT.salesEmail,
+    href: `mailto:${CONTACT.salesEmail}`,
     desc: "New projects, scoping, proposals.",
   },
   {

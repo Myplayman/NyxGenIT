@@ -2,6 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { isPrivateIp, rateLimiter, safeLookup } from "../src/lib/seoAudit.ts";
 import { escapeHtml } from "../src/lib/escapeHtml.ts";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import express from "express";
+
+/** Bundles a source file (its imports have no extensions, which Node can't load directly) and loads it. */
+async function load(entry: string) {
+  const { build } = await import("esbuild");
+  const outfile = join(tmpdir(), `nyx-test-${basename(entry)}.cjs`);
+  await build({ entryPoints: [fileURLToPath(new URL(entry, import.meta.url))], bundle: true, platform: "node", format: "cjs", outfile, logLevel: "silent" });
+  return createRequire(import.meta.url)(outfile);
+}
 
 const host = (url: string) => new URL(url).hostname.replace(/^\[|\]$/g, "");
 
@@ -33,11 +46,7 @@ test("contact email values are escaped", () => {
 });
 
 test("page meta: unknown paths are 404 and the requested path can't inject HTML", async () => {
-  // seoMeta.ts uses extensionless imports, which Node can't load directly, so bundle it first.
-  const { build } = await import("esbuild");
-  const { fileURLToPath } = await import("node:url");
-  const out = await build({ entryPoints: [fileURLToPath(new URL("../src/lib/seoMeta.ts", import.meta.url))], bundle: true, format: "esm", write: false });
-  const { injectRouteMeta, routeStatus } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
+  const { injectRouteMeta, routeStatus } = await load("../src/lib/seoMeta.ts");
 
   assert.equal(routeStatus("/"), 200);
   assert.equal(routeStatus("/no-such-page"), 404);
@@ -63,5 +72,34 @@ test("blog check: requests together share one CMS call, and an outage is remembe
     assert.equal(calls, 1);
   } finally {
     globalThis.fetch = realFetch;
+  }
+});
+
+test("every sitemap page is a known route (else the server answers 404 and Google drops it)", async () => {
+  // Fails when a page is added without re-running scripts/generate-seo-content.py.
+  const { readFile } = await import("node:fs/promises");
+  const { routeStatus } = await load("../src/lib/seoMeta.ts");
+  const xml = await readFile(new URL("../../nyxgenit-website/public/sitemap.xml", import.meta.url), "utf8");
+  const paths = [...xml.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+  assert.ok(paths.length > 100, "sitemap looks empty");
+  assert.deepEqual(paths.filter((p) => routeStatus(p) !== 200), []);
+});
+
+test("contact form: bad input is 400, a failed send is 503 (the site then opens the visitor's email app)", async () => {
+  process.env.NODE_ENV = "production"; // plain logger, no pretty-print worker
+  process.env.LOG_LEVEL = "silent";
+  for (const k of ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "SMTP_FROM", "SMTP_TO"]) delete process.env[k];
+  const contact = (await load("../src/routes/contact.ts")).default;
+  const app = express().use(express.json()).use(contact);
+  const server = app.listen(0);
+  const url = `http://127.0.0.1:${(server.address() as { port: number }).port}/contact`;
+  const post = (body: unknown) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  try {
+    assert.equal((await post({ name: "A" })).status, 400);
+    const res = await post({ name: "Test Person", email: "test@example.com", service: "SEO", message: "Hello, this is a test message." });
+    assert.equal(res.status, 503);
+    assert.equal(((await res.json()) as { error: string }).error, "submission_failed");
+  } finally {
+    server.close();
   }
 });

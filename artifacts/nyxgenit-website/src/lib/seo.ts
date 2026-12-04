@@ -46,7 +46,7 @@ export const ORGANIZATION_JSONLD = {
     {
       "@type": "ContactPoint",
       contactType: "customer service",
-      email: "info@nyxgenit.com",
+      email: CONTACT.email,
       telephone: "+91-7009956389",
       areaServed: ["IN", "Worldwide"],
       availableLanguage: ["en"],
@@ -54,7 +54,7 @@ export const ORGANIZATION_JSONLD = {
     {
       "@type": "ContactPoint",
       contactType: "sales",
-      email: "info@nyxgenit.com",
+      email: CONTACT.salesEmail,
       telephone: "+1-7073546709",
       areaServed: ["US", "Worldwide"],
       availableLanguage: ["en"],

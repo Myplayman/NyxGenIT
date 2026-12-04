@@ -1,3 +1,4 @@
+import { CONTACT } from "@/lib/brand";
 import { webPageJsonLd } from "@/lib/seo";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
@@ -25,7 +26,7 @@ export default function PrivacyPolicyPage() {
               This Privacy Policy applies to NyxGen Transitions (trading as NyxGen IT) ("we", "us", "our"). We provide digital marketing, web and software development, CRM implementation, and AI integration services.
             </p>
             <p className="text-muted-foreground leading-relaxed mt-4">
-              For privacy enquiries, contact us at: <a href="mailto:info@nyxgenit.com" className="text-primary hover:underline">info@nyxgenit.com</a>
+              For privacy enquiries, contact us at: <a href={`mailto:${CONTACT.email}`} className="text-primary hover:underline">{CONTACT.email}</a>
             </p>
           </section>
 
@@ -120,7 +121,7 @@ export default function PrivacyPolicyPage() {
               ))}
             </ul>
             <p className="text-muted-foreground mt-4">
-              To exercise any of these rights, email us at <a href="mailto:info@nyxgenit.com" className="text-primary hover:underline">info@nyxgenit.com</a>. We will respond within 30 days.
+              To exercise any of these rights, email us at <a href={`mailto:${CONTACT.email}`} className="text-primary hover:underline">{CONTACT.email}</a>. We will respond within 30 days.
             </p>
           </section>
 
@@ -143,7 +144,7 @@ export default function PrivacyPolicyPage() {
             <p className="text-muted-foreground leading-relaxed">
               For any privacy-related questions or to exercise your rights, contact us at:<br />
               <strong className="text-foreground">NyxGen Transitions (trading as NyxGen IT)</strong><br />
-              Email: <a href="mailto:info@nyxgenit.com" className="text-primary hover:underline">info@nyxgenit.com</a>
+              Email: <a href={`mailto:${CONTACT.email}`} className="text-primary hover:underline">{CONTACT.email}</a>
             </p>
           </section>
 
