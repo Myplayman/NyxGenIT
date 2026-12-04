@@ -853,6 +853,22 @@ html[data-perf="lite"] .nyx-marquee [data-repeat] { display: none; }
 
 /* Hero mascot (components/home/Mascot.tsx). Layers pivot at the neck and sleeves; one animation per [data-act]. */
 /* Idle: weight shifts and breathing on the whole body, the head tilts on its own beat, the arms swing out of step. */
+/* His spot in the hero's call to action row. Phones and tablets: after "See our work", feet on the link's
+   line. Laptops up: a zero-width slot between the two links (the negative margin cancels its extra gap),
+   so he stands on top of the row, centred over the gap, taking no room in it. As wide as the space beside
+   the headline allows (clear of "INNOVATE.", 8.75em at the hero's font size) or, failing that, short
+   enough to stay under it. */
+.guy-slot { order: 9; margin-left: auto; height: 11rem; }
+.guy-slot .guy { height: 100%; }
+@media (min-width: 1024px) {
+  .guy-slot {
+    --hf: min(10.2vw, 12.5svh, 9.5rem);
+    --edge: max(var(--gutter), (100vw - 1440px) / 2 + var(--gutter));
+    --guy-w: max(3rem, min(14rem, 55svh * 300 / 860, max(2 * (100vw - 2 * var(--edge) - 8.75 * var(--hf) - 10rem), (0.88 * var(--hf) + 4rem) * 300 / 860)));
+    order: 0; margin-left: -1.5rem; width: 0; height: auto; align-self: stretch; position: relative;
+  }
+  .guy-slot .guy { position: absolute; bottom: 100%; left: 0.75rem; width: var(--guy-w); height: auto; transform: translateX(-50%); }
+}
 .guy .guy-all { transform-origin: 50% 100%; animation: guy-sway 5.2s ease-in-out infinite; }
 .guy .guy-head { transform-origin: 49% 19.2%; animation: guy-head 4.4s ease-in-out infinite; }
 .guy .guy-arm-l { transform-origin: 18.3% 36.3%; animation: guy-swing-l 3.7s ease-in-out infinite; }
@@ -875,7 +891,9 @@ html[data-perf="lite"] .nyx-marquee [data-repeat] { display: none; }
 .guy[data-act="hat"] .guy-hat { animation: guy-hat 1s cubic-bezier(0.3, 1.3, 0.5, 1); }
 .guy[data-act="tickle"] .guy-all { animation: guy-wiggle 0.9s ease-in-out; }
 .guy[data-act="hop"] .guy-all { animation: guy-hop 0.8s cubic-bezier(0.3, 1.2, 0.5, 1); }
-.guy[data-act="hop"] .guy-shadow { animation: guy-shadow 0.8s ease-in-out; }
+.guy[data-act="fall"] .guy-all { transform-origin: 30% 99%; animation: guy-fall 2.8s cubic-bezier(0.45, 0, 0.3, 1); }
+.guy[data-act="fall"] .guy-head { animation: guy-shake 0.5s ease-in-out 1.1s 2; }
+.guy[data-act="fall"] .guy-hat { animation: guy-hat-off 2.8s ease-in-out; }
 
 @keyframes guy-sway {
   0%, 100% { transform: translateX(0) rotate(-1.2deg) scaleY(1); }
@@ -901,7 +919,18 @@ html[data-perf="lite"] .nyx-marquee [data-repeat] { display: none; }
 @keyframes guy-hat { 0%, 100% { transform: translateY(0) rotate(0deg); } 40% { transform: translateY(-30px) rotate(-22deg); } 70% { transform: translateY(3px) rotate(4deg); } }
 @keyframes guy-wiggle { 0%, 100% { transform: rotate(0deg); } 15%, 45%, 75% { transform: rotate(-2.5deg) translateY(-2px); } 30%, 60%, 90% { transform: rotate(2.5deg); } }
 @keyframes guy-hop { 0%, 100% { transform: translateY(0) scaleY(1); } 15% { transform: scaleY(0.95); } 45% { transform: translateY(-30px) scaleY(1.03); } 80% { transform: scaleY(0.97); } }
-@keyframes guy-shadow { 0%, 100% { transform: scale(1); opacity: 1; } 45% { transform: scale(0.75); opacity: 0.5; } }
+/* Knees buckle, he tips over to the left with a little bounce, lies there a beat, then gets back up. */
+@keyframes guy-fall {
+  0% { transform: none; }
+  10% { transform: translateY(3%) scaleY(0.94); }
+  16% { transform: rotate(6deg) translateY(2%); }
+  34% { transform: rotate(-90deg); }
+  40% { transform: rotate(-82deg); }
+  46%, 72% { transform: rotate(-90deg); }
+  86% { transform: rotate(-12deg) translateY(1%); }
+  100% { transform: none; }
+}
+@keyframes guy-hat-off { 0%, 100% { transform: none; } 30% { transform: translate(-6%, -2%) rotate(-30deg); } 46%, 72% { transform: translate(-10%, -1%) rotate(-40deg); } }
 @media (prefers-reduced-motion: reduce) { .guy, .guy * { animation: none !important; } }
 html[data-perf="lite"] :is(.guy, .guy *) { animation: none !important; }
 

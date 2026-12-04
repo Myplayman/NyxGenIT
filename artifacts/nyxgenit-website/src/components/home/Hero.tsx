@@ -30,7 +30,6 @@ export function Hero() {
       aria-labelledby="hero-title"
     >
       <SantaFlyby />
-      <Mascot />
       <div className="nyx-wrap relative flex flex-1 flex-col">
         <p className="nyx-label nyx-load" style={d(60)}>
           NyxGen Transitions, digital growth studio
@@ -63,11 +62,12 @@ export function Hero() {
             </p>
           </div>
           <div className="col-span-12 md:col-span-5 lg:col-span-6 md:justify-self-end">
-            <div className="nyx-load flex flex-wrap items-center gap-x-6 gap-y-4 md:justify-end" style={d(480)}>
+            <div className="nyx-load flex flex-wrap items-center gap-x-6 gap-y-4 max-lg:items-end md:justify-end" style={d(480)}>
               <Button variant="primary" size="xl" onClick={openBooking} data-testid="button-hero-cta">
                 Book a free discovery call
                 <ArrowUpRight />
               </Button>
+              <Mascot />
               <Link href="/work" className="group inline-flex min-h-11 items-center gap-2 font-bold" data-testid="button-hero-secondary">
                 <span className="nyx-ulink">See our work</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-500 group-hover:-rotate-45" aria-hidden="true" />

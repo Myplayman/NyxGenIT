@@ -6,18 +6,15 @@ const VIDEOS = [
   {
     src: "/videos/money-skills-washington.mp4",
     poster: "/videos/money-skills-washington.jpg",
-    w: 1280,
-    h: 720,
     name: "Bryan Knutson, CFP®",
     role: "Founder, Money Skills Washington",
   },
-  { src: "/videos/testimonial.mp4", poster: "/videos/testimonial.jpg", w: 608, h: 1081, name: "Client story", role: "9 seconds" },
+  { src: "/videos/testimonial.mp4", poster: "/videos/testimonial.jpg", name: "Client story", role: "9 seconds" },
 ];
 
 /**
- * Client videos with native controls; nothing downloads until play. On wider
- * screens the columns are sized by each video's aspect ratio (16:9 and 9:16)
- * so both frames share one height.
+ * Client videos with native controls; nothing downloads until play. All of
+ * them share one frame size in an even grid.
  */
 export function ClientStory() {
   return (
@@ -35,43 +32,30 @@ export function ClientStory() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-[1.778fr_0.5624fr] md:gap-6">
-          {VIDEOS.map((v, i) => (
-            <figure key={v.src} className={i ? "mx-auto w-full max-w-[22rem] md:max-w-none" : ""} data-reveal="up">
+        {/* Every video in one even grid, all in the same 9:16 frame (the landscape testimonial is letterboxed, never cropped). */}
+        <ul className="mx-auto mt-12 grid max-w-[24rem] grid-cols-2 gap-x-4 gap-y-8 sm:max-w-none sm:grid-cols-4 md:mt-16 xl:grid-cols-8">
+          {[
+            ...VIDEOS.map((v) => ({ key: v.src, src: v.src, poster: v.poster, name: v.name, role: v.role })),
+            ...REELS.map((r) => ({
+              key: r.slug,
+              src: `/videos/work/${r.slug}.mp4`,
+              poster: `/videos/work/${r.slug}.jpg`,
+              name: r.name,
+              role: r.tags.join(" · "),
+            })),
+          ].map((v) => (
+            <li key={v.key} data-reveal="up">
               <video
                 src={v.src}
                 poster={v.poster}
-                width={v.w}
-                height={v.h}
                 controls
                 playsInline
                 preload="none"
                 aria-label={`${v.name}, ${v.role}`}
-                className="block h-auto w-full rounded-[var(--radius-xl)] bg-black"
-              />
-              <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="font-bold">{v.name}</span>
-                <span className="text-[0.875rem] text-white/60">{v.role}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {/* Client reels we produced (same files as the work reel). */}
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-16 md:grid-cols-3 md:gap-x-6 lg:grid-cols-6">
-          {REELS.map((r) => (
-            <li key={r.slug} data-reveal="up">
-              <video
-                src={`/videos/work/${r.slug}.mp4`}
-                poster={`/videos/work/${r.slug}.jpg`}
-                controls
-                playsInline
-                preload="none"
-                aria-label={`${r.name}, ${r.tags.join(", ")}`}
                 className="block aspect-[9/16] w-full rounded-[var(--radius-xl)] bg-black object-contain"
               />
-              <p className="mt-4 font-bold">{r.name}</p>
-              <p className="mt-1 text-[0.875rem] text-white/60">{r.tags.join(" · ")}</p>
+              <p className="mt-3 text-[0.9375rem] font-bold leading-snug">{v.name}</p>
+              <p className="mt-1 text-[0.8125rem] text-white/60">{v.role}</p>
             </li>
           ))}
         </ul>
