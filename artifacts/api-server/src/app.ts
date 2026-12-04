@@ -69,7 +69,17 @@ if (process.env.NODE_ENV === "production") {
   };
 
   // redirect: false so /work (a page) is not bounced to /work/ just because public/work/ holds images.
-  app.use(express.static(staticDir, { index: false, redirect: false }));
+  app.use(
+    express.static(staticDir, {
+      index: false,
+      redirect: false,
+      // Hashed build files never change: cache for a year. Images, video and fonts: a day.
+      setHeaders: (res, file) => {
+        if (file.includes(`${path.sep}assets${path.sep}`)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        else if (!file.endsWith(".html") && !file.endsWith(".xml") && !file.endsWith(".txt")) res.setHeader("Cache-Control", "public, max-age=86400");
+      },
+    }),
+  );
 
   // 301 redirects for old /services/* URLs → clean top-level slugs
   const serviceRedirects: Record<string, string> = {

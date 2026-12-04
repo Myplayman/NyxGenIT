@@ -103,6 +103,27 @@ test("every page, in the sitemap and in the site's own lists, is a known route a
   assert.deepEqual(fromCode.filter((p) => !sitemap.includes(p)), [], "pages missing from the sitemap");
 });
 
+test("page titles in the site match what the server sends to search engines", async () => {
+  // Fails when a SeoHead title is edited without re-running scripts/generate-seo-content.py.
+  const { readFile, readdir } = await import("node:fs/promises");
+  const { ROUTE_CONTENT } = await load("../src/lib/seoContent.ts");
+  const dir = new URL("../../nyxgenit-website/src/pages/", import.meta.url);
+  const files = (await readdir(dir, { recursive: true })).filter((f) => f.endsWith(".tsx"));
+  const full = (t: string) => (/nyxgen\s*it/i.test(t) ? t : `${t} | Nyxgen IT`); // formatPageTitle in the site's lib/seo.ts
+  let checked = 0;
+  for (const f of files) {
+    const src = await readFile(new URL(f.replaceAll("\\", "/"), dir), "utf8");
+    for (const [block] of src.matchAll(/<SeoHead[\s\S]*?\/>/g)) {
+      const title = /\btitle="([^"]+)"/.exec(block)?.[1];
+      const path = /\bpath="([^"]+)"/.exec(block)?.[1];
+      if (!title || !path || path === "/404") continue;
+      checked++;
+      assert.equal(ROUTE_CONTENT[path]?.title, full(title), `${f}: server title for ${path} is stale`);
+    }
+  }
+  assert.ok(checked > 10, "could not read the page titles");
+});
+
 test("contact form: bad input is 400, a failed send is 503 (the site then opens the visitor's email app)", async () => {
   process.env.NODE_ENV = "production"; // plain logger, no pretty-print worker
   process.env.LOG_LEVEL = "silent";

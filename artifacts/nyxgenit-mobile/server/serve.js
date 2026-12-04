@@ -113,8 +113,14 @@ const landingPageTemplate = fs.readFileSync(TEMPLATE_PATH, "utf-8");
 const appName = getAppName();
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url || "/", `http://${req.headers.host}`);
-  let pathname = url.pathname;
+  let pathname;
+  try {
+    // Fixed base, not the Host header: a malformed Host used to throw here and crash the process.
+    pathname = new URL(req.url || "/", "http://localhost").pathname;
+  } catch {
+    res.writeHead(400, { "content-type": "text/plain" });
+    return res.end("Bad request");
+  }
 
   if (basePath && pathname.startsWith(basePath)) {
     pathname = pathname.slice(basePath.length) || "/";

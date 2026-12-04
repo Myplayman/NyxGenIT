@@ -78,14 +78,14 @@ router.post("/contact", async (req, res) => {
     });
 
     logger.info(
-      { kind: "contact_submission", email, service, receivedAt: receivedAt.toISOString() },
+      { kind: "contact_submission", service, receivedAt: receivedAt.toISOString() },
       "Contact form email sent",
     );
 
     res.json(SubmitContactResponse.parse({ ok: true, receivedAt }));
   } catch (err) {
     logger.error(
-      { err, kind: "contact_submission_error", email },
+      { err, kind: "contact_submission_error" }, // no email: visitors' addresses stay out of the logs
       "Failed to send contact form email",
     );
     res.status(503).json({

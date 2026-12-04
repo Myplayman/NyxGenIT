@@ -234,12 +234,12 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
   // ── On-Page SEO ──
   c.push(mk("title", "Title tag", "high",
     title.length >= 30 && title.length <= 65 ? "pass" : title ? "warn" : "fail",
-    title ? `“${clip(title, 90)}” — ${title.length} characters` : "No title tag found",
+    title ? `“${clip(title, 90)}”, ${title.length} characters` : "No title tag found",
     "Write a unique title of 30–65 characters that leads with your main keyword."));
   c.push(mk("desc", "Meta description", "high",
     desc.length >= 70 && desc.length <= 160 ? "pass" : desc ? "warn" : "fail",
     desc ? `${desc.length} characters` : "No meta description found",
-    "Add a compelling 70–160 character description — it is your ad copy in search results."));
+    "Add a compelling 70–160 character description: it is your ad copy in search results."));
   c.push(mk("h1", "H1 heading", "high",
     h1.length === 1 ? "pass" : h1.length ? "warn" : "fail",
     h1.length ? `${h1.length} found: ${clip(h1.slice(0, 2).join(" | "), 100)}` : "No H1 found",
@@ -262,21 +262,21 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
   const noAlt = imgs.filter((i) => !("alt" in i)).length;
   c.push(mk("alt", "Image alt text", "medium",
     noAlt === 0 ? "pass" : noAlt < 4 ? "warn" : "fail", `${noAlt} of ${imgs.length} images missing alt text`,
-    "Describe every meaningful image in its alt attribute — it helps image search and accessibility. Use alt=\"\" for purely decorative images."));
+    "Describe every meaningful image in its alt attribute: it helps image search and accessibility. Use alt=\"\" for purely decorative images."));
   const canon = linksTags.find((l) => (l.rel || "").toLowerCase() === "canonical")?.href;
   c.push(mk("canonical", "Canonical tag", "medium", canon ? "pass" : "warn", canon ? clip(canon, 100) : "Missing",
     "Add <link rel=\"canonical\"> so duplicate URLs don't split your ranking."));
   const robotsMeta = metaBy(metas, "name", "robots") ?? "";
   const noindex = /noindex/i.test(robotsMeta);
   c.push(mk("noindex", "Indexable", "high", noindex ? "fail" : "pass",
-    noindex ? "This page is set to noindex — search engines will skip it" : "Search engines are allowed to index this page",
+    noindex ? "This page is set to noindex, so search engines will skip it" : "Search engines are allowed to index this page",
     "Remove the noindex directive if you want this page to rank."));
   c.push(mk("lang", "Language declared", "low", htmlLang ? "pass" : "warn", htmlLang ?? "No lang attribute on <html>",
     "Set <html lang=\"en\"> (or your language)."));
   const internal = anchors.filter((h) => { try { return new URL(h, final).host === base.host; } catch { return false; } });
   c.push(mk("links", "Internal links", "medium", internal.length >= 3 ? "pass" : internal.length ? "warn" : "fail",
     `${internal.length} internal · ${anchors.length - internal.length} external`,
-    "Link to your other key pages — internal links spread authority and help discovery."));
+    "Link to your other key pages: internal links spread authority and help discovery."));
   const prettyUrl = final.length < 75 && !/[_?]/.test(final) && final === final.toLowerCase().replace(/%[0-9a-f]{2}/gi, (m) => m);
   c.push(mk("url", "URL structure", "low", prettyUrl ? "pass" : "warn", clip(final, 100),
     "Short, lowercase, hyphenated URLs perform best."));
@@ -284,14 +284,14 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
   const skipped = order.some((lvl, i) => i > 0 && lvl - order[i - 1] > 1);
   c.push(mk("hierarchy", "Heading order", "low", !order.length ? "warn" : skipped ? "warn" : "pass",
     !order.length ? "No headings" : skipped ? "A heading level is skipped (e.g. H2 → H4)" : "Headings follow a logical order",
-    "Don't skip levels — go H1 → H2 → H3."));
+    "Don't skip levels: go H1 → H2 → H3."));
   cats["On-Page SEO"] = c;
 
   // ── Usability ──
   c = [];
   const vp = metaBy(metas, "name", "viewport");
   c.push(mk("viewport", "Mobile viewport", "high", vp ? "pass" : "fail", vp ? "Viewport tag present" : "Missing",
-    "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> — Google indexes mobile-first."));
+    "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">: Google indexes mobile-first."));
   const fav = linksTags.some((l) => /icon/i.test(l.rel || ""));
   c.push(mk("favicon", "Favicon", "low", fav ? "pass" : "warn", fav ? "Found" : "Missing", "Add a favicon so your brand shows in tabs and results."));
   const iframes = tagsOf(bodyHtml, "iframe").length;
@@ -311,7 +311,7 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
   c = [];
   const kb = Buffer.byteLength(html) / 1024;
   c.push(mk("load", "Response time", "high", load < 1.5 ? "pass" : load < 3 ? "warn" : "fail", `${load.toFixed(2)} s to fetch the HTML`,
-    "Aim under 1.5 s — use caching, a CDN and faster hosting."));
+    "Aim under 1.5 s: use caching, a CDN and faster hosting."));
   c.push(mk("size", "HTML size", "medium", kb < 100 ? "pass" : kb < 300 ? "warn" : "fail", `${kb.toFixed(0)} KB`,
     "Trim inline scripts and unused markup."));
   const enc = res.headers.get("content-encoding");
@@ -327,7 +327,7 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
   const legacy = imgs.filter((i) => /\.(jpe?g|png|gif)(\?|$)/i.test(i.src || "")).length;
   c.push(mk("webp", "Modern image formats", "low", legacy === 0 || modern > 0 ? "pass" : "warn",
     legacy || modern ? `${modern} WebP/AVIF · ${legacy} JPG/PNG/GIF` : "No raster images",
-    "Serve WebP or AVIF — typically 25–50% smaller."));
+    "Serve WebP or AVIF: typically 25–50% smaller."));
   const psKey = process.env.PAGESPEED_KEY;
   if (psKey) {
     try {
@@ -375,7 +375,7 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
     "Add Organization / LocalBusiness / FAQ schema to qualify for rich results."));
   const jsRendered = words.length < 60 && jsN > 0;
   c.push(mk("render", "Server-rendered content", "high", jsRendered ? "warn" : "pass",
-    jsRendered ? "Very little text in the raw HTML — content may be built by JavaScript only" : "Content is visible in the raw HTML",
+    jsRendered ? "Very little text in the raw HTML: content may be built by JavaScript only" : "Content is visible in the raw HTML",
     "Use server-side rendering or pre-rendering so crawlers see your content immediately."));
   c.push(mk("status", "HTTP status", "high", httpStatus === 200 ? "pass" : httpStatus < 400 ? "warn" : "fail", `${httpStatus}`,
     "The page should answer with a clean 200."));
@@ -448,8 +448,8 @@ export function normalizeUrl(raw: unknown): string {
 export async function handleAudit(ip: string, body: unknown): Promise<{ status: number; json: unknown }> {
   try {
     const url = normalizeUrl((body as { url?: unknown } | null)?.url);
-    if (running >= 8) return { status: 429, json: { error: "We're busy right now — please try again in a moment." } };
-    if (!auditAllowed(ip)) return { status: 429, json: { error: "Too many audits — please wait a minute and try again." } };
+    if (running >= 8) return { status: 429, json: { error: "We're busy right now, please try again in a moment." } };
+    if (!auditAllowed(ip)) return { status: 429, json: { error: "Too many audits, please wait a minute and try again." } };
     running++;
     try {
       return { status: 200, json: await runAudit(url) };

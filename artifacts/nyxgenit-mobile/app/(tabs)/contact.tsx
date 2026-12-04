@@ -132,7 +132,7 @@ export default function ContactScreen() {
         const mailto = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${mailtoBody}`;
         Linking.openURL(mailto).catch(() => {});
         setSubmitError(
-          "We couldn't reach the server right now — we opened your email app so your message isn't lost.",
+          "We couldn't reach the server right now, so we opened your email app so your message isn't lost.",
         );
       }
     } finally {
@@ -168,7 +168,7 @@ export default function ContactScreen() {
           </H1>
         </H1>
         <Body muted style={{ marginTop: 14, fontSize: 15 }}>
-          A senior strategist replies within one business day — no bots, no
+          A senior strategist replies within one business day. No bots, no
           drip sequences.
         </Body>
       </View>
@@ -251,7 +251,7 @@ export default function ContactScreen() {
             Message sent.
           </Body>
           <Body muted style={{ textAlign: "center", marginTop: 8 }}>
-            Thanks — your inquiry has landed with our team. A senior strategist
+            Thanks, your inquiry has landed with our team. A senior strategist
             will reply within one business day.
           </Body>
           <View style={{ marginTop: 22, alignSelf: "stretch" }}>

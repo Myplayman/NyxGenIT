@@ -78,11 +78,11 @@ export function Hero() {
         </div>
 
         <div className="nyx-load mt-10 grid grid-cols-12 items-end gap-x-6 gap-y-8 border-t border-white/15 pt-6" style={d(560)}>
-          <dl className="col-span-12 grid grid-cols-3 gap-4 md:col-span-9">
+          <dl className="col-span-12 grid grid-cols-3 gap-4 max-md:gap-2 max-md:pr-16 md:col-span-9">{/* pr-16: room for the fixed WhatsApp button on phones */}
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col-reverse justify-end gap-2">
                 <dt className="text-[0.8125rem] leading-snug text-[#faf7f2]/75">{s.label}</dt>
-                <dd className="font-display text-[clamp(1.5rem,min(5vw,7svh),4rem)] font-extrabold leading-none">
+                <dd className="whitespace-nowrap font-display text-[clamp(1.25rem,min(5vw,7svh),4rem)] font-extrabold leading-none">
                   <CountUp to={s.to} suffix={s.suffix} />
                 </dd>
               </div>
