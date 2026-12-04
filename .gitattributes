@@ -1,0 +1,4 @@
+# Store text files with LF endings so edits on Windows and Mac/Linux produce the same diffs.
+* text=auto eol=lf
+# Windows batch files need CRLF to run.
+*.bat text eol=crlf
