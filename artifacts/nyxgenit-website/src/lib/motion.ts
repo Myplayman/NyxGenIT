@@ -75,6 +75,12 @@ export function scrollToId(id: string, immediate = false): boolean {
   return true;
 }
 
+/** Smooth-scroll to a page offset (through Lenis when it runs). */
+export function scrollToY(y: number): void {
+  if (lenisRef) lenisRef.scrollTo(y);
+  else window.scrollTo({ top: y, behavior: motionAllowed() ? "smooth" : "auto" });
+}
+
 /** Jump to the top of the page (route changes). */
 export function scrollToTop(): void {
   if (lenisRef) lenisRef.scrollTo(0, { immediate: true, force: true });

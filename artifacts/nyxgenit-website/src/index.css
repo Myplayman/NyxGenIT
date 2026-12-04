@@ -807,3 +807,46 @@ html[data-perf="lite"] .nyx-marquee [data-repeat] { display: none; }
 }
 @keyframes nyx-deco-sway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
 @keyframes nyx-deco-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Work reel (components/home/WorkReel.tsx): glass cards over a grid stage. In the components layer so size utilities win. */
+.reel-stage {
+  background-color: #0b0b0f;
+  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center;
+}
+.reel-glow { position: absolute; left: 50%; top: 42%; width: 72vw; height: 72vh; translate: -50% -50%; max-width: none; object-fit: cover; filter: blur(90px) saturate(1.5); transition: opacity 0.9s ease; pointer-events: none; }
+@keyframes reel-in { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } }
+@layer components {
+  .reel-glass {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 28px;
+    isolation: isolate;
+    background: rgb(255 255 255 / 0.04);
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+    backdrop-filter: blur(10px) saturate(1.3);
+    box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .reel-plate { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; opacity: 0.55; filter: blur(26px) saturate(1.6); }
+  .reel-tile { position: relative; flex: none; height: 86%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; background: #000; box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.12); }
+  .reel-tile-wide { height: auto; width: 88%; aspect-ratio: 16 / 9; }
+  /* Glass rim: a light streak that slides with the card, a bright top edge and a red/blue fringe like thick glass. */
+  .reel-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(115deg, transparent calc(var(--shine, 50%) - 22%), rgb(255 255 255 / 0.1) var(--shine, 50%), transparent calc(var(--shine, 50%) + 22%)),
+      linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 22%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      inset 0 1.5px 0 rgb(255 255 255 / 0.35),
+      inset 14px 0 22px -14px rgb(255 70 90 / 0.45),
+      inset -14px 0 22px -14px rgb(70 170 255 / 0.45),
+      inset 0 -18px 36px -18px rgb(0 0 0 / 0.7);
+  }
+  .reel-in { animation: reel-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}

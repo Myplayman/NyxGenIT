@@ -9,6 +9,7 @@ import { Services } from "@/components/home/Services";
 import { WhyNyxgen } from "@/components/home/WhyNyxgen";
 import { Process } from "@/components/home/Process";
 import { WorkSection } from "@/components/home/WorkSection";
+import { WorkReel } from "@/components/home/WorkReel";
 import { Gallery } from "@/components/home/Gallery";
 import { ClientStory } from "@/components/home/ClientStory";
 import { Faq } from "@/components/home/Faq";
@@ -29,6 +30,7 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+        <WorkReel />
         <WhoWeAre />
         <Gallery />
         <ClientStory />

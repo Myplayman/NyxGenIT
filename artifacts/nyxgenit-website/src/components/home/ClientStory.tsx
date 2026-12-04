@@ -1,4 +1,5 @@
 import { SplitReveal } from "@/components/nyx/Type";
+import { REELS } from "./WorkReel";
 
 /** Client videos: the Money Skills Washington testimonial (supplied, captions burned in) and the short story from nyxgenit.com. */
 const VIDEOS = [
@@ -55,6 +56,25 @@ export function ClientStory() {
             </figure>
           ))}
         </div>
+
+        {/* Client reels we produced (same files as the work reel). */}
+        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-16 md:grid-cols-3 md:gap-x-6 lg:grid-cols-6">
+          {REELS.map((r) => (
+            <li key={r.slug} data-reveal="up">
+              <video
+                src={`/videos/work/${r.slug}.mp4`}
+                poster={`/videos/work/${r.slug}.jpg`}
+                controls
+                playsInline
+                preload="none"
+                aria-label={`${r.name}, ${r.tags.join(", ")}`}
+                className="block aspect-[9/16] w-full rounded-[var(--radius-xl)] bg-black object-contain"
+              />
+              <p className="mt-4 font-bold">{r.name}</p>
+              <p className="mt-1 text-[0.875rem] text-white/60">{r.tags.join(" · ")}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
