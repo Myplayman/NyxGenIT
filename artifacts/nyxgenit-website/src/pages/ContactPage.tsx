@@ -109,7 +109,7 @@ export default function ContactPage() {
             <button
               type="button"
               onClick={openBooking}
-              className="inline-flex items-center rounded-full bg-[#ff671e] px-8 py-4 text-[19px] font-bold text-black hover:brightness-110 transition"
+              className="inline-flex items-center rounded-full bg-[#ff671e] px-8 py-4 text-[19px] font-bold text-black transition-colors hover:bg-white"
             >
               Pick a time
             </button>

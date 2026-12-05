@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CONTACT } from "@/lib/brand";
@@ -9,6 +9,7 @@ interface NewsletterSignupProps {
 }
 
 export function NewsletterSignup({ className = "", variant = "card" }: NewsletterSignupProps) {
+  const id = useId(); // the form can show twice on one page (section and popup)
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -73,11 +74,12 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
         </div>
       )}
       <div className="flex flex-col sm:flex-row gap-3">
-        <label htmlFor="newsletter-email" className="sr-only">
+        <label htmlFor={id} className="sr-only">
           Email address
         </label>
         <input
-          id="newsletter-email"
+          id={id}
+          data-autofocus
           type="email"
           inputMode="email"
           autoComplete="email"
@@ -88,7 +90,7 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
           }}
           placeholder="you@yourcompany.com"
           aria-invalid={state === "error"}
-          aria-describedby={state === "error" ? "newsletter-error" : undefined}
+          aria-describedby={state === "error" ? `${id}-error` : undefined}
           className="flex-1 h-12 px-4 rounded-[6px] border border-white/35 bg-white/[0.07] text-white placeholder:text-white/62 hover:border-white/60 focus:outline-none focus:border-[#ff671e] text-[17px]"
           required
         />
@@ -103,7 +105,7 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
         </Button>
       </div>
       {state === "error" && error && (
-        <p id="newsletter-error" className="text-xs text-destructive mt-3">
+        <p id={`${id}-error`} className="text-xs text-destructive mt-3">
           {error}
         </p>
       )}

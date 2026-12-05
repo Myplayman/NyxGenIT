@@ -6,8 +6,9 @@ const TEXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="submit
 
 /**
  * Gradient cursor bubble. Mouse only (never touch), off for reduced motion and
- * lite devices. One rAF loop that sleeps when the bubble has caught up;
- * moved with transform only, so it never causes layout or shift.
+ * lite devices. Sits exactly on the pointer (no trailing: a lagging bubble
+ * over a hidden system cursor reads as a glitch, worst on 120 Hz Macs);
+ * one rAF per pointer move, transform only, so no layout or shift.
  * Elements can opt in with data-cursor="view" (shows a "View" label) or "hover".
  */
 export function Cursor() {
@@ -20,15 +21,13 @@ export function Cursor() {
     const el = ref.current;
     if (!on || !el) return;
     const root = document.documentElement;
-    let x = -100, y = -100, tx = -100, ty = -100;
+    let tx = -100, ty = -100;
     let raf = 0;
     let seen = false;
 
     const loop = () => {
-      x += (tx - x) * 0.22;
-      y += (ty - y) * 0.22;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.2 ? requestAnimationFrame(loop) : 0;
+      raf = 0;
+      el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -36,8 +35,6 @@ export function Cursor() {
       ty = e.clientY;
       if (!seen) {
         seen = true;
-        x = tx;
-        y = ty;
         root.classList.add("has-cursor");
         el.dataset.hidden = "false";
       }

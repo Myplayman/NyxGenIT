@@ -161,7 +161,7 @@ export function Mascot() {
         >
           {line}
           {cta && (
-            <button type="button" onClick={openBooking} className="mt-2 block rounded-full bg-[var(--orange)] px-3 py-1.5 text-[0.8125rem] font-bold text-black">
+            <button type="button" onClick={openBooking} className="mt-2 block rounded-full bg-[var(--orange)] px-3 py-1.5 text-[0.8125rem] font-bold text-black transition-colors hover:bg-white">
               Book a call ↗
             </button>
           )}

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Dialog } from "@/components/shared/Dialog";
 import { webPageJsonLd } from "@/lib/seo";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
@@ -77,6 +79,7 @@ export default function BlogPage() {
   });
 
   const posts = data?.blogPosts ?? [];
+  const [subscribing, setSubscribing] = useState(false);
 
   return (
     <div className="min-h-screen w-full bg-black font-sans text-foreground">
@@ -94,7 +97,7 @@ export default function BlogPage() {
           titleAccent="Practice in plain English."
           subtitle="Long-form notes on what we're building and the patterns we see across CRM, AI and growth. One issue a month."
           ctaLabel="Subscribe to the blog"
-          ctaHref="/blog#subscribe"
+          onCta={() => setSubscribing(true)}
           scrollLabel="Read the issues"
         />
 
@@ -155,6 +158,19 @@ export default function BlogPage() {
         <PageContact n="03" title="Have a topic you want us to cover?" subtitle="Tell us what you're wrestling with, it might become the next issue." word="Ideas" />
       </main>
       <Footer />
+      {/* × button, a click outside and Esc all close it (shared Dialog). */}
+      <Dialog open={subscribing} onClose={() => setSubscribing(false)} labelledBy="subscribe-popup-title" className="max-w-lg">
+        <div className="p-6 pt-8 sm:p-8">
+          <h2 id="subscribe-popup-title" className="pr-12 font-display text-[1.75rem] font-extrabold uppercase leading-none">
+            Get the blog <span className="text-white/60">in your inbox.</span>
+          </h2>
+          <p className="mt-3 text-[0.9375rem] text-white/70">One issue a month, written by the people doing the work. No sales sequences.</p>
+          <NewsletterSignup variant="inline" className="mt-6" />
+          <p className="mt-5 text-xs text-white/60">
+            We treat your email the way we'd want ours treated. <a href="/privacy-policy" className="underline">Privacy policy</a>.
+          </p>
+        </div>
+      </Dialog>
     </div>
   );
 }

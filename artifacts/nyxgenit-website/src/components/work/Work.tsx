@@ -222,7 +222,7 @@ export function WorkGrid({ exclude }: { exclude?: string }) {
         {studies.length} case {studies.length === 1 ? "study" : "studies"} shown
       </p>
       {studies.length ? (
-        <div key={filter} className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div key={filter} className="mt-8 flex flex-wrap justify-center gap-6 *:w-full md:*:w-[calc((100%_-_1.5rem)/2)] lg:*:w-[calc((100%_-_3rem)/3)]">
           {studies.map((cs, i) => (
             <WorkCard key={cs.slug} cs={cs} index={i} enter={changed} />
           ))}
@@ -266,10 +266,10 @@ export function ResultsBand() {
 
 function Stat({ value, label, children }: { value: ReactNode; label: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 bg-[#0b0b0f] p-6 md:p-8 text-[#faf7f2]">
+    <div className={`flex flex-col gap-4 bg-[#0b0b0f] p-6 md:p-8 text-[#faf7f2] ${children ? "" : "justify-center"}`}>
       <div className="font-display text-[clamp(2.5rem,4.2vw,4rem)] font-extrabold leading-[0.9] nyx-grad-text">{value}</div>
       <p className="nyx-label">{label}</p>
-      <div className="mt-auto">{children}</div>
+      {children && <div className="mt-auto">{children}</div>}
     </div>
   );
 }

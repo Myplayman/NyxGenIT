@@ -1,0 +1,182 @@
+"""
+Cross-browser, cross-device check of the built NyxGen site, run before every push.
+
+Runs Chromium, Firefox and WebKit (Safari's engine) on a phone, a tablet, a
+budget laptop and a Mac-sized desktop, and on each page: page errors, failed
+requests, sideways overflow, heading and WhatsApp button visible, layout shift,
+scroll smoothness (home page), and the SEO audit popup opening, closing and
+coming back fresh. A screenshot of every first screen goes to the output folder.
+
+Needs: pip install playwright && python -m playwright install chromium firefox webkit
+and the production server running (see the pre-push-check skill):
+  NODE_ENV=production PORT=5055 node artifacts/api-server/dist/index.mjs
+
+Usage:
+  python scripts/check-site.py [base_url] [--out DIR] [--quick]
+--quick checks only the home page. Exit code 1 when anything FAILs.
+"""
+
+import asyncio
+import json
+import os
+import sys
+
+from playwright.async_api import async_playwright
+
+BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:5055").rstrip("/")
+OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(os.getcwd(), "check-out")
+QUICK = "--quick" in sys.argv
+PAGES = ["/"] if QUICK else ["/", "/contact", "/seo-audit", "/markets/india", "/work"]
+
+MAC_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
+IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+ANDROID_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36"
+
+# name, viewport, pixel ratio, touch phone/tablet, CPU threads, GB memory, CPU slowdown (Chromium only), platform
+DEVICES = [
+    ("phone", (390, 844), 3, True, 6, 4, 4, None),
+    ("tablet", (820, 1180), 2, True, 8, 4, 1, None),
+    ("budget-laptop", (1366, 768), 1, False, 4, 4, 4, None),
+    ("mac", (1440, 900), 2, False, 8, 8, 1, "MacIntel"),
+]
+BROWSERS = ["chromium", "firefox", "webkit"]
+IGNORE_REQ = ("googletagmanager", "google-analytics", "doubleclick", "calendly")
+
+OBSERVE = """
+window.__cls = 0; window.__lcp = 0;
+try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({type: 'layout-shift', buffered: true}); } catch (e) {}
+try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({type: 'largest-contentful-paint', buffered: true}); } catch (e) {}
+"""
+
+SCROLL = """async () => {
+  const f = []; let last = performance.now(), run = true;
+  const tick = t => { f.push(t - last); last = t; if (run) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  const H = Math.min(document.documentElement.scrollHeight, 30000);
+  for (let y = 0; y < H; y += 160) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 32)); }
+  await new Promise(r => setTimeout(r, 400)); run = false;
+  const ff = f.slice(2), s = ff.reduce((a, b) => a + b, 0) / 1000, so = [...ff].sort((a, b) => a - b);
+  window.scrollTo(0, 0);
+  return { fps: Math.round(ff.length / s), p95: Math.round(so[Math.floor(so.length * 0.95)] || 0), long: ff.filter(x => x > 100).length };
+}"""
+
+PAGE_INFO = """() => {
+  const vis = el => { if (!el) return false; const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && +s.opacity > 0.05; };
+  const boot = document.getElementById('nyx-boot');
+  return { tier: document.documentElement.dataset.perf, overflowX: document.documentElement.scrollWidth - innerWidth,
+           h1: vis(document.querySelector('h1')), whatsapp: vis(document.querySelector('a[href^="https://wa.me"]')),
+           boot: !!boot && !boot.classList.contains('done') };
+}"""
+
+
+async def check(p, browser_name, dev, results):
+    name, (w, h), scale, mobile, cores, mem, cpu, platform = dev
+    try:
+        b = await getattr(p, browser_name).launch()
+    except Exception:
+        results.append({"browser": browser_name, "device": name, "page": "-", "skip": True, "fail": [], "warn": [
+            f"NOT CHECKED: {browser_name} is not installed (python -m playwright install {browser_name})"]})
+        return
+    opts = {"viewport": {"width": w, "height": h}, "device_scale_factor": scale}
+    if browser_name != "firefox":  # Firefox has no mobile emulation
+        opts.update(is_mobile=mobile, has_touch=mobile)
+    if mobile:
+        opts["user_agent"] = IPHONE_UA if browser_name == "webkit" else ANDROID_UA
+    elif platform == "MacIntel":
+        opts["user_agent"] = MAC_UA
+    ctx = await b.new_context(**opts)
+    init = OBSERVE + f"Object.defineProperty(navigator,'hardwareConcurrency',{{get:()=>{cores}}});"
+    init += f"Object.defineProperty(navigator,'deviceMemory',{{get:()=>{mem}}});"
+    if platform:
+        init += f"Object.defineProperty(navigator,'platform',{{get:()=>'{platform}'}});"
+    await ctx.add_init_script(init)
+
+    for path in PAGES:
+        row = {"browser": browser_name, "device": name, "page": path, "fail": [], "warn": []}
+        pg = await ctx.new_page()
+        errs, bad = [], []
+        pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+        pg.on("console", lambda m: m.type == "error" and errs.append("console: " + m.text[:160]))
+        pg.on("response", lambda r: r.status >= 400 and not any(x in r.url for x in IGNORE_REQ) and bad.append(f"{r.status} {r.url.replace(BASE, '')}"))
+        if cpu > 1 and browser_name == "chromium":
+            cdp = await ctx.new_cdp_session(pg)
+            await cdp.send("Emulation.setCPUThrottlingRate", {"rate": cpu})
+        try:
+            await pg.goto(BASE + path, wait_until="load", timeout=60000)
+            await pg.wait_for_timeout(3500)
+            info = await pg.evaluate(PAGE_INFO)
+            row["tier"] = info["tier"]
+            shot = f"{browser_name}-{name}-{path.strip('/').replace('/', '_') or 'home'}.png"
+            await pg.screenshot(path=os.path.join(OUT, shot))
+            if info["overflowX"] > 2:
+                row["fail"].append(f"page scrolls sideways by {info['overflowX']}px")
+            if not info["h1"]:
+                row["fail"].append("main heading not visible")
+            if not info["whatsapp"]:
+                row["fail"].append("WhatsApp button not visible")
+            if info["boot"]:
+                row["fail"].append("loading screen still up after 3.5 s")
+            if path == "/":
+                sc = await pg.evaluate(SCROLL)
+                row["scroll"] = sc
+                floor = 20 if cpu > 1 and browser_name == "chromium" else 30
+                if sc["fps"] < floor:
+                    row["fail"].append(f"scroll {sc['fps']} fps (under {floor})")
+                elif sc["long"] > 3:
+                    row["warn"].append(f"{sc['long']} frames over 100 ms while scrolling")
+                # SEO audit popup: opens, closes, comes back fresh.
+                await pg.evaluate("window.dispatchEvent(new Event('nyx:open-seo-audit'))")
+                await pg.wait_for_timeout(1500)
+                inp = pg.locator("[role=dialog] #seo-url")
+                if await inp.count() == 0 or not await inp.is_visible():
+                    row["fail"].append("SEO audit popup did not open")
+                else:
+                    await inp.fill("typed.example")
+                    await pg.keyboard.press("Escape")
+                    await pg.wait_for_timeout(700)
+                    await pg.evaluate("window.dispatchEvent(new Event('nyx:open-seo-audit'))")
+                    await pg.wait_for_timeout(1200)
+                    if await inp.count() and await inp.input_value() != "":
+                        row["fail"].append("SEO audit popup kept the old address after closing")
+                    await pg.keyboard.press("Escape")
+            row["cls"] = round(await pg.evaluate("window.__cls"), 3)
+            if row["cls"] > 0.1:
+                row["fail"].append(f"layout shift {row['cls']} (over 0.1)")
+            lcp = await pg.evaluate("window.__lcp")
+            if lcp:
+                row["lcp_ms"] = int(lcp)
+        except Exception as e:  # a crash or timeout is a failure, not a stop
+            row["fail"].append("could not run: " + str(e).splitlines()[0][:160])
+        row["fail"] += [f"error: {x}" for x in dict.fromkeys(errs)][:5]
+        row["fail"] += [f"request failed: {x}" for x in dict.fromkeys(bad)][:5]
+        results.append(row)
+        await pg.close()
+    await b.close()
+
+
+async def main():
+    os.makedirs(OUT, exist_ok=True)
+    results = []
+    async with async_playwright() as p:
+        for br in BROWSERS:
+            for dev in DEVICES:
+                await check(p, br, dev, results)
+    failed = [r for r in results if r["fail"]]
+    for r in results:
+        mark = "FAIL" if r["fail"] else ("SKIP" if r.get("skip") else "warn" if r["warn"] else "ok  ")
+        extra = f"tier={r.get('tier')} " + (f"scroll={r['scroll']['fps']}fps " if "scroll" in r else "")
+        extra += (f"lcp={r['lcp_ms']}ms " if "lcp_ms" in r else "") + f"cls={r.get('cls')}"
+        print(f"{mark} {r['browser']:8} {r['device']:13} {r['page']:16} {extra}")
+        for f in r["fail"] + r["warn"]:
+            print(f"       - {f}")
+    with open(os.path.join(OUT, "results.json"), "w") as fh:
+        json.dump(results, fh, indent=1)
+    skipped = sorted({r["browser"] for r in results if r.get("skip")})
+    ran = [r for r in results if not r.get("skip")]
+    print(f"\n{len(ran) - len(failed)}/{len(ran)} passed. Screenshots and results.json in {OUT}")
+    if skipped:
+        print("NOT CHECKED (browser missing): " + ", ".join(skipped))
+    sys.exit(1 if failed else 0)
+
+
+asyncio.run(main())

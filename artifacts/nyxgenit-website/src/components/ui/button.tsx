@@ -14,9 +14,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[var(--orange)] text-[#0b0b0f] border-[var(--orange)] hover:bg-[var(--yellow)] hover:border-[var(--yellow)]",
+          "bg-[var(--orange)] text-[#0b0b0f] border-[var(--orange)] hover:bg-white hover:border-white hover:text-[#0b0b0f]",
         primary:
-          "bg-[var(--orange)] text-[#0b0b0f] border-[var(--orange)] hover:bg-[var(--yellow)] hover:border-[var(--yellow)]",
+          "bg-[var(--orange)] text-[#0b0b0f] border-[var(--orange)] hover:bg-white hover:border-white hover:text-[#0b0b0f]",
         outline:
           "bg-transparent [border-color:var(--button-outline)] text-foreground hover:border-[var(--orange)] hover:text-[var(--orange)]",
         secondary:

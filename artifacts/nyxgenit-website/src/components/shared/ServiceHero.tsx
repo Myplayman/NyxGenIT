@@ -16,6 +16,8 @@ interface ServiceHeroProps {
   particles?: boolean;
   ctaLabel?: string;
   ctaHref?: string;
+  /** When set, the button runs this (e.g. opens a popup) instead of following ctaHref. */
+  onCta?: () => void;
   scrollLabel?: string;
 }
 
@@ -29,6 +31,7 @@ export function ServiceHero({
   subtitle,
   ctaLabel = "Book a free strategy call",
   ctaHref = "/contact",
+  onCta,
   scrollLabel = "Explore services",
 }: ServiceHeroProps) {
   const [location] = useLocation();
@@ -67,8 +70,8 @@ export function ServiceHero({
               <span className="nyx-ulink">{scrollLabel}</span>
               <ArrowDown className="h-4 w-4 transition-transform duration-500 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
-            {opensBooking ? (
-              <Button variant="primary" size="xl" onClick={openBooking}>
+            {onCta || opensBooking ? (
+              <Button variant="primary" size="xl" onClick={onCta ?? openBooking}>
                 {ctaLabel}
                 <ArrowUpRight />
               </Button>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Loader2, RotateCcw, ShieldAlert, TriangleAlert } from "lucide-react";
 import { openBooking } from "@/lib/popups";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,34 @@ export interface Result {
 const FAIL = "#f0524a";
 const STATUS_COLOR: Record<Status, string> = { pass: "rgba(244,241,234,0.7)", warn: "#ff671e", fail: FAIL };
 const STATUS_LABEL: Record<Status, string> = { pass: "Passed", warn: "Needs work", fail: "Failing" };
-const IMPACT_LABEL = { high: "High impact", medium: "Medium impact", low: "Quick win" } as const;
+const IMPACT_LABEL = { high: "High", medium: "Medium", low: "Low" } as const;
+
+/**
+ * Rounded badge in the brand orange. Three strengths so the worst things stand out:
+ * solid (failing / high impact), outline (needs work / medium), soft tint (passed / low).
+ */
+const PILL = {
+  solid: "bg-[var(--orange)] text-black border-[var(--orange)]",
+  outline: "border-[var(--orange)] text-[var(--orange)]",
+  soft: "bg-[var(--orange)]/12 border-transparent text-[#ffb48f]",
+} as const;
+function Pill({ tone, children, title }: { tone: keyof typeof PILL; children: ReactNode; title?: string }) {
+  return (
+    <span title={title} className={`inline-flex items-center whitespace-nowrap rounded-full border px-3 py-1 text-[0.75rem] font-bold uppercase leading-none tracking-[0.06em] ${PILL[tone]}`}>
+      {children}
+    </span>
+  );
+}
+const statusTone = (s: Status) => (s === "fail" ? "solid" : s === "warn" ? "outline" : "soft");
+const impactTone = (i: Check["impact"]) => (i === "high" ? "solid" : i === "medium" ? "outline" : "soft");
+function ResultPills({ status, impact }: { status: Status; impact: Check["impact"] }) {
+  return (
+    <span className="flex flex-wrap gap-2">
+      <Pill tone={statusTone(status)}>{STATUS_LABEL[status]}</Pill>
+      {status !== "pass" && <Pill tone={impactTone(impact)} title="Impact on search ranking">{IMPACT_LABEL[impact]} impact</Pill>}
+    </span>
+  );
+}
 const gradeColor = (score: number) => (score >= 80 ? "#f4f1ea" : score >= 55 ? "#ff671e" : FAIL);
 
 export const STEPS = [
@@ -78,7 +105,7 @@ function CategoryCard({ cat }: { cat: Category }) {
           <div className="mt-2 h-px bg-white/15 relative">
             <span className="absolute inset-y-0 left-0 h-px" style={{ width: `${cat.score}%`, background: color }} />
           </div>
-          <div className="mt-2 text-sm nyx-muted">
+          <div className="mt-2 text-[0.9375rem] text-white/75">
             {cat.score}/100 · {bad === 0 ? "all checks passed" : `${bad} to improve`}
           </div>
         </div>
@@ -88,15 +115,18 @@ function CategoryCard({ cat }: { cat: Category }) {
         <div>
           <ul className="pb-4">
             {cat.checks.map((k) => (
-              <li key={k.id} className="flex gap-4 border-t border-white/[0.07] py-4">
+              <li key={k.id} className="flex gap-4 border-t border-white/10 py-5">
                 <StatusIcon status={k.status} />
-                <div className="min-w-0">
-                  <div className="font-medium leading-snug">{k.name}</div>
-                  <div className="mt-0.5 break-words text-[0.9375rem] nyx-muted">{k.detail}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                    <div className="text-[1.0625rem] font-semibold leading-snug text-white">{k.name}</div>
+                    <ResultPills status={k.status} impact={k.impact} />
+                  </div>
+                  <div className="mt-1.5 break-words text-[0.9375rem] leading-relaxed text-white/75">{k.detail}</div>
                   {k.status !== "pass" && k.tip && (
-                    <div className="mt-2 text-[0.9375rem] leading-relaxed">
-                      <span className="font-medium text-[var(--orange)]">Fix: </span>
-                      <span className="text-foreground/85">{k.tip}</span>
+                    <div className="mt-3 rounded-xl bg-white/[0.05] px-4 py-3 text-[0.9375rem] leading-relaxed text-white/90">
+                      <span className="font-bold text-[var(--orange)]">Fix: </span>
+                      {k.tip}
                     </div>
                   )}
                 </div>
@@ -134,7 +164,7 @@ export function Report({ r, onReset }: { r: Result; onReset: () => void }) {
             {stats.map((s) => (
               <div key={s.label}>
                 <dd className="font-display font-semibold text-[2rem] leading-none tabular-nums" style={{ color: STATUS_COLOR[s.s] }}>{s.n}</dd>
-                <dt className="mt-1 text-sm nyx-muted">{s.label}</dt>
+                <dt className="mt-1 text-[0.9375rem] text-white/75">{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -145,19 +175,22 @@ export function Report({ r, onReset }: { r: Result; onReset: () => void }) {
         <div className="mt-12">
           <div className="flex items-end justify-between gap-4">
             <h3 className="nyx-h3 text-[clamp(1.5rem,2.4vw,2.25rem)]">Fix these first.</h3>
-            <span className="nyx-label nyx-muted hidden sm:block">Ranked by impact</span>
+            <span className="nyx-label hidden text-white/70 sm:block">Ranked by impact</span>
           </div>
           <ol className="mt-6 grid md:grid-cols-2 gap-x-8 border-t border-white/15">
             {r.priorities.map((p, i) => (
               <li key={p.id} className="py-6 flex gap-5 border-b border-white/10">
-                <div className="font-display font-semibold text-[1.75rem] leading-none nyx-outline tabular-nums">{String(i + 1).padStart(2, "0")}</div>
+                <div className="font-display font-semibold text-[1.75rem] leading-none text-[var(--orange)] tabular-nums">{String(i + 1).padStart(2, "0")}</div>
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="font-display font-semibold text-[1.1875rem] leading-tight tracking-[-0.02em]">{p.name}</span>
-                    <span className="nyx-label" style={{ color: STATUS_COLOR[p.status] }}>{IMPACT_LABEL[p.impact]}</span>
+                  <div className="font-display font-semibold text-[1.25rem] leading-tight tracking-[-0.02em] text-white">{p.name}</div>
+                  <div className="mt-2.5"><ResultPills status={p.status} impact={p.impact} /></div>
+                  <div className="mt-3 text-[0.9375rem] leading-relaxed text-white/75">
+                    <span className="font-semibold text-white/90">{p.category}:</span> {p.detail}
                   </div>
-                  <div className="mt-1 text-sm nyx-muted">{p.category} · {p.detail}</div>
-                  <div className="mt-3 nyx-body text-foreground/85">{p.tip}</div>
+                  <div className="mt-3 rounded-xl bg-white/[0.05] px-4 py-3 text-[1rem] leading-relaxed text-white/90">
+                    <span className="font-bold text-[var(--orange)]">Fix: </span>
+                    {p.tip}
+                  </div>
                 </div>
               </li>
             ))}

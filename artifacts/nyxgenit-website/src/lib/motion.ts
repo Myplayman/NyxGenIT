@@ -39,7 +39,9 @@ export function loadMotion(): Promise<MotionKit> {
         gsap.registerPlugin(ScrollTrigger);
         gsap.defaults({ ease: "power3.out", duration: 0.8 });
         let lenis: LenisInstance | null = null;
-        if (desktopMotion()) {
+        // Not on Macs: the trackpad already has native momentum, and Lenis on top of it (Safari most of all) feels floaty and stutters.
+        const mac = /Mac/i.test((navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform ?? navigator.platform);
+        if (desktopMotion() && !mac) {
           lenis = new Lenis({ duration: 1.05, smoothWheel: true, anchors: { offset: -88 } });
           lenis.on("scroll", ScrollTrigger.update);
           gsap.ticker.add((t) => lenis!.raf(t * 1000));
