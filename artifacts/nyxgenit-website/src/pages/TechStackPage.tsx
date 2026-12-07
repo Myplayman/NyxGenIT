@@ -149,7 +149,7 @@ export default function TechStackPage() {
           >
             <KeyList items={cap.tools.map((t) => ({ k: t.name, v: t.note }))} />
             {cap.serviceHref && (
-              <Link href={cap.serviceHref} className="mt-10 inline-flex items-center gap-2 font-bold text-[17px]" data-cursor="link">
+              <Link href={cap.serviceHref} className="mt-10 inline-flex min-h-11 items-center gap-2 font-bold text-[17px]" data-cursor="link">
                 <span className="nyx-link">See the service</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>

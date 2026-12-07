@@ -13,6 +13,8 @@ export const REELS = [
 
 const N = REELS.length;
 const src = (slug: string, ext: "mp4" | "jpg") => `/videos/work/${slug}.${ext}`;
+// Small copies blurred ahead of time (PIL): stretched by the browser they look blurred, with no live blur filter to redraw.
+const blurred = (slug: string, kind: "plate" | "glow") => `/videos/work/${slug}-${kind}.jpg`;
 const no = (i: number) => `N°${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
 const btn = "inline-flex items-center gap-2 rounded-full font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 const chip = "rounded-md border border-white/15 bg-white/[0.06] px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/80";
@@ -27,7 +29,7 @@ function Glass({ r, video, row, className = "" }: { r: (typeof REELS)[number]; v
   return (
     <div className={`reel-glass ${className}`}>
       <div data-media className="absolute inset-0 flex items-center justify-center gap-[1.6%]">
-        <img src={src(r.slug, "jpg")} alt="" className="reel-plate" loading="lazy" decoding="async" />
+        <img src={blurred(r.slug, "plate")} alt="" className="reel-plate" loading="lazy" decoding="async" />
         {still("b")}
         {video ? (
           <video src={src(r.slug, "mp4")} poster={src(r.slug, "jpg")} muted loop playsInline preload="none" className={tile} />
@@ -110,7 +112,7 @@ export function WorkReel() {
       cards.forEach((c, i) => {
         const d = i - f;
         const a = Math.abs(d);
-        if (a > 1.8) {
+        if (a > 1.35) { // past this the card is off screen: don't draw it
           c.style.visibility = "hidden";
           return;
         }
@@ -129,15 +131,17 @@ export function WorkReel() {
       }
     };
 
+    const stage = sec.firstElementChild as HTMLElement;
     const io = new IntersectionObserver(([e]) => {
       on = e.isIntersecting;
+      // Off screen the 3D stage still costs the compositor every frame (most on Mac screens): stop drawing it.
+      stage.style.visibility = on ? "" : "hidden";
       if (on && !raf) raf = requestAnimationFrame(frame);
       if (!on) videos.forEach((vid) => vid.pause());
       else if (shown >= 0) void videos[shown].play().catch(() => {});
     });
     io.observe(sec);
 
-    const stage = sec.firstElementChild as HTMLElement;
     const move = (e: PointerEvent) => {
       tx = (e.clientX / window.innerWidth) * 2 - 1;
       ty = (e.clientY / window.innerHeight) * 2 - 1;
@@ -192,9 +196,7 @@ export function WorkReel() {
       {pinned ? (
         <div className="reel-stage sticky top-0 h-screen overflow-hidden">
           {/* The active poster, blown up and blurred, lights the stage. */}
-          {REELS.map((x, i) => (
-            <img key={x.slug} src={src(x.slug, "jpg")} alt="" aria-hidden="true" className={`reel-glow ${i === active ? "opacity-45" : "opacity-0"}`} />
-          ))}
+          <img key={r.slug} src={blurred(r.slug, "glow")} alt="" aria-hidden="true" className="reel-glow" />
 
           <p className="nyx-label absolute left-[var(--gutter)] top-24 z-10">Selected work</p>
           <h2 id="reel-title" className="sr-only">
@@ -319,7 +321,7 @@ function Viewer({ view, setView }: { view: number | "all"; setView: (v: number |
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
       }}
-      className="reel-viewer m-0 h-[100dvh] max-h-none w-screen max-w-none bg-[#0b0b0f]/95 p-0 text-[#faf7f2] backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="reel-viewer m-0 h-[100dvh] max-h-none w-screen max-w-none bg-[#0b0b0f]/95 p-0 text-[#faf7f2] backdrop:bg-black/70"
     >
       <button type="button" onClick={() => setView(null)} className={`${btn} absolute right-5 top-5 z-10 border border-white/20 px-4 py-2 text-[0.875rem] hover:bg-white/10`}>
         Close <span aria-hidden="true">✕</span>

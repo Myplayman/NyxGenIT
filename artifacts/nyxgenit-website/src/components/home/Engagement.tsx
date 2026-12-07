@@ -40,11 +40,11 @@ export function Engagement() {
           lines={["Work with us", { text: "your way.", className: "text-black/60" }]}
           lede="Pick the model that fits today and change it as the work grows."
         />
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-4" data-reveal="stagger">
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-y-0" data-reveal="stagger">
           {MODELS.map((m, i) => (
-            <li key={m.name} className="nyx-card nyx-gborder flex flex-col overflow-hidden">
+            <li key={m.name} className="nyx-card nyx-gborder flex flex-col overflow-hidden lg:row-span-5 lg:grid lg:grid-rows-subgrid">
               <span className="h-1.5 w-full bg-[#0b0b0f]" aria-hidden="true" />
-              <div className="flex flex-1 flex-col p-6 md:p-7">
+              <div className="flex flex-1 flex-col p-6 md:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid">
                 <m.icon className="h-6 w-6" aria-hidden="true" />
                 <h3 className="nyx-h3 mt-6">{m.name}</h3>
                 <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-black/70">{m.text}</p>

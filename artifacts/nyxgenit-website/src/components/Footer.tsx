@@ -52,7 +52,7 @@ function Drop({ title, count, children }: { title: string; count: number; childr
 export function Footer() {
   return (
     <footer className="relative bg-black text-foreground border-t border-white/10">
-      <div className="nyx-wrap pt-20 md:pt-28 pb-8">
+      <div className="nyx-wrap pt-20 md:pt-28 pb-24 md:pb-28">
         {/* Closing statement */}
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 items-end">
           <div className="col-span-12 lg:col-span-8">

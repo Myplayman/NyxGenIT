@@ -50,7 +50,7 @@ export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(function Marquee
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
           aria-label={paused ? `Play ${label ?? "scrolling strip"}` : `Pause ${label ?? "scrolling strip"}`}
-          className="nyx-marquee-ctl absolute right-2 bottom-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#0b0b0f]/80 text-[#faf7f2] border border-white/15 backdrop-blur hover:border-[var(--orange)]"
+          className="nyx-marquee-ctl absolute right-2 bottom-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#0b0b0f]/80 text-[#faf7f2] border border-white/15 hover:border-[var(--orange)]"
         >
           {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
         </button>

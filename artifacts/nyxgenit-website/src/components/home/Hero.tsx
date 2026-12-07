@@ -58,7 +58,7 @@ export function Hero() {
               <span className="text-[var(--orange)]" aria-hidden="true">|</span>
               <span>Real results</span>
             </p>
-            <p className="nyx-lede nyx-muted nyx-load mt-4 max-w-[30rem]" style={d(400)}>
+            <p className="nyx-lede nyx-muted nyx-load nyx-load-solid mt-4 max-w-[30rem]" style={d(400)}>
               Digital marketing, web and software, CRM, AI and lead closing from one team. Based in India, working with clients worldwide.
             </p>
           </div>

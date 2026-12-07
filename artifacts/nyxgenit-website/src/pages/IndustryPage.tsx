@@ -47,7 +47,7 @@ export default function IndustryPage() {
 
         <Chapter id="related" n="04" label="Other industries" title={["Other", { text: "industries.", className: "text-foreground/62" }]} layout="stack" size="md">
           <LinkGrid items={others} base="/industries" />
-          <Link href="/industries" className="mt-10 inline-flex items-center gap-1 font-bold hover:text-[var(--chapter)] transition-colors">
+          <Link href="/industries" className="mt-10 inline-flex min-h-11 items-center gap-1 font-bold hover:text-[var(--chapter)] transition-colors">
             All industries <ArrowUpRight className="h-4 w-4" />
           </Link>
         </Chapter>

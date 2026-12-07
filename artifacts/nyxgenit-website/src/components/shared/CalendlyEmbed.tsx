@@ -40,7 +40,7 @@ export function CalendlyEmbed({ height = 720, className = "" }: { height?: numbe
           href={CONTACT.calendly}
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center gap-1.5 font-medium"
+          className="group inline-flex min-h-11 items-center gap-1.5 font-medium"
         >
           <span className="nyx-link">Open in a new tab</span> <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>

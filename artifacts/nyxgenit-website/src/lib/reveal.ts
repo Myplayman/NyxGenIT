@@ -22,7 +22,9 @@ export function startReveals(): void {
         }
       }
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
+    // The huge top margin counts everything above the screen as "in": a fast flick that carries an element
+    // straight past the screen still reveals it, instead of leaving it invisible when the visitor scrolls back.
+    { rootMargin: "100000px 0px -8% 0px", threshold: 0 },
   );
 
   const scan = (root: ParentNode) => {

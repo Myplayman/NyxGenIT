@@ -43,13 +43,13 @@ export default function NotFound() {
                 <ArrowUpRight />
               </Link>
             </Button>
-            <Link href="/services" className="nyx-link font-bold text-[17px]">
-              Explore services
+            <Link href="/services" className="inline-flex min-h-11 items-center font-bold text-[17px]">
+              <span className="nyx-link">Explore services</span>
             </Link>
             <button
               type="button"
               onClick={() => window.history.back()}
-              className="inline-flex items-center gap-2 text-[17px] text-foreground/60 hover:text-foreground transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 text-[17px] text-foreground/60 hover:text-foreground transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
               Previous page

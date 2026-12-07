@@ -15,10 +15,12 @@
           var touch = matchMedia("(pointer: coarse)").matches;
           var mem = n.deviceMemory || 8, cores = n.hardwareConcurrency || 8;
           var oldAndroid = /Android [2-8][.;]/.test(n.userAgent);
-          // Budget laptops too (4 GB or 4 threads): the full scroll effects drop them to about 18 fps.
+          // Phones: most report 4 GB (Chrome rounds 6 GB down) and iPhones under-report cores, and their light
+          // CSS-only effects run fine there, so only 2 GB phones and old Android are lite.
+          // Laptops and desktops with 4 GB or 4 threads are lite: the pinned scroll scenes are too heavy for them.
           var lite = f ? f === "lite" :
             !!(c.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches ||
-               mem <= 4 || cores <= 4 || (touch && oldAndroid));
+               (touch ? mem <= 2 || oldAndroid : mem <= 4 || cores <= 4));
           d.dataset.perf = lite ? "lite" : "full";
         } catch (e) { document.documentElement.dataset.perf = "full"; }
       })();

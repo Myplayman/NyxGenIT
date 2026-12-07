@@ -38,9 +38,9 @@ export function FinalCta({ n }: { n?: string }) {
             </div>
           </div>
 
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-white/10 sm:grid-cols-2 lg:grid-cols-4" data-reveal="stagger">
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-white/10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0" data-reveal="stagger">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="bg-[#0b0b0f]/80 p-6">
+              <li key={s.title} className="bg-[#0b0b0f]/80 p-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
                 <span className="nyx-label tabular-nums text-white/55">
                   Step {i + 1}
                 </span>

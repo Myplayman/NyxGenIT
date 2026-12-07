@@ -62,11 +62,11 @@ export function ServiceHero({
         />
 
         <div className="mt-auto pt-14 grid grid-cols-12 gap-x-6 gap-y-8 items-end">
-          <p className="col-span-12 md:col-span-7 lg:col-span-6 nyx-lede nyx-muted max-w-[38rem] nyx-load" style={d(420)}>
+          <p className="col-span-12 md:col-span-7 lg:col-span-6 nyx-lede nyx-muted max-w-[38rem] nyx-load nyx-load-solid" style={d(420)}>
             {subtitle}
           </p>
           <div className="col-span-12 md:col-span-5 lg:col-span-6 flex flex-wrap items-center md:justify-end gap-x-7 gap-y-4 nyx-load" style={d(520)}>
-            <a href="#main-content" className="group inline-flex items-center gap-2 font-medium">
+            <a href="#main-content" className="group inline-flex min-h-11 items-center gap-2 font-medium">
               <span className="nyx-ulink">{scrollLabel}</span>
               <ArrowDown className="h-4 w-4 transition-transform duration-500 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>

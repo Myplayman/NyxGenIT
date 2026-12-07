@@ -9,14 +9,14 @@ import { cn } from "@/lib/utils"
  * passes AA); other variants take their colours from the surface tokens.
  */
 const buttonVariants = cva(
-  "group/btn relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-sans font-bold tracking-[0.01em] border transition-[background-color,color,border-color,transform] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--orange)] disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-500 [&_svg]:ease-[var(--ease-nyx)] hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-translate-y-0.5",
+  "group/btn relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-sans font-bold tracking-[0.01em] border transition-[background-color,color,border-color,transform] duration-300 ease-out active:scale-[0.96] active:duration-100 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--orange)] disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-500 [&_svg]:ease-[var(--ease-nyx)] hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-translate-y-0.5",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--orange)] text-[#0b0b0f] border-[var(--orange)] hover:bg-white hover:border-white hover:text-[#0b0b0f]",
+          "bg-[var(--orange)] text-[#0b0b0f] border-[var(--orange)] hover:bg-white hover:border-white hover:text-[#0b0b0f] active:bg-white active:border-white",
         primary:
-          "bg-[var(--orange)] text-[#0b0b0f] border-[var(--orange)] hover:bg-white hover:border-white hover:text-[#0b0b0f]",
+          "bg-[var(--orange)] text-[#0b0b0f] border-[var(--orange)] hover:bg-white hover:border-white hover:text-[#0b0b0f] active:bg-white active:border-white",
         outline:
           "bg-transparent [border-color:var(--button-outline)] text-foreground hover:border-[var(--orange)] hover:text-[var(--orange)]",
         secondary:

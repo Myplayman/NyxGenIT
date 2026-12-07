@@ -183,8 +183,9 @@ export function Mascot() {
           <span data-zone="arm" className={`${zone} pointer-events-auto left-[73%] top-[36%] h-[20%] w-[20%]`} />
         </div>
         <div className="guy-head absolute inset-0 pointer-events-none">
+          {/* opacity, not visibility: Chrome counts every face shown by visibility as a new largest paint (LCP) */}
           {(["neutral", "angry", "wink", "shout"] as Face[]).map((f) => (
-            <img key={f} src={`/mascot/head-${f}.webp`} alt="" draggable={false} className={`absolute inset-0 h-full w-full ${f === face ? "" : "invisible"}`} />
+            <img key={f} src={`/mascot/head-${f}.webp`} alt="" draggable={false} className={`absolute inset-0 h-full w-full ${f === face ? "" : "opacity-0"}`} />
           ))}
           <span className="guy-cheek absolute left-[56%] top-[13.2%] h-[2.2%] w-[11%] rounded-full bg-[#ff4d5a] blur-[3px]" />
           <span data-zone="hair" className={`${zone} pointer-events-auto left-[28%] top-[3%] h-[6%] w-[44%]`} />

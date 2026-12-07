@@ -5,7 +5,7 @@ Runs Chromium, Firefox and WebKit (Safari's engine) on a phone, a tablet, a
 budget laptop and a Mac-sized desktop, and on each page: page errors, failed
 requests, sideways overflow, heading and WhatsApp button visible, layout shift,
 scroll smoothness (home page), and the SEO audit popup opening, closing and
-coming back fresh. A screenshot of every first screen goes to the output folder.
+coming back fresh (on phones the button opens the audit page instead). A screenshot of every first screen goes to the output folder.
 
 Needs: pip install playwright && python -m playwright install chromium firefox webkit
 and the production server running (see the addi skill):
@@ -95,8 +95,11 @@ async def check(p, browser_name, dev, results):
         row = {"browser": browser_name, "device": name, "page": path, "fail": [], "warn": []}
         pg = await ctx.new_page()
         errs, bad = [], []
-        pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
-        pg.on("console", lambda m: m.type == "error" and errs.append("console: " + m.text[:160]))
+        # Calendly's own frame raises a cross-origin error in WebKit and CSP report-only notices in Firefox
+        # (report-only never blocks anything); neither is ours to fix.
+        noise = lambda t: any(x in t for x in IGNORE_REQ) or "(Report-Only policy)" in t
+        pg.on("pageerror", lambda e: noise(str(e)) or errs.append(str(e)[:160]))
+        pg.on("console", lambda m: m.type == "error" and not noise(m.text) and errs.append("console: " + m.text[:160]))
         pg.on("response", lambda r: r.status >= 400 and not any(x in r.url for x in IGNORE_REQ) and bad.append(f"{r.status} {r.url.replace(BASE, '')}"))
         if cpu > 1 and browser_name == "chromium":
             cdp = await ctx.new_cdp_session(pg)
@@ -130,11 +133,14 @@ async def check(p, browser_name, dev, results):
                     row["fail"].append(f"scroll {sc['fps']} fps (under {floor})")
                 elif sc["long"] > 3:
                     row["warn"].append(f"{sc['long']} frames over 100 ms while scrolling")
-                # SEO audit popup: opens, closes, comes back fresh.
+                # SEO audit: phones go to the full page; bigger screens get a popup that opens, closes, comes back fresh.
                 await pg.evaluate("window.dispatchEvent(new Event('nyx:open-seo-audit'))")
                 await pg.wait_for_timeout(1500)
                 inp = pg.locator("[role=dialog] input[inputmode=url]")
-                if await inp.count() == 0 or not await inp.is_visible():
+                if w < 768:
+                    if not pg.url.rstrip("/").endswith("/seo-audit") or not await pg.locator("main input[inputmode=url]").first.is_visible():
+                        row["fail"].append("SEO audit button did not open the audit page on a phone")
+                elif await inp.count() == 0 or not await inp.is_visible():
                     row["fail"].append("SEO audit popup did not open")
                 else:
                     await inp.fill("typed.example")

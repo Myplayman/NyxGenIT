@@ -4,6 +4,7 @@ import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { openBooking } from "@/lib/popups";
+import { CalendlyEmbed } from "@/components/shared/CalendlyEmbed";
 import { ServiceHero } from "@/components/shared/ServiceHero";
 import { Chapter, KeyList, Steps, PageContact } from "@/components/nyx/Sections";
 import { FAQAccordion, type FAQItem } from "@/components/shared/FAQAccordion";
@@ -102,7 +103,11 @@ export default function ContactPage() {
           intro="A free 30-minute call with a senior strategist, booked straight into both calendars."
           layout="sticky"
         >
-          <div className="nyx-glass-card p-8 sm:p-10 flex flex-col items-start gap-6">
+          {/* Phones: the calendar right here (a popup is too cramped); larger screens open it in a popup. */}
+          <div className="nyx-glass-card overflow-hidden md:hidden">
+            <CalendlyEmbed height={700} />
+          </div>
+          <div className="nyx-glass-card p-8 sm:p-10 hidden md:flex flex-col items-start gap-6">
             <p className="text-[19px] text-foreground/80 leading-relaxed">
               30 minutes · free · no obligation. Pick a day and time in a popup, it lands straight in both our calendars.
             </p>
@@ -137,7 +142,8 @@ export default function ContactPage() {
           />
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[17px] font-bold">
             {contactInfo
-              .filter((c) => c.href)
+              // general and sales share one inbox: list each address once
+              .filter((c, i, all) => c.href && all.findIndex((x) => x.href === c.href) === i)
               .map((c) => (
                 <li key={c.title}>
                   <a href={c.href as string} className="nyx-link break-all">{c.value}</a>

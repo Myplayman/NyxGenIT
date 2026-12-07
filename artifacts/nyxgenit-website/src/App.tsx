@@ -65,8 +65,11 @@ function ScrollToTop() {
 /** Route switch. Each page fades in (CSS `.nyx-page`); no curtain, no transform on the wrapper. */
 function AnimatedRoutes() {
   const [location] = useLocation();
+  // Not the first page: the boot screen already covers it, and Chrome never counts content that
+  // starts at opacity 0 for LCP, so a fade there would hide the page from its speed score.
+  const [first] = useState(location);
   return (
-    <div key={location} className="nyx-page">
+    <div key={location} className={location === first ? undefined : "nyx-page"}>
           <Suspense fallback={<PageLoader />}>
           <Switch>
             <Route path="/" component={Home} />
@@ -115,16 +118,27 @@ const LeavingSoon = lazy(() => import("@/components/shared/LeavingSoon").then((m
 function PopupHost() {
   const [booking, setBooking] = useState({ mounted: false, open: false });
   const [seo, setSeo] = useState({ mounted: false, open: false, n: 0 });
+  const [, setLocation] = useLocation();
   useEffect(() => {
-    const b = () => setBooking({ mounted: true, open: true });
-    const s = () => setSeo((x) => ({ mounted: true, open: true, n: x.n + 1 }));
+    // Phones get the full page instead of a cramped popup: the calendar inline on Contact, the audit on its own page.
+    const phone = () => window.matchMedia("(max-width: 767px)").matches;
+    const b = () => {
+      if (!phone()) return setBooking({ mounted: true, open: true });
+      if (window.location.pathname === "/contact") scrollToId("book");
+      else setLocation("/contact#book");
+    };
+    const s = () => {
+      if (!phone()) return setSeo((x) => ({ mounted: true, open: true, n: x.n + 1 }));
+      if (window.location.pathname === "/seo-audit") document.querySelector<HTMLInputElement>("main input[inputmode=url]")?.focus();
+      else setLocation("/seo-audit");
+    };
     window.addEventListener("nyx:open-booking", b);
     window.addEventListener("nyx:open-seo-audit", s);
     return () => {
       window.removeEventListener("nyx:open-booking", b);
       window.removeEventListener("nyx:open-seo-audit", s);
     };
-  }, []);
+  }, [setLocation]);
   return (
     <Suspense fallback={null}>
       {booking.mounted && <BookingPopup open={booking.open} onClose={() => setBooking((x) => ({ ...x, open: false }))} />}

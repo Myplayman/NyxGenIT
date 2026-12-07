@@ -446,7 +446,10 @@
   animation-delay: calc(var(--w, 0) * 110ms + var(--d, 0) * 1ms);
 }
 @keyframes nyx-load-up { from { opacity: 0; transform: translate3d(0, 1.25rem, 0); } to { opacity: 1; transform: none; } }
-/* Opacity is part of the rise so Chrome counts the headline for LCP (it ignores transform-only reveals). */
+/* Chrome never counts text that starts at opacity 0 (or fully masked) for LCP, so the hero intro only rises.
+   Without it, LCP on the home page drifts to whenever the mascot next changes face. */
+.nyx-load-solid { animation-name: nyx-load-rise; }
+@keyframes nyx-load-rise { from { transform: translate3d(0, 1.25rem, 0); } to { transform: none; } }
 @keyframes nyx-load-word { from { opacity: 0; transform: translate3d(0, 108%, 0); } to { opacity: 1; transform: none; } }
 
 /* Marquee (CSS only; paused on hover and for reduced motion). */
@@ -549,12 +552,11 @@ html[data-perf="lite"] .nyx-dialog { animation: none; }
   .tabular { font-variant-numeric: tabular-nums; }
 }
 
-/* Floating liquid-glass navbar: a small capsule with continuous rounded ends. */
+/* Floating glass navbar: a small capsule with continuous rounded ends. No backdrop blur: blurring
+   whatever scrolls beneath it is redrawn every frame and was the main cause of jank on Mac screens. */
 .nyx-pill {
   border-radius: 9999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)), rgba(11, 11, 15, 0.74);
-  -webkit-backdrop-filter: blur(22px) saturate(1.8);
-  backdrop-filter: blur(22px) saturate(1.8);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)), rgba(11, 11, 15, 0.9);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
@@ -563,16 +565,8 @@ html[data-perf="lite"] .nyx-dialog { animation: none; }
 .nyx-pill-panel {
   border-radius: 24px;
   overflow: hidden;
-  background: rgba(12, 12, 13, 0.92);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
+  background: rgba(12, 12, 13, 0.97);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
-}
-[data-perf="lite"] .nyx-pill,
-[data-perf="lite"] .nyx-pill-panel {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  background: rgba(14, 14, 15, 0.96);
 }
 
 .nyx-legal :where(h2, h3) { font-family: var(--app-font-sans); font-weight: 800; letter-spacing: -0.015em; text-transform: none; }
@@ -746,7 +740,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .js-motion .nyx-hscroll { height: 420vh; }
   /* Everything must fit one screen while pinned: room for the nav at the top, heading and cards scale with height. */
-  .js-motion .nyx-hscroll-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; padding-block: 5.5rem 1.5rem; }
+  .js-motion .nyx-hscroll-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; padding-block: 5.5rem 1.5rem; will-change: transform; }
   .js-motion .nyx-hscroll-sticky .nyx-display-lg { font-size: clamp(1.5rem, min(5.2vw, 7vh), 5.4rem); }
   .js-motion .nyx-hscroll-track { display: flex; flex-direction: row; flex-wrap: nowrap; width: max-content; margin-top: min(2.5rem, 4vh); }
   .js-motion .nyx-hscroll-track > * { flex: none; width: min(64vw, 50rem); min-height: min(20rem, 36vh); }
@@ -756,12 +750,10 @@ html.lenis, html.lenis body { height: auto; }
 .nyx-hscroll-progress { display: none; }
 
 /* Nav pill: fully transparent while it sits over the top of a page. */
-.nyx-pill-nav { transition: background-color 0.4s, box-shadow 0.4s, -webkit-backdrop-filter 0.4s, backdrop-filter 0.4s; }
+.nyx-pill-nav { transition: background-color 0.4s, box-shadow 0.4s; }
 .nyx-pill-nav.is-clear {
   background: transparent;
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 /* Touch screens have no hover: show team photos in colour. */
@@ -825,13 +817,15 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Work reel (components/home/WorkReel.tsx): glass cards over a grid stage. In the components layer so size utilities win. */
 .reel-stage {
+  will-change: transform; /* its own layer: a sticky box that isn't one is repainted on every scroll frame */
   background-color: #0b0b0f;
   background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
   background-size: 72px 72px;
   background-position: center;
 }
-.reel-glow { position: absolute; left: 50%; top: 42%; width: 72vw; height: 72vh; translate: -50% -50%; max-width: none; object-fit: cover; filter: blur(90px) saturate(1.5); transition: opacity 0.9s ease; pointer-events: none; }
-@keyframes reel-in { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } }
+.reel-glow { position: absolute; left: 50%; top: 42%; width: 72vw; height: 72vh; translate: -50% -50%; max-width: none; object-fit: cover; opacity: 0.45; animation: reel-glow-in 0.9s ease both; pointer-events: none; }
+@keyframes reel-glow-in { from { opacity: 0; } }
+@keyframes reel-in { from { opacity: 0; transform: translateY(12px); } }
 @layer components {
   .reel-glass {
     position: relative;
@@ -840,11 +834,11 @@ html.lenis, html.lenis body { height: auto; }
     border-radius: 28px;
     isolation: isolate;
     background: rgb(255 255 255 / 0.04); /* no backdrop blur: the blurred poster plate already fills the glass, and a backdrop blur on moving cards is recomputed every frame */
-    box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.1);
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.1);
   }
   /* Safari lets blurred children spill past overflow + border-radius (square corners on iPhone); clip the media to the card shape. */
   .reel-glass > [data-media] { clip-path: inset(0 round 28px); }
-  .reel-plate { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; opacity: 0.55; filter: blur(26px) saturate(1.6); }
+  .reel-plate { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; opacity: 0.55; }
   .reel-tile { position: relative; flex: none; height: 86%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; background: #000; box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.12); }
   .reel-tile-wide { height: auto; width: 88%; aspect-ratio: 16 / 9; }
   /* Glass rim: a light streak that slides with the card, a bright top edge and a red/blue fringe like thick glass. */
@@ -949,11 +943,9 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) { .guy, .guy * { animation: none !important; } }
 html[data-perf="lite"] :is(.guy, .guy *) { animation: none !important; }
 
-/* Liquid glass speech bubble: frosted, a bright lit edge, a soft sheen and a refracted rim. */
+/* Glass speech bubble: a bright lit edge, a soft sheen and a rim (solid behind, no backdrop blur to redraw). */
 .guy-glass {
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.1));
-  -webkit-backdrop-filter: blur(18px) saturate(1.8);
-  backdrop-filter: blur(18px) saturate(1.8);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.1)), rgb(22 22 28 / 0.92);
   border: 1px solid rgb(255 255 255 / 0.22);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.45),
