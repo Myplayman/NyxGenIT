@@ -2,7 +2,7 @@ import { useRef, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SERVICES } from "@/lib/brand";
-import { motionAllowed } from "@/lib/motion";
+import { scrollBehavior } from "@/lib/motion";
 import { SectionHead } from "./SectionHead";
 
 /**
@@ -15,7 +15,7 @@ export function Services() {
   const step = (dir: 1 | -1) => {
     const el = track.current;
     const card = el?.firstElementChild as HTMLElement | null;
-    el?.scrollBy({ left: dir * ((card?.offsetWidth ?? 320) + 20), behavior: motionAllowed() ? "smooth" : "auto" });
+    el?.scrollBy({ left: dir * ((card?.offsetWidth ?? 320) + 20), behavior: scrollBehavior() });
   };
   const arrow = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-[var(--orange)] hover:text-[var(--orange)]";
 

@@ -42,7 +42,7 @@ function Drop({ title, count, children }: { title: string; count: number; childr
         </span>
         <ChevronDown className="h-5 w-5 text-foreground/60 transition-transform duration-300 group-open:rotate-180 group-hover:text-[var(--orange)]" aria-hidden="true" />
       </summary>
-      <nav aria-label={title} className="pb-8 pt-1">
+      <nav aria-label={title} className="nyx-drop pb-8 pt-1">
         {children}
       </nav>
     </details>

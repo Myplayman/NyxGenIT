@@ -29,7 +29,8 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-function openMailtoFallback(data: FormData) {
+/** Ready-made email and WhatsApp links carrying the enquiry, for when our server can't send it. */
+function fallbackLinks(data: FormData) {
   const body = [
     `Name: ${data.name}`,
     data.company ? `Company: ${data.company}` : "",
@@ -45,9 +46,11 @@ function openMailtoFallback(data: FormData) {
     `New Inquiry from ${data.name}${data.company ? `, ${data.company}` : ""}`,
   );
   const bodyEncoded = encodeURIComponent(body);
-  // Use location.href so the mailto navigation isn't treated as a popup and
-  // blocked by browsers after an awaited async request.
-  window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${bodyEncoded}`;
+  // Links the visitor taps: phones (iPhone Safari most of all) ignore a mail app opened by script after a network wait.
+  return {
+    email: `mailto:${CONTACT.email}?subject=${subject}&body=${bodyEncoded}`,
+    whatsapp: `https://wa.me/${CONTACT.phoneIndia.href.replace(/\D/g, "")}?text=${bodyEncoded}`,
+  };
 }
 
 const services = [
@@ -75,7 +78,7 @@ export function ContactForm({
 }: ContactFormProps) {
   const uid = useId();
   const [submitted, setSubmitted] = useState(false);
-  const [usedFallback, setUsedFallback] = useState(false);
+  const [fallback, setFallback] = useState<ReturnType<typeof fallbackLinks> | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
@@ -95,7 +98,6 @@ export function ContactForm({
         ...(data.company ? { company: data.company } : {}),
         ...(data.phone ? { phone: data.phone } : {}),
       });
-      setUsedFallback(false);
       setSubmitted(true);
     } catch (err) {
       // 4xx → the server rejected the payload; show the message and let the
@@ -109,13 +111,10 @@ export function ContactForm({
         return;
       }
 
-      // Otherwise (network failure, 5xx, etc.) fall back to opening the
-      // visitor's email client so the message isn't lost.
+      // Otherwise (network failure, 5xx): offer email and WhatsApp with the message filled in, so it isn't lost.
       // eslint-disable-next-line no-console
-      console.warn("Contact API submission failed; falling back to mailto.", err);
-      openMailtoFallback(data);
-      setUsedFallback(true);
-      setSubmitted(true);
+      console.warn("Contact API submission failed; offering email and WhatsApp instead.", err);
+      setFallback(fallbackLinks(data));
     }
   };
 
@@ -130,14 +129,33 @@ export function ContactForm({
 
   if (submitted) {
     return (
-      <div role="status" className="py-12">
+      <div role="status" className="nyx-drop py-12">
         <CheckCircle2 className="h-10 w-10 mb-6 text-[var(--orange)] stroke-[1.5]" aria-hidden="true" />
-        <h3 className="nyx-h3 mb-3">{usedFallback ? "Almost there." : "Message sent."}</h3>
+        <h3 className="nyx-h3 mb-3">Message sent.</h3>
         <p className="nyx-body nyx-muted max-w-md">
-          {usedFallback
-            ? "We couldn't reach our inbox just now, so we opened your email client with the message ready to send. Hit Send there and we'll reply within one business day."
-            : "Thanks, your enquiry is with our team. A senior strategist will reply within one business day."}
+          Thanks, your enquiry is with our team. A senior strategist will reply within one business day.
         </p>
+      </div>
+    );
+  }
+
+  if (fallback) {
+    return (
+      <div role="alert" className="nyx-drop py-12">
+        <h3 className="nyx-h3 mb-3">Almost there.</h3>
+        <p className="nyx-body nyx-muted mb-8 max-w-md">
+          We couldn't reach our inbox just now. Your message is ready to send another way, so nothing is lost.
+        </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <Button asChild variant="primary" size="lg">
+            <a href={fallback.whatsapp} target="_blank" rel="noreferrer">
+              Send on WhatsApp <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+          <a href={fallback.email} className="inline-flex min-h-11 items-center gap-1.5 font-bold">
+            <span className="nyx-link">Send by email</span> <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     );
   }
@@ -212,7 +230,7 @@ export function ContactForm({
             {!isSubmitting && <ArrowUpRight aria-hidden="true" />}
           </Button>
           <p className="text-xs nyx-muted max-w-xs">
-            If our server is unreachable, your email client opens instead so nothing is lost.
+            If our server is unreachable, you can send it by email or WhatsApp instead, so nothing is lost.
           </p>
         </div>
       </form>

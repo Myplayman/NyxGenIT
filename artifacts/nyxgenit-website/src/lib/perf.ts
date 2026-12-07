@@ -14,8 +14,13 @@
 export const isLite = (): boolean =>
   typeof document !== "undefined" && document.documentElement.dataset.perf === "lite";
 
-if (isLite() && typeof window !== "undefined" && window.matchMedia) {
-  const orig = window.matchMedia.bind(window);
+const realMatchMedia = typeof window !== "undefined" && window.matchMedia ? window.matchMedia.bind(window) : null;
+
+/** The visitor's own reduced-motion setting, unaffected by the lite-mode override below. */
+export const wantsLessMotion = (): boolean => !!realMatchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+if (isLite() && realMatchMedia) {
+  const orig = realMatchMedia;
   window.matchMedia = (q: string) =>
     /prefers-reduced-motion/.test(q)
       ? ({

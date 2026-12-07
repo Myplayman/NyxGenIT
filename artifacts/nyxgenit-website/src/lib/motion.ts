@@ -7,7 +7,7 @@
  * scrolling and static (fully visible) content.
  */
 import { useEffect, type RefObject } from "react";
-import { isLite } from "./perf";
+import { isLite, wantsLessMotion } from "./perf";
 
 type GsapModule = typeof import("gsap");
 type ScrollTriggerModule = typeof import("gsap/ScrollTrigger");
@@ -24,6 +24,9 @@ const mq = (q: string) => typeof window !== "undefined" && window.matchMedia(q).
 /** Motion allowed at all (full tier, no reduced-motion preference). */
 export const motionAllowed = (): boolean =>
   typeof window !== "undefined" && !isLite() && !mq("(prefers-reduced-motion: reduce)");
+
+/** Native smooth scrolling for buttons and links: cheap, so every tier gets it unless the visitor asked for less motion. */
+export const scrollBehavior = (): ScrollBehavior => (wantsLessMotion() ? "auto" : "smooth");
 
 /** Desktop scroll scenes: large screen with a mouse or trackpad. Matches the CSS gate in index.css. */
 export const desktopMotion = (): boolean =>
@@ -73,14 +76,14 @@ export function scrollToId(id: string, immediate = false): boolean {
   const el = document.getElementById(id);
   if (!el) return false;
   if (lenisRef) lenisRef.scrollTo(el, { offset: -88, immediate });
-  else el.scrollIntoView({ behavior: immediate || !motionAllowed() ? "auto" : "smooth", block: "start" });
+  else el.scrollIntoView({ behavior: immediate ? "auto" : scrollBehavior(), block: "start" });
   return true;
 }
 
 /** Smooth-scroll to a page offset (through Lenis when it runs). */
 export function scrollToY(y: number): void {
   if (lenisRef) lenisRef.scrollTo(y);
-  else window.scrollTo({ top: y, behavior: motionAllowed() ? "smooth" : "auto" });
+  else window.scrollTo({ top: y, behavior: scrollBehavior() });
 }
 
 /** Jump to the top of the page (route changes). */
