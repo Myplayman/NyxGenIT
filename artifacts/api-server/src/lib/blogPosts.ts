@@ -1,11 +1,11 @@
-const CMS_URL = process.env["CMS_URL"] ?? process.env["VITE_CMS_URL"];
+const cmsUrl = () => process.env["CMS_URL"] ?? process.env["VITE_CMS_URL"];
 const TTL_MS = 60_000;
 let cache: { at: number; slugs: Set<string> | null } | null = null;
 let refreshing: Promise<void> | null = null;
 
 async function refresh(): Promise<void> {
   try {
-    const res = await fetch(`${CMS_URL}/api/graphql`, {
+    const res = await fetch(`${cmsUrl()}/api/graphql`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: '{ blogPosts(where: { status: { equals: "published" } }) { slug } }' }),
@@ -26,11 +26,39 @@ async function refresh(): Promise<void> {
  * rather than turning a CMS outage into 404s.
  */
 export async function blogPostExists(slug: string): Promise<boolean | null> {
-  if (!CMS_URL) return null;
+  if (!cmsUrl()) return null;
   if (!cache || Date.now() - cache.at > TTL_MS) {
     // Requests arriving together share one CMS call.
     refreshing ??= refresh().finally(() => (refreshing = null));
     await refreshing;
   }
   return cache?.slugs ? cache.slugs.has(slug) : null;
+}
+
+const FIELDS = "slug category issue title titleAccent excerpt author readTime publishedOn status";
+const LIST = `{ blogPosts(where: { status: { equals: "published" } }, orderBy: { publishedOn: desc }) { ${FIELDS} } }`;
+const ONE = `query ($slug: String!) { blogPost(where: { slug: $slug }) { ${FIELDS} content { document } } }`;
+
+/**
+ * GET /api/blog (all published posts) and /api/blog/:slug (one post, or null).
+ * The server asks the CMS, so the blog works on any domain the site runs on
+ * (the CMS only answers browsers on nyxgenit.com) and the CDN can cache it.
+ */
+export async function handleBlog(slug?: string): Promise<{ status: number; json: unknown }> {
+  if (!cmsUrl()) return { status: 503, json: { error: "cms_not_configured" } };
+  try {
+    const res = await fetch(`${cmsUrl()}/api/graphql`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(slug ? { query: ONE, variables: { slug } } : { query: LIST }),
+      signal: AbortSignal.timeout(8_000),
+    });
+    const body = (await res.json()) as { data?: { blogPost?: { status: string } | null }; errors?: unknown[] };
+    if (!res.ok || body.errors?.length || !body.data) throw new Error(`CMS answered ${res.status}`);
+    // Drafts stay private even when someone guesses the slug.
+    if (slug && body.data.blogPost?.status !== "published") return { status: 200, json: { blogPost: null } };
+    return { status: 200, json: body.data };
+  } catch {
+    return { status: 502, json: { error: "cms_unavailable" } };
+  }
 }

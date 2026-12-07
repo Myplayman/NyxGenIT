@@ -11,7 +11,7 @@ import { NewsletterSignup } from "@/components/shared/NewsletterSignup";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
 import { Clock, ArrowUpRight } from "lucide-react";
-import { keystoneQuery, BLOG_POSTS_QUERY, type BlogPostSummary } from "@/lib/keystone";
+import { blogApi, type BlogPostSummary } from "@/lib/keystone";
 
 function PostRowSkeleton() {
   return (
@@ -74,7 +74,7 @@ export default function BlogPage() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["blog-posts"],
     queryFn: () =>
-      keystoneQuery<{ blogPosts: BlogPostSummary[] }>(BLOG_POSTS_QUERY),
+      blogApi<{ blogPosts: BlogPostSummary[] }>(),
     staleTime: 5 * 60 * 1000,
   });
 

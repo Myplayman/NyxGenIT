@@ -166,3 +166,28 @@ test("audit: HTML codes in titles count as one character, and accented URLs are 
   assert.equal(prettyUrl("https://example.com/About_Us"), false);
   assert.equal(prettyUrl("https://example.com/page?id=1"), false);
 });
+
+test("blog: posts are read through the server, drafts stay hidden, a CMS outage is 502", async () => {
+  const posts: Record<string, { slug: string; status: string }> = { live: { slug: "live", status: "published" }, wip: { slug: "wip", status: "draft" } };
+  const cms = express().use(express.json()).post("/api/graphql", (req, res) => {
+    const slug = req.body.variables?.slug as string | undefined;
+    res.json({ data: slug ? { blogPost: posts[slug] ?? null } : { blogPosts: [posts.live] } });
+  }).listen(0);
+  const app = express().use((await load("../src/routes/blog.ts")).default).listen(0);
+  const base = `http://127.0.0.1:${(app.address() as { port: number }).port}/blog`;
+  try {
+    process.env.CMS_URL = `http://127.0.0.1:${(cms.address() as { port: number }).port}`;
+    const list = await fetch(base);
+    assert.equal(list.status, 200);
+    assert.match(list.headers.get("cache-control") ?? "", /s-maxage/);
+    assert.deepEqual(await list.json(), { blogPosts: [posts.live] });
+    assert.deepEqual(await (await fetch(`${base}/live`)).json(), { blogPost: posts.live });
+    assert.deepEqual(await (await fetch(`${base}/wip`)).json(), { blogPost: null });
+    cms.close();
+    assert.equal((await fetch(base)).status, 502);
+  } finally {
+    app.close();
+    cms.close();
+    delete process.env.CMS_URL;
+  }
+});

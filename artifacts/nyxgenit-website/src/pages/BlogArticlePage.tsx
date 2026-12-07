@@ -6,7 +6,7 @@ import { BlogArticleLayout } from "@/components/shared/BlogArticleLayout";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Skeleton } from "@/components/ui/skeleton";
-import { keystoneQuery, BLOG_POST_QUERY, type BlogPostFull } from "@/lib/keystone";
+import { blogApi, type BlogPostFull } from "@/lib/keystone";
 
 function ArticleSkeleton() {
   return (
@@ -33,7 +33,7 @@ export default function BlogArticlePage() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["blog-post", slug],
     queryFn: () =>
-      keystoneQuery<{ blogPost: BlogPostFull | null }>(BLOG_POST_QUERY, { slug }),
+      blogApi<{ blogPost: BlogPostFull | null }>(`/${encodeURIComponent(slug)}`),
     enabled: !!slug,
     staleTime: 5 * 60 * 1000,
   });

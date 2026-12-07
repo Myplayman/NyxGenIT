@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import type { Plugin } from "vite";
 import { handleAudit } from "../api-server/src/lib/seoAudit";
+import { handleBlog } from "../api-server/src/lib/blogPosts";
 import { CONTACT } from "./src/lib/brand";
 import { ORGANIZATION_JSONLD, WEBSITE_JSONLD } from "./src/lib/seo";
 
@@ -47,16 +48,24 @@ function seoAuditApi(): Plugin {
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify(json));
   };
-  return {
-    name: "seo-audit-api",
-    configureServer(server) { server.middlewares.use("/api/seo-audit", handler); },
-    configurePreviewServer(server) { server.middlewares.use("/api/seo-audit", handler); },
+  // GET /api/blog and /api/blog/:slug, like the production server.
+  const blog = async (req: any, res: any, next: () => void) => {
+    if (req.method !== "GET") return next();
+    const slug = decodeURIComponent(String(req.url).split("?")[0].replace(/^\/+|\/+$/g, ""));
+    const { status, json } = await handleBlog(slug || undefined);
+    res.statusCode = status;
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify(json));
   };
+  const mount = (server: { middlewares: { use: (p: string, h: any) => void } }) => {
+    server.middlewares.use("/api/seo-audit", handler);
+    server.middlewares.use("/api/blog", blog);
+  };
+  return { name: "seo-audit-api", configureServer: mount, configurePreviewServer: mount };
 }
 export default defineConfig(async ({ command }) => {
-  if (command === "build" && !loadEnv("production", process.cwd(), "VITE_").VITE_CMS_URL) {
-    console.warn("\n  ! VITE_CMS_URL is not set: the blog will not be able to load posts in this build.\n");
-  }
+  // The blog is read through the server; locally it asks the CMS named in .env, or a local one.
+  process.env.CMS_URL ??= loadEnv(command === "build" ? "production" : "development", process.cwd(), "VITE_").VITE_CMS_URL ?? "http://localhost:3001";
   // PORT and BASE_PATH are only required when running the dev/preview server.
   // During `vite build` these values are irrelevant so we fall back to safe defaults.
   const rawPort = process.env.PORT;
