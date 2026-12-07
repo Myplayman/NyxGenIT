@@ -1,0 +1,31 @@
+# Ideas and planned work
+
+Agreed next steps for nyxgenit.com, in rough order. Tick them off as they land.
+
+## 1. Move hosting from Railway to Vercel
+- [ ] Code: add `vercel.json`, run the server (contact form, SEO audit, per-page titles for Google) as Vercel functions, test a Vercel-style build locally.
+- [ ] Owner: create the Vercel project from the GitHub repo Vercel should deploy (currently pushing to Myplayman/NyxGenIT).
+- [ ] Owner: copy the settings into Vercel: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_TO`, `VITE_CMS_URL`, `ENQUIRY_KEY`, `PAGESPEED_KEY` (if set). Without Railway access, make fresh email credentials.
+- [ ] Owner: point the nyxgenit.com DNS records at Vercel.
+- [ ] Owner: delete the old Railway services afterwards. Changing DNS does not stop Railway billing.
+- Trade-off: the per-visitor limits (3 enquiries per 10 minutes, SEO audits) count per Vercel instance, so they are looser.
+
+## 2. Move the database to Neon
+- [ ] Create a Neon database from Vercel (Storage, Create Database, Neon). Use the direct (unpooled) connection string.
+- [ ] Copy the existing data from Railway's Postgres: `pg_dump "RAILWAY_DATABASE_URL" --no-owner --no-acl | psql "NEON_DIRECT_URL"`. Without Railway access, start fresh: only the starter blog posts come back, and a new admin login is needed.
+- [ ] Point the CMS's `DATABASE_URL` at Neon and check the blog posts show in the admin.
+
+## 3. Keep or drop the CMS (Keystone)
+- [ ] Decide: does anyone write blog posts in the admin panel?
+  - Yes: keep it, on an always-on host (Railway app-only, Render or Fly.io), with the Neon database.
+  - No: put the posts in the website code, remove the CMS, and store enquiries somewhere else.
+- The CMS also holds the Enquiries list (every contact form submission, saved even when email fails). It needs `ENQUIRY_KEY` set to the same value on the website and the CMS.
+
+## 4. Real newsletter
+- [ ] Connect the blog's subscribe box to a mailing tool (Brevo free tier is the default pick) so subscribers land in a real list.
+- [ ] Decide how often to send. Simplest: email each new blog post to subscribers.
+- Today the box only emails the address to the team inbox (labelled "Blog newsletter") and saves it in the CMS; nothing is sent to subscribers.
+- Known issue to fix at the same time: on iPhones the subscribe box's "open your mail app" fallback can silently do nothing (the contact form already had this fixed).
+
+## Other
+- [ ] Remove unused Claude Code plugins (hyperframes and ponytail locally; remotion and design in claude.ai settings) once chosen.
