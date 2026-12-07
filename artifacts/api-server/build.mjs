@@ -10,16 +10,20 @@ globalThis.require = createRequire(import.meta.url);
 
 const artifactDir = path.dirname(fileURLToPath(import.meta.url));
 
-async function buildAll() {
-  const distDir = path.resolve(artifactDir, "dist");
-  await rm(distDir, { recursive: true, force: true });
+/**
+ * Bundles the server. Railway: src/index.ts (starts listening) with heavy packages left in node_modules.
+ * Vercel (scripts/vercel-build.mjs): src/app.ts (exports the app as the function handler), with
+ * `bundle` naming packages to pull in too, because a function only gets the files it ships with.
+ */
+export async function bundleServer({ entry = "src/index.ts", outdir = path.resolve(artifactDir, "dist"), bundle = [] } = {}) {
+  await rm(outdir, { recursive: true, force: true });
 
   await esbuild({
-    entryPoints: [path.resolve(artifactDir, "src/index.ts")],
+    entryPoints: [path.resolve(artifactDir, entry)],
     platform: "node",
     bundle: true,
     format: "esm",
-    outdir: distDir,
+    outdir,
     outExtension: { ".js": ".mjs" },
     logLevel: "info",
     // Some packages may not be bundleable, so we externalize them, we can add more here as needed.
@@ -100,7 +104,7 @@ async function buildAll() {
       "puppeteer",
       "puppeteer-core",
       "electron",
-    ],
+    ].filter((p) => !bundle.includes(p)),
     sourcemap: "linked",
     plugins: [
       // pino relies on workers to handle logging, instead of externalizing it we use a plugin to handle it
@@ -120,7 +124,9 @@ globalThis.__dirname = __bannerPath.dirname(globalThis.__filename);
   });
 }
 
-buildAll().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  bundleServer().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

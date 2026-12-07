@@ -3,7 +3,7 @@
 Agreed next steps for nyxgenit.com, in rough order. Tick them off as they land.
 
 ## 1. Move hosting from Railway to Vercel
-- [ ] Code: add `vercel.json`, run the server (contact form, SEO audit, per-page titles for Google) as Vercel functions, test a Vercel-style build locally.
+- [x] Code: `vercel.json` + `scripts/vercel-build.mjs` build the site as static files and the server (contact form, SEO audit, per-page titles for Google) as one Vercel function. Test locally: `node scripts/vercel-build.mjs`, then `node scripts/vercel-serve.mjs` (http://127.0.0.1:5066).
 - [ ] Owner: create the Vercel project from the GitHub repo Vercel should deploy (currently pushing to Myplayman/NyxGenIT).
 - [ ] Owner: copy the settings into Vercel: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_TO`, `VITE_CMS_URL`, `ENQUIRY_KEY`, `PAGESPEED_KEY` (if set). Without Railway access, make fresh email credentials.
 - [ ] Owner: point the nyxgenit.com DNS records at Vercel.

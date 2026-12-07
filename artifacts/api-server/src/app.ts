@@ -10,7 +10,7 @@ import { injectRouteMeta, routeStatus } from "./lib/seoMeta";
 import { blogPostExists } from "./lib/blogPosts";
 
 const app: Express = express();
-// Behind exactly one proxy (Railway): req.ip is the address that proxy saw, not a client-written header.
+// Behind exactly one proxy (Railway or Vercel): req.ip is the address that proxy saw, not a client-written header.
 app.set("trust proxy", 1);
 app.use((_req, res, next) => {
   res.setHeader("Strict-Transport-Security", "max-age=31536000");
@@ -52,7 +52,8 @@ app.use("/api", router);
 // two levels up from this bundle's directory (artifacts/api-server/dist/).
 if (process.env.NODE_ENV === "production") {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const staticDir = path.resolve(__dirname, "../../nyxgenit-website/dist/public");
+  // STATIC_DIR: on Vercel the function carries its own copy of index.html (the CDN serves everything else).
+  const staticDir = path.resolve(__dirname, process.env["STATIC_DIR"] ?? "../../nyxgenit-website/dist/public");
   const indexHtmlPath = path.join(staticDir, "index.html");
   let indexHtmlTemplate: string | null = null;
 

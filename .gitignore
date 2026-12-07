@@ -53,3 +53,6 @@ Thumbs.db
 
 # scripts/check-site.py output
 check-out/
+
+# Vercel build output (scripts/vercel-build.mjs)
+.vercel
