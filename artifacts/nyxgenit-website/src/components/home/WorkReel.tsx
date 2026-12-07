@@ -97,7 +97,7 @@ export function WorkReel() {
     const frame = () => {
       raf = on ? requestAnimationFrame(frame) : 0;
       const now = performance.now();
-      const ease = 1 - Math.pow(0.86, Math.min(4, (now - then) / 16.7)); // same feel at any frame rate
+      const ease = 1 - Math.pow(0.72, Math.min(4, (now - then) / 16.7)); // same feel at any frame rate
       then = now;
       const g = goal();
       const v = (g - f) * ease;
@@ -112,11 +112,10 @@ export function WorkReel() {
       cards.forEach((c, i) => {
         const d = i - f;
         const a = Math.abs(d);
-        if (a > 1.35) { // past this the card is off screen: don't draw it
-          c.style.visibility = "hidden";
-          return;
-        }
-        c.style.visibility = "";
+        const off = a > 1.35; // past this the card is off screen: don't draw it
+        const vis = off ? "hidden" : "";
+        if (c.style.visibility !== vis) c.style.visibility = vis;
+        if (off) return;
         const ry = Math.max(-38, Math.min(38, -d * 30)) + (a < 1 ? px * 6 * (1 - a) : 0) - v * 140;
         const rx = 5 - (a < 1 ? py * 5 * (1 - a) : 0);
         c.style.transform = `translate(-50%, -50%) translate3d(${d * w * 0.72}px, ${a * 18}px, ${-a * 220}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - Math.min(a, 1.5) * 0.16})`;

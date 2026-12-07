@@ -26,7 +26,7 @@ export function Process() {
     const layers = gsap.utils.toArray<HTMLElement>("[data-layer]", el);
     const tl = gsap.timeline({
       defaults: { ease: "none" },
-      scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true },
     });
     tl.to(track, { x: () => -Math.max(0, track.scrollWidth - sticky.clientWidth), duration: 1 }, 0);
     tl.fromTo(el.querySelector("[data-progress]"), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);

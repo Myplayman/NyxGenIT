@@ -823,7 +823,9 @@ html.lenis, html.lenis body { height: auto; }
   background-size: 72px 72px;
   background-position: center;
 }
-.reel-glow { position: absolute; left: 50%; top: 42%; width: 72vw; height: 72vh; translate: -50% -50%; max-width: none; object-fit: cover; opacity: 0.45; animation: reel-glow-in 0.9s ease both; pointer-events: none; }
+.reel-glow { position: absolute; left: 50%; top: 42%; width: 72vw; height: 72vh; translate: -50% -50%; max-width: none; object-fit: cover; opacity: 0.45; animation: reel-glow-in 0.9s ease both; pointer-events: none;
+  /* feathered edges, drawn once (a live blur would redraw every frame) */
+  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent); mask-image: radial-gradient(closest-side, #000 35%, transparent); }
 @keyframes reel-glow-in { from { opacity: 0; } }
 @keyframes reel-in { from { opacity: 0; transform: translateY(12px); } }
 @layer components {
