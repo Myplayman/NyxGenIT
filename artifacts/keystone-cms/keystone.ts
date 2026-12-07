@@ -1,6 +1,7 @@
 import { config } from '@keystone-6/core'
 import { lists } from './schema'
 import { withAuth, session } from './auth'
+import { limitSignIns } from './signinLimit'
 
 const frontendOrigins = [
   'https://www.nyxgenit.com',
@@ -29,6 +30,9 @@ export default withAuth(
       port: parseInt(process.env.PORT ?? '3001'),
       cors: { origin: frontendOrigins, credentials: true },
       extendExpressApp: (app) => {
+        // Behind exactly one proxy (Railway): req.ip is the visitor, so sign-in limits are per visitor.
+        app.set('trust proxy', 1)
+        app.use('/api/graphql', limitSignIns)
         app.get('/api/healthz', (_req, res) => {
           res.json({ ok: true })
         })

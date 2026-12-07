@@ -7,7 +7,8 @@
     "build": "keystone build",
     "start": "keystone start",
     "db:push": "keystone prisma db push",
-    "seed": "node seed.cjs"
+    "seed": "node seed.cjs",
+    "test": "node --experimental-strip-types --test signinLimit.test.ts"
   },
   "dependencies": {
     "@keystone-6/auth": "^8.0.0",

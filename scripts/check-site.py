@@ -8,7 +8,7 @@ scroll smoothness (home page), and the SEO audit popup opening, closing and
 coming back fresh. A screenshot of every first screen goes to the output folder.
 
 Needs: pip install playwright && python -m playwright install chromium firefox webkit
-and the production server running (see the pre-push-check skill):
+and the production server running (see the addi skill):
   NODE_ENV=production PORT=5055 node artifacts/api-server/dist/index.mjs
 
 Usage:
@@ -116,18 +116,24 @@ async def check(p, browser_name, dev, results):
                 row["fail"].append("WhatsApp button not visible")
             if info["boot"]:
                 row["fail"].append("loading screen still up after 3.5 s")
+            lcp = await pg.evaluate("window.__lcp")  # before scrolling, which keeps moving it
+            if lcp:
+                row["lcp_ms"] = int(lcp)
             if path == "/":
                 sc = await pg.evaluate(SCROLL)
                 row["scroll"] = sc
                 floor = 20 if cpu > 1 and browser_name == "chromium" else 30
-                if sc["fps"] < floor:
+                if sc["fps"] < floor and browser_name == "webkit" and sys.platform == "win32":
+                    # WebKit on Windows draws without the graphics card, so its fps says nothing about real Safari.
+                    row["warn"].append(f"scroll {sc['fps']} fps (WebKit on Windows, software drawing: check on a real Mac)")
+                elif sc["fps"] < floor:
                     row["fail"].append(f"scroll {sc['fps']} fps (under {floor})")
                 elif sc["long"] > 3:
                     row["warn"].append(f"{sc['long']} frames over 100 ms while scrolling")
                 # SEO audit popup: opens, closes, comes back fresh.
                 await pg.evaluate("window.dispatchEvent(new Event('nyx:open-seo-audit'))")
                 await pg.wait_for_timeout(1500)
-                inp = pg.locator("[role=dialog] #seo-url")
+                inp = pg.locator("[role=dialog] input[inputmode=url]")
                 if await inp.count() == 0 or not await inp.is_visible():
                     row["fail"].append("SEO audit popup did not open")
                 else:
@@ -142,9 +148,6 @@ async def check(p, browser_name, dev, results):
             row["cls"] = round(await pg.evaluate("window.__cls"), 3)
             if row["cls"] > 0.1:
                 row["fail"].append(f"layout shift {row['cls']} (over 0.1)")
-            lcp = await pg.evaluate("window.__lcp")
-            if lcp:
-                row["lcp_ms"] = int(lcp)
         except Exception as e:  # a crash or timeout is a failure, not a stop
             row["fail"].append("could not run: " + str(e).splitlines()[0][:160])
         row["fail"] += [f"error: {x}" for x in dict.fromkeys(errs)][:5]

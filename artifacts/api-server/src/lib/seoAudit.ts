@@ -158,11 +158,14 @@ async function probe(root: string, p: string, kind: "robots" | "sitemap"): Promi
 }
 
 // ───────────────────────── tiny HTML helpers ─────────────────────────
-const decode = (s: string) =>
+const fromCode = (m: string, n: number) => (n <= 0x10ffff ? String.fromCodePoint(n) : m); // out-of-range codes stay as written instead of throwing
+export const decode = (s: string) =>
   s
-    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (m, n) => (Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : m)); // out-of-range codes stay as written instead of throwing
+    .replace(/&#(\d+);/g, (m, n) => fromCode(m, Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (m, n) => fromCode(m, parseInt(n, 16)))
+    .replace(/&amp;/g, "&"); // last, so "&amp;lt;" stays the text "&lt;"
 
 const stripTags = (s: string) => decode(s.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
 
@@ -198,6 +201,11 @@ const V: Record<Status, number> = { pass: 1, warn: 0.5, fail: 0 };
 function mk(id: string, name: string, impact: Impact, status: Status, detail: string, tip = ""): Check {
   return { id, name, status, detail, tip, impact };
 }
+/** Short, lowercase, no "_" or "?". Escapes like %C3%A9 (an accented letter) are allowed in capitals. */
+export const prettyUrl = (u: string) => {
+  const plain = u.replace(/%[0-9A-F]{2}/gi, "");
+  return u.length < 75 && !/[_?]/.test(plain) && plain === plain.toLowerCase();
+};
 const clip = (s: string, n = 140) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
 export async function runAudit(inputUrl: string): Promise<AuditResult> {
@@ -277,8 +285,7 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
   c.push(mk("links", "Internal links", "medium", internal.length >= 3 ? "pass" : internal.length ? "warn" : "fail",
     `${internal.length} internal · ${anchors.length - internal.length} external`,
     "Link to your other key pages: internal links spread authority and help discovery."));
-  const prettyUrl = final.length < 75 && !/[_?]/.test(final) && final === final.toLowerCase().replace(/%[0-9a-f]{2}/gi, (m) => m);
-  c.push(mk("url", "URL structure", "low", prettyUrl ? "pass" : "warn", clip(final, 100),
+  c.push(mk("url", "URL structure", "low", prettyUrl(final) ? "pass" : "warn", clip(final, 100),
     "Short, lowercase, hyphenated URLs perform best."));
   const order = [...bodyHtml.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
   const skipped = order.some((lvl, i) => i > 0 && lvl - order[i - 1] > 1);

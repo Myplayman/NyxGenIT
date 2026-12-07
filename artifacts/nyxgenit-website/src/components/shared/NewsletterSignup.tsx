@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CONTACT } from "@/lib/brand";
+import { submitContact, ApiError } from "@workspace/api-client-react";
 
 interface NewsletterSignupProps {
   className?: string;
@@ -13,6 +14,7 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [usedEmailApp, setUsedEmailApp] = useState(false);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,18 +26,29 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
     }
     setState("loading");
     try {
-      // Mirror the existing ContactForm submission pattern: open the user's mail
-      // client with a pre-filled message addressed to the studio inbox. This is
-      // the same handoff the main contact form uses — no backend change.
-      const subject = encodeURIComponent("Blog, newsletter subscription");
-      const body = encodeURIComponent(
-        `Please add me to the Nyxgen IT Blog mailing list.\n\nEmail: ${email}\n`,
-      );
-      window.open(`mailto:${CONTACT.email}?subject=${subject}&body=${body}`);
+      await submitContact({
+        name: "Blog subscriber",
+        email,
+        service: "Blog newsletter",
+        message: "Please add me to the Nyxgen IT Blog mailing list.",
+      });
       setState("success");
-    } catch {
-      setError(`Something went wrong opening your email client. Please email ${CONTACT.email} directly.`);
-      setState("error");
+    } catch (err) {
+      if (err instanceof ApiError && err.status >= 400 && err.status < 500) {
+        const detail = err.data && typeof err.data === "object" && "detail" in err.data ? String((err.data as { detail?: unknown }).detail ?? "") : "";
+        setError(detail || "Please check your email address and try again.");
+        setState("error");
+        return;
+      }
+      // Server down: hand over to the visitor's email app, like the contact form, so the signup isn't lost.
+      const subject = encodeURIComponent("Blog, newsletter subscription");
+      const body = encodeURIComponent(`Please add me to the Nyxgen IT Blog mailing list.
+
+Email: ${email}
+`);
+      window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+      setUsedEmailApp(true);
+      setState("success");
     }
   };
 
@@ -46,7 +59,11 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
       >
         <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0" />
         <p className="text-sm font-medium">
-          Almost there, your email client should now be open with a pre-filled message. Hit send and we'll add you to the next instalment of the <em>Nyxgen IT Blog</em>.
+          {usedEmailApp ? (
+            <>Almost there: your email app should now be open with a pre-filled message. Hit send and we'll add you to the list. If nothing opened, email {CONTACT.email}.</>
+          ) : (
+            <>You're on the list. The next issue of the Nyxgen IT Blog will land in your inbox.</>
+          )}
         </p>
       </div>
     );
@@ -69,7 +86,7 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
             One thoughtful email a month.
           </h3>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Notes on what we're shipping, the patterns we're seeing across CRM, AI and growth, and the occasional uncomfortable opinion. Unsubscribe in one click, always.
+            Notes on what we're shipping, the patterns we're seeing across CRM, AI and growth, and the occasional uncomfortable opinion.
           </p>
         </div>
       )}
@@ -111,7 +128,7 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
       )}
       {variant === "inline" && (
         <p className="text-xs text-muted-foreground mt-3">
-          One thoughtful email a month. Unsubscribe in one click.
+          One thoughtful email a month.
         </p>
       )}
     </form>

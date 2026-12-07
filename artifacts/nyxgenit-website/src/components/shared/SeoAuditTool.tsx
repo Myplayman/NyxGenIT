@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Loader2, RotateCcw, ShieldAlert, TriangleAlert } from "lucide-react";
 import { openBooking } from "@/lib/popups";
 import { Button } from "@/components/ui/button";
@@ -274,12 +274,13 @@ export function useSeoAudit(onDone?: () => void) {
 
 export function AuditForm({ audit, autoFocus = false }: { audit: ReturnType<typeof useSeoAudit>; autoFocus?: boolean }) {
   const { url, setUrl, busy, error, run } = audit;
+  const id = useId(); // the page form and the popup form can both be open at once
   return (
     <form onSubmit={run} noValidate>
       <div className="flex flex-col sm:flex-row sm:items-stretch gap-3 sm:gap-0 border-b sm:border border-white/30 focus-within:border-[var(--orange)] transition-colors">
-        <label htmlFor="seo-url" className="sr-only">Website address</label>
+        <label htmlFor={id} className="sr-only">Website address</label>
         <input
-          id="seo-url"
+          id={id}
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           autoFocus={autoFocus}
@@ -290,7 +291,7 @@ export function AuditForm({ audit, autoFocus = false }: { audit: ReturnType<type
           placeholder="yourwebsite.com"
           disabled={busy}
           aria-invalid={!!error}
-          aria-describedby={error ? "seo-url-error" : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
           className="min-w-0 flex-1 bg-transparent py-4 sm:px-5 text-[1.375rem] text-foreground placeholder:text-foreground/40 outline-none"
         />
         <Button type="submit" variant="primary" size="xl" disabled={busy} className="sm:border-0">
@@ -298,7 +299,7 @@ export function AuditForm({ audit, autoFocus = false }: { audit: ReturnType<type
         </Button>
       </div>
       {error && (
-        <p id="seo-url-error" role="alert" className="mt-4 font-medium" style={{ color: FAIL }}>
+        <p id={`${id}-error`} role="alert" className="mt-4 font-medium" style={{ color: FAIL }}>
           {error}
         </p>
       )}

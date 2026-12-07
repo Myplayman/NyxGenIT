@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isPrivateIp, rateLimiter, safeLookup } from "../src/lib/seoAudit.ts";
+import { decode, isPrivateIp, prettyUrl, rateLimiter, safeLookup } from "../src/lib/seoAudit.ts";
 import { escapeHtml } from "../src/lib/escapeHtml.ts";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -141,4 +141,12 @@ test("contact form: bad input is 400, a failed send is 503 (the site then opens 
   } finally {
     server.close();
   }
+});
+
+test("audit: HTML codes in titles count as one character, and accented URLs are not flagged", () => {
+  assert.equal(decode("Bob&#x27;s &amp; Co&#39;s"), "Bob's & Co's");
+  assert.equal(decode("&amp;lt;"), "&lt;");
+  assert.equal(prettyUrl("https://example.com/caf%C3%A9"), true);
+  assert.equal(prettyUrl("https://example.com/About_Us"), false);
+  assert.equal(prettyUrl("https://example.com/page?id=1"), false);
 });
