@@ -124,22 +124,38 @@ test("page titles in the site match what the server sends to search engines", as
   assert.ok(checked > 10, "could not read the page titles");
 });
 
-test("contact form: bad input is 400, a failed send is 503 (the site then opens the visitor's email app)", async () => {
+test("contact form: bad input is 400; a failed email is still saved in the CMS; 503 only when both fail", async () => {
   process.env.NODE_ENV = "production"; // plain logger, no pretty-print worker
   process.env.LOG_LEVEL = "silent";
-  for (const k of ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "SMTP_FROM", "SMTP_TO"]) delete process.env[k];
+  for (const k of ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "SMTP_FROM", "SMTP_TO", "CMS_URL", "VITE_CMS_URL", "ENQUIRY_KEY"]) delete process.env[k];
+  // Stand-in CMS that records what it is sent.
+  const stored: { key?: string; body: Record<string, unknown> }[] = [];
+  const cms = express().use(express.json()).post("/api/enquiries", (req, res) => {
+    stored.push({ key: req.get("x-enquiry-key"), body: req.body });
+    res.status(201).json({ ok: true });
+  }).listen(0);
   const contact = (await load("../src/routes/contact.ts")).default;
   const app = express().use(express.json()).use(contact);
   const server = app.listen(0);
   const url = `http://127.0.0.1:${(server.address() as { port: number }).port}/contact`;
   const post = (body: unknown) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const good = { name: "Test Person", email: "test@example.com", service: "SEO", message: "Hello, this is a test message." };
   try {
     assert.equal((await post({ name: "A" })).status, 400);
-    const res = await post({ name: "Test Person", email: "test@example.com", service: "SEO", message: "Hello, this is a test message." });
+    const res = await post(good); // no email settings, no CMS: nowhere to put it
     assert.equal(res.status, 503);
     assert.equal(((await res.json()) as { error: string }).error, "submission_failed");
+
+    process.env.CMS_URL = `http://127.0.0.1:${(cms.address() as { port: number }).port}`;
+    process.env.ENQUIRY_KEY = "test-key";
+    assert.equal((await post(good)).status, 200); // email still fails, but the CMS has it
+    assert.equal(stored.length, 1);
+    assert.equal(stored[0].key, "test-key");
+    assert.equal(stored[0].body.email, "test@example.com");
+    assert.equal(stored[0].body.emailed, false);
   } finally {
     server.close();
+    cms.close();
   }
 });
 

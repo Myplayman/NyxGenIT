@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { SubmitContactBody, SubmitContactResponse } from "@workspace/api-zod";
 import { createTransport, getFromAddress, getToAddress } from "../lib/mailer";
 import { logger } from "../lib/logger";
+import { saveEnquiry } from "../lib/enquiries";
 import { escapeHtml } from "../lib/escapeHtml";
 import { rateLimiter } from "../lib/seoAudit";
 
@@ -66,28 +67,34 @@ router.post("/contact", async (req, res) => {
     `Received: ${receivedAt.toISOString()}`,
   ].join("\n");
 
-  try {
-    const transport = createTransport();
-    await transport.sendMail({
-      from: getFromAddress(),
-      to: getToAddress(),
-      replyTo: { name, address: email }, // an object, so a crafted name can't add a second address
-      subject: `[NyxGen IT] New Inquiry — ${service}`,
-      html,
-      text,
-    });
+  // Email the team (one retry for a passing hiccup), then save the enquiry in the CMS either way,
+  // so an enquiry is only lost if both fail.
+  let emailed = false;
+  for (let attempt = 1; attempt <= 2 && !emailed; attempt++) {
+    try {
+      await createTransport().sendMail({
+        from: getFromAddress(),
+        to: getToAddress(),
+        replyTo: { name, address: email }, // an object, so a crafted name can't add a second address
+        subject: `[NyxGen IT] New Inquiry — ${service}`,
+        html,
+        text,
+      });
+      emailed = true;
+    } catch (err) {
+      logger.error(
+        { err, attempt, kind: "contact_submission_error" }, // no email: visitors' addresses stay out of the logs
+        "Failed to send contact form email",
+      );
+      if (attempt === 1) await new Promise((r) => setTimeout(r, 1000));
+    }
+  }
+  const saved = await saveEnquiry({ name, email, company, phone, service, message, emailed });
+  logger.info({ kind: "contact_submission", service, emailed, saved, receivedAt: receivedAt.toISOString() }, "Contact form handled");
 
-    logger.info(
-      { kind: "contact_submission", service, receivedAt: receivedAt.toISOString() },
-      "Contact form email sent",
-    );
-
+  if (emailed || saved) {
     res.json(SubmitContactResponse.parse({ ok: true, receivedAt }));
-  } catch (err) {
-    logger.error(
-      { err, kind: "contact_submission_error" }, // no email: visitors' addresses stay out of the logs
-      "Failed to send contact form email",
-    );
+  } else {
     res.status(503).json({
       error: "submission_failed",
       detail: "We couldn't send your inquiry right now. Please try again or email us directly.",

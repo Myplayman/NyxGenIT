@@ -17,6 +17,10 @@ export function createTransport() {
     port,
     secure: port === 465,
     auth: { user, pass },
+    // A stuck mail server must not keep the visitor waiting: give up and let the CMS copy cover it.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
   });
 }
 
