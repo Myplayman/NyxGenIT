@@ -12,8 +12,8 @@ import { Mascot } from "./Mascot";
 
 const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
 
-const STATS = [
-  { to: 186, suffix: "%", label: "Organic traffic growth for one client" },
+const STATS: ({ to: number; suffix: string; label: string } | { text: string; label: string })[] = [
+  { text: "Worldwide", label: "Clients served" },
   { to: 500, suffix: "+", label: "Projects delivered" },
   { to: 50, suffix: "+", label: "Specialists" },
 ];
@@ -80,11 +80,18 @@ export function Hero() {
         <div className="nyx-load mt-10 grid grid-cols-12 items-end gap-x-6 gap-y-8 border-t border-white/15 pt-6" style={d(560)}>
           <dl className="col-span-12 grid grid-cols-3 gap-4 max-md:gap-2 max-md:pr-16 md:col-span-9">{/* pr-16: room for the fixed WhatsApp button on phones */}
             {STATS.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse justify-end gap-2">
+              <div key={s.label} className="@container flex flex-col-reverse justify-end gap-2">
                 <dt className="text-[0.8125rem] leading-snug text-[#faf7f2]/75">{s.label}</dt>
-                <dd className="whitespace-nowrap font-display text-[clamp(1.25rem,min(5vw,7svh),4rem)] font-extrabold leading-none">
-                  <CountUp to={s.to} suffix={s.suffix} />
-                </dd>
+                {"text" in s ? (
+                  // A word, not a number: the regular face, sized to its column (the wide display face won't fit), on the figures' line.
+                  <dd className="flex h-[clamp(1.25rem,min(5vw,7svh),4rem)] items-end whitespace-nowrap text-[min(14cqw,2.25rem)] font-extrabold uppercase leading-none tracking-[-0.01em]">
+                    {s.text}
+                  </dd>
+                ) : (
+                  <dd className="whitespace-nowrap font-display text-[clamp(1.25rem,min(5vw,7svh),4rem)] font-extrabold leading-none">
+                    <CountUp to={s.to} suffix={s.suffix} />
+                  </dd>
+                )}
               </div>
             ))}
           </dl>
