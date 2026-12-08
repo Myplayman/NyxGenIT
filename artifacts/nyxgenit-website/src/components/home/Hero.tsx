@@ -38,15 +38,15 @@ export function Hero() {
 
         <div className="mt-6 grid flex-1 grid-cols-12 content-end items-end gap-x-6 gap-y-6 md:mt-8">
           <div className="relative col-span-12">
-            {/* Sized so the widest line ("INNOVATE.", about 8.7em in Syne 800) fits the width, and capped by
-                screen height so the call to action is visible on first load on short laptop screens. */}
+            {/* "THEN WE MAKE" is about 14.3em wide in Syne 800: sized to fit 10 of 12 columns, clear of the mascot, from
+                tablets up. Phones: "WE MAKE IT." stays on one line. Capped by screen height so the call to action shows. */}
             <SplitReveal
               as="h1"
               id="hero-title"
               trigger="load"
               delay={0.1}
-              className="nyx-display-xl text-[clamp(2.25rem,min(10.2vw,12.5svh),9.5rem)] !leading-[0.88]"
-              lines={["Idea.", "Innovate.", { text: "Grow.", className: "nyx-grad-words" }]}
+              className="nyx-display-xl text-[clamp(min(2.25rem,8.8vw),min(5.2vw,9svh),5rem)] !leading-[0.88]"
+              lines={["We make it.", "Then we make", { text: "it work.", className: "nyx-grad-words" }]}
             />
             <HeadlineDecor titleId="hero-title" />
           </div>

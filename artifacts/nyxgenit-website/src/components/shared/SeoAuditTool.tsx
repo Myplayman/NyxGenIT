@@ -219,7 +219,7 @@ export function Report({ r, onReset }: { r: Result; onReset: () => void }) {
             <p className="mt-4 nyx-lede nyx-muted max-w-xl">Book a free 30-minute call. We'll walk through your audit and show you what to fix first.</p>
           </div>
           <div className="flex flex-wrap gap-3 md:flex-col md:items-stretch">
-            <Button variant="primary" size="xl" onClick={openBooking}>
+            <Button variant="primary" size="xl" onClick={openBooking} className="border-black/15 bg-white hover:border-[var(--orange)] hover:bg-[var(--orange)]">
               Book a free strategy call <ArrowUpRight />
             </Button>
             <Button variant="outline" size="xl" onClick={onReset}>

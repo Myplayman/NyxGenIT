@@ -54,8 +54,9 @@ export function Services() {
                 </span>
               </div>
               <p className="mt-4 max-w-[18rem] text-[0.9375rem] leading-relaxed text-black/80">{s.desc}</p>
+              {/* Sized from the card width: the widest pair ("06", 2.1em) fits inside the card's padding. */}
               <span
-                className="pointer-events-none mt-auto -mb-8 -ml-1 font-display text-[10rem] font-extrabold leading-[0.8] tracking-[-0.06em] transition-transform duration-700 ease-[var(--ease-nyx)] group-hover:-translate-y-3 md:text-[12rem]"
+                className="pointer-events-none mt-auto -mb-8 -ml-1 font-display text-[calc((min(82vw,22rem)_-_3.5rem)/2.15)] font-extrabold leading-[0.8] tracking-[-0.06em] transition-transform duration-700 ease-[var(--ease-nyx)] group-hover:-translate-y-3 md:text-[calc((23rem_-_4rem)/2.15)]"
                 aria-hidden="true"
               >
                 {s.index}
