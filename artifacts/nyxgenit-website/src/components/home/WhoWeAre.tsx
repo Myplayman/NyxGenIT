@@ -87,7 +87,7 @@ export function WhoWeAre() {
             <li
               key={p.title}
               tabIndex={0}
-              className="nyx-tile relative flex min-h-[10rem] flex-col justify-end rounded-[var(--radius-xl)] border border-white/15 p-6 outline-none transition-colors duration-500 hover:border-[var(--orange)] focus-visible:ring-2 focus-visible:ring-[var(--orange)] md:min-h-[13rem]"
+              className="nyx-tile relative flex min-h-[10rem] flex-col justify-end rounded-[var(--radius-xl)] border border-white/15 p-6 outline-none transition-colors duration-500 hover:border-[var(--yellow)] focus-visible:ring-2 focus-visible:ring-[var(--yellow)] md:min-h-[13rem]"
               style={{ "--i": i } as CSSProperties}
             >
               <span className="nyx-label absolute left-6 top-6 tabular-nums opacity-70">{String(i + 1).padStart(2, "0")}</span>
