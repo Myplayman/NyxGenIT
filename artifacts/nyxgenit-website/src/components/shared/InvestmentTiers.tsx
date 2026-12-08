@@ -22,7 +22,7 @@ export function InvestmentTiers({ tiers, className = "", note }: InvestmentTiers
   const line = "hsl(var(--foreground) / 0.18)";
   return (
     <div className={className}>
-      <div className="grid md:grid-cols-3 border-t" style={{ borderColor: "hsl(var(--foreground))" }}>
+      <div className="grid md:grid-cols-3 border-t" style={{ borderColor: "hsl(var(--foreground))" }} data-reveal="stagger">
         {tiers.map((t, i) => (
           <div key={t.name} className={`relative flex flex-col pt-6 pb-10 md:pb-4 ${i > 0 ? "border-t md:border-t-0 md:border-l md:pl-8" : ""} ${i < tiers.length - 1 ? "md:pr-8" : ""}`} style={{ borderColor: line }}>
             {t.featured && <span className="absolute inset-x-0 md:left-8 top-[-1px] h-[3px] bg-[var(--mark)]" aria-hidden="true" />}

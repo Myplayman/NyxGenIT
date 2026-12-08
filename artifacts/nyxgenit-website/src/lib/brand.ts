@@ -88,7 +88,7 @@ export const SERVICES: ServiceMeta[] = [
     label: "Customer Support",
     short: "Support",
     desc: "Voice, email, SMS and AI agent support, 24/7",
-    color: PALETTE.pink,
+    color: PALETTE.orange,
   },
 ];
 

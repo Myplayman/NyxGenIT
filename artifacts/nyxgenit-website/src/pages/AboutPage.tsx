@@ -41,7 +41,7 @@ const locations = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen w-full font-sans text-foreground">
+    <div className="min-h-screen w-full bg-black font-sans text-foreground">
       <SeoHead
         title="About Nyxgen IT | Digital Agency in Mohali, Punjab"
         description="Nyxgen IT is a senior, remote-first marketing and software team founded in 2021 in Mohali, Punjab. Our history, principles and way of working."

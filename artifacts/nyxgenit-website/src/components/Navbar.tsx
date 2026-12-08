@@ -231,7 +231,7 @@ export function Navbar() {
       </header>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="fixed inset-0 z-40 bg-black lg:hidden overflow-y-auto nyx-menu">
+        <div id="mobile-menu" className="fixed inset-0 z-40 bg-[#0b0b0f] lg:hidden overflow-y-auto nyx-menu" data-lenis-prevent>
           <div className="min-h-full flex flex-col nyx-wrap pt-24 pb-10">
             <MobileGroup label="Services">
               {[{ href: "/services", label: "All services" }, ...SERVICES.map((s) => ({ href: s.href, label: s.label })), { href: "/industries", label: "Industries" }].map((l) => (

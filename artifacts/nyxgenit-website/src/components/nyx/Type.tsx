@@ -11,16 +11,17 @@ interface SplitRevealProps {
   trigger?: "load" | "scroll";
   /** Delay in seconds. */
   delay?: number;
+  stagger?: number;
   /** Optional node appended to the final line (e.g. an orange full stop). */
   tail?: ReactNode;
   id?: string;
 }
 
 /**
- * Masked headline: each word rises from behind its own clip, in sequence (CSS in
- * index.css, "Motion"; lib/reveal.ts starts the scroll ones). Each word is an
- * unbreakable block, shrunk to fit its column. The text is real and visible
- * without JavaScript. A line with a dimmed class is set in the muted second half.
+ * Masked headline: each word rises from behind its own clip, in sequence.
+ * Pure CSS (see index.css "Motion"); the text is real, selectable and
+ * visible without JavaScript. A line with a dimmed class is set in the
+ * muted second half of the headline.
  */
 export function SplitReveal({
   lines,
@@ -85,8 +86,15 @@ export function SplitReveal({
     );
   });
 
-  const motion = trigger === "load" ? { className: `${className} nyx-load-mask` } : { className, "data-reveal": "mask" };
-  return createElement(as, { ...motion, id, ref, style: { ["--d" as string]: Math.round(delay * 1000) } as CSSProperties }, content);
+  const motion =
+    trigger === "load"
+      ? { className: `${className} nyx-load-mask` }
+      : { className, "data-reveal": "mask" };
+  return createElement(
+    as,
+    { ...motion, id, ref, style: { ["--d" as string]: Math.round(delay * 1000) } as CSSProperties },
+    content,
+  );
 }
 
 /** Large statement paragraph. Fades up once in view (no per-word scrubbing). */

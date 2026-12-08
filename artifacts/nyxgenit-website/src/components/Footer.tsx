@@ -51,7 +51,7 @@ function Drop({ title, count, children }: { title: string; count: number; childr
 
 export function Footer() {
   return (
-    <footer className="relative text-foreground border-t border-white/10">
+    <footer className="relative bg-black text-foreground border-t border-white/10">
       <div className="nyx-wrap pt-20 md:pt-28 pb-24 md:pb-28">
         {/* Closing statement */}
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 items-end">
@@ -182,7 +182,7 @@ export function Footer() {
         </div>
 
         {/* Signature + legal */}
-        <p className="mt-20 font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-[clamp(2.5rem,12.5vw,12rem)] whitespace-nowrap nyx-grad-text select-none text-center" aria-hidden="true">
+        <p className="mt-20 font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-[clamp(2.5rem,12.5vw,12rem)] whitespace-nowrap nyx-grad-text select-none text-center" aria-hidden="true" data-reveal="up">
           NYXGEN
         </p>
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs nyx-muted">

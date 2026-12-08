@@ -22,7 +22,7 @@ export default function MarketPage() {
   const title = `Digital growth for businesses in ${m.region}`;
 
   return (
-    <div className="min-h-screen text-foreground" style={{ ["--chapter" as string]: "#ff671e" }}>
+    <div className="min-h-screen bg-black text-foreground" style={{ ["--chapter" as string]: "#ff671e" }}>
       <SeoHead
         title={title}
         description={m.intro}

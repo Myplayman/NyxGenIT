@@ -2,8 +2,8 @@
  * Case studies ("Our work"). NyxGen's own projects only, written from the
  * company brochure and client testimonials. Clients are not named unless they
  * speak on camera in their own testimonial; the rest carry an industry
- * monogram instead of a client logo. Figures we don't have yet are left out
- * (the page shows nothing for them), never invented or shown as placeholders.
+ * monogram instead of a client logo. Figures that are still to come are left
+ * as visible `[REAL NUMBER]` / `[REAL DATA]` placeholders, never invented.
  */
 
 export type WorkFilter = "all" | "digital-marketing" | "seo" | "ppc" | "web-software" | "crm" | "ai" | "lead-closing";
@@ -27,7 +27,7 @@ export const WORK_FILTERS: { key: WorkFilter; label: string }[] = [
 export const CHART = ["#D572A9", "#B49600", "#CD5F61", "#85AE47", "#CA653D"] as const;
 
 export interface Metric {
-  /** Number to count up to. Leave out figures we do not have rather than writing a placeholder. */
+  /** Number to count up to, or a placeholder string such as "[REAL NUMBER]". */
   value: number | string;
   prefix?: string;
   suffix?: string;
@@ -69,11 +69,11 @@ export interface CaseStudy {
   kpis: Metric[];
   /** Labelled context figure that is not a NyxGen result (e.g. survey data). */
   insight?: { title: string; source: string; rings: { label: string; value: number }[] };
-  /** Organic traffic over time, once the client confirms it (renders a line chart; nothing until then). */
+  /** Organic traffic over time, once the client confirms it (renders a line chart; a placeholder until then). */
   traffic?: { label: string; value: number }[];
-  /** Keywords ranking in Google's top 3, before and after (nothing until confirmed). */
+  /** Keywords ranking in Google's top 3, before and after (a placeholder until confirmed). */
   keywordsTop3?: { before: number; after: number };
-  /** Graph-led studies: these charts replace the traffic/keyword pair on the detail page. A chart with no points is left out. */
+  /** Graph-led studies: these charts replace the traffic/keyword pair on the detail page. No points = "[REAL DATA]" placeholder. */
   charts?: StudyChart[];
   builtWith: string[];
   seo: { title: string; description: string };
@@ -175,7 +175,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "A cleaner website that is much easier to navigate, in the founder's own words.",
       "An ongoing partnership that now covers marketing and presence online.",
     ],
-    kpis: [],
+    kpis: [
+      { value: "[REAL NUMBER]", label: "Workshop enquiries" },
+      { value: "[REAL NUMBER]", label: "Enroll Now clicks" },
+      { value: "[REAL NUMBER]", label: "Organic traffic growth" },
+      { value: "[REAL NUMBER]", label: "Months working together" },
+    ],
     builtWith: [],
     seo: {
       title: "Money Skills Washington Website Case Study",
@@ -231,6 +236,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: 50, suffix: "%", label: "Faster landing-page load" },
       { value: 60, suffix: "+", label: "Countries on one platform" },
       { value: 3, label: "Governance tiers" },
+      { value: "[REAL NUMBER]", label: "Organic traffic growth" },
     ],
     builtWith: ["GSAP", "WordPress", "React", "Agile", "Microsite CRM"],
     seo: {
@@ -279,7 +285,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Evolved the familiar \"swipe\" concept into matching on personality and shared interests.",
       "Gave users a clear path from a match to an in-person meetup.",
     ],
-    kpis: [],
+    kpis: [
+      { value: "[REAL NUMBER]", label: "Active users" },
+      { value: "[REAL NUMBER]", label: "Events created" },
+      { value: "[REAL NUMBER]", label: "Matches made" },
+    ],
     insight: {
       title: "The survey that shaped the brief",
       source: "Relationships Australia survey",

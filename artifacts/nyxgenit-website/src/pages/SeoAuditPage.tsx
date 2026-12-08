@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { webPageJsonLd } from "@/lib/seo";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
@@ -18,7 +18,7 @@ export default function SeoAuditPage() {
   }
 
   return (
-    <div className="min-h-screen text-foreground">
+    <div className="min-h-screen bg-black text-foreground">
       <SeoHead
         title="Free SEO Audit Tool, Check Your Website Instantly"
         description="Free instant SEO audit: 38 checks across on-page SEO, usability, performance, social, security and local SEO, graded A+ to F with a prioritised fix list."
@@ -27,27 +27,29 @@ export default function SeoAuditPage() {
       />
       <Navbar />
       <main id="main">
-        <section className="relative text-foreground pt-28 md:pt-36 pb-14 md:pb-20">
+        <section className="relative bg-black text-foreground pt-28 md:pt-36 pb-14 md:pb-20">
           <div className="nyx-wrap">
-            <div className="nyx-label nyx-muted flex items-center gap-2.5 border-b border-white/10 pb-4">
+            <div className="nyx-label nyx-muted flex items-center gap-2.5 border-b border-white/10 pb-4 nyx-load">
               <span className="h-1.5 w-1.5 bg-[var(--orange)]" aria-hidden="true" />
               Free tool · No signup · About 20 seconds
             </div>
             <SplitReveal
               as="h1"
+              trigger="load"
+              delay={0.12}
               className="mt-12 md:mt-16 nyx-display-lg max-w-[16ch]"
               lines={["Is your website", { text: "costing you leads?", className: "text-foreground/60" }]}
             />
-            <p className="mt-8 nyx-lede nyx-muted max-w-[38rem]">
+            <p className="mt-8 nyx-lede nyx-muted max-w-[38rem] nyx-load" style={{ ["--d" as string]: 400 } as CSSProperties}>
               Enter your address for a graded SEO report: 38 checks across six categories, with the fixes ranked by impact.
             </p>
-            <div className="mt-10 max-w-3xl">
+            <div className="mt-10 max-w-3xl nyx-load" style={{ ["--d" as string]: 500 } as CSSProperties}>
               <AuditForm audit={audit} />
             </div>
           </div>
         </section>
 
-        <section ref={resultRef} className="scroll-mt-24" aria-live="polite">
+        <section ref={resultRef} className="bg-black scroll-mt-24" aria-live="polite">
           <div className="nyx-wrap">
             {busy && (
               <div className="max-w-3xl pb-20 nyx-page">

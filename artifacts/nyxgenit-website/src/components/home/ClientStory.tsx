@@ -1,77 +1,73 @@
-import { useState } from "react";
-import { Link } from "wouter";
-import { ArrowUpRight, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { SplitReveal } from "@/components/nyx/Type";
-import { findCaseStudy } from "@/lib/work";
+import { REELS } from "./WorkReel";
 
-const cs = findCaseStudy("money-skills-washington-website")!;
-const video = cs.video!;
-const quote = cs.quote!;
+/** Client videos: the Money Skills Washington testimonial (supplied, captions burned in) and the short story from nyxgenit.com. */
+const VIDEOS = [
+  {
+    src: "/videos/money-skills-washington.mp4",
+    poster: "/videos/money-skills-washington.jpg",
+    name: "Bryan Knutson, CFP®",
+    role: "Founder, Money Skills Washington",
+  },
+  { src: "/videos/testimonial.mp4", poster: "/videos/testimonial.jpg", name: "Client story", role: "9 seconds" },
+];
 
 /**
- * The client testimonial: one large video and the client's own words beside it.
- * The poster loads lazily and the video only downloads once someone presses play.
+ * Client videos with native controls; nothing downloads until play, and the
+ * preview images only once the grid is near the screen. All of them share one
+ * frame size in an even grid.
  */
 export function ClientStory() {
-  const [playing, setPlaying] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "800px 0px" });
+    io.observe(list.current!);
+    return () => io.disconnect();
+  }, []);
   return (
-    <section className="relative overflow-hidden py-16 text-[#faf7f2] md:py-24" aria-labelledby="story-title">
+    <section className="relative overflow-hidden bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="story-title">
       <div className="nyx-wrap">
         <div className="grid grid-cols-12 items-end gap-x-6 gap-y-6">
           <div className="col-span-12 lg:col-span-7">
-            <p className="nyx-label">On camera</p>
+            <p className="nyx-label" data-reveal="up">
+              On camera
+            </p>
             <SplitReveal id="story-title" className="nyx-display-md mt-5" lines={["Hear it", { text: "from them.", className: "text-white/60" }]} />
           </div>
-          <p className="nyx-lede nyx-muted col-span-12 max-w-[30rem] lg:col-span-5">A client in his own words. Press play, sound on.</p>
+          <p className="nyx-lede nyx-muted col-span-12 max-w-[30rem] lg:col-span-5" data-reveal="up">
+            Short client stories, straight from the people we work with. Press play, sound on.
+          </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-12 gap-6 md:mt-16">
-          <div className="relative col-span-12 aspect-video overflow-hidden rounded-[var(--radius-xl)] border border-white/10 bg-[#121218] lg:col-span-8">
-            {playing ? (
+        {/* Every video in one even grid, all in the same 9:16 frame (the landscape testimonial is letterboxed, never cropped). */}
+        <ul ref={list} className="mx-auto mt-12 grid max-w-[24rem] grid-cols-2 gap-x-4 gap-y-8 sm:max-w-none sm:grid-cols-4 md:mt-16 xl:grid-cols-8">
+          {[
+            ...VIDEOS.map((v) => ({ key: v.src, src: v.src, poster: v.poster, name: v.name, role: v.role })),
+            ...REELS.map((r) => ({
+              key: r.slug,
+              src: `/videos/work/${r.slug}.mp4`,
+              poster: `/videos/work/${r.slug}.jpg`,
+              name: r.name,
+              role: r.tags.join(" · "),
+            })),
+          ].map((v) => (
+            <li key={v.key} data-reveal="up">
               <video
-                ref={(v) => v?.focus()}
-                src={video.src}
+                src={v.src}
+                poster={near ? v.poster : undefined}
                 controls
-                autoPlay
                 playsInline
-                title={video.title}
-                className="absolute inset-0 h-full w-full bg-black object-contain"
+                preload="none"
+                aria-label={`${v.name}, ${v.role}`}
+                className="block aspect-[9/16] w-full rounded-[var(--radius-xl)] bg-black object-contain"
               />
-            ) : (
-              <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${video.title}`} className="group absolute inset-0 block focus-visible:outline-none">
-                <img src={video.poster} alt="" width={video.width} height={video.height} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" aria-hidden="true" />
-                <span
-                  className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--orange)] text-black shadow-[0_10px_40px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-110 group-focus-visible:ring-4 group-focus-visible:ring-white md:h-24 md:w-24"
-                  aria-hidden="true"
-                >
-                  <Play className="ml-1 h-8 w-8 fill-current md:h-9 md:w-9" />
-                </span>
-                <span className="absolute bottom-5 left-5 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.12em] backdrop-blur-sm" aria-hidden="true">
-                  1 min · Sound on
-                </span>
-              </button>
-            )}
-          </div>
-
-          <figure className="@container col-span-12 flex flex-col justify-between gap-10 rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.04] p-7 md:p-9 lg:col-span-4">
-            <div>
-              <span className="block font-display text-[4.5rem] leading-[0.6] text-[var(--orange)]" aria-hidden="true">&ldquo;</span>
-              {/* Sized to the panel, not the viewport, so the longest word ("recommend") always fits. */}
-              <blockquote className="mt-6 font-display text-[clamp(1.5rem,8cqi,2.6rem)] font-extrabold uppercase leading-[1.02]">{quote.text}</blockquote>
-            </div>
-            <div>
-              <figcaption className="border-t border-white/15 pt-5">
-                <span className="block font-bold">{quote.name}</span>
-                <span className="mt-1 block text-[0.9375rem] text-white/65">{quote.role}</span>
-              </figcaption>
-              <Link href={`/work/${cs.slug}`} className="group mt-6 inline-flex min-h-11 items-center gap-1.5 font-bold text-[var(--orange)]">
-                <span className="nyx-ulink">Read the case study</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </figure>
-        </div>
+              <p className="mt-3 text-[0.9375rem] font-bold leading-snug">{v.name}</p>
+              <p className="mt-1 text-[0.8125rem] text-white/60">{v.role}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -188,7 +188,7 @@ export default function ServicesPage() {
     return () => window.clearTimeout(t);
   }, []);
   return (
-    <div className="min-h-screen text-foreground">
+    <div className="min-h-screen bg-black text-foreground">
       <SeoHead
         title="Digital Marketing, Software, CRM & AI Services"
         description="Digital marketing, custom web and software, HubSpot/Salesforce/Marketo, AI integration, outbound lead qualification and customer support, from one team."
@@ -228,7 +228,7 @@ export default function ServicesPage() {
                   </h3>
                   <p className="mt-5 nyx-body nyx-muted max-w-md">{cat.description}</p>
                 </header>
-                <div className="col-span-12 lg:col-span-7">
+                <div className="col-span-12 lg:col-span-7" data-reveal="up">
                   <ul className="grid sm:grid-cols-2 gap-x-8 border-t border-white/15">
                     {cat.subServices.map((sub) => (
                       <li key={sub.name} className="py-4 border-b border-white/10">

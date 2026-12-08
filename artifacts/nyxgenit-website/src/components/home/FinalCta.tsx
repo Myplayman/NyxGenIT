@@ -16,18 +16,18 @@ export function FinalCta({ n }: { n?: string }) {
   return (
     <section id="contact" className="surface-pink relative py-[clamp(3rem,7vw,6rem)]" aria-labelledby="cta-title">
       <div className="nyx-wrap">
-        <div className="relative isolate overflow-hidden rounded-[var(--radius-3xl)] bg-black px-6 py-14 text-[#faf7f2] md:px-14 md:py-20">
+        <div className="relative isolate overflow-hidden rounded-[var(--radius-3xl)] bg-[#0b0b0f] px-6 py-14 text-[#faf7f2] md:px-14 md:py-20">
           <div className="grid grid-cols-12 items-end gap-x-6 gap-y-10">
             <div className="col-span-12 lg:col-span-8">
               {n && (
                 <p className="nyx-label mb-5 tabular-nums text-white/60">({n}) Contact</p>
               )}
               <SplitReveal id="cta-title" className="nyx-display-lg" lines={["Let's build", { text: "something great.", className: "nyx-grad-words" }]} />
-              <p className="nyx-lede mt-6 max-w-xl text-white/80">
+              <p className="nyx-lede mt-6 max-w-xl text-white/80" data-reveal="up">
                 Book a free discovery call and get a tailored plan and quote.
               </p>
             </div>
-            <div className="col-span-12 flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
+            <div className="col-span-12 flex flex-col items-start gap-4 lg:col-span-4 lg:items-end" data-reveal="up">
               <Button variant="primary" size="xl" onClick={openBooking}>
                 Book a free discovery call
                 <ArrowUpRight />
@@ -38,9 +38,9 @@ export function FinalCta({ n }: { n?: string }) {
             </div>
           </div>
 
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-white/10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0">
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-white/10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0" data-reveal="stagger">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="bg-black/80 p-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
+              <li key={s.title} className="bg-[#0b0b0f]/80 p-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
                 <span className="nyx-label tabular-nums text-white/55">
                   Step {i + 1}
                 </span>

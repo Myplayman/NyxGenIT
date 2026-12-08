@@ -24,7 +24,7 @@ export function RelatedLinks({ eyebrow = "Related", heading, items, className = 
         <SectionIndex>{eyebrow}</SectionIndex>
         <SplitReveal as="h2" className="mt-6 md:mt-8 nyx-display-md" lines={[heading]} />
       </div>
-      <ul className="col-span-12 lg:col-span-8 border-t" style={{ borderColor: line }}>
+      <ul className="col-span-12 lg:col-span-8 border-t" style={{ borderColor: line }} data-reveal="stagger">
         {items.map((item) => (
           <li key={item.href} className="border-b" style={{ borderColor: line }}>
             <Link href={item.href} className="group grid grid-cols-12 gap-x-6 gap-y-1 py-5 items-baseline">

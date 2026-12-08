@@ -82,7 +82,7 @@ export default function BlogPage() {
   const [subscribing, setSubscribing] = useState(false);
 
   return (
-    <div className="min-h-screen w-full font-sans text-foreground">
+    <div className="min-h-screen w-full bg-black font-sans text-foreground">
       <SeoHead
         title="Blog, Digital Marketing, CRM & AI Insights"
         description="Practical articles on digital marketing, SEO, CRM, AI and software from the Nyxgen IT team. One long-form piece a month."

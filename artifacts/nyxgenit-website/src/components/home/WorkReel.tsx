@@ -189,7 +189,7 @@ export function WorkReel() {
       ref={root}
       id="work-reel"
       aria-labelledby="reel-title"
-      className="relative text-[#faf7f2]"
+      className="relative bg-[#0b0b0f] text-[#faf7f2]"
       style={pinned ? { height: `${100 + (N - 1) * 70}vh` } : undefined}
     >
       {pinned ? (
@@ -320,7 +320,7 @@ function Viewer({ view, setView }: { view: number | "all"; setView: (v: number |
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
       }}
-      className="reel-viewer m-0 h-[100dvh] max-h-none w-screen max-w-none bg-black/95 p-0 text-[#faf7f2] backdrop:bg-black/70"
+      className="reel-viewer m-0 h-[100dvh] max-h-none w-screen max-w-none bg-[#0b0b0f]/95 p-0 text-[#faf7f2] backdrop:bg-black/70"
     >
       <button type="button" onClick={() => setView(null)} className={`${btn} absolute right-5 top-5 z-10 border border-white/20 px-4 py-2 text-[0.875rem] hover:bg-white/10`}>
         Close <span aria-hidden="true">✕</span>

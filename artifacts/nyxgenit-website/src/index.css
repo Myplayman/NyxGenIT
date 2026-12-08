@@ -68,9 +68,9 @@
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
 
-  /* Pages sit on pure black. */
-  --color-black: #000;
-  --color-nyx-black: #000;
+  /* Every bg-black / text-black on the site is the brand near-black. */
+  --color-black: #0b0b0f;
+  --color-nyx-black: #0b0b0f;
   --color-nyx-charcoal: #15151b;
   --color-nyx-paper: #faf7f2;
   --color-nyx-orange: #ff671e;
@@ -95,7 +95,7 @@
 }
 
 :root {
-  --background: 0 0% 0%;
+  --background: 240 15% 5%;
   --foreground: 38 44% 96%;
   --border: 240 6% 18%;
   --card: 240 10% 8%;
@@ -157,7 +157,7 @@
 .surface-yellow { --background: 48 78% 66%; }
 .surface-lime { --background: 86 59% 68%; }
 .surface-pink { --background: 328 83% 79%; }
-.surface-orange { --background: 19.5 100% 56%; } /* the full brand orange (#ff671e), so Industries stands out */
+.surface-orange { --background: 17 92% 71%; }
 .surface-yellow, .surface-lime, .surface-pink, .surface-orange {
   --foreground: 240 15% 5%;
   --border: 240 10% 25%;
@@ -167,18 +167,9 @@
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
 }
-/* The site-wide 64px grid: light lines on black, dark lines on the colour and paper chapters.
-   Centred like the hero's colour cells (Hero.tsx), which light up inside its squares. */
-body, .surface-yellow, .surface-lime, .surface-pink, .surface-orange, .surface-paper {
-  --grid-line: rgb(255 255 255 / 0.06);
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: 50% 0;
-}
-.surface-yellow, .surface-lime, .surface-pink, .surface-orange, .surface-paper { --grid-line: rgb(0 0 0 / 0.08); }
 /* Dark island inside a paper section (e.g. work cards). */
 .surface-ink {
-  --background: 0 0% 0%;
+  --background: 240 15% 5%;
   --foreground: 38 44% 96%;
   --border: 240 6% 18%;
   --mark: #faf7f2;
@@ -193,7 +184,7 @@ body, .surface-yellow, .surface-lime, .surface-pink, .surface-orange, .surface-p
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    background: #000;
+    background: #0b0b0f;
     scroll-padding-top: 6rem;
   }
   body {
@@ -382,24 +373,83 @@ body, .surface-yellow, .surface-lime, .surface-pink, .surface-orange, .surface-p
   select.nyx-field option { background: #0b0b0b; color: #f4f1ea; }
 }
 
+/* =====================================================================
+   Motion
+   =====================================================================
+   Everything is visible by default. main.tsx adds `.js-motion` to <html>
+   only on full-tier devices without reduced motion; only then are
+   [data-reveal] elements hidden until the shared IntersectionObserver
+   (lib/reveal.ts) marks them `.is-in`. If JS or the observer fails,
+   content simply shows. */
+.js-motion [data-reveal] {
+  transition:
+    opacity 0.8s var(--ease-nyx),
+    transform 0.8s var(--ease-nyx),
+    clip-path 1s var(--ease-nyx);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.js-motion [data-reveal="up"]:not(.is-in) { opacity: 0; transform: translate3d(0, 1.5rem, 0); }
+.js-motion [data-reveal="fade"]:not(.is-in) { opacity: 0; }
+.js-motion [data-reveal="line"] { transform-origin: left center; }
+.js-motion [data-reveal="line"]:not(.is-in) { transform: scaleX(0); }
+/* The clip sits on the child: a target clipped to nothing never reports as intersecting. */
+.js-motion [data-reveal="img"] > * { transition: clip-path 1s var(--ease-nyx); }
+.js-motion [data-reveal="img"]:not(.is-in) > * { clip-path: inset(100% 0 0 0); }
+.js-motion [data-reveal="img"] > img { transition: clip-path 1s var(--ease-nyx), transform 1s var(--ease-nyx); }
+.js-motion [data-reveal="img"]:not(.is-in) > img { transform: scale(1.12); }
+/* Masked headline: each word rises from behind its own clip. */
+.js-motion [data-reveal="mask"] .nyx-mask > span {
+  transition: transform 0.9s var(--ease-nyx);
+  transition-delay: calc(var(--w, 0) * 60ms + var(--d, 0) * 1ms);
+}
+.js-motion [data-reveal="mask"]:not(.is-in) .nyx-mask > span { transform: translate3d(0, 108%, 0); }
+/* Staggered group: direct children rise in sequence. */
+.js-motion [data-reveal="stagger"] > * {
+  transition: opacity 0.7s var(--ease-nyx), transform 0.8s var(--ease-nyx);
+}
+.js-motion [data-reveal="stagger"] > :nth-child(2) { transition-delay: 70ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(3) { transition-delay: 140ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(4) { transition-delay: 210ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(5) { transition-delay: 280ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(6) { transition-delay: 350ms; }
+.js-motion [data-reveal="stagger"] > :nth-child(n + 7) { transition-delay: 420ms; }
+.js-motion [data-reveal="stagger"]:not(.is-in) > * { opacity: 0; transform: translate3d(0, 1.25rem, 0); }
+
+/* Light parallax — CSS scroll-driven, no JS. Browsers without support,
+   lite devices and reduced-motion users see a static element. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-perf="full"] [data-parallax] {
+      animation: nyx-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    html[data-perf="full"] [data-parallax="slow"] { --p: 4rem; }
+    html[data-perf="full"] [data-parallax="drift"] { animation-name: nyx-drift-x; }
+  }
+}
+@keyframes nyx-parallax {
+  from { transform: translate3d(0, calc(var(--p, 2.5rem) * -1), 0); }
+  to { transform: translate3d(0, var(--p, 2.5rem), 0); }
+}
+@keyframes nyx-drift-x {
+  from { transform: translate3d(4%, 0, 0); }
+  to { transform: translate3d(-8%, 0, 0); }
+}
+
 /* Page enter: a short fade, no curtain. */
 .nyx-page { animation: nyx-page-in 0.5s ease-out both; }
 @keyframes nyx-page-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* Text motion. Everything is visible by default; lib/reveal.ts adds .js-motion to <html> only on
-   full-tier devices without reduced motion, and marks [data-reveal] elements .is-in as they near the screen. */
-.js-motion [data-reveal] { transition: opacity 0.8s var(--ease-nyx), transform 0.8s var(--ease-nyx); transition-delay: calc(var(--d, 0) * 1ms); }
-.js-motion [data-reveal="up"]:not(.is-in) { opacity: 0; transform: translate3d(0, 1.5rem, 0); }
-/* Masked headline: each word rises from behind its own clip. */
-.js-motion [data-reveal="mask"] .nyx-mask > span { transition: transform 0.9s var(--ease-nyx); transition-delay: calc(var(--w, 0) * 60ms + var(--d, 0) * 1ms); }
-.js-motion [data-reveal="mask"]:not(.is-in) .nyx-mask > span { transform: translate3d(0, 108%, 0); }
-
-/* Hero load choreography (no JS). It waits while the boot screen (index.html) is still up, so it plays where it can be seen. */
-#nyx-boot:not(.done) ~ #root :is(.nyx-load, .nyx-load-mask .nyx-mask > span) { animation-play-state: paused; }
+/* Hero load choreography (no JS). */
 .nyx-load { animation: nyx-load-up 0.9s var(--ease-nyx) both; animation-delay: calc(var(--d, 0) * 1ms); }
-.nyx-load-mask .nyx-mask > span { animation: nyx-load-word 0.9s var(--ease-nyx) both; animation-delay: calc(var(--w, 0) * 110ms + var(--d, 0) * 1ms); }
+.nyx-load-mask .nyx-mask > span {
+  animation: nyx-load-word 0.9s var(--ease-nyx) both;
+  animation-delay: calc(var(--w, 0) * 110ms + var(--d, 0) * 1ms);
+}
 @keyframes nyx-load-up { from { opacity: 0; transform: translate3d(0, 1.25rem, 0); } to { opacity: 1; transform: none; } }
-/* Chrome never counts text that starts at opacity 0 for LCP, so the hero lede only rises. */
+/* Chrome never counts text that starts at opacity 0 (or fully masked) for LCP, so the hero intro only rises.
+   Without it, LCP on the home page drifts to whenever the mascot next changes face. */
 .nyx-load-solid { animation-name: nyx-load-rise; }
 @keyframes nyx-load-rise { from { transform: translate3d(0, 1.25rem, 0); } to { transform: none; } }
 @keyframes nyx-load-word { from { opacity: 0; transform: translate3d(0, 108%, 0); } to { opacity: 1; transform: none; } }
@@ -453,7 +503,9 @@ body, .surface-yellow, .surface-lime, .surface-pink, .surface-orange, .surface-p
   .nyx-marquee { animation: none; flex-wrap: wrap; width: auto; }
 }
 /* Marquees keep moving in lite mode: a CSS transform loop runs on the GPU and costs almost nothing. */
-html[data-perf="lite"] :is(.nyx-page, .nyx-load, .nyx-load-mask .nyx-mask > span) { animation: none; }
+html[data-perf="lite"] .nyx-load,
+html[data-perf="lite"] .nyx-load-mask .nyx-mask > span,
+html[data-perf="lite"] .nyx-page { animation: none; }
 /* Menus, popups and drop-downs keep their short open animation in lite mode: one-off and cheap. */
 
 /* Long-form text (legal pages, blog articles). */
@@ -579,20 +631,13 @@ html[data-perf="lite"] :is(.nyx-pill, .nyx-pill-panel) { -webkit-backdrop-filter
   border: 1px solid hsl(var(--foreground) / 0.16);
 }
 
-/* Hero headline: the longest line ("AND BUILD THE SYSTEMS") is 20.8em wide in Syne 800 caps, so the size is the
-   column width over that (with room for a scrollbar); the short last line is set larger. Laptops up, the
-   headline takes 10 of 12 columns and the mascot stands in the other two. */
-.hero-title { --col: min(100vw, 1440px) - 2 * var(--gutter) - 16px; font-size: clamp(1.9rem, min(calc((var(--col)) / 21.2), 11svh), 6.5rem); line-height: 0.9 !important; }
-.hero-title .hero-big { font-size: 1.26em; line-height: 0.92; }
-@media (min-width: 1024px) { .hero-title { --col: (min(100vw, 1440px) - 2 * var(--gutter) - 16px + 1.5rem) * 10 / 12 - 1.5rem; } }
-/* Phones: every line wraps once anyway, so size for two short lines each. */
-/* Plain wrapping: balance would strand MAKE on a line of its own. */
-@media (max-width: 639px) { .hero-title { font-size: clamp(1.6rem, 7.6vw, 2.6rem); } .hero-title > * { text-wrap: wrap; } .hero-title .hero-big { font-size: 1.1em; } }
-/* Hero: colour cells light up in the squares of the site grid (Hero.tsx, transform and opacity only), fading out from the middle. */
+/* Hero backdrop: a faint 64px grid fading out from the middle. Static CSS, so it costs nothing on low-end devices. */
 .hero-grid {
+  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: 50% 0;
   mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
 }
-.hero-cell { position: absolute; left: 0; top: 0; width: 63px; height: 63px; margin: 1px 0 0 1px; opacity: 0; will-change: transform, opacity; }
 
 /* Custom cursor: one fixed element moved with transform from a single rAF loop. */
 html.has-cursor,
@@ -667,23 +712,57 @@ html:has(dialog:modal) .nyx-cursor { display: none; }
 .group:hover .nyx-portrait img,
 .group:focus-within .nyx-portrait img { filter: none; }
 
+/* Charts draw in when their [data-reveal="chart"] ancestor is revealed. */
 .nyx-bar-v { transform-origin: 50% 100%; transform-box: fill-box; }
 .nyx-bar-h { transform-origin: 0 50%; transform-box: fill-box; }
 .nyx-draw { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 .nyx-arc { stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--v, 0)); }
+.js-motion [data-reveal="chart"] .nyx-bar-v,
+.js-motion [data-reveal="chart"] .nyx-bar-h { transition: transform 0.9s var(--ease-nyx); transition-delay: calc(var(--i, 0) * 90ms + 150ms); }
+.js-motion [data-reveal="chart"] .nyx-draw { transition: stroke-dashoffset 1.4s var(--ease-nyx) 0.15s; }
+.js-motion [data-reveal="chart"] .nyx-arc { transition: stroke-dashoffset 1.2s var(--ease-nyx); transition-delay: calc(var(--i, 0) * 150ms + 150ms); }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-bar-v { transform: scaleY(0); }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-bar-h { transform: scaleX(0); }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-draw { stroke-dashoffset: 1; }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-arc { stroke-dashoffset: 100; }
+.js-motion [data-reveal="chart"] .nyx-chart-fade { transition: opacity 0.6s 0.9s; }
+.js-motion [data-reveal="chart"]:not(.is-in) .nyx-chart-fade { opacity: 0; }
+
+/* Work grid: filtered cards re-enter with a short rise. */
+.nyx-work-enter { animation: nyx-load-up 0.6s var(--ease-nyx) both; animation-delay: calc(var(--i, 0) * 70ms); }
 
 /* Device mockup screen zooms slightly on card hover. */
 .nyx-zoom { transition: transform 0.8s var(--ease-nyx); }
 .group:hover .nyx-zoom { transform: scale(1.04); }
 
 @media (prefers-reduced-motion: reduce) {
+  .nyx-work-enter { animation: none; }
   .group:hover .nyx-zoom { transform: none; }
 }
+html[data-perf="lite"] .nyx-work-enter { animation: none; }
+
+/* Lenis smooth scroll (desktop only) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
 
 /* Marquee pause buttons are hidden where the strip is already static. */
 @media (prefers-reduced-motion: reduce) { .nyx-marquee-ctl { display: none; } }
 
-/* Nav pill: fully transparent while it sits over the top of a page. */
+/* Process: horizontal pinned track on desktop with motion; a vertical stack elsewhere. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .js-motion .nyx-hscroll { height: 420vh; }
+  /* Everything must fit one screen while pinned: room for the nav at the top, heading and cards scale with height. */
+  .js-motion .nyx-hscroll-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; padding-block: 5.5rem 1.5rem; will-change: transform; }
+  .js-motion .nyx-hscroll-sticky .nyx-display-lg { font-size: clamp(1.5rem, min(5.2vw, 7vh), 5.4rem); }
+  .js-motion .nyx-hscroll-track { display: flex; flex-direction: row; flex-wrap: nowrap; width: max-content; margin-top: min(2.5rem, 4vh); }
+  .js-motion .nyx-hscroll-track > * { flex: none; width: min(64vw, 50rem); min-height: min(20rem, 36vh); }
+  .js-motion .nyx-hscroll-progress { display: block; }
+}
+
+.nyx-hscroll-progress { display: none; }
+
 
 /* Touch screens have no hover: show team photos in colour. */
 @media (hover: none) {
@@ -744,9 +823,13 @@ html:has(dialog:modal) .nyx-cursor { display: none; }
 @keyframes nyx-deco-sway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
 @keyframes nyx-deco-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Work reel (components/home/WorkReel.tsx): glass cards over the site grid. In the components layer so size utilities win. */
+/* Work reel (components/home/WorkReel.tsx): glass cards over a grid stage. In the components layer so size utilities win. */
 .reel-stage {
   will-change: transform; /* its own layer: a sticky box that isn't one is repainted on every scroll frame */
+  background-color: #0b0b0f;
+  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center;
 }
 .reel-glow { position: absolute; left: 50%; top: 42%; width: 72vw; height: 72vh; translate: -50% -50%; max-width: none; object-fit: cover; opacity: 0.45; animation: reel-glow-in 0.9s ease both; pointer-events: none;
   /* feathered edges, drawn once (a live blur would redraw every frame) */
@@ -754,7 +837,6 @@ html:has(dialog:modal) .nyx-cursor { display: none; }
 @keyframes reel-glow-in { from { opacity: 0; } }
 @keyframes reel-in { from { opacity: 0; transform: translateY(12px); } }
 @layer components {
-  .reel-in { animation: reel-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .reel-glass {
     position: relative;
     aspect-ratio: 16 / 10;
@@ -785,21 +867,27 @@ html:has(dialog:modal) .nyx-cursor { display: none; }
       inset -14px 0 22px -14px rgb(70 170 255 / 0.45),
       inset 0 -18px 36px -18px rgb(0 0 0 / 0.7);
   }
+  .reel-in { animation: reel-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 }
 
 /* Hero mascot (components/home/Mascot.tsx). Layers pivot at the neck and sleeves; one animation per [data-act]. */
 /* Idle: weight shifts and breathing on the whole body, the head tilts on its own beat, the arms swing out of step. */
 /* His spot in the hero's call to action row. Phones and tablets: after "See our work", feet on the link's
-   line. Laptops up: he stands on top of the row at its right end, in the two columns the headline leaves free. */
+   line. Laptops up: a zero-width slot between the two links (the negative margin cancels its extra gap),
+   so he stands on top of the row, centred over the gap, taking no room in it. As wide as the space beside
+   the headline allows (clear of "INNOVATE.", 8.75em at the hero's font size) or, failing that, short
+   enough to stay under it. */
 .guy-slot { order: 9; margin-left: auto; height: 11rem; }
 .guy-slot .guy { height: 100%; }
 @media (min-width: 1024px) {
-  .hero-cta > div { position: relative; }
-  .guy-slot { position: absolute; right: 0.5rem; bottom: calc(100% + 0.5rem); height: clamp(11rem, 36svh, 21rem); margin: 0; }
+  .guy-slot {
+    --hf: min(10.2vw, 12.5svh, 9.5rem);
+    --edge: max(var(--gutter), (100vw - 1440px) / 2 + var(--gutter));
+    --guy-w: max(3rem, min(14rem, 55svh * 300 / 860, max(2 * (100vw - 2 * var(--edge) - 8.75 * var(--hf) - 10rem), (0.88 * var(--hf) + 4rem) * 300 / 860)));
+    order: 0; margin-left: -1.5rem; width: 0; height: auto; align-self: stretch; position: relative;
+  }
+  .guy-slot .guy { position: absolute; bottom: 100%; left: 0.75rem; width: var(--guy-w); height: auto; transform: translateX(-50%); }
 }
-/* Pointer-follow and scroll lean (Mascot.tsx) are set from JS on these wrappers; the CSS idle moves run inside them. */
-.guy-lean { transform-origin: 50% 100%; }
-.guy-look { transform-origin: 49% 19.2%; }
 .guy .guy-all { transform-origin: 50% 100%; animation: guy-sway 5.2s ease-in-out infinite; }
 .guy .guy-head { transform-origin: 49% 19.2%; animation: guy-head 4.4s ease-in-out infinite; }
 .guy .guy-arm-l { transform-origin: 18.3% 36.3%; animation: guy-swing-l 3.7s ease-in-out infinite; }
@@ -863,9 +951,8 @@ html:has(dialog:modal) .nyx-cursor { display: none; }
 }
 @keyframes guy-hat-off { 0%, 100% { transform: none; } 30% { transform: translate(-6%, -2%) rotate(-30deg); } 46%, 72% { transform: translate(-10%, -1%) rotate(-40deg); } }
 @media (prefers-reduced-motion: reduce) { .guy, .guy * { animation: none !important; } }
+html[data-perf="lite"] :is(.guy, .guy *) { animation: none !important; }
 
-.guy-pop { animation: guy-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-@keyframes guy-pop { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
 /* Glass speech bubble: a bright lit edge, a soft sheen and a rim (solid behind, no backdrop blur to redraw). */
 .guy-glass {
   background: linear-gradient(135deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.1)), rgb(22 22 28 / 0.92);
@@ -877,93 +964,3 @@ html:has(dialog:modal) .nyx-cursor { display: none; }
     0 24px 60px -24px rgb(0 0 0 / 0.9);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 }
-
-/* ------------------------------------------------------------------
-   Pinned scroll scenes (lib/pin.ts). The section height sets how long
-   its scene plays; .rm (reduced motion) shows finished states.
-   Scenes only animate transform and opacity.
-   ------------------------------------------------------------------ */
-.pin-sec { position: relative; }
-.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.rm .pin-sec { height: auto !important; }
-.rm .pin { position: relative; height: auto; min-height: 100svh; overflow: visible; }
-
-/* 02 What we do: a line draws itself down the steps; each step lights up as the line reaches its dot */
-.how-sec { padding-block: clamp(6rem, 14svh, 10rem) clamp(3rem, 8svh, 6rem); }
-.how-h { margin: 1.5rem 0 0; font-family: var(--app-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9; font-size: clamp(2.5rem, 7vw, 7.5rem); }
-.how-h .ln { display: block; }
-.how-h .ln:nth-child(2) { color: var(--orange); }
-.steps { position: relative; max-width: 1180px; margin: clamp(4rem, 12svh, 8.75rem) auto 0; }
-.steps ol { list-style: none; margin: 0; padding: 0; }
-.how-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.how-base { stroke: rgb(250 247 242 / 0.16); stroke-width: 2; fill: none; stroke-dasharray: 4 8; }
-.how-line { stroke: var(--orange); stroke-width: 4; fill: none; stroke-linecap: round; }
-.step { position: relative; width: 48%; padding: 0 0 clamp(320px, 62svh, 640px) 56px; }
-.step.r { margin-left: 52%; }
-.step:last-child { padding-bottom: 40px; }
-.dot { position: absolute; left: 0; top: 0.3em; z-index: 2; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #000; border: 3px solid rgb(250 247 242 / 0.4); transition: background-color 1.2s, border-color 1.2s, transform 1.2s var(--ease-nyx); }
-.step.on .dot { background: var(--orange); border-color: var(--orange); transform: scale(1.15); }
-.step-n { display: block; margin-bottom: 12px; font-family: var(--app-font-display); font-weight: 800; font-size: clamp(3.5rem, 7vw, 7rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px rgb(250 247 242 / 0.45); transition: color 1.5s, -webkit-text-stroke-color 1.5s; }
-.step.on .step-n { color: var(--c); -webkit-text-stroke-color: var(--c); }
-.step-t { margin: 0; font-family: var(--app-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; font-size: clamp(1.5rem, 2.6vw, 2.75rem); overflow-wrap: break-word; }
-.step-go { display: inline-block; width: 0.7em; height: 0.7em; margin-left: 0.15em; transition: transform 0.5s var(--ease-nyx); }
-.step-t a:hover .step-go, .step-t a:focus-visible .step-go { transform: translate3d(0.08em, -0.08em, 0); }
-.step-p { list-style: none; margin: 14px 0 0; padding: 0; max-width: 34ch; font-size: clamp(1rem, 1.4vw, 1.25rem); color: rgb(250 247 242 / 0.8); }
-.step-p li::before { content: "\2192\00a0"; color: var(--c); }
-.step-body { opacity: 0.4; transform: translate3d(0, 16px, 0); transition: opacity 1.8s var(--ease-nyx), transform 1.8s var(--ease-nyx); }
-.step.on .step-body { opacity: 1; transform: none; }
-@media (max-width: 760px) {
-  .step, .step.r { width: 100%; margin-left: 0; padding-left: 44px; padding-bottom: clamp(220px, 42svh, 420px); }
-  .dot { left: 12px; }
-}
-.rm .step-body, .rm .dot, .rm .step-n { transition: none; }
-
-/* 04 Our work: case-study cards drift across a pinned stage at their own speeds; the heading swaps halfway */
-.sw-sec { height: 900vh; }
-.sw-sec .pin { overflow: clip; } /* a focused card off to the side must not scroll the stage */
-.sw-inner { position: absolute; inset: 0; }
-.sw-label { position: absolute; left: var(--gutter); top: calc(env(safe-area-inset-top, 0px) + 6rem); z-index: 31; }
-.sw-heads { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(env(safe-area-inset-top, 0px) + 8rem); z-index: 30; height: 1.8em; overflow: hidden; font-size: clamp(1.9rem, 4.2vw, min(4.75rem, 8svh)); }
-.sw-h { position: absolute; left: 0; top: 0; margin: 0; font-family: var(--app-font-display); font-weight: 800; font-size: 1em; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.88; transition: transform 2.4s var(--ease-nyx); }
-.sw-h2 { color: var(--orange); transform: translate3d(0, 3em, 0); }
-.sw-inner.two .sw-h1 { transform: translate3d(0, -3em, 0); }
-.sw-inner.two .sw-h2 { transform: none; }
-.sw-stage { position: absolute; left: 0; right: 0; top: 34svh; bottom: 3svh; --k: 1; --u: min(1vw, 1.6svh); }
-.mock { position: absolute; left: 0; top: 0; margin: 0; container-type: inline-size; width: calc(var(--w) * var(--k) * var(--u)); transform-origin: 50% 50%; will-change: transform; }
-.mock figcaption { margin-top: 12px; font-size: max(0.75rem, 3.4cqw); color: rgb(250 247 242 / 0.7); }
-.ms { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #0f0f12; border: 1px solid rgb(255 255 255 / 0.14); box-shadow: 12px 12px 0 var(--ms); color: #faf7f2; }
-.ms:focus-visible { outline: 2px solid #faf7f2; outline-offset: 4px; }
-.ms-vis { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #121218; }
-.ms-body { display: flex; flex-direction: column; gap: 2.6cqw; padding: 5cqw; }
-.ms-client { font-size: max(0.6875rem, 3.2cqw); line-height: 1.3; opacity: 0.7; }
-.ms-title { margin: 0; font-family: var(--app-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.98; font-size: max(0.875rem, 4.8cqw); }
-.ms:hover .ms-title { color: var(--orange); }
-.ms-all { aspect-ratio: 4 / 5; justify-content: space-between; padding: 8cqw; background: var(--orange); color: #0b0b0f; font-family: var(--app-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; font-size: 11cqw; }
-.ms-all svg { width: 16cqw; height: 16cqw; align-self: flex-end; transition: transform 0.5s var(--ease-nyx); }
-.ms-all:hover svg { transform: translate3d(1cqw, -1cqw, 0); }
-@media (max-width: 700px) {
-  .sw-sec { height: 760vh; }
-  .sw-heads { height: 2.8em; font-size: min(9vw, 6svh); }
-  .sw-stage { top: 32svh; }
-}
-/* Finished state: label, both headings, then the cards in a grid */
-.rm .sw-inner { position: relative; inset: auto; padding: 6rem var(--gutter) 3rem; }
-.rm .sw-label, .rm .sw-heads, .rm .sw-h { position: relative; inset: auto; height: auto; transform: none !important; }
-.rm .sw-heads { margin-top: 1.5rem; }
-.rm .sw-stage { position: relative; inset: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px; align-items: start; margin-top: 3rem; }
-.rm .mock { position: relative; width: auto; transform: none !important; }
-
-/* 01 Who we are: two lines struck through, the third marked */
-.na-sec { height: 640vh; }
-.na-inner { position: absolute; inset: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 6rem); padding-bottom: 6svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, 1.4svh, 14px); }
-.na-line { margin: 0; font-family: var(--app-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.95; font-size: clamp(1.75rem, min(4.4vw, 6.6svh), 5.5rem); will-change: transform, opacity; }
-.na-line:not(:first-of-type) { opacity: 0; }
-.na-w { position: relative; display: inline-block; isolation: isolate; }
-.na-w::after { content: ""; position: absolute; left: -0.04em; right: -0.04em; top: 50%; height: 0.09em; background: var(--orange); transform: scaleX(var(--s, 0)); transform-origin: 0 50%; }
-.na-mark .na-w::after { display: none; }
-.na-mark .na-w::before { content: ""; position: absolute; z-index: -1; left: -0.05em; right: -0.05em; bottom: 0.02em; height: 0.42em; background: var(--orange); transform: scaleX(var(--h, 0)); transform-origin: 0 50%; }
-.na-story { max-width: 40rem; margin-top: clamp(14px, 3svh, 34px); opacity: 0; }
-@media (max-width: 700px) { .na-sec { height: 560vh; } .na-line { font-size: min(7.6vw, 4.6svh); } .na-story .nyx-body { display: none; } }
-.rm .na-inner { position: relative; inset: auto; padding-block: 7rem 4rem; }
-.rm .na-line, .rm .na-story { opacity: 1 !important; transform: none !important; }
-

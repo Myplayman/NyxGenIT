@@ -8,7 +8,7 @@ import { SplitReveal, SectionIndex } from "@/components/nyx/Type";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full text-foreground">
+    <div className="min-h-screen w-full bg-black text-foreground">
       <SeoHead
         title="Page not found"
         description="The page you're looking for doesn't exist or has moved."
@@ -28,6 +28,8 @@ export default function NotFound() {
           <SectionIndex>Page not found</SectionIndex>
           <SplitReveal
             as="h1"
+            trigger="load"
+            delay={0.15}
             className="mt-8 nyx-display-lg max-w-[12ch]"
             lines={["Off the", { text: "map.", className: "text-foreground/62" }]}
           />

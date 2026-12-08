@@ -84,7 +84,7 @@ export function Clients() {
     ...list.map((c) => <Item key={`${c.name}-r`} c={c} repeat />),
   ];
   return (
-    <section className="relative border-t border-white/10 py-16 text-[#faf7f2] md:py-24" aria-labelledby="clients-title">
+    <section className="relative border-t border-white/10 bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="clients-title">
       <div className="nyx-wrap flex flex-wrap items-end justify-between gap-6">
         <SplitReveal id="clients-title" className="nyx-display-md" lines={["Trusted by", { text: "clients worldwide.", className: "text-white/60" }]} />
         <button
@@ -105,7 +105,7 @@ export function Clients() {
 
       <div className="nyx-wrap mt-14 md:mt-20">
         <p className="nyx-label text-white/60">Rated on</p>
-        <ul className="mt-6 grid border-t border-white/15 sm:grid-cols-3">
+        <ul className="mt-6 grid border-t border-white/15 sm:grid-cols-3" data-reveal="stagger">
           {REVIEW_PLATFORMS.map((p) => (
             <li key={p.name} className="border-b border-white/15 py-8 sm:border-b-0 sm:border-r sm:px-8 sm:first:pl-0 sm:last:border-r-0">
               <p className="flex items-center gap-3 font-display text-[1.25rem] font-extrabold uppercase">

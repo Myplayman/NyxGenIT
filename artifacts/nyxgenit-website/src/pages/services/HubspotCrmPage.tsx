@@ -215,7 +215,7 @@ const process = [
 
 export default function HubspotCrmPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-black">
       <SeoHead
         title="HubSpot, Salesforce & Marketo Implementation"
         description="Certified HubSpot, Salesforce and Marketo implementation, CRM migration, integration, training and optimisation, new setups or fixing an inherited one."

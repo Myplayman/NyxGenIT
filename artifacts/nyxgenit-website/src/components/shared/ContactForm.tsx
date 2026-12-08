@@ -19,7 +19,7 @@ const schema = z.object({
     .string()
     .email("Please enter a valid email address")
     .max(L.submitContactBodyEmailMax, `Email must be ${L.submitContactBodyEmailMax} characters or fewer`),
-  phone: z.string().max(L.submitContactBodyPhoneMax, `Phone must be ${L.submitContactBodyPhoneMax} characters or fewer`).optional(),
+  phone: z.string().max(L.submitContactBodyPhoneMax, `Phone must be ${L.submitContactBodyPhoneMax} characters or fewer`).regex(/^\+?\d*$/, "Numbers only").optional(),
   service: z.string().min(1, "Please select a service").max(L.submitContactBodyServiceMax),
   message: z
     .string()
@@ -52,6 +52,9 @@ function fallbackLinks(data: FormData) {
     whatsapp: `https://wa.me/${CONTACT.phoneIndia.href.replace(/\D/g, "")}?text=${bodyEncoded}`,
   };
 }
+
+/** Phone field: digits only, plus one leading "+" for the country code. Pasted spaces, dashes and letters drop out. */
+export const onlyDigits = (v: string) => v.replace(/(?!^)\+|[^\d+]/g, "");
 
 const services = [
   "Digital & Social Marketing",
@@ -86,6 +89,7 @@ export function ContactForm({
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
+  const phoneField = register("phone");
 
   const onSubmit = async (data: FormData) => {
     setSubmitError(null);
@@ -188,7 +192,7 @@ export function ContactForm({
           </div>
           <div>
             <label htmlFor={`${uid}-phone`} className={labelClass}>Phone</label>
-            <input id={`${uid}-phone`} {...register("phone")} type="tel" autoComplete="tel" className="nyx-field" />
+            <input id={`${uid}-phone`} {...phoneField} onChange={(e) => { e.target.value = onlyDigits(e.target.value); phoneField.onChange(e); }} type="tel" inputMode="tel" autoComplete="tel" className="nyx-field" />
           </div>
         </div>
 

@@ -19,7 +19,7 @@ export function SampleDeliverables({ items, className = "" }: { items: Deliverab
         <span role="columnheader" className="col-span-3">Format</span>
         <span role="columnheader" className="col-span-4">What it is</span>
       </div>
-      <div role="rowgroup">
+      <div role="rowgroup" data-reveal="stagger">
         {items.map((d, i) => (
           <div key={d.name} role="row" className="group grid grid-cols-12 gap-x-6 gap-y-1.5 py-6 border-b items-baseline" style={{ borderColor: line }}>
             <span role="cell" className="col-span-2 md:col-span-1 nyx-label tabular-nums nyx-muted">

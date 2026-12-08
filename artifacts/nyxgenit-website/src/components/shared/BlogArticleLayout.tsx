@@ -25,7 +25,7 @@ interface BlogArticleLayoutProps {
 
 export function BlogArticleLayout({ front, children }: BlogArticleLayoutProps) {
   return (
-    <div className="min-h-screen w-full font-sans text-foreground">
+    <div className="min-h-screen w-full bg-black font-sans text-foreground">
       <Navbar />
       <main>
         <ServiceHero

@@ -29,14 +29,14 @@ const FAQS: FAQItem[] = [
   },
 ];
 
-/** 08, FAQ: one answer open at a time. */
+/** 10, FAQ: one answer open at a time. */
 export function Faq() {
   return (
-    <section id="faq" className="nyx-section relative text-[#faf7f2]" aria-labelledby="faq-title">
+    <section id="faq" className="nyx-section relative bg-[#0b0b0f] text-[#faf7f2]" aria-labelledby="faq-title">
       <div className="nyx-wrap grid grid-cols-12 gap-x-6 gap-y-10 md:gap-y-14">
         {/* Full width: the display heading is far wider than a side column and would run over the questions. */}
         <div className="col-span-12">
-          <SectionHead n="08" label="FAQ" id="faq-title" lines={["The questions", { text: "everyone asks first.", className: "text-white/60" }]} />
+          <SectionHead n="09" label="FAQ" id="faq-title" lines={["The questions", { text: "everyone asks first.", className: "text-white/60" }]} />
         </div>
         <FAQAccordion items={FAQS} className="col-span-12 lg:col-span-8 lg:col-start-5" />
       </div>
