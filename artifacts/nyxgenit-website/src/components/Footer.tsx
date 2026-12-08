@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { BrandLockup } from "@/components/shared/BrandLockup";
 import { SERVICES, CONTACT } from "@/lib/brand";
 import { ALL_SERVICES, INDUSTRIES, IMPORTANT_SLUGS, findService } from "@/lib/catalog";
+import { LOCATION_SERVICES, TARGET_LOCATIONS } from "@/lib/locations";
 import { SplitReveal } from "@/components/nyx/Type";
 
 const important = IMPORTANT_SLUGS.map(findService).filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -143,7 +144,7 @@ export function Footer() {
           </Col>
         </div>
 
-        {/* Directory: important links, industries and every service, folded into dropdowns (links stay in the HTML for crawlers). */}
+        {/* Directory: important links, industries, every service and the locations we serve, folded into dropdowns (links stay in the HTML for crawlers). */}
         <div className="nyx-rule mt-16" />
         <div className="text-sm">
           <Drop title="Important links" count={important.length}>
@@ -167,6 +168,24 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+          </Drop>
+          <Drop title="Locations we serve" count={TARGET_LOCATIONS.length * LOCATION_SERVICES.length}>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3 lg:grid-cols-5">
+              {TARGET_LOCATIONS.map((loc) => (
+                <div key={loc}>
+                  <p className="nyx-label text-foreground/80">{loc}</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {LOCATION_SERVICES.map((sv) => (
+                      <li key={sv.label}>
+                        <Link href={sv.href} className="nyx-link text-foreground/60 hover:text-foreground">
+                          {sv.label} in {loc}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </Drop>
           <Drop title="All services" count={allServices.length}>
             <ul className="columns-2 lg:columns-4 gap-6 space-y-1.5">
