@@ -938,9 +938,9 @@ html:has(dialog:modal) .nyx-cursor { display: none; }
 .na-line { margin: 0; font-family: var(--app-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.95; font-size: clamp(1.75rem, min(4.4vw, 6.6svh), 5.5rem); will-change: transform, opacity; }
 .na-line:not(:first-of-type) { opacity: 0; }
 .na-w { position: relative; display: inline-block; isolation: isolate; }
-.na-w::after { content: ""; position: absolute; left: -0.04em; right: -0.04em; top: 50%; height: 0.09em; background: var(--yellow); transform: scaleX(var(--s, 0)); transform-origin: 0 50%; }
+.na-w::after { content: ""; position: absolute; left: -0.04em; right: -0.04em; top: 50%; height: 0.09em; background: var(--orange); transform: scaleX(var(--s, 0)); transform-origin: 0 50%; }
 .na-mark .na-w::after { display: none; }
-.na-mark .na-w::before { content: ""; position: absolute; z-index: -1; left: -0.05em; right: -0.05em; bottom: 0.02em; height: 0.42em; background: var(--yellow); transform: scaleX(var(--h, 0)); transform-origin: 0 50%; }
+.na-mark .na-w::before { content: ""; position: absolute; z-index: -1; left: -0.05em; right: -0.05em; bottom: 0.02em; height: 0.42em; background: var(--orange); transform: scaleX(var(--h, 0)); transform-origin: 0 50%; }
 .na-story { max-width: 40rem; margin-top: clamp(14px, 3svh, 34px); opacity: 0; }
 @media (max-width: 700px) { .na-sec { height: 560vh; } .na-line { font-size: min(7.6vw, 4.6svh); } .na-story .nyx-body { display: none; } }
 .rm .na-inner { position: relative; inset: auto; padding-block: 7rem 4rem; }
