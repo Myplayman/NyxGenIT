@@ -56,3 +56,6 @@ check-out/
 
 # Vercel build output (scripts/vercel-build.mjs)
 .vercel
+
+# graphify knowledge graph (rebuilt locally by the git hook)
+graphify-out/
