@@ -21,7 +21,7 @@ export function Monogram({ text, className = "" }: { text: string; className?: s
 /** A metric value: counts up when it is a real number, shows the placeholder text otherwise. */
 export function MetricValue({ m, className = "" }: { m: Metric; className?: string }) {
   return isReal(m) ? (
-    <CountUp to={m.value} prefix={m.prefix} suffix={m.suffix} className={className} />
+    <CountUp to={m.value} prefix={m.prefix} suffix={m.suffix} decimals={m.decimals} className={className} />
   ) : (
     <span className={`${className} !text-[0.55em] !leading-tight`}>{m.value}</span>
   );
