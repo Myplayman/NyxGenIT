@@ -199,9 +199,15 @@ export function Report({ r, onReset }: { r: Result; onReset: () => void }) {
       )}
 
       <h3 className="nyx-h3 text-[clamp(1.5rem,2.4vw,2.25rem)] mt-14">The full breakdown.</h3>
+      {/* Two independent stacks, not one two-column grid: in a grid an opened card stretches its whole row
+          and leaves a blank gap in the other column. First half left, second half right, so phones keep the order. */}
       <div className="mt-6 grid gap-x-8 lg:grid-cols-2 items-start">
-        {r.categories.map((c) => (
-          <CategoryCard key={c.name} cat={c} />
+        {[r.categories.slice(0, Math.ceil(r.categories.length / 2)), r.categories.slice(Math.ceil(r.categories.length / 2))].map((col, i) => (
+          <div key={i}>
+            {col.map((c) => (
+              <CategoryCard key={c.name} cat={c} />
+            ))}
+          </div>
         ))}
       </div>
 
@@ -277,7 +283,7 @@ export function AuditForm({ audit, autoFocus = false }: { audit: ReturnType<type
   const id = useId(); // the page form and the popup form can both be open at once
   return (
     <form onSubmit={run} noValidate>
-      <div className="flex flex-col sm:flex-row sm:items-stretch gap-3 sm:gap-0 border-b sm:border border-white/30 focus-within:border-[var(--orange)] transition-colors">
+      <div className="group/url flex flex-col sm:flex-row sm:items-stretch gap-3 sm:gap-0 sm:rounded-full sm:border sm:border-white/30 sm:p-1.5 sm:focus-within:border-[var(--orange)] transition-colors">
         <label htmlFor={id} className="sr-only">Website address</label>
         <input
           id={id}
@@ -292,7 +298,7 @@ export function AuditForm({ audit, autoFocus = false }: { audit: ReturnType<type
           disabled={busy}
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="min-w-0 flex-1 bg-transparent py-4 sm:px-5 text-[1.375rem] text-foreground placeholder:text-foreground/40 outline-none"
+          className="min-w-0 flex-1 rounded-full border border-white/30 bg-transparent px-5 py-3.5 text-[1.375rem] text-foreground placeholder:text-foreground/40 outline-none transition-colors focus:border-[var(--orange)] sm:border-0 sm:py-2.5"
         />
         <Button type="submit" variant="primary" size="xl" disabled={busy} className="sm:border-0">
           {busy ? <><Loader2 className="animate-spin" aria-hidden="true" /> Analysing…</> : <>Run free audit <ArrowRight aria-hidden="true" /></>}

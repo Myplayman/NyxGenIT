@@ -1,10 +1,8 @@
 import "./lib/perf";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import { startReveals } from "./lib/reveal";
 import "./index.css";
 
-startReveals();
 createRoot(document.getElementById("root")!).render(<App />);
 
 // Hide the boot screen once fonts are ready (at most 1.5s, never shorter than 0.3s).

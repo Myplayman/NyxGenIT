@@ -3,17 +3,18 @@ import { motionAllowed } from "@/lib/motion";
 import { inSeason } from "./SantaFlyby";
 
 /**
- * Seasonal dressing on "Idea. Innovate. Grow.". Instead of scattering items,
+ * Seasonal dressing on the hero headline. Instead of scattering items,
  * each load picks one of a few art-directed sets, and every piece is fitted to
  * a real letterform measured from the font (cap line, baseline, glyph centre):
- *   1. A Santa hat worn by the I of IDEA, holly tucked on the full stop of GROW.
- *   2. The A of IDEA becomes a tree with a star on top; a bauble hangs from the full stop of INNOVATE.
- *   3. The hat on the last E of INNOVATE, holly on the full stop of IDEA.
+ *   1. A Santa hat worn by the W of WE, holly tucked on the full stop of THEM.
+ *   2. The A of AND becomes a tree with a star on top; a bauble hangs from the full stop of THEM.
+ *   3. The hat on the last S of SYSTEMS, holly on the full stop of THEM.
  * All sizes are in cap heights, so the set scales with the headline. Visual only:
  * click-through and hidden from screen readers. Same season window as the Santa flyby.
  */
 
-type Anchor = { line: 0 | 1 | 2; char: "first" | "last-letter" | "period" | RegExp };
+/** `word` counts the headline's words from 0 ("We find your leads and build the systems that close them."). */
+type Anchor = { word: number; char: "first" | "last-letter" | "period" | RegExp };
 type Piece = {
   name: "hat" | "star" | "holly" | "bauble";
   ratio: number; // width / height of the image
@@ -33,16 +34,16 @@ const BAUBLE = 149 / 200;
 
 const SETS: Piece[][] = [
   [
-    { name: "hat", ratio: HAT, at: { line: 0, char: "first" }, w: 1.05, fit: "wear", tilt: -12, dx: 0.12 },
-    { name: "holly", ratio: HOLLY, at: { line: 2, char: "period" }, w: 0.86, fit: "dot", tilt: -6 },
+    { name: "hat", ratio: HAT, at: { word: 0, char: "first" }, w: 1.05, fit: "wear", tilt: -12, dx: 0.12 },
+    { name: "holly", ratio: HOLLY, at: { word: 10, char: "period" }, w: 0.86, fit: "dot", tilt: -6 },
   ],
   [
-    { name: "star", ratio: STAR, at: { line: 0, char: /a/i }, w: 0.64, fit: "top", tilt: 0 },
-    { name: "bauble", ratio: BAUBLE, at: { line: 1, char: "period" }, w: 0.58, fit: "hang", tilt: 0 },
+    { name: "star", ratio: STAR, at: { word: 4, char: /a/i }, w: 0.64, fit: "top", tilt: 0 },
+    { name: "bauble", ratio: BAUBLE, at: { word: 10, char: "period" }, w: 0.58, fit: "hang", tilt: 0 },
   ],
   [
-    { name: "hat", ratio: HAT, at: { line: 1, char: "last-letter" }, w: 1.05, fit: "wear", tilt: 10, dx: -0.02 },
-    { name: "holly", ratio: HOLLY, at: { line: 0, char: "period" }, w: 0.8, fit: "dot", tilt: 8 },
+    { name: "hat", ratio: HAT, at: { word: 7, char: "last-letter" }, w: 1.05, fit: "wear", tilt: 10, dx: -0.02 },
+    { name: "holly", ratio: HOLLY, at: { word: 10, char: "period" }, w: 0.8, fit: "dot", tilt: 8 },
   ],
 ];
 
@@ -89,7 +90,7 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
     const measure = () => {
       const origin = el.getBoundingClientRect();
       const masks = Array.from(title.querySelectorAll<HTMLElement>(".nyx-mask"));
-      if (masks.length < 3 || !origin.width || !canvas) return;
+      if (masks.length < 11 || !origin.width || !canvas) return;
       const cs = getComputedStyle(title);
       canvas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       const m = canvas.measureText("I");
@@ -100,7 +101,7 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
 
       const out: Placed[] = [];
       for (const p of SETS[set.current]) {
-        const node = masks[p.at.line].firstElementChild?.firstChild;
+        const node = masks[p.at.word].firstElementChild?.firstChild;
         if (!(node instanceof Text)) continue;
         const ci = findChar(node.data, p.at.char);
         if (ci < 0) continue;
@@ -109,8 +110,8 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
         r.setEnd(node, ci + 1);
         const b = r.getBoundingClientRect();
         const cx = (b.left + b.right) / 2 - origin.left + (p.dx ?? 0) * cap;
-        // Vertical metrics come from the line's mask box, which never moves; the glyphs inside slide up while the headline reveals.
-        const line = masks[p.at.line].getBoundingClientRect();
+        // Vertical metrics come from the word's box on its line.
+        const line = masks[p.at.word].getBoundingClientRect();
         const base = line.top - origin.top + (line.height - (asc + desc)) / 2 + asc;
         const capTop = base - cap;
         const w = p.w * cap;
@@ -128,7 +129,7 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
           y = base + 2; // the wrapper starts at the dot's underside; the string and bauble hang from it
           x = cx - w / 2;
         }
-        out.push({ key: `${set.current}-${p.name}-${p.at.line}`, name: p.name, x, y, w, h, tilt: p.tilt, fit: p.fit, string, i: out.length });
+        out.push({ key: `${set.current}-${p.name}-${p.at.word}`, name: p.name, x, y, w, h, tilt: p.tilt, fit: p.fit, string, i: out.length });
       }
       setPlaced(out);
     };
@@ -156,7 +157,7 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
             style={{ filter: "drop-shadow(0 3px 4px rgba(0,0,0,0.4))" }}
           />
         );
-        const delay = 1.15 + p.i * 0.35; // after the headline has risen in
+        const delay = 0.4 + p.i * 0.35;
         if (p.fit === "hang") {
           return (
             <div

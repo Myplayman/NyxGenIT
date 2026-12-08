@@ -108,7 +108,7 @@ Email: ${email}
           placeholder="you@yourcompany.com"
           aria-invalid={state === "error"}
           aria-describedby={state === "error" ? `${id}-error` : undefined}
-          className="flex-1 h-12 px-4 rounded-[6px] border border-white/35 bg-white/[0.07] text-white placeholder:text-white/62 hover:border-white/60 focus:outline-none focus:border-[#ff671e] text-[17px]"
+          className="flex-1 h-12 px-5 rounded-full border border-white/35 bg-white/[0.07] text-white placeholder:text-white/62 hover:border-white/60 focus:outline-none focus:border-[#ff671e] text-[17px]"
           required
         />
         <Button type="submit" size="lg" disabled={state === "loading"} className="h-12">

@@ -22,8 +22,8 @@ const MEGA_GROUPS = [
 const MEGA_MAX = 21;
 
 /**
- * Floating pill nav. Transparent over the hero, liquid glass once the page
- * scrolls, and always on screen. Desktop
+ * Floating liquid-glass pill nav, always on screen: the page shows blurred through it
+ * and a soft highlight follows the pointer across it. Desktop
  * menus open on hover or click and close on Escape / outside click; on small
  * screens a full-screen index replaces them. "Our Team" scrolls to #team on
  * the home page (or opens /#team) and is active while that section is in view.
@@ -35,31 +35,12 @@ export function Navbar() {
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
   const [location] = useLocation();
-  const [scrolled, setScrolled] = useState(false);
   const [teamInView, setTeamInView] = useState(false);
 
   useEffect(() => {
     setMobileOpen(false);
     setOpenMenu(null);
   }, [location]);
-
-  // Glass after the first bit of scroll; the bar itself never hides.
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      setScrolled(window.scrollY > 24);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
 
   // "Our Team" is active while the team section is on screen (home page only).
   useEffect(() => {
@@ -77,6 +58,14 @@ export function Navbar() {
       io?.disconnect();
     };
   }, [location]);
+
+  // The highlight under the pointer: moved with transform, shown by CSS while the bar is hovered.
+  const glow = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const g = e.currentTarget.firstElementChild as HTMLElement;
+    g.style.transform = `translate3d(${e.clientX - r.left}px,${e.clientY - r.top}px,0)`;
+  };
 
   const goTeam = (e: React.MouseEvent) => {
     setMobileOpen(false);
@@ -160,8 +149,10 @@ export function Navbar() {
         <div ref={navRef} className="relative mx-auto w-full lg:w-fit max-w-[1100px] pointer-events-auto">
           <nav
             aria-label="Primary"
-            className={`nyx-pill nyx-pill-nav flex items-center justify-between gap-2 lg:gap-4 h-[52px] pl-4 pr-1.5 ${scrolled || openMenu || mobileOpen ? "" : "is-clear"}`}
+            className="nyx-pill nyx-pill-nav flex items-center justify-between gap-2 lg:gap-4 h-[52px] pl-4 pr-1.5"
+            onPointerMove={glow}
           >
+            <span className="nyx-glow" aria-hidden="true" />
             <Link href="/" className="flex items-center shrink-0 -ml-1 p-1" aria-label="Nyxgen IT | home" data-testid="img-logo">
               <BrandLockup size={24} />
             </Link>
@@ -229,8 +220,7 @@ export function Navbar() {
           {openMenu && (
             <div
               id={`menu-${openMenu}`}
-              className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[min(1100px,calc(100vw-2rem))] nyx-dialog"
-              style={{ animationDuration: "0.35s" }}
+              className="nyx-menu-drop hidden lg:block absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[min(1100px,calc(100vw-2rem))]"
               onMouseEnter={() => openWithIntent(openMenu)}
               onMouseLeave={closeWithIntent}
             >
@@ -241,7 +231,7 @@ export function Navbar() {
       </header>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="fixed inset-0 z-40 bg-[#0b0b0f] lg:hidden overflow-y-auto nyx-menu" data-lenis-prevent>
+        <div id="mobile-menu" className="fixed inset-0 z-40 bg-black lg:hidden overflow-y-auto nyx-menu">
           <div className="min-h-full flex flex-col nyx-wrap pt-24 pb-10">
             <MobileGroup label="Services">
               {[{ href: "/services", label: "All services" }, ...SERVICES.map((s) => ({ href: s.href, label: s.label })), { href: "/industries", label: "Industries" }].map((l) => (

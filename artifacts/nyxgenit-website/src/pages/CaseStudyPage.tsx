@@ -22,7 +22,7 @@ export default function CaseStudyPage() {
   const resultsN = cs.video ? "04" : "03";
 
   return (
-    <div className="min-h-screen bg-[#0b0b0f] text-foreground">
+    <div className="min-h-screen bg-black text-foreground">
       <SeoHead
         title={cs.seo.title}
         description={cs.seo.description}
@@ -34,27 +34,27 @@ export default function CaseStudyPage() {
       <Navbar />
       <main id="main">
         {/* Intro */}
-        <section className="relative overflow-hidden bg-[#0b0b0f] pt-28 pb-16 text-[#faf7f2] md:pt-36 md:pb-24" aria-labelledby="cs-title">
+        <section className="relative overflow-hidden bg-black pt-28 pb-16 text-[#faf7f2] md:pt-36 md:pb-24" aria-labelledby="cs-title">
           <div className="nyx-wrap grid grid-cols-12 items-center gap-x-6 gap-y-12">
             <div className="col-span-12 lg:col-span-6">
-              <Link href="/work" className="nyx-load inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-bold text-white/75 hover:text-[var(--orange)]">
+              <Link href="/work" className="inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-bold text-white/75 hover:text-[var(--orange)]">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 All case studies
               </Link>
-              <div className="nyx-load mt-6 flex items-center gap-3" style={{ ["--d" as string]: 80 }}>
+              <div className="mt-6 flex items-center gap-3">
                 <Monogram text={cs.monogram} />
                 <p className="text-[0.875rem] leading-snug text-white/75">{cs.client}</p>
               </div>
-              <span className="nyx-tag nyx-load mt-6" style={{ ["--d" as string]: 120 }}>
+              <span className="nyx-tag mt-6">
                 {cs.tag}
               </span>
-              <SplitReveal as="h1" id="cs-title" trigger="load" delay={0.15} className="mt-5 nyx-display-md" lines={cs.title.split(": ")} />
-              <p className="nyx-lede nyx-load mt-6 max-w-xl text-white/80" style={{ ["--d" as string]: 500 }}>
+              <SplitReveal as="h1" id="cs-title" className="mt-5 nyx-display-md" lines={cs.title.split(": ")} />
+              <p className="nyx-lede mt-6 max-w-xl text-white/80">
                 {cs.intro}
               </p>
             </div>
             <div className="col-span-12 lg:col-span-6">
-              <div className="nyx-load relative aspect-[4/3] overflow-hidden rounded-[var(--radius-2xl)]" style={{ ["--d" as string]: 300 }}>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-2xl)]">
                 <div className="absolute inset-0 bg-[#121218]" />
                 <div className="relative h-full">
                   {cs.mockup === "chart" && cs.charts?.[0] ? (
@@ -74,7 +74,7 @@ export default function CaseStudyPage() {
         <section className="surface-paper nyx-section" aria-labelledby="cs-challenge">
           <div className="nyx-wrap">
             <SectionHead n="01" label="Challenges" id="cs-challenge" lines={["The", { text: "challenge.", className: "text-black/60" }]} />
-            <ul className="mt-12 grid gap-x-6 gap-y-8 md:mt-16 md:grid-cols-2" data-reveal="stagger">
+            <ul className="mt-12 grid gap-x-6 gap-y-8 md:mt-16 md:grid-cols-2">
               {cs.challenges.map((c, i) => (
                 <li key={c} className="border-t-2 pt-5 nyx-body" style={{ borderColor: CHART[i % CHART.length] }}>
                   {c}
@@ -85,10 +85,10 @@ export default function CaseStudyPage() {
         </section>
 
         {/* Solution */}
-        <section className="nyx-section bg-[#0b0b0f] text-[#faf7f2]" aria-labelledby="cs-solution">
+        <section className="nyx-section bg-black text-[#faf7f2]" aria-labelledby="cs-solution">
           <div className="nyx-wrap">
             <SectionHead n="02" label="Solution" id="cs-solution" lines={["What we", { text: "built.", className: "text-white/60" }]} />
-            <ol className="mt-12 md:mt-16" data-reveal="stagger">
+            <ol className="mt-12 md:mt-16">
               {cs.solution.map((s, i) => (
                 <li key={s} className="grid grid-cols-12 gap-x-6 border-t border-white/15 py-6">
                   <span className="col-span-2 font-display text-[1.75rem] font-extrabold leading-none md:col-span-1" style={{ color: CHART[i % CHART.length] }}>
@@ -99,7 +99,7 @@ export default function CaseStudyPage() {
               ))}
             </ol>
             {cs.screens && (
-              <ul className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2" data-reveal="stagger">
+              <ul className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
                 {cs.screens.map((sc) => (
                   <li key={sc.src} className="overflow-hidden rounded-[var(--radius-xl)] border border-white/10">
                     <img
@@ -136,7 +136,7 @@ export default function CaseStudyPage() {
                     playsInline
                     preload="none"
                     title={cs.video.title}
-                    className="block aspect-video h-auto w-full rounded-[var(--radius-xl)] bg-[#0b0b0f]"
+                    className="block aspect-video h-auto w-full rounded-[var(--radius-xl)] bg-black"
                   />
                 </div>
                 {cs.quote && (
@@ -158,7 +158,7 @@ export default function CaseStudyPage() {
         <section className="surface-paper nyx-section" aria-labelledby="cs-results">
           <div className="nyx-wrap">
             <SectionHead n={resultsN} label="Results" id="cs-results" lines={["What", { text: "changed.", className: "text-black/60" }]} />
-            <ul className="mt-10 space-y-3" data-reveal="stagger">
+            <ul className="mt-10 space-y-3">
               {cs.results.map((r) => (
                 <li key={r} className="nyx-lede flex gap-3">
                   <span className="mt-3 h-2 w-2 shrink-0 rounded-full nyx-grad-bg" aria-hidden="true" />
@@ -167,7 +167,7 @@ export default function CaseStudyPage() {
               ))}
             </ul>
 
-            <dl className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-black/10 sm:grid-cols-2 lg:grid-cols-4" data-reveal="up">
+            <dl className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
               {cs.kpis.map((m, i) => (
                 <div key={m.label} className="surface-ink flex flex-col gap-2 p-6 md:p-7">
                   <dt className="nyx-label text-white/70">{m.label}</dt>
@@ -229,12 +229,12 @@ export default function CaseStudyPage() {
 
         {/* Built with */}
         {cs.builtWith.length > 0 && (
-        <section className="bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-20" aria-labelledby="cs-stack">
+        <section className="bg-black py-16 text-[#faf7f2] md:py-20" aria-labelledby="cs-stack">
           <div className="nyx-wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <h2 id="cs-stack" className="nyx-label">
               Built with
             </h2>
-            <ul className="flex flex-wrap gap-2" data-reveal="stagger">
+            <ul className="flex flex-wrap gap-2">
               {cs.builtWith.map((t) => (
                 <li key={t} className="nyx-tag !text-[0.8125rem]">
                   {t}

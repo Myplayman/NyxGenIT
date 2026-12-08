@@ -19,7 +19,7 @@ export function WhyNyxgen() {
     <section className="surface-pink nyx-section relative" aria-labelledby="why-title">
       <div className="nyx-wrap">
         <SectionHead n="03" label="Why NyxGen" id="why-title" lines={["Built for results.", { text: "Priced for growth.", className: "text-black/60" }]} />
-        <ol className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-2xl)] border border-black/15 bg-black/15 sm:grid-cols-2 md:mt-20 lg:grid-cols-3" data-reveal="stagger">
+        <ol className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-2xl)] border border-black/15 bg-black/15 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
           {REASONS.map((r, i) => (
             <li
               key={r.title}

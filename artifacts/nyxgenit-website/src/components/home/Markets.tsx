@@ -178,15 +178,15 @@ function Card({ m }: { m: (typeof MARKETS)[number] }) {
 /** 09, Markets: where NyxGen works, one card per region. */
 export function Markets() {
   return (
-    <section className="nyx-section relative bg-[#0b0b0f] text-[#faf7f2]" aria-labelledby="markets-title">
+    <section className="nyx-section relative bg-black text-[#faf7f2]" aria-labelledby="markets-title">
       <div className="nyx-wrap">
         <SectionHead
-          n="09"
+          n="08"
           label="Global reach"
           id="markets-title"
           lines={["Based in India.", { text: "Working worldwide.", className: "text-white/60" }]}
         />
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-3" data-reveal="stagger">
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
           {MARKETS.map((m) => (
             <li key={m.slug}>
               <Link href={`/markets/${m.slug}`} className="nyx-card nyx-gborder group flex h-full flex-col p-6 md:p-7" aria-label={`${m.name}: ${m.text}`}>

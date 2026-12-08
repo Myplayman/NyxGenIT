@@ -69,8 +69,7 @@ export function Dialog({
         aria-label={labelledBy ? undefined : label}
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        data-lenis-prevent
-        className={`nyx-dialog relative w-full max-h-[94vh] overflow-y-auto bg-[#0b0b0f] text-foreground border border-white/12 rounded-[24px] outline-none ${className}`}
+        className={`nyx-dialog relative w-full max-h-[94vh] overflow-y-auto bg-black text-foreground border border-white/12 rounded-[24px] outline-none ${className}`}
       >
         <button
           type="button"

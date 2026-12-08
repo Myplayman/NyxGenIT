@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { openBooking } from "@/lib/popups";
 import { Link, useLocation } from "wouter";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
@@ -21,7 +20,6 @@ interface ServiceHeroProps {
   scrollLabel?: string;
 }
 
-const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
 
 /** Inner-page hero: black, editorial, left-aligned. Load motion is CSS only. */
 export function ServiceHero({
@@ -41,7 +39,7 @@ export function ServiceHero({
   return (
     <section className="relative bg-black text-foreground pt-28 md:pt-36 pb-12 md:pb-16 min-h-[72svh] flex flex-col">
       <div className="nyx-wrap flex-1 flex flex-col">
-        <div className="grid grid-cols-12 gap-6 nyx-label nyx-muted border-b border-white/10 pb-4 nyx-load" style={d(80)}>
+        <div className="grid grid-cols-12 gap-6 nyx-label nyx-muted border-b border-white/10 pb-4">
           <div className="col-span-12 md:col-span-8 flex items-center gap-2.5">
             <span className="h-1.5 w-1.5 bg-[var(--orange)]" aria-hidden="true" />
             {eyebrow}
@@ -55,17 +53,15 @@ export function ServiceHero({
 
         <SplitReveal
           as="h1"
-          trigger="load"
-          delay={0.12}
           className="mt-12 md:mt-16 nyx-display-lg max-w-[17ch]"
           lines={titleAccent ? [title, { text: titleAccent, className: "text-foreground/60" }] : [title]}
         />
 
         <div className="mt-auto pt-14 grid grid-cols-12 gap-x-6 gap-y-8 items-end">
-          <p className="col-span-12 md:col-span-7 lg:col-span-6 nyx-lede nyx-muted max-w-[38rem] nyx-load nyx-load-solid" style={d(420)}>
+          <p className="col-span-12 md:col-span-7 lg:col-span-6 nyx-lede nyx-muted max-w-[38rem]-solid">
             {subtitle}
           </p>
-          <div className="col-span-12 md:col-span-5 lg:col-span-6 flex flex-wrap items-center md:justify-end gap-x-7 gap-y-4 nyx-load" style={d(520)}>
+          <div className="col-span-12 md:col-span-5 lg:col-span-6 flex flex-wrap items-center md:justify-end gap-x-7 gap-y-4">
             <a href="#main-content" className="group inline-flex min-h-11 items-center gap-2 font-medium">
               <span className="nyx-ulink">{scrollLabel}</span>
               <ArrowDown className="h-4 w-4 transition-transform duration-500 group-hover:translate-y-0.5" aria-hidden="true" />

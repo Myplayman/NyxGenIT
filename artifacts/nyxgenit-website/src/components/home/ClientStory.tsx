@@ -27,16 +27,16 @@ export function ClientStory() {
     return () => io.disconnect();
   }, []);
   return (
-    <section className="relative overflow-hidden bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="story-title">
+    <section className="relative overflow-hidden bg-black py-16 text-[#faf7f2] md:py-24" aria-labelledby="story-title">
       <div className="nyx-wrap">
         <div className="grid grid-cols-12 items-end gap-x-6 gap-y-6">
           <div className="col-span-12 lg:col-span-7">
-            <p className="nyx-label" data-reveal="up">
+            <p className="nyx-label">
               On camera
             </p>
             <SplitReveal id="story-title" className="nyx-display-md mt-5" lines={["Hear it", { text: "from them.", className: "text-white/60" }]} />
           </div>
-          <p className="nyx-lede nyx-muted col-span-12 max-w-[30rem] lg:col-span-5" data-reveal="up">
+          <p className="nyx-lede nyx-muted col-span-12 max-w-[30rem] lg:col-span-5">
             Short client stories, straight from the people we work with. Press play, sound on.
           </p>
         </div>
@@ -53,7 +53,7 @@ export function ClientStory() {
               role: r.tags.join(" · "),
             })),
           ].map((v) => (
-            <li key={v.key} data-reveal="up">
+            <li key={v.key}>
               <video
                 src={v.src}
                 poster={near ? v.poster : undefined}

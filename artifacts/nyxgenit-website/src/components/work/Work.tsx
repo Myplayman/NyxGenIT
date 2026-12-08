@@ -1,17 +1,16 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES, CHART, WORK_FILTERS, isReal, type CaseStudy, type Metric, type WorkFilter } from "@/lib/work";
 import { REVIEWS } from "@/lib/brand";
 import { CountUp } from "@/components/shared/CountUp";
 import { Bars, DotGrid, Ring, Rings, StudyChartView } from "@/components/charts/Charts";
-import { refreshScroll } from "@/lib/motion";
 
 /** Industry monogram, used instead of a client logo (clients are not named). */
 export function Monogram({ text, className = "" }: { text: string; className?: string }) {
   return (
     <span className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-[2px] nyx-grad-bg ${className}`} aria-hidden="true">
-      <span className="flex h-full w-full items-center justify-center rounded-full bg-[#0b0b0f] font-display text-[0.8125rem] font-extrabold tracking-[0.02em] text-[#faf7f2]">
+      <span className="flex h-full w-full items-center justify-center rounded-full bg-black font-display text-[0.8125rem] font-extrabold tracking-[0.02em] text-[#faf7f2]">
         {text}
       </span>
     </span>
@@ -38,11 +37,11 @@ export function DeviceMockup({ kind, screen }: { kind: CaseStudy["mockup"]; scre
             className={`w-[34%] aspect-[9/18.5] rounded-[20px] border-[3px] border-[#2c2c34] bg-[#16161c] p-[3%] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ${p ? "translate-y-[10%]" : ""}`}
           >
             <div className="nyx-zoom flex h-full flex-col gap-[6%] overflow-hidden rounded-[14px] bg-[#faf7f2] p-[8%]">
-              <div className="mx-auto h-[3%] w-[30%] rounded-full bg-[#0b0b0f]/15" />
+              <div className="mx-auto h-[3%] w-[30%] rounded-full bg-black/15" />
               {p === 0 ? (
                 <>
                   <div className="aspect-square w-full rounded-[10px]" style={{ background: CHART[0] }} />
-                  <div className="h-[4%] w-[70%] rounded-full bg-[#0b0b0f]/80" />
+                  <div className="h-[4%] w-[70%] rounded-full bg-black/80" />
                   <div className="flex flex-wrap gap-[6%]">
                     {[CHART[0], CHART[4], CHART[3]].map((c) => (
                       <span key={c} className="h-[10px] w-[26%] rounded-full" style={{ background: c }} />
@@ -55,13 +54,13 @@ export function DeviceMockup({ kind, screen }: { kind: CaseStudy["mockup"]; scre
                 </>
               ) : (
                 <>
-                  <div className="h-[4%] w-[55%] rounded-full bg-[#0b0b0f]/80" />
+                  <div className="h-[4%] w-[55%] rounded-full bg-black/80" />
                   {[CHART[0], CHART[4], CHART[1]].map((c) => (
                     <div key={c} className="flex items-center gap-[8%] rounded-[8px] bg-white p-[6%] shadow-sm">
                       <span className="aspect-square w-[22%] shrink-0 rounded-full" style={{ background: c }} />
                       <span className="flex-1 space-y-1">
-                        <span className="block h-[5px] w-[80%] rounded-full bg-[#0b0b0f]/60" />
-                        <span className="block h-[5px] w-[55%] rounded-full bg-[#0b0b0f]/20" />
+                        <span className="block h-[5px] w-[80%] rounded-full bg-black/60" />
+                        <span className="block h-[5px] w-[55%] rounded-full bg-black/20" />
                       </span>
                     </div>
                   ))}
@@ -91,21 +90,21 @@ export function DeviceMockup({ kind, screen }: { kind: CaseStudy["mockup"]; scre
             />
           ) : (
           <div className="nyx-zoom flex h-full flex-col">
-            <div className="flex items-center gap-[2%] bg-[#0b0b0f] px-[4%] py-[2.5%]">
+            <div className="flex items-center gap-[2%] bg-black px-[4%] py-[2.5%]">
               <span className="h-[6px] w-[14%] rounded-full bg-[#faf7f2]" />
               <span className="ml-auto h-[4px] w-[8%] rounded-full bg-[#faf7f2]/40" />
               <span className="h-[4px] w-[8%] rounded-full bg-[#faf7f2]/40" />
               <span className="h-[4px] w-[8%] rounded-full bg-[#faf7f2]/40" />
             </div>
             <div className="relative flex-1 px-[5%] py-[5%]" style={{ background: CHART[4] }}>
-              <span className="block h-[9px] w-[46%] rounded-full bg-[#0b0b0f]" />
-              <span className="mt-[3%] block h-[9px] w-[34%] rounded-full bg-[#0b0b0f]" />
-              <span className="mt-[5%] block h-[5px] w-[40%] rounded-full bg-[#0b0b0f]/50" />
-              <span className="mt-[6%] inline-block h-[12px] w-[16%] rounded-full bg-[#0b0b0f]" />
+              <span className="block h-[9px] w-[46%] rounded-full bg-black" />
+              <span className="mt-[3%] block h-[9px] w-[34%] rounded-full bg-black" />
+              <span className="mt-[5%] block h-[5px] w-[40%] rounded-full bg-black/50" />
+              <span className="mt-[6%] inline-block h-[12px] w-[16%] rounded-full bg-black" />
             </div>
             <div className="grid grid-cols-3 gap-[3%] bg-[#faf7f2] px-[5%] py-[4%]">
               {[0, 1, 2].map((i) => (
-                <span key={i} className="h-[26px] rounded-[4px] bg-[#0b0b0f]/[0.07]" />
+                <span key={i} className="h-[26px] rounded-[4px] bg-black/[0.07]" />
               ))}
             </div>
           </div>
@@ -124,23 +123,27 @@ function CardGraph({ cs }: { cs: CaseStudy }) {
 }
 
 /** Case-study card in the iMark-style grid. */
-export function WorkCard({ cs, index = 0, enter = false }: { cs: CaseStudy; index?: number; enter?: boolean }) {
+/** A case study's picture: its first chart, or the site or app in a device frame. */
+export function CardVisual({ cs }: { cs: CaseStudy }) {
+  return cs.mockup === "chart" && cs.charts?.[0] ? (
+    <div className="flex h-full flex-col justify-center p-[7%] text-[#faf7f2]">
+      <StudyChartView chart={cs.charts[0]} />
+    </div>
+  ) : (
+    <DeviceMockup kind={cs.mockup} screen={cs.screens?.[0].src} />
+  );
+}
+
+export function WorkCard({ cs }: { cs: CaseStudy }) {
   const href = `/work/${cs.slug}`;
   return (
     <article
-      className={`surface-ink nyx-gborder group relative flex flex-col overflow-hidden rounded-[var(--radius-xl)] ${enter ? "nyx-work-enter" : ""}`}
-      style={{ ["--i" as string]: index } as CSSProperties}
+      className="surface-ink nyx-gborder group relative flex flex-col overflow-hidden rounded-[var(--radius-xl)]"
     >
       <Link href={href} data-cursor="view" tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/3] overflow-hidden">
         <div className="absolute inset-0 bg-[#121218]" />
         <div className="relative h-full">
-          {cs.mockup === "chart" && cs.charts?.[0] ? (
-            <div className="flex h-full flex-col justify-center p-[7%] text-[#faf7f2]">
-              <StudyChartView chart={cs.charts[0]} />
-            </div>
-          ) : (
-            <DeviceMockup kind={cs.mockup} screen={cs.screens?.[0].src} />
-          )}
+          <CardVisual cs={cs} />
         </div>
       </Link>
       <div className="flex flex-1 flex-col gap-5 p-6 md:p-7">
@@ -187,16 +190,10 @@ export function WorkCard({ cs, index = 0, enter = false }: { cs: CaseStudy; inde
   );
 }
 
-/** Pill filter tabs plus the card grid. Cards re-enter with a short rise when the filter changes. */
+/** Pill filter tabs plus the card grid. */
 export function WorkGrid({ exclude }: { exclude?: string }) {
   const [filter, setFilter] = useState<WorkFilter>("all");
-  const [changed, setChanged] = useState(false);
   const studies = CASE_STUDIES.filter((c) => c.slug !== exclude && (filter === "all" || c.filters.includes(filter)));
-  const pick = (f: WorkFilter) => {
-    setFilter(f);
-    setChanged(true);
-    requestAnimationFrame(refreshScroll);
-  };
   return (
     <div>
       <div role="group" aria-label="Filter case studies" className="-mx-[var(--gutter)] overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none]">
@@ -205,7 +202,7 @@ export function WorkGrid({ exclude }: { exclude?: string }) {
             <button
               key={f.key}
               type="button"
-              onClick={() => pick(f.key)}
+              onClick={() => setFilter(f.key)}
               aria-pressed={filter === f.key}
               className={`min-h-11 whitespace-nowrap rounded-full border px-5 text-[0.875rem] font-bold transition-colors ${
                 filter === f.key
@@ -223,17 +220,17 @@ export function WorkGrid({ exclude }: { exclude?: string }) {
       </p>
       {studies.length ? (
         <div key={filter} className="mt-8 flex flex-wrap justify-center gap-6 *:w-full md:*:w-[calc((100%_-_1.5rem)/2)] lg:*:w-[calc((100%_-_3rem)/3)]">
-          {studies.map((cs, i) => (
-            <WorkCard key={cs.slug} cs={cs} index={i} enter={changed} />
+          {studies.map((cs) => (
+            <WorkCard key={cs.slug} cs={cs} />
           ))}
         </div>
       ) : (
-        <div key={filter} className="nyx-work-enter mt-8 rounded-[var(--radius-xl)] border border-dashed border-current/25 p-10 text-center">
+        <div key={filter} className="mt-8 rounded-[var(--radius-xl)] border border-dashed border-current/25 p-10 text-center">
           <p className="nyx-h3">Case studies coming soon</p>
           <p className="mx-auto mt-3 max-w-md opacity-75">
             We are writing these up with our clients' approval. Ask us on a call and we will walk you through similar work.
           </p>
-          <button type="button" onClick={() => pick("all")} className="mt-6 min-h-11 rounded-full border border-current/25 px-5 font-bold hover:border-[var(--orange)]">
+          <button type="button" onClick={() => setFilter("all")} className="mt-6 min-h-11 rounded-full border border-current/25 px-5 font-bold hover:border-[var(--orange)]">
             Show all work
           </button>
         </div>
@@ -266,7 +263,7 @@ export function ResultsBand() {
 
 function Stat({ value, label, children }: { value: ReactNode; label: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 bg-[#0b0b0f] p-6 md:p-8 text-[#faf7f2]">
+    <div className="flex flex-col gap-4 bg-black p-6 md:p-8 text-[#faf7f2]">
       <div className="font-display text-[clamp(2.5rem,4.2vw,4rem)] font-extrabold leading-[0.9] nyx-grad-text">{value}</div>
       <p className="nyx-label">{label}</p>
       {children && <div className="mt-auto">{children}</div>}

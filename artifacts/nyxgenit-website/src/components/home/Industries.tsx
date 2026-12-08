@@ -56,14 +56,14 @@ export function Industries() {
   return (
     <section className="surface-orange nyx-section relative" aria-labelledby="industries-title">
       <div className="nyx-wrap">
-        <SectionHead n="06" label="Industries" id="industries-title" lines={["Industries", { text: "we know well.", className: "text-black/60" }]} />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3" data-reveal="stagger">
+        <SectionHead n="05" label="Industries" id="industries-title" lines={["Industries", { text: "we know well.", className: "text-black/60" }]} />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
           {INDUSTRIES.map((ind, i) => (
             <li
               key={ind.name}
               tabIndex={ind.href ? undefined : 0}
               data-icon
-              className={`nyx-tile group relative flex min-h-[17rem] flex-col justify-end overflow-hidden rounded-[var(--radius-2xl)] bg-[#0b0b0f] p-7 text-[#faf7f2] outline-none transition-colors duration-500 hover:bg-[var(--c)] hover:text-[#0b0b0f] focus-within:bg-[var(--c)] focus-within:text-[#0b0b0f] md:min-h-[26rem] md:p-8 ${SPAN[i]}`}
+              className={`nyx-tile group relative flex min-h-[17rem] flex-col justify-end overflow-hidden rounded-[var(--radius-2xl)] bg-black p-7 text-[#faf7f2] outline-none transition-colors duration-500 hover:bg-[var(--c)] hover:text-[#0b0b0f] focus-within:bg-[var(--c)] focus-within:text-[#0b0b0f] md:min-h-[26rem] md:p-8 ${SPAN[i]}`}
               style={{ ["--c" as string]: FILL[i % FILL.length] } as CSSProperties}
             >
               <span className="nyx-label absolute left-7 top-7 tabular-nums opacity-70 md:left-8 md:top-8">{String(i + 1).padStart(2, "0")}</span>

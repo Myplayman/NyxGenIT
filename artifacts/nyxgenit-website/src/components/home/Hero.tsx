@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,64 +6,123 @@ import { GoogleBadge } from "@/components/shared/GoogleBadge";
 import { CountUp } from "@/components/shared/CountUp";
 import { SplitReveal } from "@/components/nyx/Type";
 import { openBooking } from "@/lib/popups";
+import { SERVICES } from "@/lib/brand";
+import { still } from "@/lib/pin";
 import { SantaFlyby } from "./SantaFlyby";
 import { HeadlineDecor } from "./HeadlineDecor";
 import { Mascot } from "./Mascot";
 
-const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
-
 const STATS = [
-  { to: 10, suffix: "", label: "Years of experience" },
+  { to: 186, suffix: "%", label: "Organic traffic growth for one client" },
   { to: 500, suffix: "+", label: "Projects delivered" },
   { to: 50, suffix: "+", label: "Specialists" },
 ];
 
+const CELL = 64; // matches .hero-grid's background-size
+const POOL = 24;
+
 /**
- * Home hero. The headline is live text that rises in line by line (CSS only),
- * so it paints with the first font swap and stays the LCP element. Flat ink
- * background; the only colour is the last word and the call to action.
+ * Cells of the hero grid light up in the six service colours under the pointer and
+ * fade out behind it. A fixed pool of squares, moved and faded with transform and
+ * opacity only. Touch screens have no pointer to follow, so a cell lights now and
+ * then on its own (and under a tap). None in finished-state mode.
+ */
+function useCellTrail(grid: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const el = grid.current;
+    if (!el || still()) return;
+    const pool = Array.from({ length: POOL }, (_, i) => {
+      const c = document.createElement("i");
+      c.className = "hero-cell";
+      c.style.background = SERVICES[i % SERVICES.length].color;
+      el.appendChild(c);
+      return c;
+    });
+    let n = 0;
+    let last = "";
+    const light = (x: number, y: number, peak = 0.6) => {
+      const w = el.clientWidth;
+      const x0 = (((w - CELL) / 2) % CELL + CELL) % CELL; // the grid is centred, so its first line sits here
+      const cx = x0 + Math.floor((x - x0) / CELL) * CELL;
+      const cy = Math.floor(y / CELL) * CELL;
+      const key = `${cx} ${cy}`;
+      if (key === last) return;
+      last = key;
+      const c = pool[n++ % POOL];
+      c.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      c.animate([{ opacity: peak }, { opacity: peak * 0.75, offset: 0.4 }, { opacity: 0 }], { duration: 1500, easing: "ease-out" });
+    };
+    const hero = el.parentElement!;
+    let raf = 0;
+    let px = 0;
+    let py = 0;
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const r = el.getBoundingClientRect();
+      px = e.clientX - r.left;
+      py = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(() => ((raf = 0), light(px, py)));
+    };
+    const tap = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      light(e.clientX - r.left, e.clientY - r.top, 0.7);
+    };
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerdown", tap);
+    // No hover (phones, tablets): a random cell every so often, only while the hero is on screen.
+    let timer = 0;
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting && matchMedia("(hover: none)").matches)
+        timer = window.setInterval(() => light(Math.random() * el.clientWidth, Math.random() * el.clientHeight * 0.8, 0.35), 650);
+    });
+    io.observe(hero);
+    return () => {
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerdown", tap);
+      cancelAnimationFrame(raf);
+      clearInterval(timer);
+      io.disconnect();
+      pool.forEach((c) => c.remove());
+    };
+  }, [grid]);
+}
+
+/**
+ * Home hero. The headline is live text (the LCP element) that says what we do in plain
+ * words. The backdrop grid lights up under the pointer in the six service colours.
  */
 export function Hero() {
+  const grid = useRef<HTMLDivElement>(null);
+  useCellTrail(grid);
   return (
     <section
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#0b0b0f] pt-28 pb-10 text-[#faf7f2] md:pb-12"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black pt-28 pb-10 text-[#faf7f2] md:pb-12"
       aria-labelledby="hero-title"
     >
-      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 overflow-hidden" />
+      <div ref={grid} aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 overflow-hidden" />
       <SantaFlyby />
       <div className="nyx-wrap relative flex flex-1 flex-col">
-        <p className="nyx-label nyx-load" style={d(60)}>
-          NyxGen Transitions, digital growth studio
-        </p>
+        <p className="nyx-label">NyxGen Transitions, digital growth studio</p>
 
         <div className="mt-6 grid flex-1 grid-cols-12 content-end items-end gap-x-6 gap-y-6 md:mt-8">
-          <div className="relative col-span-12">
-            {/* Sized so the widest line ("INNOVATE.", about 8.7em in Syne 800) fits the width, and capped by
-                screen height so the call to action is visible on first load on short laptop screens. */}
+          <div className="relative col-span-12 lg:col-span-10">
             <SplitReveal
               as="h1"
               id="hero-title"
-              trigger="load"
-              delay={0.1}
-              className="nyx-display-xl text-[clamp(2.25rem,min(10.2vw,12.5svh),9.5rem)] !leading-[0.88]"
-              lines={["Idea.", "Innovate.", { text: "Grow.", className: "nyx-grad-words" }]}
+              className="nyx-display-xl hero-title"
+              lines={["We find your leads", "and build the systems", { text: "that close them.", className: "nyx-grad-words hero-big" }]}
             />
             <HeadlineDecor titleId="hero-title" />
           </div>
           <div className="col-span-12 md:col-span-7 lg:col-span-6">
-            <p className="nyx-load flex flex-wrap items-center gap-x-3 gap-y-1 text-[1.0625rem] font-bold" style={d(320)}>
-              <span>Digital growth</span>
-              <span className="text-[var(--orange)]" aria-hidden="true">|</span>
-              <span>Creative solutions</span>
-              <span className="text-[var(--orange)]" aria-hidden="true">|</span>
-              <span>Real results</span>
-            </p>
-            <p className="nyx-lede nyx-muted nyx-load nyx-load-solid mt-4 max-w-[30rem]" style={d(400)}>
-              Digital marketing, web and software, CRM, AI and lead closing from one team. Based in India, working with clients worldwide.
+            <p className="nyx-lede nyx-muted-solid max-w-[32rem]">
+              SEO, paid ads, websites, CRM, AI and outbound calling from one team, so the leads we bring in land somewhere that turns them into sales. Based in India,
+              working with clients worldwide.
             </p>
           </div>
-          <div className="col-span-12 md:col-span-5 lg:col-span-6 md:justify-self-end">
-            <div className="nyx-load flex flex-wrap items-center gap-x-6 gap-y-4 max-lg:items-end md:justify-end" style={d(480)}>
+          <div className="hero-cta col-span-12 md:col-span-5 lg:col-span-6 md:justify-self-end">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 max-lg:items-end md:justify-end">
               <Button variant="primary" size="xl" onClick={openBooking} data-testid="button-hero-cta">
                 Book a free discovery call
                 <ArrowUpRight />
@@ -77,7 +136,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="nyx-load mt-10 grid grid-cols-12 items-end gap-x-6 gap-y-8 border-t border-white/15 pt-6" style={d(560)}>
+        <div className="mt-10 grid grid-cols-12 items-end gap-x-6 gap-y-8 border-t border-white/15 pt-6">
           <dl className="col-span-12 grid grid-cols-3 gap-4 max-md:gap-2 max-md:pr-16 md:col-span-9">{/* pr-16: room for the fixed WhatsApp button on phones */}
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col-reverse justify-end gap-2">

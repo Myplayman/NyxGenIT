@@ -11,7 +11,7 @@ const DESC = "Case studies from Nyxgen IT: corporate websites, apps, CRM and dig
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen bg-[#0b0b0f] text-foreground">
+    <div className="min-h-screen bg-black text-foreground">
       <SeoHead title={TITLE} description={DESC} path="/work" jsonLd={webPageJsonLd({ path: "/work", name: TITLE, description: DESC, type: "CollectionPage" })} />
       <Navbar />
       <main id="main">
@@ -26,7 +26,7 @@ export default function WorkPage() {
         <section className="surface-paper nyx-section" aria-label="Case studies">
           <div className="nyx-wrap">
             <WorkGrid />
-            <div className="mt-16 md:mt-24" data-reveal="up">
+            <div className="mt-16 md:mt-24">
               <ResultsBand />
             </div>
           </div>

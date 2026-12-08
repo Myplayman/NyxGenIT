@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { openBooking } from "@/lib/popups";
+import { wantsLessMotion } from "@/lib/perf";
 
 type Act = "wave" | "stretch" | "look" | "wink" | "shrug" | "nod" | "slap" | "hair" | "hat" | "tickle" | "five" | "hop" | "fall" | null;
 type Face = "neutral" | "angry" | "wink" | "shout";
@@ -50,7 +51,8 @@ const IDLE_ACTS: { act: Act; face: Face; ms: number }[] = [
  * shrugs, nods, looks around or winks) and reacts to
  * where you touch him: slap his face, mess his hair, grab his hat, tickle him, high five,
  * poke his legs. Hover says "don't touch me" with a call button; idling at the top and
- * coming back get their own lines. Motion is CSS, so reduced-motion users see him still.
+ * coming back get their own lines. His head follows the pointer and he leans into fast
+ * scrolling. Reduced-motion users see him still.
  */
 export function Mascot() {
   const [act, setAct] = useState<Act>(null);
@@ -62,6 +64,59 @@ export function Mascot() {
   const hide = useRef<ReturnType<typeof setTimeout>>(undefined);
   const pokes = useRef<number[]>([]);
   const hovered = useRef(false);
+  const lean = useRef<HTMLDivElement>(null);
+  const look = useRef<HTMLDivElement>(null);
+
+  // His head turns toward the pointer and his whole body leans into fast scrolling. One rAF loop that
+  // runs only while something is still settling; transform only. Reduced motion: he stands still.
+  useEffect(() => {
+    const body = lean.current;
+    const head = look.current;
+    if (!body || !head || wantsLessMotion()) return;
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+    let raf = 0;
+    let tx = 0;
+    let ty = 0;
+    let hx = 0;
+    let hy = 0;
+    let v = 0;
+    let lv = 0;
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    const loop = () => {
+      hx += (tx - hx) * 0.1;
+      hy += (ty - hy) * 0.1;
+      v *= 0.86;
+      lv += (v - lv) * 0.14;
+      head.style.transform = `translate3d(${hx * 3}px,${hy * 2}px,0) rotate(${hx * 11 + hy * 3}deg)`;
+      body.style.transform = `rotate(${lv * -7}deg) skewX(${lv * 4}deg)`;
+      const settling = Math.abs(tx - hx) + Math.abs(ty - hy) + Math.abs(lv) + Math.abs(v) > 0.003;
+      raf = settling ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => void (raf ||= requestAnimationFrame(loop));
+    const move = (e: PointerEvent) => {
+      const r = head.getBoundingClientRect();
+      if (r.bottom < 0 || !r.width) return; // scrolled away
+      tx = clamp((e.clientX - (r.left + r.width * 0.49)) / (window.innerWidth * 0.4));
+      ty = clamp((e.clientY - (r.top + r.height * 0.19)) / (window.innerHeight * 0.4));
+      kick();
+    };
+    const scroll = () => {
+      const now = performance.now();
+      if (window.scrollY > window.innerHeight * 1.5) return void ((lastY = window.scrollY), (lastT = now));
+      v = clamp(v + ((window.scrollY - lastY) / Math.max(8, now - lastT)) * 0.35);
+      lastY = window.scrollY;
+      lastT = now;
+      kick();
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", scroll);
+    };
+  }, []);
 
   const say = (text: string, ms: number, force = false) => {
     if (said.current && !force) return; // never talk over another line
@@ -155,7 +210,7 @@ export function Mascot() {
       {line && (
         <div
           role="status"
-          className={`guy-glass reel-in absolute z-10 w-max max-w-[15rem] rounded-[1.25rem] px-4 py-3 text-[0.875rem] font-semibold leading-snug text-[#faf7f2] right-[92%] top-0 lg:right-[82%] lg:top-[1%]`}
+          className={`guy-glass guy-pop absolute z-10 w-max max-w-[15rem] rounded-[1.25rem] px-4 py-3 text-[0.875rem] font-semibold leading-snug text-[#faf7f2] right-[92%] top-0 lg:right-[82%] lg:top-[1%]`}
           onPointerEnter={() => clearTimeout(hide.current)}
           onPointerLeave={() => cta && (hide.current = setTimeout(() => setLine(null), 1500))}
         >
@@ -168,6 +223,7 @@ export function Mascot() {
         </div>
       )}
       <span aria-hidden="true" className="absolute -inset-x-1/2 inset-y-[5%] rounded-full bg-[radial-gradient(closest-side,rgb(255_106_26/0.2),transparent)]" />
+      <div ref={lean} className="guy-lean absolute inset-0">
       <div className="guy-all absolute inset-0">
         <img src="/mascot/body.webp" alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full" />
         <span data-zone="torso" className={`${zone} left-[23%] top-[20%] h-[26%] w-[54%]`} />
@@ -182,7 +238,8 @@ export function Mascot() {
           <img src="/mascot/arm-r.webp" alt="" draggable={false} className="absolute inset-0 h-full w-full" />
           <span data-zone="arm" className={`${zone} pointer-events-auto left-[73%] top-[36%] h-[20%] w-[20%]`} />
         </div>
-        <div className="guy-head absolute inset-0 pointer-events-none">
+        <div ref={look} className="guy-look absolute inset-0 pointer-events-none">
+        <div className="guy-head absolute inset-0">
           {/* opacity, not visibility: Chrome counts every face shown by visibility as a new largest paint (LCP) */}
           {(["neutral", "angry", "wink", "shout"] as Face[]).map((f) => (
             <img key={f} src={`/mascot/head-${f}.webp`} alt="" draggable={false} className={`absolute inset-0 h-full w-full ${f === face ? "" : "opacity-0"}`} />
@@ -203,6 +260,8 @@ export function Mascot() {
             </g>
           </svg>
         </div>
+        </div>
+      </div>
       </div>
     </div>
   );

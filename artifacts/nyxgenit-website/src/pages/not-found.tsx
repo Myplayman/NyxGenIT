@@ -28,8 +28,6 @@ export default function NotFound() {
           <SectionIndex>Page not found</SectionIndex>
           <SplitReveal
             as="h1"
-            trigger="load"
-            delay={0.15}
             className="mt-8 nyx-display-lg max-w-[12ch]"
             lines={["Off the", { text: "map.", className: "text-foreground/62" }]}
           />

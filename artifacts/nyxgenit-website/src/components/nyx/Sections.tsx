@@ -52,7 +52,7 @@ export function Chapter({
   const display = size === "lg" && layout !== "sticky" ? "nyx-display-lg" : "nyx-display-md";
   const heading = <SplitReveal id={headingId} className={`mt-6 md:mt-8 ${display} max-w-[16ch]`} lines={title} />;
   const introEl = intro && (
-    <div data-reveal="up" className="nyx-lede nyx-muted max-w-[34rem]">
+    <div className="nyx-lede nyx-muted max-w-[34rem]">
       {intro}
     </div>
   );
@@ -96,7 +96,7 @@ export function Chapter({
 
 export function Prose({ lede, children }: { lede?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="max-w-2xl" data-reveal="up">
+    <div className="max-w-2xl">
       {lede && <p className="text-[clamp(1.375rem,2.2vw,2rem)] leading-[1.2] tracking-[-0.03em] font-sans font-semibold">{lede}</p>}
       <div className="mt-6 space-y-4 nyx-body nyx-muted [&_strong]:text-foreground [&_strong]:font-semibold">{children}</div>
     </div>
@@ -112,7 +112,7 @@ export function KeyList({ title, intro, items }: { title?: string; intro?: strin
     <div>
       {title && <h3 className="nyx-label nyx-muted mb-3">{title}</h3>}
       {intro && <p className="mb-6 nyx-body nyx-muted max-w-md">{intro}</p>}
-      <dl className="border-t" style={{ borderColor: line }} data-reveal="stagger">
+      <dl className="border-t" style={{ borderColor: line }}>
         {items.map((it) => (
           <div key={it.k} className="grid grid-cols-12 gap-x-6 gap-y-1 py-4 border-b" style={{ borderColor: line }}>
             <dt className="col-span-12 sm:col-span-5 font-sans font-bold text-[1.0625rem] tracking-[-0.015em]">{it.k}</dt>
@@ -133,7 +133,6 @@ export function IndexList({ items, columns = 1 }: { items: { title: string; desc
     <ul
       className={`border-t ${columns === 2 ? "md:grid md:grid-cols-2 md:gap-x-10" : ""}`}
       style={{ borderColor: line }}
-      data-reveal="stagger"
     >
       {items.map((it, i) => (
         <li key={it.title} className="group relative border-b" style={{ borderColor: line }}>
@@ -164,7 +163,6 @@ export function StatBand({ items, source }: { items: { value: string; label: str
       <div
         className={`grid grid-cols-1 sm:grid-cols-2 ${items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} border-t`}
         style={{ borderColor: "hsl(var(--foreground))" }}
-        data-reveal="stagger"
       >
         {items.map((s) => (
           <div key={s.label} className="pt-6 pb-10 sm:pr-8">
@@ -201,7 +199,7 @@ export function DeepDive({ items }: { items: DeepDiveItem[] }) {
     <div>
       {items.map((it, i) => (
         <article key={it.title} className="relative grid grid-cols-12 gap-x-6 gap-y-8 pt-10 md:pt-14 pb-14 md:pb-20">
-          <span data-reveal="line" className="absolute inset-x-0 top-0 h-px" style={{ background: "hsl(var(--foreground) / 0.25)" }} aria-hidden="true" />
+          <span className="absolute inset-x-0 top-0 h-px" style={{ background: "hsl(var(--foreground) / 0.25)" }} aria-hidden="true" />
           <header className="col-span-12 lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="nyx-label tabular-nums nyx-muted">
@@ -219,7 +217,7 @@ export function DeepDive({ items }: { items: DeepDiveItem[] }) {
             </div>
           </header>
 
-          <div className="col-span-12 lg:col-span-7 space-y-9" data-reveal="up">
+          <div className="col-span-12 lg:col-span-7 space-y-9">
             {it.blocks.map((b) => (
               <div key={b.label}>
                 <h4 className="nyx-label nyx-muted mb-3">{b.label}</h4>
@@ -274,8 +272,8 @@ export function Steps({ items }: { items: { title: string; desc: string; num?: s
   const cols = items.length >= 5 ? "lg:grid-cols-3 xl:grid-cols-5" : items.length === 4 ? "lg:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3";
   return (
     <div className="relative">
-      <span data-reveal="line" className="hidden lg:block absolute inset-x-0 top-0 h-px bg-[var(--mark)]" aria-hidden="true" />
-      <ol className={`grid sm:grid-cols-2 ${cols} gap-x-6`} data-reveal="stagger">
+      <span className="hidden lg:block absolute inset-x-0 top-0 h-px bg-[var(--mark)]" aria-hidden="true" />
+      <ol className={`grid sm:grid-cols-2 ${cols} gap-x-6`}>
         {items.map((s, i) => (
           <li key={s.title} className="relative border-t lg:border-t-0 pt-6 lg:pt-8 pb-10" style={{ borderColor: line }}>
             <div className="flex items-baseline gap-3">
@@ -306,7 +304,7 @@ export function Comparison({
   oursColumn?: 1 | 2;
 }) {
   return (
-    <div role="table" aria-label={`${headers[1]} versus ${headers[2]}`} data-reveal="up">
+    <div role="table" aria-label={`${headers[1]} versus ${headers[2]}`}>
       <div role="row" className="hidden md:grid grid-cols-12 gap-x-6 pb-4 border-b" style={{ borderColor: "hsl(var(--foreground))" }}>
         {headers.map((h, i) => (
           <span key={h} role="columnheader" className={`nyx-label col-span-4 ${i === oursColumn ? "text-foreground" : "nyx-muted"}`}>
@@ -368,7 +366,7 @@ export function ContactChapter({
         <div className="col-span-12 lg:col-span-5">
           <SectionIndex n={n}>Get started</SectionIndex>
           <SplitReveal id={`${id ?? "contact"}-title`} className="mt-6 md:mt-8 nyx-display-md max-w-[14ch]" lines={lines} />
-          <p data-reveal="up" className="mt-6 nyx-lede nyx-muted max-w-md">
+          <p className="mt-6 nyx-lede nyx-muted max-w-md">
             {intro}
           </p>
           <dl className="mt-10 border-t border-white/15">

@@ -182,7 +182,7 @@ export function Footer() {
         </div>
 
         {/* Signature + legal */}
-        <p className="mt-20 font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-[clamp(2.5rem,12.5vw,12rem)] whitespace-nowrap nyx-grad-text select-none text-center" aria-hidden="true" data-reveal="up">
+        <p className="mt-20 font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-[clamp(2.5rem,12.5vw,12rem)] whitespace-nowrap nyx-grad-text select-none text-center" aria-hidden="true">
           NYXGEN
         </p>
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs nyx-muted">

@@ -21,13 +21,13 @@ export function SectionHead({
   return (
     <div className="grid grid-cols-12 items-end gap-x-6 gap-y-6">
       <div className="col-span-12 lg:col-span-8">
-        <p className="nyx-label" data-reveal="up">
+        <p className="nyx-label">
           <span className="tabular-nums" aria-hidden="true">({n})</span> {label}
         </p>
         <SplitReveal id={id} className="mt-5 md:mt-7 nyx-display-lg" lines={lines} />
       </div>
       {lede && (
-        <div className="col-span-12 lg:col-span-4 nyx-lede nyx-muted max-w-md" data-reveal="up">
+        <div className="col-span-12 lg:col-span-4 nyx-lede nyx-muted max-w-md">
           {lede}
         </div>
       )}

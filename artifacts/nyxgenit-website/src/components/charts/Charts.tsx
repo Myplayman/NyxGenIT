@@ -2,8 +2,7 @@ import { useId, type CSSProperties } from "react";
 import { CHART, type StudyChart } from "@/lib/work";
 
 /**
- * Inline SVG charts, no chart library. Each one draws in once when its
- * [data-reveal="chart"] wrapper scrolls into view (CSS in index.css).
+ * Inline SVG charts, no chart library, drawn at their final values.
  *
  * Colour: series take the brand order (magenta, red-pink, orange, yellow,
  * lime); single-series marks (rings, dots, lines) are solid orange. That palette
@@ -41,7 +40,7 @@ export function Bars({
   const gap = (W - bars.length * bw) / (bars.length + 1);
   const desc = bars.map((b) => `${b.label} ${b.display}`).join(", ");
   return (
-    <figure className={className} data-reveal="chart">
+    <figure className={className}>
       <svg viewBox={`0 0 ${W} ${height}`} width="100%" role="img" aria-label={`${caption}: ${desc}`} className="block overflow-visible">
         <line x1="0" x2={W} y1={base} y2={base} stroke="currentColor" strokeOpacity="0.2" strokeWidth="1" />
         {bars.map((b, i) => {
@@ -84,7 +83,7 @@ export function Rings({
   const stroke = 9;
   const desc = rings.map((r) => `${r.label} ${r.value}%`).join(", ");
   return (
-    <figure className={`flex items-center gap-5 ${className}`} data-reveal="chart">
+    <figure className={`flex items-center gap-5 ${className}`}>
       <svg viewBox={`0 0 ${S} ${S}`} width={size} height={size} role="img" aria-label={caption ? `${caption}: ${desc}` : desc} className="shrink-0">
         {rings.map((r, i) => {
           const rad = S / 2 - stroke / 2 - i * (stroke + 4);
@@ -134,7 +133,7 @@ export function Rings({
 export function Ring({ value, label, size = 64 }: { value: number; label: string; size?: number }) {
   const id = useId().replace(/:/g, "");
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} role="img" aria-label={label} data-reveal="chart" className="shrink-0">
+    <svg viewBox="0 0 64 64" width={size} height={size} role="img" aria-label={label} className="shrink-0">
       <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="7" />
       <circle cx="32" cy="32" r="26" fill="none" stroke={CHART[4]} strokeWidth="7" strokeLinecap="round" pathLength={100} transform="rotate(-90 32 32)" className="nyx-arc" style={v({ "--v": value })} />
     </svg>
@@ -147,7 +146,7 @@ export function DotGrid({ count, cols = 15, label }: { count: number; cols?: num
   const rows = Math.ceil(count / cols);
   const step = 8;
   return (
-    <svg viewBox={`0 0 ${cols * step} ${rows * step}`} width={cols * step} height={rows * step} role="img" aria-label={label} data-reveal="chart" className="max-w-full h-auto">
+    <svg viewBox={`0 0 ${cols * step} ${rows * step}`} width={cols * step} height={rows * step} role="img" aria-label={label} className="max-w-full h-auto">
       <g fill={CHART[4]} className="nyx-chart-fade">
         {Array.from({ length: count }, (_, i) => (
           <circle key={i} cx={(i % cols) * step + 4} cy={Math.floor(i / cols) * step + 4} r="2.6" />
@@ -175,7 +174,7 @@ export function LineChart({
   const xy = points.map((p, i) => [pad + (i / Math.max(1, points.length - 1)) * (W - pad * 2), H - pad - (p.value / max) * (H - pad * 2)] as const);
   const d = xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
   return (
-    <figure className={className} data-reveal="chart">
+    <figure className={className}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`${caption}: ${points.map((p) => `${p.label} ${p.value}`).join(", ")}`}>
         <line x1={pad} x2={W - pad} y1={H - pad} y2={H - pad} stroke="currentColor" strokeOpacity="0.2" />
         <path d={d} fill="none" stroke={CHART[4]} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="nyx-draw" />

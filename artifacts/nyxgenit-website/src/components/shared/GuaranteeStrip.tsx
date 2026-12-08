@@ -20,7 +20,7 @@ interface GuaranteeStripProps {
 export function GuaranteeStrip({ items, className = "", cols = 4 }: GuaranteeStripProps) {
   const colClass = cols === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
   return (
-    <ol className={`grid sm:grid-cols-2 ${colClass} gap-x-8 gap-y-12 ${className}`} data-reveal="stagger">
+    <ol className={`grid sm:grid-cols-2 ${colClass} gap-x-8 gap-y-12 ${className}`}>
       {items.map((g, i) => (
         <li key={g.title} className="border-t border-[var(--mark)] pt-5">
           <div className="nyx-label tabular-nums nyx-muted">Clause {String(i + 1).padStart(2, "0")}</div>

@@ -6,7 +6,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { Analytics } from "@/components/shared/Analytics";
 import { WhatsAppWidget } from "@/components/shared/WhatsAppWidget";
 import { Cursor } from "@/components/shared/Cursor";
-import { scrollToId, scrollToTop, startSmoothScroll } from "@/lib/motion";
+import { scrollToId, scrollToTop } from "@/lib/motion";
 
 import Home from "@/pages/Home";
 const NotFound = lazy(() => import("@/pages/not-found"));
@@ -37,7 +37,7 @@ const CaseStudyPage = lazy(() => import("@/pages/CaseStudyPage"));
 /** Shown while a page chunk downloads. Same spinning favicon as the boot screen. */
 function PageLoader() {
   return (
-    <div className="fixed inset-0 z-[140] flex flex-col items-center justify-center gap-5 bg-[#0b0b0f]" role="status" aria-label="Loading">
+    <div className="fixed inset-0 z-[140] flex flex-col items-center justify-center gap-5 bg-black" role="status" aria-label="Loading">
       <img src="/loader-icon.webp" width={40} height={40} alt="" className="nyx-spin rounded-full" />
       <span className="nyx-label nyx-muted">Loading</span>
     </div>
@@ -58,7 +58,6 @@ function ScrollToTop() {
     }, 100);
     return () => window.clearInterval(t);
   }, [location]);
-  useEffect(() => startSmoothScroll(), []);
   return null;
 }
 
