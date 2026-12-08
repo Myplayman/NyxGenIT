@@ -117,9 +117,10 @@ function get(url: string, timeout: number): Promise<Page> {
 
 async function safeFetch(u: string, timeout = 20_000): Promise<{ res: Page; url: string }> {
   let url = u;
+  const end = Date.now() + timeout; // one budget for all redirects, not a fresh one per hop
   for (let i = 0; i < 5; i++) {
     assertPublic(url);
-    const res = await get(url, timeout);
+    const res = await get(url, Math.max(1, end - Date.now()));
     const loc = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && loc) {
       res.body.destroy();
@@ -336,10 +337,12 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
     legacy || modern ? `${modern} WebP/AVIF · ${legacy} JPG/PNG/GIF` : "No raster images",
     "Serve WebP or AVIF: typically 25–50% smaller."));
   const psKey = process.env.PAGESPEED_KEY;
-  if (psKey) {
+  // Whole audit must end inside Vercel's 60s: page fetch (max 20s) + PageSpeed (until 48s) + robots/sitemap (8s).
+  const psTime = Math.min(45_000, 48_000 - (Date.now() - t0));
+  if (psKey && psTime >= 5_000) {
     try {
       const q = new URLSearchParams({ url: final, strategy: "mobile", key: psKey });
-      const ps = (await (await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${q}`, { signal: AbortSignal.timeout(45_000) })).json()) as {
+      const ps = (await (await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${q}`, { signal: AbortSignal.timeout(psTime) })).json()) as {
         lighthouseResult?: { categories?: { performance?: { score?: number } } };
       };
       const sc = Math.round((ps.lighthouseResult?.categories?.performance?.score ?? NaN) * 100);
@@ -425,7 +428,7 @@ export async function runAudit(inputUrl: string): Promise<AuditResult> {
 
 // ───────────────────────── shared request handling ─────────────────────────
 /** Returns a check that is true while `key` has made fewer than `max` calls in the last `windowMs`. */
-// shortcut: counts live in this process only, move them to a shared store if the API ever runs on more than one instance.
+// shortcut: counts live in this process only. On Vercel (several instances) the Firewall rate-limit rules in IDEAS.md are the real limit; this stays as a backup.
 export function rateLimiter(max: number, windowMs: number): (key: string) => boolean {
   const hits = new Map<string, number[]>();
   return (key) => {

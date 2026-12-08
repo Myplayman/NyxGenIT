@@ -96,8 +96,9 @@ function crawlableOutline(rawPathname: string): string {
   return `${nav}<main><h1>${escapeHtml(content.h1)}</h1><p>${escapeHtml(content.lede || content.description)}</p>${sections}${links}</main>`;
 }
 
-export function injectRouteMeta(htmlTemplate: string, rawPathname: string): string {
-  const meta = resolveRouteMeta(rawPathname);
+/** `page` replaces the title and description, e.g. a blog post's own, so shared links preview it. */
+export function injectRouteMeta(htmlTemplate: string, rawPathname: string, page?: { title: string; description: string }): string {
+  const meta = { ...resolveRouteMeta(rawPathname), ...page };
   const fullTitle = escapeHtml(formatPageTitle(meta.title));
   const description = escapeHtml(meta.description);
   const url = escapeHtml(canonicalUrl(meta.path));

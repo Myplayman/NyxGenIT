@@ -6,10 +6,12 @@ Agreed next steps for nyxgenit.com, in rough order. Tick them off as they land.
 - [x] Code: `vercel.json` + `scripts/vercel-build.mjs` build the site as static files and the server (contact form, SEO audit, per-page titles for Google) as one Vercel function. Test locally: `node scripts/vercel-build.mjs`, then `node scripts/vercel-serve.mjs` (http://127.0.0.1:5066).
 - [ ] Owner: create the Vercel project from the GitHub repo Vercel should deploy (currently pushing to Myplayman/NyxGenIT).
 - [ ] Owner: copy the settings into Vercel: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_TO`, `CMS_URL` = `https://keystone-production-20b3.up.railway.app`, `PAGESPEED_KEY` (if set). Without Railway access, make fresh email credentials and skip `ENQUIRY_KEY` (the CMS on Railway can't be updated, so enquiries are emailed but not saved there).
+- [ ] Owner: in Vercel, Firewall, add two Rate Limit rules (the server's own limits only count per Vercel instance):
+  - Request path equals `/api/contact`, method POST: 5 requests per 10 minutes per IP, then deny (429).
+  - Request path equals `/api/seo-audit`, method POST: 10 requests per minute per IP, then deny (429).
 - [ ] Owner: point the nyxgenit.com DNS records at Vercel.
 - [ ] Owner: delete the old Railway services afterwards. Changing DNS does not stop Railway billing.
 - The blog is read through the site's own server (`/api/blog`), so it works on any domain, including the `.vercel.app` test address, without changing the CMS.
-- Trade-off: the per-visitor limits (3 enquiries per 10 minutes, SEO audits) count per Vercel instance, so they are looser.
 
 ## 2. Move the database to Neon
 - [ ] Create a Neon database from Vercel (Storage, Create Database, Neon). Use the direct (unpooled) connection string.

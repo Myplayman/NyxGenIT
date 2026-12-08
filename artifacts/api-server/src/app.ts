@@ -7,7 +7,7 @@ import { fileURLToPath } from "url";
 import router from "./routes";
 import { logger } from "./lib/logger";
 import { injectRouteMeta, routeStatus } from "./lib/seoMeta";
-import { blogPostExists } from "./lib/blogPosts";
+import { publishedPost } from "./lib/blogPosts";
 
 const app: Express = express();
 // Behind exactly one proxy (Railway or Vercel): req.ip is the address that proxy saw, not a client-written header.
@@ -100,14 +100,21 @@ if (process.env.NODE_ENV === "production") {
   app.get("/{*path}", async (req, res) => {
     let status = routeStatus(req.path);
     const blogSlug = /^\/blog\/([^/]+)\/?$/.exec(req.path)?.[1];
-    if (blogSlug && (await blogPostExists(blogSlug)) === false) status = 404;
+    let page: { title: string; description: string } | undefined;
+    if (blogSlug) {
+      let slug = blogSlug;
+      try { slug = decodeURIComponent(blogSlug); } catch { /* keep as sent */ }
+      const post = await publishedPost(slug);
+      if (post === null) status = 404;
+      else if (post) page = { title: [post.title, post.titleAccent].filter(Boolean).join(" "), description: post.excerpt };
+    }
 
     const template = getIndexTemplate();
     if (!template) {
       res.status(status).sendFile(indexHtmlPath);
       return;
     }
-    const html = injectRouteMeta(template, req.path);
+    const html = injectRouteMeta(template, req.path, page);
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     // Same as no-cache (always revalidate, so a new deploy shows at once), spelled the way cache checkers expect.
     res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");

@@ -56,6 +56,10 @@ test("page meta: unknown paths are 404 and the requested path can't inject HTML"
     const html = injectRouteMeta(template, path);
     assert.doesNotMatch(html, /<img src=x/, path);
   }
+  // A blog post's own title and excerpt, escaped, so shared links preview the article.
+  const post = injectRouteMeta(template, "/blog/x", { title: `Ads & "ROI"`, description: "<b>Why</b>" });
+  assert.match(post, /<title>Ads &amp; &quot;ROI&quot; \| Nyxgen IT<\/title>/);
+  assert.match(post, /content="&lt;b&gt;Why&lt;\/b&gt;"/);
 });
 
 test("blog check: requests together share one CMS call, and an outage is remembered", async () => {
@@ -67,9 +71,9 @@ test("blog check: requests together share one CMS call, and an outage is remembe
     throw new Error("CMS down");
   }) as typeof fetch;
   try {
-    const { blogPostExists } = await import("../src/lib/blogPosts.ts");
-    assert.deepEqual(await Promise.all([blogPostExists("a"), blogPostExists("b")]), [null, null]);
-    assert.equal(await blogPostExists("c"), null);
+    const { publishedPost } = await import("../src/lib/blogPosts.ts");
+    assert.deepEqual(await Promise.all([publishedPost("a"), publishedPost("b")]), [undefined, undefined]);
+    assert.equal(await publishedPost("c"), undefined);
     assert.equal(calls, 1);
   } finally {
     globalThis.fetch = realFetch;
