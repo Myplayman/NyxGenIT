@@ -29,7 +29,7 @@ const buttonVariants = cva(
         default: "min-h-11 px-6 text-[0.9375rem]",
         sm: "min-h-10 px-4 text-sm",
         lg: "min-h-12 px-7 text-base",
-        xl: "min-h-14 px-8 text-[1.0625rem]",
+        xl: "min-h-14 px-5 sm:px-8 text-[1.0625rem]", // px-5 on phones: the longest labels fit a 320px screen
         icon: "h-11 w-11",
       },
     },

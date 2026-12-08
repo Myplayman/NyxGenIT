@@ -105,17 +105,18 @@ export function injectRouteMeta(htmlTemplate: string, rawPathname: string, page?
   const ogType = meta.type ?? "website";
   const robots = meta.noIndex ? "noindex, nofollow" : "index, follow";
 
+  // Function replacements: "$$", "$&" or "$'" in a CMS title must stay plain text, not replace() codes.
   return htmlTemplate
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${fullTitle}</title>`)
-    .replace(/<meta\s+name="description"[^>]*>/, `<meta name="description" content="${description}" data-seo-static />`)
-    .replace(/<link\s+rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" data-seo-static />`)
-    .replace(/<meta\s+name="robots"[^>]*>/, `<meta name="robots" content="${robots}" data-seo-static />`)
-    .replace(/<meta\s+property="og:title"[^>]*>/, `<meta property="og:title" content="${fullTitle}" data-seo-static />`)
-    .replace(/<meta\s+property="og:description"[^>]*>/, `<meta property="og:description" content="${description}" data-seo-static />`)
-    .replace(/<meta\s+property="og:type"[^>]*>/, `<meta property="og:type" content="${ogType}" data-seo-static />`)
-    .replace(/<meta\s+property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" data-seo-static />`)
-    .replace(/<meta\s+name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${fullTitle}" data-seo-static />`)
-    .replace(/<meta\s+name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${description}" data-seo-static />`)
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${fullTitle}</title>`)
+    .replace(/<meta\s+name="description"[^>]*>/, () => `<meta name="description" content="${description}" data-seo-static />`)
+    .replace(/<link\s+rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${url}" data-seo-static />`)
+    .replace(/<meta\s+name="robots"[^>]*>/, () => `<meta name="robots" content="${robots}" data-seo-static />`)
+    .replace(/<meta\s+property="og:title"[^>]*>/, () => `<meta property="og:title" content="${fullTitle}" data-seo-static />`)
+    .replace(/<meta\s+property="og:description"[^>]*>/, () => `<meta property="og:description" content="${description}" data-seo-static />`)
+    .replace(/<meta\s+property="og:type"[^>]*>/, () => `<meta property="og:type" content="${ogType}" data-seo-static />`)
+    .replace(/<meta\s+property="og:url"[^>]*>/, () => `<meta property="og:url" content="${url}" data-seo-static />`)
+    .replace(/<meta\s+name="twitter:title"[^>]*>/, () => `<meta name="twitter:title" content="${fullTitle}" data-seo-static />`)
+    .replace(/<meta\s+name="twitter:description"[^>]*>/, () => `<meta name="twitter:description" content="${description}" data-seo-static />`)
     // Goes before the build-time contact footer that index.html already has inside #root.
     .replace('<div id="root">', () => `<div id="root">${crawlableOutline(rawPathname)}`);
 }

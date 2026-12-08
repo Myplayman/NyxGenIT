@@ -105,9 +105,9 @@ export function Clients() {
 
       <div className="nyx-wrap mt-14 md:mt-20">
         <p className="nyx-label text-white/60">Rated on</p>
-        <ul className="mt-6 grid border-t border-white/15 sm:grid-cols-3" data-reveal="stagger">
+        <ul className="mt-6 grid border-t border-white/15 lg:grid-cols-3" data-reveal="stagger">
           {REVIEW_PLATFORMS.map((p) => (
-            <li key={p.name} className="border-b border-white/15 py-8 sm:border-b-0 sm:border-r sm:px-8 sm:first:pl-0 sm:last:border-r-0">
+            <li key={p.name} className="border-b border-white/15 py-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
               <p className="flex items-center gap-3 font-display text-[1.25rem] font-extrabold uppercase">
                 {PLATFORM_LOGO[p.name]}
                 {p.url ? (

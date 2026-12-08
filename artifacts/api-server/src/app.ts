@@ -10,6 +10,7 @@ import { injectRouteMeta, routeStatus } from "./lib/seoMeta";
 import { publishedPost } from "./lib/blogPosts";
 
 const app: Express = express();
+app.disable("x-powered-by");
 // Behind exactly one proxy (Railway or Vercel): req.ip is the address that proxy saw, not a client-written header.
 app.set("trust proxy", 1);
 app.use((_req, res, next) => {

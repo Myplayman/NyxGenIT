@@ -32,9 +32,9 @@ function Glass({ r, video, row, className = "" }: { r: (typeof REELS)[number]; v
         <img src={blurred(r.slug, "plate")} alt="" className="reel-plate" loading="lazy" decoding="async" />
         {still("b")}
         {video ? (
-          <video src={src(r.slug, "mp4")} poster={src(r.slug, "jpg")} muted loop playsInline preload="none" className={tile} />
+          <video src={src(r.slug, "mp4")} poster={src(r.slug, "jpg")} muted loop playsInline preload="none" aria-label={`${r.name} reel`} className={tile} />
         ) : (
-          <img src={src(r.slug, "jpg")} alt="" loading="lazy" decoding="async" className={tile} />
+          <img src={src(r.slug, "jpg")} alt={`Still from the ${r.name} reel`} loading="lazy" decoding="async" className={tile} />
         )}
         {still("c")}
       </div>
@@ -76,6 +76,7 @@ export function WorkReel() {
     const videos = cards.map((c) => c.querySelector("video")!);
     let f = 0;
     let shown = -1;
+    let live = false;
     let raf = 0;
     let on = false;
     let px = 0;
@@ -123,10 +124,13 @@ export function WorkReel() {
       });
 
       const idx = Math.round(f);
-      if (idx !== shown) {
+      // Play only once the reel is half up the screen: playing starts the download, and the first reel alone is 2 MB.
+      const near = sec.getBoundingClientRect().top < window.innerHeight / 2;
+      if (idx !== shown || near !== live) {
+        if (idx !== shown) setActive(idx);
         shown = idx;
-        setActive(idx);
-        videos.forEach((vid, i) => (i === idx ? void vid.play().catch(() => {}) : vid.pause()));
+        live = near;
+        videos.forEach((vid, i) => (i === idx && near ? void vid.play().catch(() => {}) : vid.pause()));
       }
     };
 
@@ -136,8 +140,10 @@ export function WorkReel() {
       // Off screen the 3D stage still costs the compositor every frame (most on Mac screens): stop drawing it.
       stage.style.visibility = on ? "" : "hidden";
       if (on && !raf) raf = requestAnimationFrame(frame);
-      if (!on) videos.forEach((vid) => vid.pause());
-      else if (shown >= 0) void videos[shown].play().catch(() => {});
+      if (!on) {
+        videos.forEach((vid) => vid.pause());
+        live = false; // the next frame on screen decides again
+      }
     });
     io.observe(sec);
 

@@ -102,7 +102,7 @@ export default function CaseStudyPage() {
                       <StudyChartView chart={cs.charts[0]} />
                     </div>
                   ) : (
-                    <DeviceMockup kind={cs.mockup} screen={cs.screens?.[0].src} />
+                    <DeviceMockup kind={cs.mockup} shot={cs.screens?.[0]} />
                   )}
                 </div>
               </div>

@@ -175,7 +175,7 @@ export function ContactForm({
         <div className="grid sm:grid-cols-2 gap-6">
           <div>
             <label htmlFor={`${uid}-name`} className={labelClass}>Full name *</label>
-            <input id={`${uid}-name`} {...register("name")} autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-e` : undefined} className="nyx-field" />
+            <input id={`${uid}-name`} {...register("name")} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-e` : undefined} className="nyx-field" />
             {err(errors.name?.message, `${uid}-name-e`)}
           </div>
           <div>
@@ -187,7 +187,7 @@ export function ContactForm({
         <div className="grid sm:grid-cols-2 gap-6">
           <div>
             <label htmlFor={`${uid}-email`} className={labelClass}>Email *</label>
-            <input id={`${uid}-email`} {...register("email")} type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-e` : undefined} className="nyx-field" />
+            <input id={`${uid}-email`} {...register("email")} required type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-e` : undefined} className="nyx-field" />
             {err(errors.email?.message, `${uid}-email-e`)}
           </div>
           <div>
@@ -198,7 +198,7 @@ export function ContactForm({
 
         <div className="relative">
           <label htmlFor={`${uid}-service`} className={labelClass}>Service *</label>
-          <select id={`${uid}-service`} {...register("service")} aria-invalid={!!errors.service} aria-describedby={errors.service ? `${uid}-service-e` : undefined} className="nyx-field pr-8">
+          <select id={`${uid}-service`} {...register("service")} required aria-invalid={!!errors.service} aria-describedby={errors.service ? `${uid}-service-e` : undefined} className="nyx-field pr-8">
             <option value="">Select a service</option>
             {services.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -213,6 +213,7 @@ export function ContactForm({
           <textarea
             id={`${uid}-message`}
             {...register("message")}
+            required
             rows={4}
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? `${uid}-message-e` : undefined}
@@ -233,9 +234,6 @@ export function ContactForm({
             {isSubmitting ? "Sending…" : "Send enquiry"}
             {!isSubmitting && <ArrowUpRight aria-hidden="true" />}
           </Button>
-          <p className="text-xs nyx-muted max-w-xs">
-            If our server is unreachable, you can send it by email or WhatsApp instead, so nothing is lost.
-          </p>
         </div>
       </form>
     </div>

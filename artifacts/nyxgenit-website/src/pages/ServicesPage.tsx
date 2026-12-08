@@ -216,7 +216,7 @@ export default function ServicesPage() {
           <div className="border-t border-white/20">
             {serviceCategories.map((cat, i) => (
               <article key={cat.href} className="grid grid-cols-12 gap-x-6 gap-y-6 py-10 md:py-14 border-b border-white/15" aria-labelledby={`svc-${i}`}>
-                <header className="col-span-12 lg:col-span-5">
+                <div className="col-span-12 lg:col-span-5">
                   <div className="nyx-label nyx-muted tabular-nums">
                     0{i + 1} · {cat.eyebrow}
                   </div>
@@ -227,7 +227,7 @@ export default function ServicesPage() {
                     </Link>
                   </h3>
                   <p className="mt-5 nyx-body nyx-muted max-w-md">{cat.description}</p>
-                </header>
+                </div>
                 <div className="col-span-12 lg:col-span-7" data-reveal="up">
                   <ul className="grid sm:grid-cols-2 gap-x-8 border-t border-white/15">
                     {cat.subServices.map((sub) => (

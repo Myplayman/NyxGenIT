@@ -26,10 +26,10 @@ const legal = [
 
 function Col({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <nav className={className} aria-label={title}>
-      <h2 className="nyx-label nyx-muted mb-4">{title}</h2>
+    <div className={className}>
+      <p className="nyx-label nyx-muted mb-4">{title}</p>
       {children}
-    </nav>
+    </div>
   );
 }
 
@@ -204,7 +204,7 @@ export function Footer() {
         <p className="mt-20 font-display font-extrabold leading-[0.8] tracking-[-0.04em] text-[clamp(2.5rem,12.5vw,12rem)] whitespace-nowrap nyx-grad-text select-none text-center" aria-hidden="true" data-reveal="up">
           NYXGEN
         </p>
-        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs nyx-muted">
+        <div className="mt-8 pt-6 pb-20 border-t border-white/10 flex flex-col lg:flex-row lg:items-start justify-between gap-4 text-xs nyx-muted">
           <div className="space-y-1">
             <p>&copy; {new Date().getFullYear()} NyxGen Transitions (trading as Nyxgen IT). All rights reserved.</p>
             <address className="not-italic">HQ: {CONTACT.address}, India · Remote worldwide.</address>

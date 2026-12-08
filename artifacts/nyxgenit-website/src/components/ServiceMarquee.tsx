@@ -15,7 +15,6 @@ const services = [
 export function ServiceMarquee() {
   return (
     <section className="relative bg-[var(--orange)] text-black py-5 md:py-7" aria-label="What we deliver">
-      <h2 className="sr-only">Services we deliver</h2>
       <ul className="sr-only">
         {services.map((s) => (
           <li key={s}>{s}</li>

@@ -15,6 +15,7 @@ export default function CookiePolicyPage() {
       jsonLd={webPageJsonLd({ path: "/cookie-policy", name: "Cookie Policy", description: "The cookies and similar technologies used on the Nyxgen IT website, what they do and how to control them.", type: "WebPage" })}
       />
       <Navbar />
+      <main id="main">
       <LegalHero title="Cookie Policy" updated="1 May 2025" />
 
       <section className="bg-black"><div className="nyx-legal mx-auto max-w-[1000px] px-5 md:px-10 py-16 md:py-24">
@@ -123,6 +124,7 @@ export default function CookiePolicyPage() {
 
         </div>
       </div></section>
+      </main>
       <Footer />
     </div>
   );

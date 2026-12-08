@@ -16,7 +16,7 @@ export default function NotFound() {
         noIndex
       />
       <Navbar />
-      <main className="relative overflow-hidden pt-36 md:pt-48 pb-24 md:pb-32 min-h-[88svh] flex flex-col">
+      <main id="main" className="relative overflow-hidden pt-36 md:pt-48 pb-24 md:pb-32 min-h-[88svh] flex flex-col">
         <div
           className="pointer-events-none select-none absolute -right-[4vw] bottom-[-6vw] font-bold leading-[0.8] tracking-[-0.03em] text-[clamp(14rem,40vw,40rem)]"
           style={{ color: "var(--chapter)" }}

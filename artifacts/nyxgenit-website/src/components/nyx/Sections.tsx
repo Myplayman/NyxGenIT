@@ -202,7 +202,7 @@ export function DeepDive({ items }: { items: DeepDiveItem[] }) {
       {items.map((it, i) => (
         <article key={it.title} className="relative grid grid-cols-12 gap-x-6 gap-y-8 pt-10 md:pt-14 pb-14 md:pb-20">
           <span data-reveal="line" className="absolute inset-x-0 top-0 h-px" style={{ background: "hsl(var(--foreground) / 0.25)" }} aria-hidden="true" />
-          <header className="col-span-12 lg:col-span-5">
+          <div className="col-span-12 lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="nyx-label tabular-nums nyx-muted">
                 {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
@@ -217,7 +217,7 @@ export function DeepDive({ items }: { items: DeepDiveItem[] }) {
                 </div>
               )}
             </div>
-          </header>
+          </div>
 
           <div className="col-span-12 lg:col-span-7 space-y-9" data-reveal="up">
             {it.blocks.map((b) => (

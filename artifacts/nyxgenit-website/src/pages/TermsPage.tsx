@@ -15,6 +15,7 @@ export default function TermsPage() {
       jsonLd={webPageJsonLd({ path: "/terms-of-service", name: "Terms of Service", description: "The terms for every Nyxgen IT engagement: scope, payment, IP ownership, confidentiality, termination and liability.", type: "WebPage" })}
       />
       <Navbar />
+      <main id="main">
       <LegalHero title="Terms of Service" updated="1 May 2025" />
 
       <section className="bg-black"><div className="nyx-legal mx-auto max-w-[1000px] px-5 md:px-10 py-16 md:py-24">
@@ -133,6 +134,7 @@ export default function TermsPage() {
 
         </div>
       </div></section>
+      </main>
       <Footer />
     </div>
   );

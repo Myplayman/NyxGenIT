@@ -16,6 +16,7 @@ export default function RefundPolicyPage() {
       jsonLd={webPageJsonLd({ path: "/refund-policy", name: "Refund & Cancellation Policy", description: "When refunds apply, how cancellations work, and the rework guarantee behind every Nyxgen IT engagement.", type: "WebPage" })}
       />
       <Navbar />
+      <main id="main">
       <LegalHero title="Refund & Cancellation Policy" updated="1 May 2025" note="Applies to all NyxGen Transitions / NyxGen IT services" />
 
       <section className="bg-black"><div className="nyx-legal mx-auto max-w-[1000px] px-5 md:px-10 py-16 md:py-24">
@@ -182,6 +183,7 @@ export default function RefundPolicyPage() {
 
         </div>
       </div></section>
+      </main>
       <Footer />
     </div>
   );

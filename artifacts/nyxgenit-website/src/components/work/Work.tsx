@@ -28,7 +28,8 @@ export function MetricValue({ m, className = "" }: { m: Metric; className?: stri
 }
 
 /** Device frame around a real screenshot (`screen`, 16:10) or, without one, an illustrative CSS screen. */
-export function DeviceMockup({ kind, screen }: { kind: CaseStudy["mockup"]; screen?: string }) {
+export function DeviceMockup({ kind, shot }: { kind: CaseStudy["mockup"]; shot?: { src: string; alt: string } }) {
+  const screen = shot?.src;
   if (kind === "phone") {
     return (
       <div className="flex h-full items-end justify-center gap-[6%] pt-[8%]" aria-hidden="true">
@@ -82,7 +83,7 @@ export function DeviceMockup({ kind, screen }: { kind: CaseStudy["mockup"]; scre
               src={`${screen}-640.webp`}
               srcSet={`${screen}-640.webp 640w, ${screen}.webp 1280w`}
               sizes="(min-width: 1024px) 560px, 80vw"
-              alt=""
+              alt={shot?.alt ?? ""}
               width={640}
               height={400}
               loading="lazy"
@@ -139,7 +140,7 @@ export function WorkCard({ cs, index = 0, enter = false }: { cs: CaseStudy; inde
               <StudyChartView chart={cs.charts[0]} />
             </div>
           ) : (
-            <DeviceMockup kind={cs.mockup} screen={cs.screens?.[0].src} />
+            <DeviceMockup kind={cs.mockup} shot={cs.screens?.[0]} />
           )}
         </div>
       </Link>

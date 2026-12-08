@@ -27,7 +27,7 @@ export function BlogArticleLayout({ front, children }: BlogArticleLayoutProps) {
   return (
     <div className="min-h-screen w-full bg-black font-sans text-foreground">
       <Navbar />
-      <main>
+      <main id="main">
         <ServiceHero
           eyebrow={`${front.category} · ${front.issue}`}
           title={front.title}

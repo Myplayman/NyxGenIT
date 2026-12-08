@@ -45,6 +45,10 @@ async function openAudio(): Promise<AudioContext | null> {
  * section, layered with a 330ms offset copy and normalised. Replace the file to change
  * the sound; if it is missing, the built-in synthesized bells play instead.
  */
+const sleighWidth = (vw: number) => Math.round(Math.min(250, Math.max(120, vw * 0.16)));
+/** The smaller cutout whenever it covers the drawn size at this screen density. */
+const sleighSrc = (w: number) => `/seasonal/santa-sleigh-${w * devicePixelRatio <= 520 ? 520 : 960}.webp`;
+
 const JINGLE_URL = "/seasonal/jingle.mp3";
 let jingleBytes: Promise<ArrayBuffer | null> | null = null;
 let jingleBuffer: AudioBuffer | null = null;
@@ -214,12 +218,12 @@ export function SantaFlyby() {
 
       // Across the middle of the screen, at a slightly different height each load.
       const vh = window.innerHeight;
-      const w = Math.round(Math.min(250, Math.max(120, vw * 0.16)));
+      const w = sleighWidth(vw);
       const h = Math.round(w * 0.4); // cutout is 1602 x 642
       const y = Math.round(vh * (0.36 + Math.random() * 0.14) - h / 2);
 
       const img = new Image();
-      img.src = vw < 640 ? "/seasonal/santa-sleigh-520.webp" : "/seasonal/santa-sleigh-960.webp";
+      img.src = sleighSrc(w);
       img.alt = "";
       img.width = w;
       img.height = h;
@@ -319,10 +323,10 @@ export function SantaFlyby() {
       timer = window.setTimeout(endPass, 3200);
     };
 
-    prefetchJingle();
+    // The jingle is fetched only once sound can play (loadJingle): most first visits stay muted until a click.
     // Fetch the sleigh now so it is decoded by the time the loading screen fades.
     const pre = new Image();
-    pre.src = window.innerWidth < 640 ? "/seasonal/santa-sleigh-520.webp" : "/seasonal/santa-sleigh-960.webp";
+    pre.src = sleighSrc(sleighWidth(window.innerWidth));
 
     // Start as soon as the boot screen (index.html #nyx-boot, removed in main.tsx) is fading or gone.
     let poll = 0;

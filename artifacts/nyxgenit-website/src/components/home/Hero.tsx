@@ -13,7 +13,7 @@ import { Mascot } from "./Mascot";
 const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
 
 const STATS = [
-  { to: 10, suffix: "", label: "Years of experience" },
+  { to: 186, suffix: "%", label: "Organic traffic growth for one client" },
   { to: 500, suffix: "+", label: "Projects delivered" },
   { to: 50, suffix: "+", label: "Specialists" },
 ];

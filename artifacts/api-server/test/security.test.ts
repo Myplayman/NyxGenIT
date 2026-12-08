@@ -60,6 +60,10 @@ test("page meta: unknown paths are 404 and the requested path can't inject HTML"
   const post = injectRouteMeta(template, "/blog/x", { title: `Ads & "ROI"`, description: "<b>Why</b>" });
   assert.match(post, /<title>Ads &amp; &quot;ROI&quot; \| Nyxgen IT<\/title>/);
   assert.match(post, /content="&lt;b&gt;Why&lt;\/b&gt;"/);
+  // "$$", "$&" and "$'" are replace() codes: they must reach the page as written.
+  const dollars = injectRouteMeta(template, "/blog/x", { title: "Save $$ on ads | $& more", description: "Range: $' end" });
+  assert.match(dollars, /<title>Save \$\$ on ads \| \$&amp; more \| Nyxgen IT<\/title>/);
+  assert.match(dollars, /content="Range: \$' end"/);
 });
 
 test("blog check: requests together share one CMS call, and an outage is remembered", async () => {

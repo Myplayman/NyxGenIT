@@ -18,9 +18,9 @@ export function DeliverableTimeline({ phases, className = "" }: DeliverableTimel
   return (
     <div className={`relative ${className}`}>
       <span data-reveal="line" className="absolute inset-x-0 top-0 h-px bg-foreground" aria-hidden="true" />
-      <ol className="grid md:grid-cols-3 gap-x-6" data-reveal="stagger">
+      <ol className="grid lg:grid-cols-3 gap-x-6" data-reveal="stagger">
         {phases.map((p, i) => (
-          <li key={p.label} className={`pt-8 pb-10 md:pb-0 ${i > 0 ? "md:border-l md:pl-8" : ""} ${i < phases.length - 1 ? "border-b md:border-b-0" : ""}`} style={{ borderColor: line }}>
+          <li key={p.label} className={`pt-8 pb-10 lg:pb-0 ${i > 0 ? "lg:border-l lg:pl-8" : ""} ${i < phases.length - 1 ? "border-b lg:border-b-0" : ""}`} style={{ borderColor: line }}>
             <div className="flex items-center gap-2.5">
               <span className="h-1.5 w-1.5 bg-[var(--mark)]" aria-hidden="true" />
               <span className="nyx-label">{p.label}</span>
