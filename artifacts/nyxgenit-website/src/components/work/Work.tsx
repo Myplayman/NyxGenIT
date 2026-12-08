@@ -266,7 +266,7 @@ export function ResultsBand() {
 
 function Stat({ value, label, children }: { value: ReactNode; label: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 bg-[#0b0b0f] p-6 md:p-8 text-[#faf7f2]">
+    <div className={`flex flex-col gap-4 bg-[#0b0b0f] p-6 md:p-8 text-[#faf7f2] ${children ? "" : "sm:items-center sm:justify-center sm:text-center"}`}>{/* no chart: centre the figure in the space its row gives it */}
       <div className="font-display text-[clamp(2.5rem,4.2vw,4rem)] font-extrabold leading-[0.9] nyx-grad-text">{value}</div>
       <p className="nyx-label">{label}</p>
       {children && <div className="mt-auto">{children}</div>}
