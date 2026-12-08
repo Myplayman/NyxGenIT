@@ -21,7 +21,7 @@ export default function IndustryPage() {
   const services = CORE.map(findService).filter((x): x is NonNullable<typeof x> => Boolean(x));
 
   return (
-    <div className="min-h-screen bg-black text-foreground" style={{ ["--chapter" as string]: "#ff671e" }}>
+    <div className="min-h-screen text-foreground" style={{ ["--chapter" as string]: "#ff671e" }}>
       <SeoHead
         title={ind.name}
         description={ind.intro}

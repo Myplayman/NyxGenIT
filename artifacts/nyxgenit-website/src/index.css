@@ -157,7 +157,7 @@
 .surface-yellow { --background: 48 78% 66%; }
 .surface-lime { --background: 86 59% 68%; }
 .surface-pink { --background: 328 83% 79%; }
-.surface-orange { --background: 17 92% 71%; }
+.surface-orange { --background: 19.5 100% 56%; } /* the full brand orange (#ff671e), so Industries stands out */
 .surface-yellow, .surface-lime, .surface-pink, .surface-orange {
   --foreground: 240 15% 5%;
   --border: 240 10% 25%;
@@ -167,6 +167,15 @@
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
 }
+/* The site-wide 64px grid: light lines on black, dark lines on the colour and paper chapters.
+   Centred like the hero's colour cells (Hero.tsx), which light up inside its squares. */
+body, .surface-yellow, .surface-lime, .surface-pink, .surface-orange, .surface-paper {
+  --grid-line: rgb(255 255 255 / 0.06);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: 50% 0;
+}
+.surface-yellow, .surface-lime, .surface-pink, .surface-orange, .surface-paper { --grid-line: rgb(0 0 0 / 0.08); }
 /* Dark island inside a paper section (e.g. work cards). */
 .surface-ink {
   --background: 0 0% 0%;
@@ -377,6 +386,24 @@
 .nyx-page { animation: nyx-page-in 0.5s ease-out both; }
 @keyframes nyx-page-in { from { opacity: 0; } to { opacity: 1; } }
 
+/* Text motion. Everything is visible by default; lib/reveal.ts adds .js-motion to <html> only on
+   full-tier devices without reduced motion, and marks [data-reveal] elements .is-in as they near the screen. */
+.js-motion [data-reveal] { transition: opacity 0.8s var(--ease-nyx), transform 0.8s var(--ease-nyx); transition-delay: calc(var(--d, 0) * 1ms); }
+.js-motion [data-reveal="up"]:not(.is-in) { opacity: 0; transform: translate3d(0, 1.5rem, 0); }
+/* Masked headline: each word rises from behind its own clip. */
+.js-motion [data-reveal="mask"] .nyx-mask > span { transition: transform 0.9s var(--ease-nyx); transition-delay: calc(var(--w, 0) * 60ms + var(--d, 0) * 1ms); }
+.js-motion [data-reveal="mask"]:not(.is-in) .nyx-mask > span { transform: translate3d(0, 108%, 0); }
+
+/* Hero load choreography (no JS). It waits while the boot screen (index.html) is still up, so it plays where it can be seen. */
+#nyx-boot:not(.done) ~ #root :is(.nyx-load, .nyx-load-mask .nyx-mask > span) { animation-play-state: paused; }
+.nyx-load { animation: nyx-load-up 0.9s var(--ease-nyx) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.nyx-load-mask .nyx-mask > span { animation: nyx-load-word 0.9s var(--ease-nyx) both; animation-delay: calc(var(--w, 0) * 110ms + var(--d, 0) * 1ms); }
+@keyframes nyx-load-up { from { opacity: 0; transform: translate3d(0, 1.25rem, 0); } to { opacity: 1; transform: none; } }
+/* Chrome never counts text that starts at opacity 0 for LCP, so the hero lede only rises. */
+.nyx-load-solid { animation-name: nyx-load-rise; }
+@keyframes nyx-load-rise { from { transform: translate3d(0, 1.25rem, 0); } to { transform: none; } }
+@keyframes nyx-load-word { from { opacity: 0; transform: translate3d(0, 108%, 0); } to { opacity: 1; transform: none; } }
+
 /* Marquee (CSS only; paused on hover and for reduced motion). */
 @keyframes nyx-marquee { to { transform: translate3d(-50%, 0, 0); } }
 .nyx-marquee {
@@ -426,7 +453,7 @@
   .nyx-marquee { animation: none; flex-wrap: wrap; width: auto; }
 }
 /* Marquees keep moving in lite mode: a CSS transform loop runs on the GPU and costs almost nothing. */
-html[data-perf="lite"] .nyx-page { animation: none; }
+html[data-perf="lite"] :is(.nyx-page, .nyx-load, .nyx-load-mask .nyx-mask > span) { animation: none; }
 /* Menus, popups and drop-downs keep their short open animation in lite mode: one-off and cheap. */
 
 /* Long-form text (legal pages, blog articles). */
@@ -537,8 +564,6 @@ html[data-perf="lite"] :is(.nyx-pill, .nyx-pill-panel) { -webkit-backdrop-filter
 }
 .nyx-gborder:hover::after,
 .nyx-gborder:focus-within::after { opacity: 1; }
-/* On a flat colour chapter a faint tint vanishes, so cards are solid blocks with a hard shadow. */
-.surface-yellow .nyx-card { background: #faf7f2; border-color: #0b0b0f; box-shadow: 6px 6px 0 #0b0b0f; }
 
 /* Pill tag */
 .nyx-tag {
@@ -561,12 +586,10 @@ html[data-perf="lite"] :is(.nyx-pill, .nyx-pill-panel) { -webkit-backdrop-filter
 .hero-title .hero-big { font-size: 1.26em; line-height: 0.92; }
 @media (min-width: 1024px) { .hero-title { --col: (min(100vw, 1440px) - 2 * var(--gutter) - 16px + 1.5rem) * 10 / 12 - 1.5rem; } }
 /* Phones: every line wraps once anyway, so size for two short lines each. */
-@media (max-width: 639px) { .hero-title { font-size: clamp(1.6rem, 7.6vw, 2.6rem); } .hero-title .hero-big { font-size: 1.1em; } }
-/* Hero backdrop: a faint 64px grid fading out from the middle. Cells light up on it (Hero.tsx, transform and opacity only). */
+/* Plain wrapping: balance would strand MAKE on a line of its own. */
+@media (max-width: 639px) { .hero-title { font-size: clamp(1.6rem, 7.6vw, 2.6rem); } .hero-title > * { text-wrap: wrap; } .hero-title .hero-big { font-size: 1.1em; } }
+/* Hero: colour cells light up in the squares of the site grid (Hero.tsx, transform and opacity only), fading out from the middle. */
 .hero-grid {
-  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: 50% 0;
   mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
 }
 .hero-cell { position: absolute; left: 0; top: 0; width: 63px; height: 63px; margin: 1px 0 0 1px; opacity: 0; will-change: transform, opacity; }
@@ -721,13 +744,9 @@ html:has(dialog:modal) .nyx-cursor { display: none; }
 @keyframes nyx-deco-sway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
 @keyframes nyx-deco-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Work reel (components/home/WorkReel.tsx): glass cards over a grid stage. In the components layer so size utilities win. */
+/* Work reel (components/home/WorkReel.tsx): glass cards over the site grid. In the components layer so size utilities win. */
 .reel-stage {
   will-change: transform; /* its own layer: a sticky box that isn't one is repainted on every scroll frame */
-  background-color: #000;
-  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  background-position: center;
 }
 .reel-glow { position: absolute; left: 50%; top: 42%; width: 72vw; height: 72vh; translate: -50% -50%; max-width: none; object-fit: cover; opacity: 0.45; animation: reel-glow-in 0.9s ease both; pointer-events: none;
   /* feathered edges, drawn once (a live blur would redraw every frame) */

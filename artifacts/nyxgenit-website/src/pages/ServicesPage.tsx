@@ -188,7 +188,7 @@ export default function ServicesPage() {
     return () => window.clearTimeout(t);
   }, []);
   return (
-    <div className="min-h-screen bg-black text-foreground">
+    <div className="min-h-screen text-foreground">
       <SeoHead
         title="Digital Marketing, Software, CRM & AI Services"
         description="Digital marketing, custom web and software, HubSpot/Salesforce/Marketo, AI integration, outbound lead qualification and customer support, from one team."

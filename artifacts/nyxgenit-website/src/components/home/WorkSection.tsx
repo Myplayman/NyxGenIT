@@ -33,7 +33,7 @@ const T = 150; // how far, in units, a card travels over the whole scroll
 const at = (i: number) => 0.06 + (0.86 * i) / FEATURED.length;
 
 /**
- * 04, Our work. Pinned: case-study cards drift in from the right at different
+ * 03, Our work. Pinned: case-study cards drift in from the right at different
  * speeds and heights, overlapping, largest as they pass the centre, while the
  * heading swaps halfway. Finished-state mode (reduced motion) shows a grid.
  */
@@ -75,12 +75,12 @@ export function WorkSection() {
   const show = (i: number) => !still() && sec.current && scrollToProgress(sec.current, at(i));
 
   return (
-    <section id="work" className="bg-black text-[#faf7f2]" aria-labelledby="work-title">
+    <section id="work" className="text-[#faf7f2]" aria-labelledby="work-title">
       <div ref={sec} className="pin-sec sw-sec">
         <div className="pin">
           <div className="sw-inner">
             <p className="nyx-label sw-label">
-              <span className="tabular-nums" aria-hidden="true">(04)</span> Our work
+              <span className="tabular-nums" aria-hidden="true">(03)</span> Our work
             </p>
             <div className="sw-heads">
               <h2 id="work-title" className="sw-h sw-h1">

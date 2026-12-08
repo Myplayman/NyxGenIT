@@ -19,7 +19,7 @@ export default function CatalogServicePage() {
   const related = cat.items.filter((x) => x.slug !== svc.slug).slice(0, 9);
 
   return (
-    <div className="min-h-screen bg-black text-foreground" style={{ ["--chapter" as string]: cat.color }}>
+    <div className="min-h-screen text-foreground" style={{ ["--chapter" as string]: cat.color }}>
       <SeoHead
         title={svc.name}
         description={svc.intro}

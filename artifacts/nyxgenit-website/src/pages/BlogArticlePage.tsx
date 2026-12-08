@@ -10,7 +10,7 @@ import { blogApi, type BlogPostFull } from "@/lib/keystone";
 
 function ArticleSkeleton() {
   return (
-    <div className="min-h-screen w-full bg-black">
+    <div className="min-h-screen w-full">
       <Navbar />
       <div className="h-64 bg-muted animate-pulse" />
       <div className="container mx-auto px-4 py-20 max-w-3xl space-y-4">

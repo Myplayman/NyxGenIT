@@ -185,7 +185,7 @@ const process = [
 
 export default function WebSoftwarePage() {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen">
       <SeoHead
         title="Custom Web & Software Development Company"
         description="Custom websites, web applications, bespoke CRMs and business software built by senior engineers, fixed-scope proposals, code you own, and support after launch."

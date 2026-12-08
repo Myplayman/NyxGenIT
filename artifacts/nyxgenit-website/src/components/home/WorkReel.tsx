@@ -189,7 +189,7 @@ export function WorkReel() {
       ref={root}
       id="work-reel"
       aria-labelledby="reel-title"
-      className="relative bg-black text-[#faf7f2]"
+      className="relative text-[#faf7f2]"
       style={pinned ? { height: `${100 + (N - 1) * 70}vh` } : undefined}
     >
       {pinned ? (

@@ -11,7 +11,7 @@ const DESC = "Case studies from Nyxgen IT: corporate websites, apps, CRM and dig
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen bg-black text-foreground">
+    <div className="min-h-screen text-foreground">
       <SeoHead title={TITLE} description={DESC} path="/work" jsonLd={webPageJsonLd({ path: "/work", name: TITLE, description: DESC, type: "CollectionPage" })} />
       <Navbar />
       <main id="main">

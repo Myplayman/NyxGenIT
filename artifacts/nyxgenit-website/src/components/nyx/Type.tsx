@@ -1,4 +1,4 @@
-import { createElement, Fragment, useLayoutEffect, useRef, type ReactNode } from "react";
+import { createElement, Fragment, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 export type RevealLine = string | { text: string; className?: string };
 
@@ -7,20 +7,28 @@ interface SplitRevealProps {
   as?: "h1" | "h2" | "h3" | "p" | "div" | "span";
   className?: string;
   lineClassName?: string;
+  /** "load" plays on mount (hero); "scroll" waits until in view. */
+  trigger?: "load" | "scroll";
+  /** Delay in seconds. */
+  delay?: number;
   /** Optional node appended to the final line (e.g. an orange full stop). */
   tail?: ReactNode;
   id?: string;
 }
 
 /**
- * Headline set word by word (each word an unbreakable block, shrunk to fit its
- * column). A line with a dimmed class is set in the muted second half.
+ * Masked headline: each word rises from behind its own clip, in sequence (CSS in
+ * index.css, "Motion"; lib/reveal.ts starts the scroll ones). Each word is an
+ * unbreakable block, shrunk to fit its column. The text is real and visible
+ * without JavaScript. A line with a dimmed class is set in the muted second half.
  */
 export function SplitReveal({
   lines,
   as = "h2",
   className = "",
   lineClassName = "",
+  trigger = "scroll",
+  delay = 0,
   tail,
   id,
 }: SplitRevealProps) {
@@ -49,6 +57,7 @@ export function SplitReveal({
       ro.disconnect();
     };
   }, []);
+  let w = 0;
   const content = lines.map((line, li) => {
     const text = typeof line === "string" ? line : line.text;
     const rawCls = typeof line === "string" ? "" : line.className ?? "";
@@ -63,7 +72,7 @@ export function SplitReveal({
         {words.map((word, wi) => (
           <Fragment key={wi}>
             <span className="nyx-mask">
-              <span>
+              <span style={{ ["--w" as string]: w++ } as CSSProperties}>
                 {word}
                 {li === lines.length - 1 && wi === words.length - 1 ? tail : null}
               </span>
@@ -76,7 +85,8 @@ export function SplitReveal({
     );
   });
 
-  return createElement(as, { className, id, ref }, content);
+  const motion = trigger === "load" ? { className: `${className} nyx-load-mask` } : { className, "data-reveal": "mask" };
+  return createElement(as, { ...motion, id, ref, style: { ["--d" as string]: Math.round(delay * 1000) } as CSSProperties }, content);
 }
 
 /** Large statement paragraph. Fades up once in view (no per-word scrubbing). */
@@ -91,7 +101,7 @@ export function ScrubText({
   highlight?: string[];
   highlightClassName?: string;
 }) {
-  return createElement(as, { className }, text);
+  return createElement(as, { className, "data-reveal": "up" }, text);
 }
 
 /** Small uppercase index label, e.g. "(02) — Core service". */

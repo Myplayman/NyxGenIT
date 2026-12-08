@@ -90,7 +90,7 @@ const csFaqs: FAQItem[] = [
 
 export default function CustomerSupportPage() {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen">
       <SeoHead
         title="Outsourced Customer Support Services"
         description="Outsourced customer support across voice, email, SMS, chat and AI agents, under one playbook and written SLAs. 24/7 cover available."

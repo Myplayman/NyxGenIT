@@ -7,7 +7,7 @@ import { LegalHero } from "@/components/nyx/Legal";
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-black text-foreground">
+    <div className="min-h-screen text-foreground">
       <SeoHead
         title="Privacy Policy"
         description="How Nyxgen IT collects, uses and protects personal data, with GDPR and India DPDP coverage."
@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
       <Navbar />
       <LegalHero title="Privacy Policy" updated="1 May 2025" />
 
-      <section className="bg-black"><div className="nyx-legal mx-auto max-w-[1000px] px-5 md:px-10 py-16 md:py-24">
+      <section><div className="nyx-legal mx-auto max-w-[1000px] px-5 md:px-10 py-16 md:py-24">
         <div className="prose prose-stone max-w-none space-y-10 text-foreground">
 
           <section>

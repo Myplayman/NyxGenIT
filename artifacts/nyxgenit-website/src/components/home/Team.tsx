@@ -27,12 +27,12 @@ function Portrait({ slug, name, sizes }: { slug: string; name: string; sizes: st
   );
 }
 
-/** 07, Team (#team, the nav's "Our Team" target). Photos turn from greyscale to colour on hover. */
+/** 05, Team (#team, the nav's "Our Team" target). Photos turn from greyscale to colour on hover. */
 export function Team() {
   return (
-    <section id="team" className="nyx-section relative scroll-mt-24 bg-black text-[#faf7f2]" aria-labelledby="team-title">
+    <section id="team" className="nyx-section relative scroll-mt-24 text-[#faf7f2]" aria-labelledby="team-title">
       <div className="nyx-wrap">
-        <SectionHead n="06" label="Our team" id="team-title" lines={["The people", { text: "behind NyxGen.", className: "text-white/60" }]} />
+        <SectionHead n="05" label="Our team" id="team-title" lines={["The people", { text: "behind NyxGen.", className: "text-white/60" }]} />
 
         <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-12 md:mt-20">
           {/* Featured: the CEO, larger and first. */}

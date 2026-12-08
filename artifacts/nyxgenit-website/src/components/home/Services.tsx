@@ -91,7 +91,7 @@ export function Services() {
   }, []);
 
   return (
-    <section id="services" className="how-sec bg-black text-[#faf7f2]" aria-labelledby="services-title">
+    <section id="services" className="how-sec text-[#faf7f2]" aria-labelledby="services-title">
       <div className="nyx-wrap">
         <p className="nyx-label">
           <span className="tabular-nums" aria-hidden="true">(02)</span> What we do

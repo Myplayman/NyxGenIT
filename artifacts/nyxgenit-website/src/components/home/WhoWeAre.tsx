@@ -58,7 +58,7 @@ export function WhoWeAre() {
   });
 
   return (
-    <section id="about" className="relative bg-black text-[#faf7f2]" aria-labelledby="who-title">
+    <section id="about" className="relative text-[#faf7f2]" aria-labelledby="who-title">
       <div ref={sec} className="pin-sec na-sec">
         <div className="pin">
           <div className="na-inner nyx-wrap">
@@ -87,11 +87,11 @@ export function WhoWeAre() {
             <li
               key={p.title}
               tabIndex={0}
-              className="nyx-tile relative flex min-h-[10rem] flex-col justify-end rounded-[var(--radius-xl)] border border-white/15 p-6 outline-none transition-colors duration-500 hover:border-[var(--yellow)] focus-visible:ring-2 focus-visible:ring-[var(--yellow)] md:min-h-[13rem]"
+              className="nyx-tile group relative flex min-h-[10rem] flex-col justify-end rounded-[var(--radius-xl)] border border-white/20 bg-[#16161c] p-6 outline-none transition-[border-color,transform,background-color,color] duration-500 hover:-translate-y-1 hover:border-[var(--yellow)] hover:bg-[var(--yellow)] hover:text-[#0b0b0f] focus-visible:border-[var(--yellow)] focus-visible:bg-[var(--yellow)] focus-visible:text-[#0b0b0f] focus-visible:ring-2 focus-visible:ring-[#faf7f2] md:min-h-[13rem]"
               style={{ "--i": i } as CSSProperties}
             >
-              <span className="nyx-label absolute left-6 top-6 tabular-nums opacity-70">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-display text-[1.0625rem] font-extrabold uppercase">{p.title}</h3>
+              <span className="nyx-label absolute left-6 top-6 tabular-nums text-[var(--yellow)] transition-colors duration-500 group-hover:text-[#0b0b0f] group-focus-visible:text-[#0b0b0f]">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="font-display text-[1.25rem] font-extrabold uppercase">{p.title}</h3>
               <div className="nyx-tile-desc">
                 <p className="pt-1.5 text-[0.9375rem] leading-relaxed opacity-80">{p.text}</p>
               </div>

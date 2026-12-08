@@ -76,7 +76,7 @@ const whatHappensNext = [
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-black text-foreground">
+    <div className="min-h-screen text-foreground">
       <SeoHead
         title="Contact Nyxgen IT | Book a Free Strategy Call"
         description="Book a free 30-minute strategy call or send us a message. We reply within one business day. Offices in Mohali, Punjab, with phone lines for India and the US."
@@ -152,7 +152,7 @@ export default function ContactPage() {
           </ul>
         </Chapter>
 
-        <section className="relative bg-black" aria-label="Map of Nyxgen IT headquarters">
+        <section className="relative" aria-label="Map of Nyxgen IT headquarters">
           <div className="relative h-[420px] md:h-[520px] overflow-hidden">
             <iframe
               title="Nyxgen IT HQ location"

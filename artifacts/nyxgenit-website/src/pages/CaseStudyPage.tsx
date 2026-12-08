@@ -7,8 +7,8 @@ import { SplitReveal } from "@/components/nyx/Type";
 import { SectionHead } from "@/components/home/SectionHead";
 import { FinalCta } from "@/components/home/FinalCta";
 import { DeviceMockup, MetricValue, Monogram, WorkCard } from "@/components/work/Work";
-import { Bars, ChartPlaceholder, LineChart, Rings, StudyChartView } from "@/components/charts/Charts";
-import { CASE_STUDIES, CHART, findCaseStudy } from "@/lib/work";
+import { Bars, LineChart, Rings, StudyChartView } from "@/components/charts/Charts";
+import { CASE_STUDIES, CHART, findCaseStudy, isReal } from "@/lib/work";
 import { webPageJsonLd } from "@/lib/seo";
 import NotFound from "@/pages/not-found";
 
@@ -20,9 +20,49 @@ export default function CaseStudyPage() {
   const path = `/work/${cs.slug}`;
   const more = CASE_STUDIES.filter((c) => c.slug !== cs.slug);
   const resultsN = cs.video ? "04" : "03";
+  // Only figures and charts we actually have: nothing is shown for data that hasn't come in.
+  const kpis = cs.kpis.filter(isReal);
+  const box = "surface-ink rounded-[var(--radius-xl)] p-6 md:p-8";
+  const panels = [
+    cs.graph?.kind === "bars" && (
+      <div key="speed" className={box}>
+        <p className="nyx-label text-white/70">Speed</p>
+        <Bars bars={cs.graph.bars} caption={cs.graph.caption} height={150} className="mt-4 max-w-sm" />
+      </div>
+    ),
+    cs.insight && (
+      <div key="insight" className={box}>
+        <p className="nyx-label text-white/70">{cs.insight.title}</p>
+        <Rings rings={cs.insight.rings} caption={`Source: ${cs.insight.source}. Context for the brief, not a NyxGen result.`} size={132} className="mt-5" />
+      </div>
+    ),
+    ...(cs.charts ?? []).filter((c) => c.points?.length).map((c) => (
+      <div key={c.title} className={box}>
+        <StudyChartView chart={c} />
+      </div>
+    )),
+    !cs.charts && cs.traffic && (
+      <div key="traffic" className={box}>
+        <LineChart points={cs.traffic} caption="Organic traffic over time" />
+      </div>
+    ),
+    !cs.charts && cs.keywordsTop3 && (
+      <div key="keywords" className={box}>
+        <Bars
+          caption="Keywords in Google's top 3"
+          bars={[
+            { label: "Before", value: cs.keywordsTop3.before, display: String(cs.keywordsTop3.before) },
+            { label: "After", value: cs.keywordsTop3.after, display: String(cs.keywordsTop3.after) },
+          ]}
+          height={150}
+          className="max-w-sm"
+        />
+      </div>
+    ),
+  ].filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-black text-foreground">
+    <div className="min-h-screen text-foreground">
       <SeoHead
         title={cs.seo.title}
         description={cs.seo.description}
@@ -34,7 +74,7 @@ export default function CaseStudyPage() {
       <Navbar />
       <main id="main">
         {/* Intro */}
-        <section className="relative overflow-hidden bg-black pt-28 pb-16 text-[#faf7f2] md:pt-36 md:pb-24" aria-labelledby="cs-title">
+        <section className="relative overflow-hidden pt-28 pb-16 text-[#faf7f2] md:pt-36 md:pb-24" aria-labelledby="cs-title">
           <div className="nyx-wrap grid grid-cols-12 items-center gap-x-6 gap-y-12">
             <div className="col-span-12 lg:col-span-6">
               <Link href="/work" className="inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-bold text-white/75 hover:text-[var(--orange)]">
@@ -85,7 +125,7 @@ export default function CaseStudyPage() {
         </section>
 
         {/* Solution */}
-        <section className="nyx-section bg-black text-[#faf7f2]" aria-labelledby="cs-solution">
+        <section className="nyx-section text-[#faf7f2]" aria-labelledby="cs-solution">
           <div className="nyx-wrap">
             <SectionHead n="02" label="Solution" id="cs-solution" lines={["What we", { text: "built.", className: "text-white/60" }]} />
             <ol className="mt-12 md:mt-16">
@@ -167,8 +207,9 @@ export default function CaseStudyPage() {
               ))}
             </ul>
 
+            {kpis.length > 0 && (
             <dl className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
-              {cs.kpis.map((m, i) => (
+              {kpis.map((m, i) => (
                 <div key={m.label} className="surface-ink flex flex-col gap-2 p-6 md:p-7">
                   <dt className="nyx-label text-white/70">{m.label}</dt>
                   <dd className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold leading-none" style={{ color: CHART[i % CHART.length] }}>
@@ -177,59 +218,15 @@ export default function CaseStudyPage() {
                 </div>
               ))}
             </dl>
+            )}
 
-            <div className="mt-6 grid gap-6 lg:grid-cols-2">
-              {cs.graph?.kind === "bars" && (
-                <div className="surface-ink rounded-[var(--radius-xl)] p-6 md:p-8">
-                  <p className="nyx-label text-white/70">Speed</p>
-                  <Bars bars={cs.graph.bars} caption={cs.graph.caption} height={150} className="mt-4 max-w-sm" />
-                </div>
-              )}
-              {cs.insight && (
-                <div className="surface-ink rounded-[var(--radius-xl)] p-6 md:p-8">
-                  <p className="nyx-label text-white/70">{cs.insight.title}</p>
-                  <Rings rings={cs.insight.rings} caption={`Source: ${cs.insight.source}. Context for the brief, not a NyxGen result.`} size={132} className="mt-5" />
-                </div>
-              )}
-              {cs.charts ? (
-                cs.charts.map((c) => (
-                  <div key={c.title} className="surface-ink rounded-[var(--radius-xl)] p-6 md:p-8">
-                    <StudyChartView chart={c} />
-                  </div>
-                ))
-              ) : (
-                <>
-              <div className="surface-ink rounded-[var(--radius-xl)] p-6 md:p-8">
-                  {cs.traffic ? (
-                    <LineChart points={cs.traffic} caption="Organic traffic over time" />
-                  ) : (
-                    <ChartPlaceholder title="Organic traffic over time" />
-                  )}
-                </div>
-                <div className="surface-ink rounded-[var(--radius-xl)] p-6 md:p-8">
-                  {cs.keywordsTop3 ? (
-                    <Bars
-                      caption="Keywords in Google's top 3"
-                      bars={[
-                        { label: "Before", value: cs.keywordsTop3.before, display: String(cs.keywordsTop3.before) },
-                        { label: "After", value: cs.keywordsTop3.after, display: String(cs.keywordsTop3.after) },
-                      ]}
-                      height={150}
-                      className="max-w-sm"
-                    />
-                  ) : (
-                    <ChartPlaceholder title="Keywords in Google's top 3, before and after" kind="bars" />
-                  )}
-                </div>
-                </>
-              )}
-            </div>
+            {panels.length > 0 && <div className={`${kpis.length ? "mt-6" : "mt-12"} grid gap-6 lg:grid-cols-2`}>{panels}</div>}
           </div>
         </section>
 
         {/* Built with */}
         {cs.builtWith.length > 0 && (
-        <section className="bg-black py-16 text-[#faf7f2] md:py-20" aria-labelledby="cs-stack">
+        <section className="py-16 text-[#faf7f2] md:py-20" aria-labelledby="cs-stack">
           <div className="nyx-wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <h2 id="cs-stack" className="nyx-label">
               Built with

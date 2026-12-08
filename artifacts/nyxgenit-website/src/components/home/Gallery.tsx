@@ -13,7 +13,7 @@ const IMAGES = [
 /** Infinite strip of NyxGen brand mockups: a CSS marquee that pauses on hover and with its button. */
 export function Gallery() {
   return (
-    <section className="relative overflow-hidden bg-black py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
+    <section className="relative overflow-hidden py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
       <div className="nyx-wrap">
         <SplitReveal id="gallery-title" className="nyx-display-md" lines={["A look inside", { text: "the studio.", className: "text-white/60" }]} />
       </div>

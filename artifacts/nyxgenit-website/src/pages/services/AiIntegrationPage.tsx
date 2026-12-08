@@ -221,7 +221,7 @@ const humanVsAiOnly = [
 
 export default function AiIntegrationPage() {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen">
       <SeoHead
         title="AI Integration & Automation Services"
         description="AI chatbots, workflow automation, marketing personalisation, OpenAI/Anthropic/Gemini integration and AI strategy, with people overseeing every system."

@@ -175,13 +175,13 @@ function Card({ m }: { m: (typeof MARKETS)[number] }) {
   );
 }
 
-/** 09, Markets: where NyxGen works, one card per region. */
+/** 07, Markets: where NyxGen works, one card per region. */
 export function Markets() {
   return (
-    <section className="nyx-section relative bg-black text-[#faf7f2]" aria-labelledby="markets-title">
+    <section className="nyx-section relative text-[#faf7f2]" aria-labelledby="markets-title">
       <div className="nyx-wrap">
         <SectionHead
-          n="08"
+          n="07"
           label="Global reach"
           id="markets-title"
           lines={["Based in India.", { text: "Working worldwide.", className: "text-white/60" }]}

@@ -13,7 +13,7 @@ const DESC = "Marketing, SEO and websites for dental, legal, real estate, SaaS, 
 
 export default function IndustriesPage() {
   return (
-    <div className="min-h-screen bg-black text-foreground" style={{ ["--chapter" as string]: "#ff671e" }}>
+    <div className="min-h-screen text-foreground" style={{ ["--chapter" as string]: "#ff671e" }}>
       <SeoHead title={TITLE} description={DESC} path="/industries" jsonLd={webPageJsonLd({ path: "/industries", name: TITLE, description: DESC, type: "CollectionPage" })} />
       <Navbar />
       <main id="main">

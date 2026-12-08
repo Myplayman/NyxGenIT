@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,10 @@ const STATS = [
   { to: 50, suffix: "+", label: "Specialists" },
 ];
 
-const CELL = 64; // matches .hero-grid's background-size
+/** Load-in delay in ms for the hero choreography (.nyx-load). */
+const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
+
+const CELL = 64; // the site grid's square (index.css)
 const POOL = 24;
 
 /**
@@ -97,31 +100,33 @@ export function Hero() {
   useCellTrail(grid);
   return (
     <section
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black pt-28 pb-10 text-[#faf7f2] md:pb-12"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-28 pb-10 text-[#faf7f2] md:pb-12"
       aria-labelledby="hero-title"
     >
       <div ref={grid} aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 overflow-hidden" />
       <SantaFlyby />
       <div className="nyx-wrap relative flex flex-1 flex-col">
-        <p className="nyx-label">NyxGen Transitions, digital growth studio</p>
+        <p className="nyx-label nyx-load" style={d(60)}>NyxGen Transitions, digital growth studio</p>
 
         <div className="mt-6 grid flex-1 grid-cols-12 content-end items-end gap-x-6 gap-y-6 md:mt-8">
           <div className="relative col-span-12 lg:col-span-10">
             <SplitReveal
               as="h1"
               id="hero-title"
+              trigger="load"
+              delay={0.1}
               className="nyx-display-xl hero-title"
-              lines={["We find your leads", "and build the systems", { text: "that close them.", className: "nyx-grad-words hero-big" }]}
+              lines={[{ text: "We make it.", className: "hero-big" }, { text: "Then we make it work.", className: "nyx-grad-words" }]}
             />
             <HeadlineDecor titleId="hero-title" />
           </div>
           <div className="col-span-12 md:col-span-7 lg:col-span-6">
-            <p className="nyx-lede nyx-muted-solid max-w-[32rem]">
+            <p className="nyx-lede nyx-muted-solid nyx-load nyx-load-solid max-w-[32rem]" style={d(900)}>
               SEO, paid ads, websites, CRM, AI and outbound calling from one team, so the leads we bring in land somewhere that turns them into sales. Based in India,
               working with clients worldwide.
             </p>
           </div>
-          <div className="hero-cta col-span-12 md:col-span-5 lg:col-span-6 md:justify-self-end">
+          <div className="hero-cta nyx-load col-span-12 md:col-span-5 lg:col-span-6 md:justify-self-end" style={d(1000)}>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4 max-lg:items-end md:justify-end">
               <Button variant="primary" size="xl" onClick={openBooking} data-testid="button-hero-cta">
                 Book a free discovery call
@@ -136,7 +141,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-12 items-end gap-x-6 gap-y-8 border-t border-white/15 pt-6">
+        <div className="nyx-load mt-10 grid grid-cols-12 items-end gap-x-6 gap-y-8 border-t border-white/15 pt-6" style={d(1100)}>
           <dl className="col-span-12 grid grid-cols-3 gap-4 max-md:gap-2 max-md:pr-16 md:col-span-9">{/* pr-16: room for the fixed WhatsApp button on phones */}
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col-reverse justify-end gap-2">

@@ -163,7 +163,7 @@ const whyUs = [
 
 export default function DigitalMarketingPage() {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen">
       <SeoHead
         title="B2B & B2C Lead Generation and Digital Marketing"
         description="B2B and B2C lead generation, SEO and AI search (AEO/GEO), paid search and social, content, email automation and reputation management, run as one programme."

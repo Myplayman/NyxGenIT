@@ -189,36 +189,10 @@ export function LineChart({
   );
 }
 
-/**
- * Chart frame for data that is still to come. Shows the axis and a clearly
- * marked placeholder instead of a made-up line.
- */
-export function ChartPlaceholder({ title, note = "[REAL DATA]", kind = "line" }: { title: string; note?: string; kind?: "line" | "bars" }) {
-  return (
-    <figure className="rounded-[var(--radius-lg)] border border-dashed border-current/25 p-5">
-      <figcaption className="nyx-label opacity-80">{title}</figcaption>
-      <div className="relative mt-4 h-28" aria-hidden="true">
-        <div className="absolute inset-x-0 bottom-0 h-px bg-current opacity-20" />
-        <div className="absolute inset-y-0 left-0 w-px bg-current opacity-20" />
-        {kind === "bars" && (
-          <div className="absolute inset-x-6 bottom-px flex items-end justify-around gap-4">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className="w-6 rounded-t-[4px] border border-dashed border-current/30" style={{ height: `${30 + i * 12}%` }} />
-            ))}
-          </div>
-        )}
-      </div>
-      <p className="mt-3 text-[0.8125rem]">
-        <span className="font-bold text-[var(--orange)]">{note}</span> <span className="opacity-70">Figures will be added once the client confirms them.</span>
-      </p>
-    </figure>
-  );
-}
-
-/** One chart of a graph-led case study: the real chart once points exist, a "[REAL DATA]" placeholder until then. */
+/** One chart of a graph-led case study; nothing until it has points. */
 export function StudyChartView({ chart }: { chart: StudyChart }) {
   const pts = chart.points;
-  if (!pts?.length) return <ChartPlaceholder title={chart.title} kind={chart.kind} />;
+  if (!pts?.length) return null;
   return chart.kind === "line" ? (
     <LineChart points={pts} caption={chart.title} />
   ) : (

@@ -47,7 +47,7 @@ const SPAN = ["lg:col-span-2", "", "", "lg:col-span-2", "lg:col-span-2", ""];
 const FILL = [CHART[0], CHART[3], CHART[1], "#faf7f2"];
 
 /**
- * 06, Industries: a bento grid of ink windows on orange. Hovering or focusing
+ * 04, Industries: a bento grid of ink windows on orange. Hovering or focusing
  * a window floods it with its colour and opens its text and link; touch
  * screens always show the text. Windows are tall enough that opening never
  * changes their size, so nothing below moves.
@@ -56,7 +56,7 @@ export function Industries() {
   return (
     <section className="surface-orange nyx-section relative" aria-labelledby="industries-title">
       <div className="nyx-wrap">
-        <SectionHead n="05" label="Industries" id="industries-title" lines={["Industries", { text: "we know well.", className: "text-black/60" }]} />
+        <SectionHead n="04" label="Industries" id="industries-title" lines={["Industries", { text: "we know well.", className: "text-black/60" }]} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
           {INDUSTRIES.map((ind, i) => (
             <li

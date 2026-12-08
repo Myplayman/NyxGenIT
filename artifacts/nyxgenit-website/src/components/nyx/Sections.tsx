@@ -14,7 +14,7 @@ import { CONTACT } from "@/lib/brand";
 export type Surface = "black" | "paper" | "accent";
 
 const surfaceClass = (s: Surface) =>
-  s === "paper" ? "surface-paper" : "bg-black text-foreground border-t border-white/10";
+  s === "paper" ? "surface-paper" : "text-foreground border-t border-white/10";
 
 const line = "hsl(var(--foreground) / 0.16)";
 
@@ -361,7 +361,7 @@ export function ContactChapter({
     ...(address ? [{ label: "HQ", value: `${CONTACT.address}, India`, href: "" }] : []),
   ];
   return (
-    <section id={id} className="relative bg-black text-foreground nyx-section border-t border-white/10 scroll-mt-20" aria-labelledby={`${id ?? "contact"}-title`}>
+    <section id={id} className="relative text-foreground nyx-section border-t border-white/10 scroll-mt-20" aria-labelledby={`${id ?? "contact"}-title`}>
       <div className="nyx-wrap grid grid-cols-12 gap-x-6 gap-y-14 items-start">
         <div className="col-span-12 lg:col-span-5">
           <SectionIndex n={n}>Get started</SectionIndex>

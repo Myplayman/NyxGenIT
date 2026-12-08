@@ -118,7 +118,7 @@ const principles = [
 
 export default function TechStackPage() {
   return (
-    <div className="min-h-screen w-full bg-black font-sans text-foreground">
+    <div className="min-h-screen w-full font-sans text-foreground">
       <SeoHead
         title="Our Tech Stack, Web, CRM, Marketing & AI Tools"
         description="The languages, frameworks, CRM platforms, marketing tools, AI models and cloud services Nyxgen IT uses, and why we choose each one."

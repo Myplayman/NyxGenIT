@@ -90,7 +90,7 @@ const lcFaqs: FAQItem[] = [
 
 export default function LeadClosingPage() {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen">
       <SeoHead
         title="Outbound Appointment Setting & Lead Qualification"
         description="An outbound calling team that qualifies your leads against agreed criteria and books sales-ready meetings into your CRM. TCPA, GDPR and DNC compliant."
