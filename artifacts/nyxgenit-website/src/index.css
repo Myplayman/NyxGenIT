@@ -754,7 +754,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .js-motion .nyx-hscroll { height: 420vh; }
   /* Everything must fit one screen while pinned: room for the nav at the top, heading and cards scale with height. */
-  .js-motion .nyx-hscroll-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; padding-block: 5.5rem 1.5rem; will-change: transform; }
+  .js-motion .nyx-hscroll-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; padding-block: 5.5rem 1.5rem; }
   .js-motion .nyx-hscroll-sticky .nyx-display-lg { font-size: clamp(1.5rem, min(5.2vw, 7vh), 5.4rem); }
   .js-motion .nyx-hscroll-track { display: flex; flex-direction: row; flex-wrap: nowrap; width: max-content; margin-top: min(2.5rem, 4vh); }
   .js-motion .nyx-hscroll-track > * { flex: none; width: min(64vw, 50rem); min-height: min(20rem, 36vh); }

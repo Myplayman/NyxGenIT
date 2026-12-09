@@ -20,14 +20,15 @@ const STEPS = [
  */
 export function Process() {
   const ref = useRef<HTMLElement>(null);
-  useScene(ref, ({ gsap }, el) => {
+  useScene(ref, ({ gsap, lenis }, el) => {
     const sticky = el.querySelector<HTMLElement>(".nyx-hscroll-sticky")!;
     const track = el.querySelector<HTMLElement>(".nyx-hscroll-track")!;
     const layers = gsap.utils.toArray<HTMLElement>("[data-layer]", el);
     const tl = gsap.timeline({
       defaults: { ease: "none" },
-      scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: lenis ? true : 0.5, invalidateOnRefresh: true },
     });
+    // Without Lenis (Macs), Safari fires scroll late; a short scrub lag hides the jumps.
     tl.to(track, { x: () => -Math.max(0, track.scrollWidth - sticky.clientWidth), duration: 1 }, 0);
     tl.fromTo(el.querySelector("[data-progress]"), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
     const seg = 1 / (layers.length - 1);
@@ -58,7 +59,7 @@ export function Process() {
           {STEPS.map((s, i) => (
             <li
               key={s.title}
-              className="relative flex min-h-[16rem] flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 text-[#0b0b0f] md:p-10 lg:min-h-[20rem]"
+              className="relative isolate flex min-h-[16rem] flex-col overflow-hidden rounded-[var(--radius-2xl)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] p-7 text-[#0b0b0f] md:p-10 lg:min-h-[20rem]"
               style={{ background: CHART[i] }}
             >
               <div className="flex items-start justify-between gap-4">
