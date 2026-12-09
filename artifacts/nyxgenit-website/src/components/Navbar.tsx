@@ -71,7 +71,6 @@ export function Navbar() {
     setMobileOpen(false);
     if (location === "/" && scrollToId("team")) {
       e.preventDefault();
-      window.history.replaceState(null, "", "/#team");
     }
   };
 

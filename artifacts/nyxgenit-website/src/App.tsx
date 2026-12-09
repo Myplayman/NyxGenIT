@@ -15,6 +15,7 @@ const CatalogServicePage = lazy(() => import("@/pages/CatalogServicePage"));
 const IndustryPage = lazy(() => import("@/pages/IndustryPage"));
 const IndustriesPage = lazy(() => import("@/pages/IndustriesPage"));
 const MarketPage = lazy(() => import("@/pages/MarketPage"));
+const LocationPage = lazy(() => import("@/pages/LocationPage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const SeoAuditPage = lazy(() => import("@/pages/SeoAuditPage"));
 const DigitalMarketingPage = lazy(() => import("@/pages/services/DigitalMarketingPage"));
@@ -54,7 +55,11 @@ function ScrollToTop() {
     // Deep link such as /#team: wait for the page to render, then jump to the section.
     let tries = 0;
     const t = window.setInterval(() => {
-      if (scrollToId(decodeURIComponent(id), true) || ++tries > 20) window.clearInterval(t);
+      if (scrollToId(decodeURIComponent(id), true) || ++tries > 20) {
+        window.clearInterval(t);
+        // Keep the address clean: the jump is done, so drop "#team" and the like from the URL.
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      }
     }, 100);
     return () => window.clearInterval(t);
   }, [location]);
@@ -91,6 +96,7 @@ function AnimatedRoutes() {
             <Route path="/industries" component={IndustriesPage} />
             <Route path="/industries/:slug" component={IndustryPage} />
             <Route path="/markets/:slug" component={MarketPage} />
+            <Route path="/locations/:slug" component={LocationPage} />
             <Route path="/about" component={AboutPage} />
             <Route path="/tech-stack" component={TechStackPage} />
             <Route path="/blog" component={BlogPage} />

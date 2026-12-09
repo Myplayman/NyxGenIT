@@ -247,8 +247,9 @@ export function WorkGrid({ exclude }: { exclude?: string }) {
 export function ResultsBand() {
   return (
     <div className="grid gap-px overflow-hidden rounded-[var(--radius-xl)] bg-white/10 sm:grid-cols-2 xl:grid-cols-4">
-      {/* Projects-per-year chart goes here once the real yearly figures arrive. */}
-      <Stat value={<CountUp to={500} suffix="+" />} label="Projects delivered" />
+      <Stat value={<CountUp to={500} suffix="+" />} label="Projects delivered">
+        <p className="max-w-[16rem] text-[0.9375rem] leading-snug text-white/70">Websites, apps, ad campaigns, CRM builds and AI tools, for clients around the world.</p>
+      </Stat>
       <Stat value={<CountUp to={50} suffix="%" />} label="Faster landing pages">
         <Bars caption="Load time, before = 100" bars={[{ label: "Before", value: 100, display: "100" }, { label: "After", value: 50, display: "50" }]} height={96} className="max-w-[11rem]" />
       </Stat>

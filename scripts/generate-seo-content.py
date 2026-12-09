@@ -34,6 +34,12 @@ ROUTES += ["/work"] + ["/work/" + m for m in re.findall(r'slug: "([a-z0-9-]+)"',
 MARKETS = os.path.join(os.path.dirname(__file__), "..", "artifacts", "nyxgenit-website", "src", "components", "home", "Markets.tsx")
 _m = open(MARKETS, encoding="utf-8").read()
 ROUTES += ["/markets/" + m for m in re.findall(r'slug: "([a-z0-9-]+)"', _m) + re.findall(r'^\s*\["([a-z0-9-]+)", "[A-Z]', _m, re.M)]
+# Location pages (src/lib/locations.ts): /locations/<service>-in-<place>, the footer's "Locations we serve".
+LOC = open(os.path.join(os.path.dirname(__file__), "..", "artifacts", "nyxgenit-website", "src", "lib", "locations.ts"), encoding="utf-8").read()
+_kebab = lambda t: re.sub(r"\s+", "-", t.lower())
+_places = re.findall(r'"([A-Z][A-Za-z ]+)"', LOC[LOC.index("TARGET_LOCATIONS"):LOC.index("LOCATION_SERVICES")])
+_labels = re.findall(r'label: "([^"]+)"', LOC)
+ROUTES += ["/locations/" + _kebab(l) + "-in-" + _kebab(p) for p in _places for l in _labels]
 NAV = [["/", "Home"], ["/services", "Services"], ["/digital-marketing", "Digital marketing"],
        ["/web-software", "Web & software development"], ["/hubspot-crm", "HubSpot, Salesforce & Marketo"],
        ["/ai-integration", "AI integration"], ["/lead-closing", "Lead closing"], ["/customer-support", "Customer support"],

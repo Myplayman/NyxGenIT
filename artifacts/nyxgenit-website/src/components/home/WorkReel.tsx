@@ -51,6 +51,17 @@ function Glass({ r, video, row, className = "" }: { r: (typeof REELS)[number]; v
  */
 export function WorkReel() {
   const root = useRef<HTMLElement>(null);
+  const strip = useRef<HTMLUListElement>(null);
+  // The swipe row has no scrollbar, so mouse users page it with these.
+  const page = (dir: 1 | -1) => {
+    const ul = strip.current;
+    if (!ul) return;
+    const pad = parseFloat(getComputedStyle(ul).paddingLeft);
+    const lefts = [...ul.children].map((el) => (el as HTMLElement).offsetLeft - pad);
+    const x = ul.scrollLeft;
+    const to = dir > 0 ? lefts.find((l) => l > x + 2) : [...lefts].reverse().find((l) => l < x - 2);
+    if (to !== undefined) ul.scrollTo({ left: to, behavior: "smooth" });
+  };
   const [pinned] = useState(desktopMotion);
   const [active, setActive] = useState(0);
   const [view, setView] = useState<number | "all" | null>(null);
@@ -271,9 +282,9 @@ export function WorkReel() {
           <h2 id="reel-title" className="nyx-display-md mt-5">
             Reels we made.
           </h2>
-          <ul className="-mx-[var(--gutter)] mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-4 [scrollbar-width:none]">
+          <ul ref={strip} className="relative -mx-[var(--gutter)] mt-10 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] pb-4 [scrollbar-width:none]">
             {REELS.map((x, i) => (
-              <li key={x.slug} className="w-[min(72vw,20rem)] shrink-0 snap-center">
+              <li key={x.slug} className="w-[min(72vw,20rem)] shrink-0 snap-start">
                 <button type="button" onClick={() => setView(i)} aria-label={`Play ${x.name}`} className="block w-full rounded-[28px] focus-visible:outline-2 focus-visible:outline-white">
                   <Glass r={x} className="aspect-[4/5]" />
                 </button>
@@ -289,7 +300,16 @@ export function WorkReel() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex gap-2">{controls}</div>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {controls}
+            <span className="flex gap-2">
+              {([[-1, "←", "Previous"], [1, "→", "Next"]] as const).map(([d, a, l]) => (
+                <button key={d} type="button" onClick={() => page(d)} aria-label={`${l} project`} className={`${btn} h-10 w-10 justify-center border border-white/15 bg-white/[0.06] hover:bg-white/15`}>
+                  <span aria-hidden="true">{a}</span>
+                </button>
+              ))}
+            </span>
+          </div>
         </div>
       )}
 
