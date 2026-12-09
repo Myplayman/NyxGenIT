@@ -177,7 +177,7 @@ export function Footer() {
                   <ul className="mt-2 space-y-1.5">
                     {LOCATION_PAGES.filter((pg) => pg.loc === loc).map((pg) => (
                       <li key={pg.slug}>
-                        <Link href={`/locations/${pg.slug}`} className="nyx-link text-foreground/60 hover:text-foreground">
+                        <Link href={`/${pg.slug}`} className="nyx-link text-foreground/60 hover:text-foreground">
                           {pg.name}
                         </Link>
                       </li>

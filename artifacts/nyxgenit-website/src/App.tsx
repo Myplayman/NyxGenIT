@@ -96,7 +96,6 @@ function AnimatedRoutes() {
             <Route path="/industries" component={IndustriesPage} />
             <Route path="/industries/:slug" component={IndustryPage} />
             <Route path="/markets/:slug" component={MarketPage} />
-            <Route path="/locations/:slug" component={LocationPage} />
             <Route path="/about" component={AboutPage} />
             <Route path="/tech-stack" component={TechStackPage} />
             <Route path="/blog" component={BlogPage} />
@@ -109,6 +108,8 @@ function AnimatedRoutes() {
             <Route path="/terms-of-service" component={TermsPage} />
             <Route path="/refund-policy" component={RefundPolicyPage} />
             <Route path="/cookie-policy" component={CookiePolicyPage} />
+            {/* One page per footer location phrase, e.g. /seo-agency-in-panchkula; unknown slugs fall through to its 404. */}
+            <Route path="/:slug" component={LocationPage} />
             <Route component={NotFound} />
           </Switch>
           </Suspense>

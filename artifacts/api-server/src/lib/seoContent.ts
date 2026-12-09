@@ -1939,764 +1939,764 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
     sections: [{"h": "SIX SERVICES, ONE TEAM.", "items": []}, {"h": "OTHER MARKETS.", "items": []}, {"h": "GROW YOUR BUSINESS IN SINGAPORE", "items": ["SEND US THE BRIEF"]}],
     links: [["/hubspot-crm", "HubSpot / Salesforce / Marketo CRM implementation & automation"], ["/ai-integration", "AI Integration AI agents, automation & strategy"], ["/lead-closing", "Lead Closing Outbound dialler + qualified hand-off to your sales team"], ["/customer-support", "Customer Support Voice, email, SMS and AI agent support, 24/7"], ["/markets/india", "India"], ["/markets/usa", "USA"], ["/markets/europe", "Europe"], ["/markets/middle-east", "Middle East"], ["/markets/uk", "UK"], ["/markets/canada", "Canada"], ["/markets/australia", "Australia"]],
   },
-  "/locations/seo-agency-in-panchkula": {
+  "/seo-agency-in-panchkula": {
     title: "SEO agency in Panchkula | Nyxgen IT",
     description: "Looking for a seo agency in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     h1: "SEO AGENCY IN PANCHKULA",
     lede: "Looking for a seo agency in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     sections: [{"h": "MORE IN PANCHKULA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PANCHKULA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-panchkula", "SEO company in Panchkula"], ["/locations/local-seo-services-in-panchkula", "Local SEO services in Panchkula"], ["/locations/digital-marketing-agency-in-panchkula", "Digital marketing agency in Panchkula"], ["/locations/google-ads-agency-in-panchkula", "Google Ads agency in Panchkula"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-panchkula", "SEO company in Panchkula"], ["/local-seo-services-in-panchkula", "Local SEO services in Panchkula"], ["/digital-marketing-agency-in-panchkula", "Digital marketing agency in Panchkula"], ["/google-ads-agency-in-panchkula", "Google Ads agency in Panchkula"]],
   },
-  "/locations/seo-company-in-panchkula": {
+  "/seo-company-in-panchkula": {
     title: "SEO company in Panchkula | Nyxgen IT",
     description: "Looking for a seo company in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     h1: "SEO COMPANY IN PANCHKULA",
     lede: "Looking for a seo company in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     sections: [{"h": "MORE IN PANCHKULA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PANCHKULA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-panchkula", "SEO agency in Panchkula"], ["/locations/local-seo-services-in-panchkula", "Local SEO services in Panchkula"], ["/locations/digital-marketing-agency-in-panchkula", "Digital marketing agency in Panchkula"], ["/locations/google-ads-agency-in-panchkula", "Google Ads agency in Panchkula"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-panchkula", "SEO agency in Panchkula"], ["/local-seo-services-in-panchkula", "Local SEO services in Panchkula"], ["/digital-marketing-agency-in-panchkula", "Digital marketing agency in Panchkula"], ["/google-ads-agency-in-panchkula", "Google Ads agency in Panchkula"]],
   },
-  "/locations/local-seo-services-in-panchkula": {
+  "/local-seo-services-in-panchkula": {
     title: "Local SEO services in Panchkula | Nyxgen IT",
     description: "Looking for a local seo services in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     h1: "LOCAL SEO SERVICES IN PANCHKULA",
     lede: "Looking for a local seo services in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     sections: [{"h": "MORE IN PANCHKULA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PANCHKULA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-panchkula", "SEO agency in Panchkula"], ["/locations/seo-company-in-panchkula", "SEO company in Panchkula"], ["/locations/digital-marketing-agency-in-panchkula", "Digital marketing agency in Panchkula"], ["/locations/google-ads-agency-in-panchkula", "Google Ads agency in Panchkula"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-panchkula", "SEO agency in Panchkula"], ["/seo-company-in-panchkula", "SEO company in Panchkula"], ["/digital-marketing-agency-in-panchkula", "Digital marketing agency in Panchkula"], ["/google-ads-agency-in-panchkula", "Google Ads agency in Panchkula"]],
   },
-  "/locations/digital-marketing-agency-in-panchkula": {
+  "/digital-marketing-agency-in-panchkula": {
     title: "Digital marketing agency in Panchkula | Nyxgen IT",
     description: "Looking for a digital marketing agency in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN PANCHKULA",
     lede: "Looking for a digital marketing agency in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     sections: [{"h": "MORE IN PANCHKULA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PANCHKULA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-panchkula", "SEO agency in Panchkula"], ["/locations/seo-company-in-panchkula", "SEO company in Panchkula"], ["/locations/local-seo-services-in-panchkula", "Local SEO services in Panchkula"], ["/locations/google-ads-agency-in-panchkula", "Google Ads agency in Panchkula"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-panchkula", "SEO agency in Panchkula"], ["/seo-company-in-panchkula", "SEO company in Panchkula"], ["/local-seo-services-in-panchkula", "Local SEO services in Panchkula"], ["/google-ads-agency-in-panchkula", "Google Ads agency in Panchkula"]],
   },
-  "/locations/google-ads-agency-in-panchkula": {
+  "/google-ads-agency-in-panchkula": {
     title: "Google Ads agency in Panchkula | Nyxgen IT",
     description: "Looking for a google ads agency in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN PANCHKULA",
     lede: "Looking for a google ads agency in Panchkula? NyxGen IT works with businesses in Panchkula to win more customers online.",
     sections: [{"h": "MORE IN PANCHKULA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PANCHKULA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-panchkula", "SEO agency in Panchkula"], ["/locations/seo-company-in-panchkula", "SEO company in Panchkula"], ["/locations/local-seo-services-in-panchkula", "Local SEO services in Panchkula"], ["/locations/digital-marketing-agency-in-panchkula", "Digital marketing agency in Panchkula"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-panchkula", "SEO agency in Panchkula"], ["/seo-company-in-panchkula", "SEO company in Panchkula"], ["/local-seo-services-in-panchkula", "Local SEO services in Panchkula"], ["/digital-marketing-agency-in-panchkula", "Digital marketing agency in Panchkula"]],
   },
-  "/locations/seo-agency-in-chandigarh": {
+  "/seo-agency-in-chandigarh": {
     title: "SEO agency in Chandigarh | Nyxgen IT",
     description: "Looking for a seo agency in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     h1: "SEO AGENCY IN CHANDIGARH",
     lede: "Looking for a seo agency in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     sections: [{"h": "MORE IN CHANDIGARH.", "items": []}, {"h": "GROW YOUR BUSINESS IN CHANDIGARH", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-chandigarh", "SEO company in Chandigarh"], ["/locations/local-seo-services-in-chandigarh", "Local SEO services in Chandigarh"], ["/locations/digital-marketing-agency-in-chandigarh", "Digital marketing agency in Chandigarh"], ["/locations/google-ads-agency-in-chandigarh", "Google Ads agency in Chandigarh"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-chandigarh", "SEO company in Chandigarh"], ["/local-seo-services-in-chandigarh", "Local SEO services in Chandigarh"], ["/digital-marketing-agency-in-chandigarh", "Digital marketing agency in Chandigarh"], ["/google-ads-agency-in-chandigarh", "Google Ads agency in Chandigarh"]],
   },
-  "/locations/seo-company-in-chandigarh": {
+  "/seo-company-in-chandigarh": {
     title: "SEO company in Chandigarh | Nyxgen IT",
     description: "Looking for a seo company in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     h1: "SEO COMPANY IN CHANDIGARH",
     lede: "Looking for a seo company in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     sections: [{"h": "MORE IN CHANDIGARH.", "items": []}, {"h": "GROW YOUR BUSINESS IN CHANDIGARH", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-chandigarh", "SEO agency in Chandigarh"], ["/locations/local-seo-services-in-chandigarh", "Local SEO services in Chandigarh"], ["/locations/digital-marketing-agency-in-chandigarh", "Digital marketing agency in Chandigarh"], ["/locations/google-ads-agency-in-chandigarh", "Google Ads agency in Chandigarh"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-chandigarh", "SEO agency in Chandigarh"], ["/local-seo-services-in-chandigarh", "Local SEO services in Chandigarh"], ["/digital-marketing-agency-in-chandigarh", "Digital marketing agency in Chandigarh"], ["/google-ads-agency-in-chandigarh", "Google Ads agency in Chandigarh"]],
   },
-  "/locations/local-seo-services-in-chandigarh": {
+  "/local-seo-services-in-chandigarh": {
     title: "Local SEO services in Chandigarh | Nyxgen IT",
     description: "Looking for a local seo services in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     h1: "LOCAL SEO SERVICES IN CHANDIGARH",
     lede: "Looking for a local seo services in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     sections: [{"h": "MORE IN CHANDIGARH.", "items": []}, {"h": "GROW YOUR BUSINESS IN CHANDIGARH", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-chandigarh", "SEO agency in Chandigarh"], ["/locations/seo-company-in-chandigarh", "SEO company in Chandigarh"], ["/locations/digital-marketing-agency-in-chandigarh", "Digital marketing agency in Chandigarh"], ["/locations/google-ads-agency-in-chandigarh", "Google Ads agency in Chandigarh"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-chandigarh", "SEO agency in Chandigarh"], ["/seo-company-in-chandigarh", "SEO company in Chandigarh"], ["/digital-marketing-agency-in-chandigarh", "Digital marketing agency in Chandigarh"], ["/google-ads-agency-in-chandigarh", "Google Ads agency in Chandigarh"]],
   },
-  "/locations/digital-marketing-agency-in-chandigarh": {
+  "/digital-marketing-agency-in-chandigarh": {
     title: "Digital marketing agency in Chandigarh | Nyxgen IT",
     description: "Looking for a digital marketing agency in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN CHANDIGARH",
     lede: "Looking for a digital marketing agency in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     sections: [{"h": "MORE IN CHANDIGARH.", "items": []}, {"h": "GROW YOUR BUSINESS IN CHANDIGARH", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-chandigarh", "SEO agency in Chandigarh"], ["/locations/seo-company-in-chandigarh", "SEO company in Chandigarh"], ["/locations/local-seo-services-in-chandigarh", "Local SEO services in Chandigarh"], ["/locations/google-ads-agency-in-chandigarh", "Google Ads agency in Chandigarh"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-chandigarh", "SEO agency in Chandigarh"], ["/seo-company-in-chandigarh", "SEO company in Chandigarh"], ["/local-seo-services-in-chandigarh", "Local SEO services in Chandigarh"], ["/google-ads-agency-in-chandigarh", "Google Ads agency in Chandigarh"]],
   },
-  "/locations/google-ads-agency-in-chandigarh": {
+  "/google-ads-agency-in-chandigarh": {
     title: "Google Ads agency in Chandigarh | Nyxgen IT",
     description: "Looking for a google ads agency in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN CHANDIGARH",
     lede: "Looking for a google ads agency in Chandigarh? NyxGen IT works with businesses in Chandigarh to win more customers online.",
     sections: [{"h": "MORE IN CHANDIGARH.", "items": []}, {"h": "GROW YOUR BUSINESS IN CHANDIGARH", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-chandigarh", "SEO agency in Chandigarh"], ["/locations/seo-company-in-chandigarh", "SEO company in Chandigarh"], ["/locations/local-seo-services-in-chandigarh", "Local SEO services in Chandigarh"], ["/locations/digital-marketing-agency-in-chandigarh", "Digital marketing agency in Chandigarh"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-chandigarh", "SEO agency in Chandigarh"], ["/seo-company-in-chandigarh", "SEO company in Chandigarh"], ["/local-seo-services-in-chandigarh", "Local SEO services in Chandigarh"], ["/digital-marketing-agency-in-chandigarh", "Digital marketing agency in Chandigarh"]],
   },
-  "/locations/seo-agency-in-ludhiana": {
+  "/seo-agency-in-ludhiana": {
     title: "SEO agency in Ludhiana | Nyxgen IT",
     description: "Looking for a seo agency in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     h1: "SEO AGENCY IN LUDHIANA",
     lede: "Looking for a seo agency in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     sections: [{"h": "MORE IN LUDHIANA.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUDHIANA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-ludhiana", "SEO company in Ludhiana"], ["/locations/local-seo-services-in-ludhiana", "Local SEO services in Ludhiana"], ["/locations/digital-marketing-agency-in-ludhiana", "Digital marketing agency in Ludhiana"], ["/locations/google-ads-agency-in-ludhiana", "Google Ads agency in Ludhiana"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-ludhiana", "SEO company in Ludhiana"], ["/local-seo-services-in-ludhiana", "Local SEO services in Ludhiana"], ["/digital-marketing-agency-in-ludhiana", "Digital marketing agency in Ludhiana"], ["/google-ads-agency-in-ludhiana", "Google Ads agency in Ludhiana"]],
   },
-  "/locations/seo-company-in-ludhiana": {
+  "/seo-company-in-ludhiana": {
     title: "SEO company in Ludhiana | Nyxgen IT",
     description: "Looking for a seo company in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     h1: "SEO COMPANY IN LUDHIANA",
     lede: "Looking for a seo company in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     sections: [{"h": "MORE IN LUDHIANA.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUDHIANA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-ludhiana", "SEO agency in Ludhiana"], ["/locations/local-seo-services-in-ludhiana", "Local SEO services in Ludhiana"], ["/locations/digital-marketing-agency-in-ludhiana", "Digital marketing agency in Ludhiana"], ["/locations/google-ads-agency-in-ludhiana", "Google Ads agency in Ludhiana"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-ludhiana", "SEO agency in Ludhiana"], ["/local-seo-services-in-ludhiana", "Local SEO services in Ludhiana"], ["/digital-marketing-agency-in-ludhiana", "Digital marketing agency in Ludhiana"], ["/google-ads-agency-in-ludhiana", "Google Ads agency in Ludhiana"]],
   },
-  "/locations/local-seo-services-in-ludhiana": {
+  "/local-seo-services-in-ludhiana": {
     title: "Local SEO services in Ludhiana | Nyxgen IT",
     description: "Looking for a local seo services in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     h1: "LOCAL SEO SERVICES IN LUDHIANA",
     lede: "Looking for a local seo services in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     sections: [{"h": "MORE IN LUDHIANA.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUDHIANA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-ludhiana", "SEO agency in Ludhiana"], ["/locations/seo-company-in-ludhiana", "SEO company in Ludhiana"], ["/locations/digital-marketing-agency-in-ludhiana", "Digital marketing agency in Ludhiana"], ["/locations/google-ads-agency-in-ludhiana", "Google Ads agency in Ludhiana"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-ludhiana", "SEO agency in Ludhiana"], ["/seo-company-in-ludhiana", "SEO company in Ludhiana"], ["/digital-marketing-agency-in-ludhiana", "Digital marketing agency in Ludhiana"], ["/google-ads-agency-in-ludhiana", "Google Ads agency in Ludhiana"]],
   },
-  "/locations/digital-marketing-agency-in-ludhiana": {
+  "/digital-marketing-agency-in-ludhiana": {
     title: "Digital marketing agency in Ludhiana | Nyxgen IT",
     description: "Looking for a digital marketing agency in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN LUDHIANA",
     lede: "Looking for a digital marketing agency in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     sections: [{"h": "MORE IN LUDHIANA.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUDHIANA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-ludhiana", "SEO agency in Ludhiana"], ["/locations/seo-company-in-ludhiana", "SEO company in Ludhiana"], ["/locations/local-seo-services-in-ludhiana", "Local SEO services in Ludhiana"], ["/locations/google-ads-agency-in-ludhiana", "Google Ads agency in Ludhiana"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-ludhiana", "SEO agency in Ludhiana"], ["/seo-company-in-ludhiana", "SEO company in Ludhiana"], ["/local-seo-services-in-ludhiana", "Local SEO services in Ludhiana"], ["/google-ads-agency-in-ludhiana", "Google Ads agency in Ludhiana"]],
   },
-  "/locations/google-ads-agency-in-ludhiana": {
+  "/google-ads-agency-in-ludhiana": {
     title: "Google Ads agency in Ludhiana | Nyxgen IT",
     description: "Looking for a google ads agency in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN LUDHIANA",
     lede: "Looking for a google ads agency in Ludhiana? NyxGen IT works with businesses in Ludhiana to win more customers online.",
     sections: [{"h": "MORE IN LUDHIANA.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUDHIANA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-ludhiana", "SEO agency in Ludhiana"], ["/locations/seo-company-in-ludhiana", "SEO company in Ludhiana"], ["/locations/local-seo-services-in-ludhiana", "Local SEO services in Ludhiana"], ["/locations/digital-marketing-agency-in-ludhiana", "Digital marketing agency in Ludhiana"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-ludhiana", "SEO agency in Ludhiana"], ["/seo-company-in-ludhiana", "SEO company in Ludhiana"], ["/local-seo-services-in-ludhiana", "Local SEO services in Ludhiana"], ["/digital-marketing-agency-in-ludhiana", "Digital marketing agency in Ludhiana"]],
   },
-  "/locations/seo-agency-in-mohali": {
+  "/seo-agency-in-mohali": {
     title: "SEO agency in Mohali | Nyxgen IT",
     description: "Looking for a seo agency in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     h1: "SEO AGENCY IN MOHALI",
     lede: "Looking for a seo agency in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     sections: [{"h": "MORE IN MOHALI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MOHALI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-mohali", "SEO company in Mohali"], ["/locations/local-seo-services-in-mohali", "Local SEO services in Mohali"], ["/locations/digital-marketing-agency-in-mohali", "Digital marketing agency in Mohali"], ["/locations/google-ads-agency-in-mohali", "Google Ads agency in Mohali"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-mohali", "SEO company in Mohali"], ["/local-seo-services-in-mohali", "Local SEO services in Mohali"], ["/digital-marketing-agency-in-mohali", "Digital marketing agency in Mohali"], ["/google-ads-agency-in-mohali", "Google Ads agency in Mohali"]],
   },
-  "/locations/seo-company-in-mohali": {
+  "/seo-company-in-mohali": {
     title: "SEO company in Mohali | Nyxgen IT",
     description: "Looking for a seo company in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     h1: "SEO COMPANY IN MOHALI",
     lede: "Looking for a seo company in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     sections: [{"h": "MORE IN MOHALI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MOHALI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-mohali", "SEO agency in Mohali"], ["/locations/local-seo-services-in-mohali", "Local SEO services in Mohali"], ["/locations/digital-marketing-agency-in-mohali", "Digital marketing agency in Mohali"], ["/locations/google-ads-agency-in-mohali", "Google Ads agency in Mohali"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-mohali", "SEO agency in Mohali"], ["/local-seo-services-in-mohali", "Local SEO services in Mohali"], ["/digital-marketing-agency-in-mohali", "Digital marketing agency in Mohali"], ["/google-ads-agency-in-mohali", "Google Ads agency in Mohali"]],
   },
-  "/locations/local-seo-services-in-mohali": {
+  "/local-seo-services-in-mohali": {
     title: "Local SEO services in Mohali | Nyxgen IT",
     description: "Looking for a local seo services in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     h1: "LOCAL SEO SERVICES IN MOHALI",
     lede: "Looking for a local seo services in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     sections: [{"h": "MORE IN MOHALI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MOHALI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-mohali", "SEO agency in Mohali"], ["/locations/seo-company-in-mohali", "SEO company in Mohali"], ["/locations/digital-marketing-agency-in-mohali", "Digital marketing agency in Mohali"], ["/locations/google-ads-agency-in-mohali", "Google Ads agency in Mohali"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-mohali", "SEO agency in Mohali"], ["/seo-company-in-mohali", "SEO company in Mohali"], ["/digital-marketing-agency-in-mohali", "Digital marketing agency in Mohali"], ["/google-ads-agency-in-mohali", "Google Ads agency in Mohali"]],
   },
-  "/locations/digital-marketing-agency-in-mohali": {
+  "/digital-marketing-agency-in-mohali": {
     title: "Digital marketing agency in Mohali | Nyxgen IT",
     description: "Looking for a digital marketing agency in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN MOHALI",
     lede: "Looking for a digital marketing agency in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     sections: [{"h": "MORE IN MOHALI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MOHALI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-mohali", "SEO agency in Mohali"], ["/locations/seo-company-in-mohali", "SEO company in Mohali"], ["/locations/local-seo-services-in-mohali", "Local SEO services in Mohali"], ["/locations/google-ads-agency-in-mohali", "Google Ads agency in Mohali"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-mohali", "SEO agency in Mohali"], ["/seo-company-in-mohali", "SEO company in Mohali"], ["/local-seo-services-in-mohali", "Local SEO services in Mohali"], ["/google-ads-agency-in-mohali", "Google Ads agency in Mohali"]],
   },
-  "/locations/google-ads-agency-in-mohali": {
+  "/google-ads-agency-in-mohali": {
     title: "Google Ads agency in Mohali | Nyxgen IT",
     description: "Looking for a google ads agency in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN MOHALI",
     lede: "Looking for a google ads agency in Mohali? NyxGen IT works with businesses in Mohali to win more customers online.",
     sections: [{"h": "MORE IN MOHALI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MOHALI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-mohali", "SEO agency in Mohali"], ["/locations/seo-company-in-mohali", "SEO company in Mohali"], ["/locations/local-seo-services-in-mohali", "Local SEO services in Mohali"], ["/locations/digital-marketing-agency-in-mohali", "Digital marketing agency in Mohali"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-mohali", "SEO agency in Mohali"], ["/seo-company-in-mohali", "SEO company in Mohali"], ["/local-seo-services-in-mohali", "Local SEO services in Mohali"], ["/digital-marketing-agency-in-mohali", "Digital marketing agency in Mohali"]],
   },
-  "/locations/seo-agency-in-zirakpur": {
+  "/seo-agency-in-zirakpur": {
     title: "SEO agency in Zirakpur | Nyxgen IT",
     description: "Looking for a seo agency in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     h1: "SEO AGENCY IN ZIRAKPUR",
     lede: "Looking for a seo agency in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     sections: [{"h": "MORE IN ZIRAKPUR.", "items": []}, {"h": "GROW YOUR BUSINESS IN ZIRAKPUR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-zirakpur", "SEO company in Zirakpur"], ["/locations/local-seo-services-in-zirakpur", "Local SEO services in Zirakpur"], ["/locations/digital-marketing-agency-in-zirakpur", "Digital marketing agency in Zirakpur"], ["/locations/google-ads-agency-in-zirakpur", "Google Ads agency in Zirakpur"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-zirakpur", "SEO company in Zirakpur"], ["/local-seo-services-in-zirakpur", "Local SEO services in Zirakpur"], ["/digital-marketing-agency-in-zirakpur", "Digital marketing agency in Zirakpur"], ["/google-ads-agency-in-zirakpur", "Google Ads agency in Zirakpur"]],
   },
-  "/locations/seo-company-in-zirakpur": {
+  "/seo-company-in-zirakpur": {
     title: "SEO company in Zirakpur | Nyxgen IT",
     description: "Looking for a seo company in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     h1: "SEO COMPANY IN ZIRAKPUR",
     lede: "Looking for a seo company in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     sections: [{"h": "MORE IN ZIRAKPUR.", "items": []}, {"h": "GROW YOUR BUSINESS IN ZIRAKPUR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-zirakpur", "SEO agency in Zirakpur"], ["/locations/local-seo-services-in-zirakpur", "Local SEO services in Zirakpur"], ["/locations/digital-marketing-agency-in-zirakpur", "Digital marketing agency in Zirakpur"], ["/locations/google-ads-agency-in-zirakpur", "Google Ads agency in Zirakpur"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-zirakpur", "SEO agency in Zirakpur"], ["/local-seo-services-in-zirakpur", "Local SEO services in Zirakpur"], ["/digital-marketing-agency-in-zirakpur", "Digital marketing agency in Zirakpur"], ["/google-ads-agency-in-zirakpur", "Google Ads agency in Zirakpur"]],
   },
-  "/locations/local-seo-services-in-zirakpur": {
+  "/local-seo-services-in-zirakpur": {
     title: "Local SEO services in Zirakpur | Nyxgen IT",
     description: "Looking for a local seo services in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     h1: "LOCAL SEO SERVICES IN ZIRAKPUR",
     lede: "Looking for a local seo services in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     sections: [{"h": "MORE IN ZIRAKPUR.", "items": []}, {"h": "GROW YOUR BUSINESS IN ZIRAKPUR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-zirakpur", "SEO agency in Zirakpur"], ["/locations/seo-company-in-zirakpur", "SEO company in Zirakpur"], ["/locations/digital-marketing-agency-in-zirakpur", "Digital marketing agency in Zirakpur"], ["/locations/google-ads-agency-in-zirakpur", "Google Ads agency in Zirakpur"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-zirakpur", "SEO agency in Zirakpur"], ["/seo-company-in-zirakpur", "SEO company in Zirakpur"], ["/digital-marketing-agency-in-zirakpur", "Digital marketing agency in Zirakpur"], ["/google-ads-agency-in-zirakpur", "Google Ads agency in Zirakpur"]],
   },
-  "/locations/digital-marketing-agency-in-zirakpur": {
+  "/digital-marketing-agency-in-zirakpur": {
     title: "Digital marketing agency in Zirakpur | Nyxgen IT",
     description: "Looking for a digital marketing agency in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN ZIRAKPUR",
     lede: "Looking for a digital marketing agency in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     sections: [{"h": "MORE IN ZIRAKPUR.", "items": []}, {"h": "GROW YOUR BUSINESS IN ZIRAKPUR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-zirakpur", "SEO agency in Zirakpur"], ["/locations/seo-company-in-zirakpur", "SEO company in Zirakpur"], ["/locations/local-seo-services-in-zirakpur", "Local SEO services in Zirakpur"], ["/locations/google-ads-agency-in-zirakpur", "Google Ads agency in Zirakpur"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-zirakpur", "SEO agency in Zirakpur"], ["/seo-company-in-zirakpur", "SEO company in Zirakpur"], ["/local-seo-services-in-zirakpur", "Local SEO services in Zirakpur"], ["/google-ads-agency-in-zirakpur", "Google Ads agency in Zirakpur"]],
   },
-  "/locations/google-ads-agency-in-zirakpur": {
+  "/google-ads-agency-in-zirakpur": {
     title: "Google Ads agency in Zirakpur | Nyxgen IT",
     description: "Looking for a google ads agency in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN ZIRAKPUR",
     lede: "Looking for a google ads agency in Zirakpur? NyxGen IT works with businesses in Zirakpur to win more customers online.",
     sections: [{"h": "MORE IN ZIRAKPUR.", "items": []}, {"h": "GROW YOUR BUSINESS IN ZIRAKPUR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-zirakpur", "SEO agency in Zirakpur"], ["/locations/seo-company-in-zirakpur", "SEO company in Zirakpur"], ["/locations/local-seo-services-in-zirakpur", "Local SEO services in Zirakpur"], ["/locations/digital-marketing-agency-in-zirakpur", "Digital marketing agency in Zirakpur"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-zirakpur", "SEO agency in Zirakpur"], ["/seo-company-in-zirakpur", "SEO company in Zirakpur"], ["/local-seo-services-in-zirakpur", "Local SEO services in Zirakpur"], ["/digital-marketing-agency-in-zirakpur", "Digital marketing agency in Zirakpur"]],
   },
-  "/locations/seo-agency-in-delhi": {
+  "/seo-agency-in-delhi": {
     title: "SEO agency in Delhi | Nyxgen IT",
     description: "Looking for a seo agency in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     h1: "SEO AGENCY IN DELHI",
     lede: "Looking for a seo agency in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     sections: [{"h": "MORE IN DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-delhi", "SEO company in Delhi"], ["/locations/local-seo-services-in-delhi", "Local SEO services in Delhi"], ["/locations/digital-marketing-agency-in-delhi", "Digital marketing agency in Delhi"], ["/locations/google-ads-agency-in-delhi", "Google Ads agency in Delhi"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-delhi", "SEO company in Delhi"], ["/local-seo-services-in-delhi", "Local SEO services in Delhi"], ["/digital-marketing-agency-in-delhi", "Digital marketing agency in Delhi"], ["/google-ads-agency-in-delhi", "Google Ads agency in Delhi"]],
   },
-  "/locations/seo-company-in-delhi": {
+  "/seo-company-in-delhi": {
     title: "SEO company in Delhi | Nyxgen IT",
     description: "Looking for a seo company in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     h1: "SEO COMPANY IN DELHI",
     lede: "Looking for a seo company in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     sections: [{"h": "MORE IN DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-delhi", "SEO agency in Delhi"], ["/locations/local-seo-services-in-delhi", "Local SEO services in Delhi"], ["/locations/digital-marketing-agency-in-delhi", "Digital marketing agency in Delhi"], ["/locations/google-ads-agency-in-delhi", "Google Ads agency in Delhi"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-delhi", "SEO agency in Delhi"], ["/local-seo-services-in-delhi", "Local SEO services in Delhi"], ["/digital-marketing-agency-in-delhi", "Digital marketing agency in Delhi"], ["/google-ads-agency-in-delhi", "Google Ads agency in Delhi"]],
   },
-  "/locations/local-seo-services-in-delhi": {
+  "/local-seo-services-in-delhi": {
     title: "Local SEO services in Delhi | Nyxgen IT",
     description: "Looking for a local seo services in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     h1: "LOCAL SEO SERVICES IN DELHI",
     lede: "Looking for a local seo services in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     sections: [{"h": "MORE IN DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-delhi", "SEO agency in Delhi"], ["/locations/seo-company-in-delhi", "SEO company in Delhi"], ["/locations/digital-marketing-agency-in-delhi", "Digital marketing agency in Delhi"], ["/locations/google-ads-agency-in-delhi", "Google Ads agency in Delhi"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-delhi", "SEO agency in Delhi"], ["/seo-company-in-delhi", "SEO company in Delhi"], ["/digital-marketing-agency-in-delhi", "Digital marketing agency in Delhi"], ["/google-ads-agency-in-delhi", "Google Ads agency in Delhi"]],
   },
-  "/locations/digital-marketing-agency-in-delhi": {
+  "/digital-marketing-agency-in-delhi": {
     title: "Digital marketing agency in Delhi | Nyxgen IT",
     description: "Looking for a digital marketing agency in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN DELHI",
     lede: "Looking for a digital marketing agency in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     sections: [{"h": "MORE IN DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-delhi", "SEO agency in Delhi"], ["/locations/seo-company-in-delhi", "SEO company in Delhi"], ["/locations/local-seo-services-in-delhi", "Local SEO services in Delhi"], ["/locations/google-ads-agency-in-delhi", "Google Ads agency in Delhi"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-delhi", "SEO agency in Delhi"], ["/seo-company-in-delhi", "SEO company in Delhi"], ["/local-seo-services-in-delhi", "Local SEO services in Delhi"], ["/google-ads-agency-in-delhi", "Google Ads agency in Delhi"]],
   },
-  "/locations/google-ads-agency-in-delhi": {
+  "/google-ads-agency-in-delhi": {
     title: "Google Ads agency in Delhi | Nyxgen IT",
     description: "Looking for a google ads agency in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN DELHI",
     lede: "Looking for a google ads agency in Delhi? NyxGen IT works with businesses in Delhi to win more customers online.",
     sections: [{"h": "MORE IN DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-delhi", "SEO agency in Delhi"], ["/locations/seo-company-in-delhi", "SEO company in Delhi"], ["/locations/local-seo-services-in-delhi", "Local SEO services in Delhi"], ["/locations/digital-marketing-agency-in-delhi", "Digital marketing agency in Delhi"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-delhi", "SEO agency in Delhi"], ["/seo-company-in-delhi", "SEO company in Delhi"], ["/local-seo-services-in-delhi", "Local SEO services in Delhi"], ["/digital-marketing-agency-in-delhi", "Digital marketing agency in Delhi"]],
   },
-  "/locations/seo-agency-in-noida": {
+  "/seo-agency-in-noida": {
     title: "SEO agency in Noida | Nyxgen IT",
     description: "Looking for a seo agency in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     h1: "SEO AGENCY IN NOIDA",
     lede: "Looking for a seo agency in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     sections: [{"h": "MORE IN NOIDA.", "items": []}, {"h": "GROW YOUR BUSINESS IN NOIDA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-noida", "SEO company in Noida"], ["/locations/local-seo-services-in-noida", "Local SEO services in Noida"], ["/locations/digital-marketing-agency-in-noida", "Digital marketing agency in Noida"], ["/locations/google-ads-agency-in-noida", "Google Ads agency in Noida"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-noida", "SEO company in Noida"], ["/local-seo-services-in-noida", "Local SEO services in Noida"], ["/digital-marketing-agency-in-noida", "Digital marketing agency in Noida"], ["/google-ads-agency-in-noida", "Google Ads agency in Noida"]],
   },
-  "/locations/seo-company-in-noida": {
+  "/seo-company-in-noida": {
     title: "SEO company in Noida | Nyxgen IT",
     description: "Looking for a seo company in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     h1: "SEO COMPANY IN NOIDA",
     lede: "Looking for a seo company in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     sections: [{"h": "MORE IN NOIDA.", "items": []}, {"h": "GROW YOUR BUSINESS IN NOIDA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-noida", "SEO agency in Noida"], ["/locations/local-seo-services-in-noida", "Local SEO services in Noida"], ["/locations/digital-marketing-agency-in-noida", "Digital marketing agency in Noida"], ["/locations/google-ads-agency-in-noida", "Google Ads agency in Noida"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-noida", "SEO agency in Noida"], ["/local-seo-services-in-noida", "Local SEO services in Noida"], ["/digital-marketing-agency-in-noida", "Digital marketing agency in Noida"], ["/google-ads-agency-in-noida", "Google Ads agency in Noida"]],
   },
-  "/locations/local-seo-services-in-noida": {
+  "/local-seo-services-in-noida": {
     title: "Local SEO services in Noida | Nyxgen IT",
     description: "Looking for a local seo services in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     h1: "LOCAL SEO SERVICES IN NOIDA",
     lede: "Looking for a local seo services in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     sections: [{"h": "MORE IN NOIDA.", "items": []}, {"h": "GROW YOUR BUSINESS IN NOIDA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-noida", "SEO agency in Noida"], ["/locations/seo-company-in-noida", "SEO company in Noida"], ["/locations/digital-marketing-agency-in-noida", "Digital marketing agency in Noida"], ["/locations/google-ads-agency-in-noida", "Google Ads agency in Noida"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-noida", "SEO agency in Noida"], ["/seo-company-in-noida", "SEO company in Noida"], ["/digital-marketing-agency-in-noida", "Digital marketing agency in Noida"], ["/google-ads-agency-in-noida", "Google Ads agency in Noida"]],
   },
-  "/locations/digital-marketing-agency-in-noida": {
+  "/digital-marketing-agency-in-noida": {
     title: "Digital marketing agency in Noida | Nyxgen IT",
     description: "Looking for a digital marketing agency in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN NOIDA",
     lede: "Looking for a digital marketing agency in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     sections: [{"h": "MORE IN NOIDA.", "items": []}, {"h": "GROW YOUR BUSINESS IN NOIDA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-noida", "SEO agency in Noida"], ["/locations/seo-company-in-noida", "SEO company in Noida"], ["/locations/local-seo-services-in-noida", "Local SEO services in Noida"], ["/locations/google-ads-agency-in-noida", "Google Ads agency in Noida"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-noida", "SEO agency in Noida"], ["/seo-company-in-noida", "SEO company in Noida"], ["/local-seo-services-in-noida", "Local SEO services in Noida"], ["/google-ads-agency-in-noida", "Google Ads agency in Noida"]],
   },
-  "/locations/google-ads-agency-in-noida": {
+  "/google-ads-agency-in-noida": {
     title: "Google Ads agency in Noida | Nyxgen IT",
     description: "Looking for a google ads agency in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN NOIDA",
     lede: "Looking for a google ads agency in Noida? NyxGen IT works with businesses in Noida to win more customers online.",
     sections: [{"h": "MORE IN NOIDA.", "items": []}, {"h": "GROW YOUR BUSINESS IN NOIDA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-noida", "SEO agency in Noida"], ["/locations/seo-company-in-noida", "SEO company in Noida"], ["/locations/local-seo-services-in-noida", "Local SEO services in Noida"], ["/locations/digital-marketing-agency-in-noida", "Digital marketing agency in Noida"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-noida", "SEO agency in Noida"], ["/seo-company-in-noida", "SEO company in Noida"], ["/local-seo-services-in-noida", "Local SEO services in Noida"], ["/digital-marketing-agency-in-noida", "Digital marketing agency in Noida"]],
   },
-  "/locations/seo-agency-in-gurgaon": {
+  "/seo-agency-in-gurgaon": {
     title: "SEO agency in Gurgaon | Nyxgen IT",
     description: "Looking for a seo agency in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     h1: "SEO AGENCY IN GURGAON",
     lede: "Looking for a seo agency in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     sections: [{"h": "MORE IN GURGAON.", "items": []}, {"h": "GROW YOUR BUSINESS IN GURGAON", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-gurgaon", "SEO company in Gurgaon"], ["/locations/local-seo-services-in-gurgaon", "Local SEO services in Gurgaon"], ["/locations/digital-marketing-agency-in-gurgaon", "Digital marketing agency in Gurgaon"], ["/locations/google-ads-agency-in-gurgaon", "Google Ads agency in Gurgaon"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-gurgaon", "SEO company in Gurgaon"], ["/local-seo-services-in-gurgaon", "Local SEO services in Gurgaon"], ["/digital-marketing-agency-in-gurgaon", "Digital marketing agency in Gurgaon"], ["/google-ads-agency-in-gurgaon", "Google Ads agency in Gurgaon"]],
   },
-  "/locations/seo-company-in-gurgaon": {
+  "/seo-company-in-gurgaon": {
     title: "SEO company in Gurgaon | Nyxgen IT",
     description: "Looking for a seo company in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     h1: "SEO COMPANY IN GURGAON",
     lede: "Looking for a seo company in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     sections: [{"h": "MORE IN GURGAON.", "items": []}, {"h": "GROW YOUR BUSINESS IN GURGAON", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-gurgaon", "SEO agency in Gurgaon"], ["/locations/local-seo-services-in-gurgaon", "Local SEO services in Gurgaon"], ["/locations/digital-marketing-agency-in-gurgaon", "Digital marketing agency in Gurgaon"], ["/locations/google-ads-agency-in-gurgaon", "Google Ads agency in Gurgaon"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-gurgaon", "SEO agency in Gurgaon"], ["/local-seo-services-in-gurgaon", "Local SEO services in Gurgaon"], ["/digital-marketing-agency-in-gurgaon", "Digital marketing agency in Gurgaon"], ["/google-ads-agency-in-gurgaon", "Google Ads agency in Gurgaon"]],
   },
-  "/locations/local-seo-services-in-gurgaon": {
+  "/local-seo-services-in-gurgaon": {
     title: "Local SEO services in Gurgaon | Nyxgen IT",
     description: "Looking for a local seo services in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     h1: "LOCAL SEO SERVICES IN GURGAON",
     lede: "Looking for a local seo services in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     sections: [{"h": "MORE IN GURGAON.", "items": []}, {"h": "GROW YOUR BUSINESS IN GURGAON", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-gurgaon", "SEO agency in Gurgaon"], ["/locations/seo-company-in-gurgaon", "SEO company in Gurgaon"], ["/locations/digital-marketing-agency-in-gurgaon", "Digital marketing agency in Gurgaon"], ["/locations/google-ads-agency-in-gurgaon", "Google Ads agency in Gurgaon"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-gurgaon", "SEO agency in Gurgaon"], ["/seo-company-in-gurgaon", "SEO company in Gurgaon"], ["/digital-marketing-agency-in-gurgaon", "Digital marketing agency in Gurgaon"], ["/google-ads-agency-in-gurgaon", "Google Ads agency in Gurgaon"]],
   },
-  "/locations/digital-marketing-agency-in-gurgaon": {
+  "/digital-marketing-agency-in-gurgaon": {
     title: "Digital marketing agency in Gurgaon | Nyxgen IT",
     description: "Looking for a digital marketing agency in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN GURGAON",
     lede: "Looking for a digital marketing agency in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     sections: [{"h": "MORE IN GURGAON.", "items": []}, {"h": "GROW YOUR BUSINESS IN GURGAON", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-gurgaon", "SEO agency in Gurgaon"], ["/locations/seo-company-in-gurgaon", "SEO company in Gurgaon"], ["/locations/local-seo-services-in-gurgaon", "Local SEO services in Gurgaon"], ["/locations/google-ads-agency-in-gurgaon", "Google Ads agency in Gurgaon"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-gurgaon", "SEO agency in Gurgaon"], ["/seo-company-in-gurgaon", "SEO company in Gurgaon"], ["/local-seo-services-in-gurgaon", "Local SEO services in Gurgaon"], ["/google-ads-agency-in-gurgaon", "Google Ads agency in Gurgaon"]],
   },
-  "/locations/google-ads-agency-in-gurgaon": {
+  "/google-ads-agency-in-gurgaon": {
     title: "Google Ads agency in Gurgaon | Nyxgen IT",
     description: "Looking for a google ads agency in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN GURGAON",
     lede: "Looking for a google ads agency in Gurgaon? NyxGen IT works with businesses in Gurgaon to win more customers online.",
     sections: [{"h": "MORE IN GURGAON.", "items": []}, {"h": "GROW YOUR BUSINESS IN GURGAON", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-gurgaon", "SEO agency in Gurgaon"], ["/locations/seo-company-in-gurgaon", "SEO company in Gurgaon"], ["/locations/local-seo-services-in-gurgaon", "Local SEO services in Gurgaon"], ["/locations/digital-marketing-agency-in-gurgaon", "Digital marketing agency in Gurgaon"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-gurgaon", "SEO agency in Gurgaon"], ["/seo-company-in-gurgaon", "SEO company in Gurgaon"], ["/local-seo-services-in-gurgaon", "Local SEO services in Gurgaon"], ["/digital-marketing-agency-in-gurgaon", "Digital marketing agency in Gurgaon"]],
   },
-  "/locations/seo-agency-in-jalandhar": {
+  "/seo-agency-in-jalandhar": {
     title: "SEO agency in Jalandhar | Nyxgen IT",
     description: "Looking for a seo agency in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     h1: "SEO AGENCY IN JALANDHAR",
     lede: "Looking for a seo agency in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     sections: [{"h": "MORE IN JALANDHAR.", "items": []}, {"h": "GROW YOUR BUSINESS IN JALANDHAR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-jalandhar", "SEO company in Jalandhar"], ["/locations/local-seo-services-in-jalandhar", "Local SEO services in Jalandhar"], ["/locations/digital-marketing-agency-in-jalandhar", "Digital marketing agency in Jalandhar"], ["/locations/google-ads-agency-in-jalandhar", "Google Ads agency in Jalandhar"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-jalandhar", "SEO company in Jalandhar"], ["/local-seo-services-in-jalandhar", "Local SEO services in Jalandhar"], ["/digital-marketing-agency-in-jalandhar", "Digital marketing agency in Jalandhar"], ["/google-ads-agency-in-jalandhar", "Google Ads agency in Jalandhar"]],
   },
-  "/locations/seo-company-in-jalandhar": {
+  "/seo-company-in-jalandhar": {
     title: "SEO company in Jalandhar | Nyxgen IT",
     description: "Looking for a seo company in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     h1: "SEO COMPANY IN JALANDHAR",
     lede: "Looking for a seo company in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     sections: [{"h": "MORE IN JALANDHAR.", "items": []}, {"h": "GROW YOUR BUSINESS IN JALANDHAR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-jalandhar", "SEO agency in Jalandhar"], ["/locations/local-seo-services-in-jalandhar", "Local SEO services in Jalandhar"], ["/locations/digital-marketing-agency-in-jalandhar", "Digital marketing agency in Jalandhar"], ["/locations/google-ads-agency-in-jalandhar", "Google Ads agency in Jalandhar"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-jalandhar", "SEO agency in Jalandhar"], ["/local-seo-services-in-jalandhar", "Local SEO services in Jalandhar"], ["/digital-marketing-agency-in-jalandhar", "Digital marketing agency in Jalandhar"], ["/google-ads-agency-in-jalandhar", "Google Ads agency in Jalandhar"]],
   },
-  "/locations/local-seo-services-in-jalandhar": {
+  "/local-seo-services-in-jalandhar": {
     title: "Local SEO services in Jalandhar | Nyxgen IT",
     description: "Looking for a local seo services in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     h1: "LOCAL SEO SERVICES IN JALANDHAR",
     lede: "Looking for a local seo services in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     sections: [{"h": "MORE IN JALANDHAR.", "items": []}, {"h": "GROW YOUR BUSINESS IN JALANDHAR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-jalandhar", "SEO agency in Jalandhar"], ["/locations/seo-company-in-jalandhar", "SEO company in Jalandhar"], ["/locations/digital-marketing-agency-in-jalandhar", "Digital marketing agency in Jalandhar"], ["/locations/google-ads-agency-in-jalandhar", "Google Ads agency in Jalandhar"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-jalandhar", "SEO agency in Jalandhar"], ["/seo-company-in-jalandhar", "SEO company in Jalandhar"], ["/digital-marketing-agency-in-jalandhar", "Digital marketing agency in Jalandhar"], ["/google-ads-agency-in-jalandhar", "Google Ads agency in Jalandhar"]],
   },
-  "/locations/digital-marketing-agency-in-jalandhar": {
+  "/digital-marketing-agency-in-jalandhar": {
     title: "Digital marketing agency in Jalandhar | Nyxgen IT",
     description: "Looking for a digital marketing agency in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN JALANDHAR",
     lede: "Looking for a digital marketing agency in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     sections: [{"h": "MORE IN JALANDHAR.", "items": []}, {"h": "GROW YOUR BUSINESS IN JALANDHAR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-jalandhar", "SEO agency in Jalandhar"], ["/locations/seo-company-in-jalandhar", "SEO company in Jalandhar"], ["/locations/local-seo-services-in-jalandhar", "Local SEO services in Jalandhar"], ["/locations/google-ads-agency-in-jalandhar", "Google Ads agency in Jalandhar"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-jalandhar", "SEO agency in Jalandhar"], ["/seo-company-in-jalandhar", "SEO company in Jalandhar"], ["/local-seo-services-in-jalandhar", "Local SEO services in Jalandhar"], ["/google-ads-agency-in-jalandhar", "Google Ads agency in Jalandhar"]],
   },
-  "/locations/google-ads-agency-in-jalandhar": {
+  "/google-ads-agency-in-jalandhar": {
     title: "Google Ads agency in Jalandhar | Nyxgen IT",
     description: "Looking for a google ads agency in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN JALANDHAR",
     lede: "Looking for a google ads agency in Jalandhar? NyxGen IT works with businesses in Jalandhar to win more customers online.",
     sections: [{"h": "MORE IN JALANDHAR.", "items": []}, {"h": "GROW YOUR BUSINESS IN JALANDHAR", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-jalandhar", "SEO agency in Jalandhar"], ["/locations/seo-company-in-jalandhar", "SEO company in Jalandhar"], ["/locations/local-seo-services-in-jalandhar", "Local SEO services in Jalandhar"], ["/locations/digital-marketing-agency-in-jalandhar", "Digital marketing agency in Jalandhar"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-jalandhar", "SEO agency in Jalandhar"], ["/seo-company-in-jalandhar", "SEO company in Jalandhar"], ["/local-seo-services-in-jalandhar", "Local SEO services in Jalandhar"], ["/digital-marketing-agency-in-jalandhar", "Digital marketing agency in Jalandhar"]],
   },
-  "/locations/seo-agency-in-shimla": {
+  "/seo-agency-in-shimla": {
     title: "SEO agency in Shimla | Nyxgen IT",
     description: "Looking for a seo agency in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     h1: "SEO AGENCY IN SHIMLA",
     lede: "Looking for a seo agency in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     sections: [{"h": "MORE IN SHIMLA.", "items": []}, {"h": "GROW YOUR BUSINESS IN SHIMLA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-shimla", "SEO company in Shimla"], ["/locations/local-seo-services-in-shimla", "Local SEO services in Shimla"], ["/locations/digital-marketing-agency-in-shimla", "Digital marketing agency in Shimla"], ["/locations/google-ads-agency-in-shimla", "Google Ads agency in Shimla"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-shimla", "SEO company in Shimla"], ["/local-seo-services-in-shimla", "Local SEO services in Shimla"], ["/digital-marketing-agency-in-shimla", "Digital marketing agency in Shimla"], ["/google-ads-agency-in-shimla", "Google Ads agency in Shimla"]],
   },
-  "/locations/seo-company-in-shimla": {
+  "/seo-company-in-shimla": {
     title: "SEO company in Shimla | Nyxgen IT",
     description: "Looking for a seo company in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     h1: "SEO COMPANY IN SHIMLA",
     lede: "Looking for a seo company in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     sections: [{"h": "MORE IN SHIMLA.", "items": []}, {"h": "GROW YOUR BUSINESS IN SHIMLA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-shimla", "SEO agency in Shimla"], ["/locations/local-seo-services-in-shimla", "Local SEO services in Shimla"], ["/locations/digital-marketing-agency-in-shimla", "Digital marketing agency in Shimla"], ["/locations/google-ads-agency-in-shimla", "Google Ads agency in Shimla"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-shimla", "SEO agency in Shimla"], ["/local-seo-services-in-shimla", "Local SEO services in Shimla"], ["/digital-marketing-agency-in-shimla", "Digital marketing agency in Shimla"], ["/google-ads-agency-in-shimla", "Google Ads agency in Shimla"]],
   },
-  "/locations/local-seo-services-in-shimla": {
+  "/local-seo-services-in-shimla": {
     title: "Local SEO services in Shimla | Nyxgen IT",
     description: "Looking for a local seo services in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     h1: "LOCAL SEO SERVICES IN SHIMLA",
     lede: "Looking for a local seo services in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     sections: [{"h": "MORE IN SHIMLA.", "items": []}, {"h": "GROW YOUR BUSINESS IN SHIMLA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-shimla", "SEO agency in Shimla"], ["/locations/seo-company-in-shimla", "SEO company in Shimla"], ["/locations/digital-marketing-agency-in-shimla", "Digital marketing agency in Shimla"], ["/locations/google-ads-agency-in-shimla", "Google Ads agency in Shimla"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-shimla", "SEO agency in Shimla"], ["/seo-company-in-shimla", "SEO company in Shimla"], ["/digital-marketing-agency-in-shimla", "Digital marketing agency in Shimla"], ["/google-ads-agency-in-shimla", "Google Ads agency in Shimla"]],
   },
-  "/locations/digital-marketing-agency-in-shimla": {
+  "/digital-marketing-agency-in-shimla": {
     title: "Digital marketing agency in Shimla | Nyxgen IT",
     description: "Looking for a digital marketing agency in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN SHIMLA",
     lede: "Looking for a digital marketing agency in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     sections: [{"h": "MORE IN SHIMLA.", "items": []}, {"h": "GROW YOUR BUSINESS IN SHIMLA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-shimla", "SEO agency in Shimla"], ["/locations/seo-company-in-shimla", "SEO company in Shimla"], ["/locations/local-seo-services-in-shimla", "Local SEO services in Shimla"], ["/locations/google-ads-agency-in-shimla", "Google Ads agency in Shimla"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-shimla", "SEO agency in Shimla"], ["/seo-company-in-shimla", "SEO company in Shimla"], ["/local-seo-services-in-shimla", "Local SEO services in Shimla"], ["/google-ads-agency-in-shimla", "Google Ads agency in Shimla"]],
   },
-  "/locations/google-ads-agency-in-shimla": {
+  "/google-ads-agency-in-shimla": {
     title: "Google Ads agency in Shimla | Nyxgen IT",
     description: "Looking for a google ads agency in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN SHIMLA",
     lede: "Looking for a google ads agency in Shimla? NyxGen IT works with businesses in Shimla to win more customers online.",
     sections: [{"h": "MORE IN SHIMLA.", "items": []}, {"h": "GROW YOUR BUSINESS IN SHIMLA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-shimla", "SEO agency in Shimla"], ["/locations/seo-company-in-shimla", "SEO company in Shimla"], ["/locations/local-seo-services-in-shimla", "Local SEO services in Shimla"], ["/locations/digital-marketing-agency-in-shimla", "Digital marketing agency in Shimla"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-shimla", "SEO agency in Shimla"], ["/seo-company-in-shimla", "SEO company in Shimla"], ["/local-seo-services-in-shimla", "Local SEO services in Shimla"], ["/digital-marketing-agency-in-shimla", "Digital marketing agency in Shimla"]],
   },
-  "/locations/seo-agency-in-tricity": {
+  "/seo-agency-in-tricity": {
     title: "SEO agency in Tricity | Nyxgen IT",
     description: "Looking for a seo agency in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     h1: "SEO AGENCY IN TRICITY",
     lede: "Looking for a seo agency in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     sections: [{"h": "MORE IN TRICITY.", "items": []}, {"h": "GROW YOUR BUSINESS IN TRICITY", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-tricity", "SEO company in Tricity"], ["/locations/local-seo-services-in-tricity", "Local SEO services in Tricity"], ["/locations/digital-marketing-agency-in-tricity", "Digital marketing agency in Tricity"], ["/locations/google-ads-agency-in-tricity", "Google Ads agency in Tricity"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-tricity", "SEO company in Tricity"], ["/local-seo-services-in-tricity", "Local SEO services in Tricity"], ["/digital-marketing-agency-in-tricity", "Digital marketing agency in Tricity"], ["/google-ads-agency-in-tricity", "Google Ads agency in Tricity"]],
   },
-  "/locations/seo-company-in-tricity": {
+  "/seo-company-in-tricity": {
     title: "SEO company in Tricity | Nyxgen IT",
     description: "Looking for a seo company in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     h1: "SEO COMPANY IN TRICITY",
     lede: "Looking for a seo company in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     sections: [{"h": "MORE IN TRICITY.", "items": []}, {"h": "GROW YOUR BUSINESS IN TRICITY", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-tricity", "SEO agency in Tricity"], ["/locations/local-seo-services-in-tricity", "Local SEO services in Tricity"], ["/locations/digital-marketing-agency-in-tricity", "Digital marketing agency in Tricity"], ["/locations/google-ads-agency-in-tricity", "Google Ads agency in Tricity"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-tricity", "SEO agency in Tricity"], ["/local-seo-services-in-tricity", "Local SEO services in Tricity"], ["/digital-marketing-agency-in-tricity", "Digital marketing agency in Tricity"], ["/google-ads-agency-in-tricity", "Google Ads agency in Tricity"]],
   },
-  "/locations/local-seo-services-in-tricity": {
+  "/local-seo-services-in-tricity": {
     title: "Local SEO services in Tricity | Nyxgen IT",
     description: "Looking for a local seo services in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     h1: "LOCAL SEO SERVICES IN TRICITY",
     lede: "Looking for a local seo services in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     sections: [{"h": "MORE IN TRICITY.", "items": []}, {"h": "GROW YOUR BUSINESS IN TRICITY", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-tricity", "SEO agency in Tricity"], ["/locations/seo-company-in-tricity", "SEO company in Tricity"], ["/locations/digital-marketing-agency-in-tricity", "Digital marketing agency in Tricity"], ["/locations/google-ads-agency-in-tricity", "Google Ads agency in Tricity"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-tricity", "SEO agency in Tricity"], ["/seo-company-in-tricity", "SEO company in Tricity"], ["/digital-marketing-agency-in-tricity", "Digital marketing agency in Tricity"], ["/google-ads-agency-in-tricity", "Google Ads agency in Tricity"]],
   },
-  "/locations/digital-marketing-agency-in-tricity": {
+  "/digital-marketing-agency-in-tricity": {
     title: "Digital marketing agency in Tricity | Nyxgen IT",
     description: "Looking for a digital marketing agency in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN TRICITY",
     lede: "Looking for a digital marketing agency in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     sections: [{"h": "MORE IN TRICITY.", "items": []}, {"h": "GROW YOUR BUSINESS IN TRICITY", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-tricity", "SEO agency in Tricity"], ["/locations/seo-company-in-tricity", "SEO company in Tricity"], ["/locations/local-seo-services-in-tricity", "Local SEO services in Tricity"], ["/locations/google-ads-agency-in-tricity", "Google Ads agency in Tricity"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-tricity", "SEO agency in Tricity"], ["/seo-company-in-tricity", "SEO company in Tricity"], ["/local-seo-services-in-tricity", "Local SEO services in Tricity"], ["/google-ads-agency-in-tricity", "Google Ads agency in Tricity"]],
   },
-  "/locations/google-ads-agency-in-tricity": {
+  "/google-ads-agency-in-tricity": {
     title: "Google Ads agency in Tricity | Nyxgen IT",
     description: "Looking for a google ads agency in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN TRICITY",
     lede: "Looking for a google ads agency in Tricity? NyxGen IT works with businesses in Tricity to win more customers online.",
     sections: [{"h": "MORE IN TRICITY.", "items": []}, {"h": "GROW YOUR BUSINESS IN TRICITY", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-tricity", "SEO agency in Tricity"], ["/locations/seo-company-in-tricity", "SEO company in Tricity"], ["/locations/local-seo-services-in-tricity", "Local SEO services in Tricity"], ["/locations/digital-marketing-agency-in-tricity", "Digital marketing agency in Tricity"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-tricity", "SEO agency in Tricity"], ["/seo-company-in-tricity", "SEO company in Tricity"], ["/local-seo-services-in-tricity", "Local SEO services in Tricity"], ["/digital-marketing-agency-in-tricity", "Digital marketing agency in Tricity"]],
   },
-  "/locations/seo-agency-in-new-delhi": {
+  "/seo-agency-in-new-delhi": {
     title: "SEO agency in New Delhi | Nyxgen IT",
     description: "Looking for a seo agency in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     h1: "SEO AGENCY IN NEW DELHI",
     lede: "Looking for a seo agency in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     sections: [{"h": "MORE IN NEW DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN NEW DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-new-delhi", "SEO company in New Delhi"], ["/locations/local-seo-services-in-new-delhi", "Local SEO services in New Delhi"], ["/locations/digital-marketing-agency-in-new-delhi", "Digital marketing agency in New Delhi"], ["/locations/google-ads-agency-in-new-delhi", "Google Ads agency in New Delhi"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-new-delhi", "SEO company in New Delhi"], ["/local-seo-services-in-new-delhi", "Local SEO services in New Delhi"], ["/digital-marketing-agency-in-new-delhi", "Digital marketing agency in New Delhi"], ["/google-ads-agency-in-new-delhi", "Google Ads agency in New Delhi"]],
   },
-  "/locations/seo-company-in-new-delhi": {
+  "/seo-company-in-new-delhi": {
     title: "SEO company in New Delhi | Nyxgen IT",
     description: "Looking for a seo company in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     h1: "SEO COMPANY IN NEW DELHI",
     lede: "Looking for a seo company in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     sections: [{"h": "MORE IN NEW DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN NEW DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-new-delhi", "SEO agency in New Delhi"], ["/locations/local-seo-services-in-new-delhi", "Local SEO services in New Delhi"], ["/locations/digital-marketing-agency-in-new-delhi", "Digital marketing agency in New Delhi"], ["/locations/google-ads-agency-in-new-delhi", "Google Ads agency in New Delhi"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-new-delhi", "SEO agency in New Delhi"], ["/local-seo-services-in-new-delhi", "Local SEO services in New Delhi"], ["/digital-marketing-agency-in-new-delhi", "Digital marketing agency in New Delhi"], ["/google-ads-agency-in-new-delhi", "Google Ads agency in New Delhi"]],
   },
-  "/locations/local-seo-services-in-new-delhi": {
+  "/local-seo-services-in-new-delhi": {
     title: "Local SEO services in New Delhi | Nyxgen IT",
     description: "Looking for a local seo services in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     h1: "LOCAL SEO SERVICES IN NEW DELHI",
     lede: "Looking for a local seo services in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     sections: [{"h": "MORE IN NEW DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN NEW DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-new-delhi", "SEO agency in New Delhi"], ["/locations/seo-company-in-new-delhi", "SEO company in New Delhi"], ["/locations/digital-marketing-agency-in-new-delhi", "Digital marketing agency in New Delhi"], ["/locations/google-ads-agency-in-new-delhi", "Google Ads agency in New Delhi"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-new-delhi", "SEO agency in New Delhi"], ["/seo-company-in-new-delhi", "SEO company in New Delhi"], ["/digital-marketing-agency-in-new-delhi", "Digital marketing agency in New Delhi"], ["/google-ads-agency-in-new-delhi", "Google Ads agency in New Delhi"]],
   },
-  "/locations/digital-marketing-agency-in-new-delhi": {
+  "/digital-marketing-agency-in-new-delhi": {
     title: "Digital marketing agency in New Delhi | Nyxgen IT",
     description: "Looking for a digital marketing agency in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN NEW DELHI",
     lede: "Looking for a digital marketing agency in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     sections: [{"h": "MORE IN NEW DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN NEW DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-new-delhi", "SEO agency in New Delhi"], ["/locations/seo-company-in-new-delhi", "SEO company in New Delhi"], ["/locations/local-seo-services-in-new-delhi", "Local SEO services in New Delhi"], ["/locations/google-ads-agency-in-new-delhi", "Google Ads agency in New Delhi"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-new-delhi", "SEO agency in New Delhi"], ["/seo-company-in-new-delhi", "SEO company in New Delhi"], ["/local-seo-services-in-new-delhi", "Local SEO services in New Delhi"], ["/google-ads-agency-in-new-delhi", "Google Ads agency in New Delhi"]],
   },
-  "/locations/google-ads-agency-in-new-delhi": {
+  "/google-ads-agency-in-new-delhi": {
     title: "Google Ads agency in New Delhi | Nyxgen IT",
     description: "Looking for a google ads agency in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN NEW DELHI",
     lede: "Looking for a google ads agency in New Delhi? NyxGen IT works with businesses in New Delhi to win more customers online.",
     sections: [{"h": "MORE IN NEW DELHI.", "items": []}, {"h": "GROW YOUR BUSINESS IN NEW DELHI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-new-delhi", "SEO agency in New Delhi"], ["/locations/seo-company-in-new-delhi", "SEO company in New Delhi"], ["/locations/local-seo-services-in-new-delhi", "Local SEO services in New Delhi"], ["/locations/digital-marketing-agency-in-new-delhi", "Digital marketing agency in New Delhi"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-new-delhi", "SEO agency in New Delhi"], ["/seo-company-in-new-delhi", "SEO company in New Delhi"], ["/local-seo-services-in-new-delhi", "Local SEO services in New Delhi"], ["/digital-marketing-agency-in-new-delhi", "Digital marketing agency in New Delhi"]],
   },
-  "/locations/seo-agency-in-lucknow": {
+  "/seo-agency-in-lucknow": {
     title: "SEO agency in Lucknow | Nyxgen IT",
     description: "Looking for a seo agency in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     h1: "SEO AGENCY IN LUCKNOW",
     lede: "Looking for a seo agency in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     sections: [{"h": "MORE IN LUCKNOW.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUCKNOW", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-lucknow", "SEO company in Lucknow"], ["/locations/local-seo-services-in-lucknow", "Local SEO services in Lucknow"], ["/locations/digital-marketing-agency-in-lucknow", "Digital marketing agency in Lucknow"], ["/locations/google-ads-agency-in-lucknow", "Google Ads agency in Lucknow"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-lucknow", "SEO company in Lucknow"], ["/local-seo-services-in-lucknow", "Local SEO services in Lucknow"], ["/digital-marketing-agency-in-lucknow", "Digital marketing agency in Lucknow"], ["/google-ads-agency-in-lucknow", "Google Ads agency in Lucknow"]],
   },
-  "/locations/seo-company-in-lucknow": {
+  "/seo-company-in-lucknow": {
     title: "SEO company in Lucknow | Nyxgen IT",
     description: "Looking for a seo company in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     h1: "SEO COMPANY IN LUCKNOW",
     lede: "Looking for a seo company in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     sections: [{"h": "MORE IN LUCKNOW.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUCKNOW", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-lucknow", "SEO agency in Lucknow"], ["/locations/local-seo-services-in-lucknow", "Local SEO services in Lucknow"], ["/locations/digital-marketing-agency-in-lucknow", "Digital marketing agency in Lucknow"], ["/locations/google-ads-agency-in-lucknow", "Google Ads agency in Lucknow"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-lucknow", "SEO agency in Lucknow"], ["/local-seo-services-in-lucknow", "Local SEO services in Lucknow"], ["/digital-marketing-agency-in-lucknow", "Digital marketing agency in Lucknow"], ["/google-ads-agency-in-lucknow", "Google Ads agency in Lucknow"]],
   },
-  "/locations/local-seo-services-in-lucknow": {
+  "/local-seo-services-in-lucknow": {
     title: "Local SEO services in Lucknow | Nyxgen IT",
     description: "Looking for a local seo services in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     h1: "LOCAL SEO SERVICES IN LUCKNOW",
     lede: "Looking for a local seo services in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     sections: [{"h": "MORE IN LUCKNOW.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUCKNOW", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-lucknow", "SEO agency in Lucknow"], ["/locations/seo-company-in-lucknow", "SEO company in Lucknow"], ["/locations/digital-marketing-agency-in-lucknow", "Digital marketing agency in Lucknow"], ["/locations/google-ads-agency-in-lucknow", "Google Ads agency in Lucknow"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-lucknow", "SEO agency in Lucknow"], ["/seo-company-in-lucknow", "SEO company in Lucknow"], ["/digital-marketing-agency-in-lucknow", "Digital marketing agency in Lucknow"], ["/google-ads-agency-in-lucknow", "Google Ads agency in Lucknow"]],
   },
-  "/locations/digital-marketing-agency-in-lucknow": {
+  "/digital-marketing-agency-in-lucknow": {
     title: "Digital marketing agency in Lucknow | Nyxgen IT",
     description: "Looking for a digital marketing agency in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN LUCKNOW",
     lede: "Looking for a digital marketing agency in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     sections: [{"h": "MORE IN LUCKNOW.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUCKNOW", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-lucknow", "SEO agency in Lucknow"], ["/locations/seo-company-in-lucknow", "SEO company in Lucknow"], ["/locations/local-seo-services-in-lucknow", "Local SEO services in Lucknow"], ["/locations/google-ads-agency-in-lucknow", "Google Ads agency in Lucknow"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-lucknow", "SEO agency in Lucknow"], ["/seo-company-in-lucknow", "SEO company in Lucknow"], ["/local-seo-services-in-lucknow", "Local SEO services in Lucknow"], ["/google-ads-agency-in-lucknow", "Google Ads agency in Lucknow"]],
   },
-  "/locations/google-ads-agency-in-lucknow": {
+  "/google-ads-agency-in-lucknow": {
     title: "Google Ads agency in Lucknow | Nyxgen IT",
     description: "Looking for a google ads agency in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN LUCKNOW",
     lede: "Looking for a google ads agency in Lucknow? NyxGen IT works with businesses in Lucknow to win more customers online.",
     sections: [{"h": "MORE IN LUCKNOW.", "items": []}, {"h": "GROW YOUR BUSINESS IN LUCKNOW", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-lucknow", "SEO agency in Lucknow"], ["/locations/seo-company-in-lucknow", "SEO company in Lucknow"], ["/locations/local-seo-services-in-lucknow", "Local SEO services in Lucknow"], ["/locations/digital-marketing-agency-in-lucknow", "Digital marketing agency in Lucknow"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-lucknow", "SEO agency in Lucknow"], ["/seo-company-in-lucknow", "SEO company in Lucknow"], ["/local-seo-services-in-lucknow", "Local SEO services in Lucknow"], ["/digital-marketing-agency-in-lucknow", "Digital marketing agency in Lucknow"]],
   },
-  "/locations/seo-agency-in-mumbai": {
+  "/seo-agency-in-mumbai": {
     title: "SEO agency in Mumbai | Nyxgen IT",
     description: "Looking for a seo agency in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     h1: "SEO AGENCY IN MUMBAI",
     lede: "Looking for a seo agency in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     sections: [{"h": "MORE IN MUMBAI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MUMBAI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-mumbai", "SEO company in Mumbai"], ["/locations/local-seo-services-in-mumbai", "Local SEO services in Mumbai"], ["/locations/digital-marketing-agency-in-mumbai", "Digital marketing agency in Mumbai"], ["/locations/google-ads-agency-in-mumbai", "Google Ads agency in Mumbai"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-mumbai", "SEO company in Mumbai"], ["/local-seo-services-in-mumbai", "Local SEO services in Mumbai"], ["/digital-marketing-agency-in-mumbai", "Digital marketing agency in Mumbai"], ["/google-ads-agency-in-mumbai", "Google Ads agency in Mumbai"]],
   },
-  "/locations/seo-company-in-mumbai": {
+  "/seo-company-in-mumbai": {
     title: "SEO company in Mumbai | Nyxgen IT",
     description: "Looking for a seo company in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     h1: "SEO COMPANY IN MUMBAI",
     lede: "Looking for a seo company in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     sections: [{"h": "MORE IN MUMBAI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MUMBAI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-mumbai", "SEO agency in Mumbai"], ["/locations/local-seo-services-in-mumbai", "Local SEO services in Mumbai"], ["/locations/digital-marketing-agency-in-mumbai", "Digital marketing agency in Mumbai"], ["/locations/google-ads-agency-in-mumbai", "Google Ads agency in Mumbai"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-mumbai", "SEO agency in Mumbai"], ["/local-seo-services-in-mumbai", "Local SEO services in Mumbai"], ["/digital-marketing-agency-in-mumbai", "Digital marketing agency in Mumbai"], ["/google-ads-agency-in-mumbai", "Google Ads agency in Mumbai"]],
   },
-  "/locations/local-seo-services-in-mumbai": {
+  "/local-seo-services-in-mumbai": {
     title: "Local SEO services in Mumbai | Nyxgen IT",
     description: "Looking for a local seo services in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     h1: "LOCAL SEO SERVICES IN MUMBAI",
     lede: "Looking for a local seo services in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     sections: [{"h": "MORE IN MUMBAI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MUMBAI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-mumbai", "SEO agency in Mumbai"], ["/locations/seo-company-in-mumbai", "SEO company in Mumbai"], ["/locations/digital-marketing-agency-in-mumbai", "Digital marketing agency in Mumbai"], ["/locations/google-ads-agency-in-mumbai", "Google Ads agency in Mumbai"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-mumbai", "SEO agency in Mumbai"], ["/seo-company-in-mumbai", "SEO company in Mumbai"], ["/digital-marketing-agency-in-mumbai", "Digital marketing agency in Mumbai"], ["/google-ads-agency-in-mumbai", "Google Ads agency in Mumbai"]],
   },
-  "/locations/digital-marketing-agency-in-mumbai": {
+  "/digital-marketing-agency-in-mumbai": {
     title: "Digital marketing agency in Mumbai | Nyxgen IT",
     description: "Looking for a digital marketing agency in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN MUMBAI",
     lede: "Looking for a digital marketing agency in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     sections: [{"h": "MORE IN MUMBAI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MUMBAI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-mumbai", "SEO agency in Mumbai"], ["/locations/seo-company-in-mumbai", "SEO company in Mumbai"], ["/locations/local-seo-services-in-mumbai", "Local SEO services in Mumbai"], ["/locations/google-ads-agency-in-mumbai", "Google Ads agency in Mumbai"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-mumbai", "SEO agency in Mumbai"], ["/seo-company-in-mumbai", "SEO company in Mumbai"], ["/local-seo-services-in-mumbai", "Local SEO services in Mumbai"], ["/google-ads-agency-in-mumbai", "Google Ads agency in Mumbai"]],
   },
-  "/locations/google-ads-agency-in-mumbai": {
+  "/google-ads-agency-in-mumbai": {
     title: "Google Ads agency in Mumbai | Nyxgen IT",
     description: "Looking for a google ads agency in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN MUMBAI",
     lede: "Looking for a google ads agency in Mumbai? NyxGen IT works with businesses in Mumbai to win more customers online.",
     sections: [{"h": "MORE IN MUMBAI.", "items": []}, {"h": "GROW YOUR BUSINESS IN MUMBAI", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-mumbai", "SEO agency in Mumbai"], ["/locations/seo-company-in-mumbai", "SEO company in Mumbai"], ["/locations/local-seo-services-in-mumbai", "Local SEO services in Mumbai"], ["/locations/digital-marketing-agency-in-mumbai", "Digital marketing agency in Mumbai"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-mumbai", "SEO agency in Mumbai"], ["/seo-company-in-mumbai", "SEO company in Mumbai"], ["/local-seo-services-in-mumbai", "Local SEO services in Mumbai"], ["/digital-marketing-agency-in-mumbai", "Digital marketing agency in Mumbai"]],
   },
-  "/locations/seo-agency-in-pune": {
+  "/seo-agency-in-pune": {
     title: "SEO agency in Pune | Nyxgen IT",
     description: "Looking for a seo agency in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     h1: "SEO AGENCY IN PUNE",
     lede: "Looking for a seo agency in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     sections: [{"h": "MORE IN PUNE.", "items": []}, {"h": "GROW YOUR BUSINESS IN PUNE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-pune", "SEO company in Pune"], ["/locations/local-seo-services-in-pune", "Local SEO services in Pune"], ["/locations/digital-marketing-agency-in-pune", "Digital marketing agency in Pune"], ["/locations/google-ads-agency-in-pune", "Google Ads agency in Pune"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-pune", "SEO company in Pune"], ["/local-seo-services-in-pune", "Local SEO services in Pune"], ["/digital-marketing-agency-in-pune", "Digital marketing agency in Pune"], ["/google-ads-agency-in-pune", "Google Ads agency in Pune"]],
   },
-  "/locations/seo-company-in-pune": {
+  "/seo-company-in-pune": {
     title: "SEO company in Pune | Nyxgen IT",
     description: "Looking for a seo company in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     h1: "SEO COMPANY IN PUNE",
     lede: "Looking for a seo company in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     sections: [{"h": "MORE IN PUNE.", "items": []}, {"h": "GROW YOUR BUSINESS IN PUNE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-pune", "SEO agency in Pune"], ["/locations/local-seo-services-in-pune", "Local SEO services in Pune"], ["/locations/digital-marketing-agency-in-pune", "Digital marketing agency in Pune"], ["/locations/google-ads-agency-in-pune", "Google Ads agency in Pune"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-pune", "SEO agency in Pune"], ["/local-seo-services-in-pune", "Local SEO services in Pune"], ["/digital-marketing-agency-in-pune", "Digital marketing agency in Pune"], ["/google-ads-agency-in-pune", "Google Ads agency in Pune"]],
   },
-  "/locations/local-seo-services-in-pune": {
+  "/local-seo-services-in-pune": {
     title: "Local SEO services in Pune | Nyxgen IT",
     description: "Looking for a local seo services in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     h1: "LOCAL SEO SERVICES IN PUNE",
     lede: "Looking for a local seo services in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     sections: [{"h": "MORE IN PUNE.", "items": []}, {"h": "GROW YOUR BUSINESS IN PUNE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-pune", "SEO agency in Pune"], ["/locations/seo-company-in-pune", "SEO company in Pune"], ["/locations/digital-marketing-agency-in-pune", "Digital marketing agency in Pune"], ["/locations/google-ads-agency-in-pune", "Google Ads agency in Pune"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-pune", "SEO agency in Pune"], ["/seo-company-in-pune", "SEO company in Pune"], ["/digital-marketing-agency-in-pune", "Digital marketing agency in Pune"], ["/google-ads-agency-in-pune", "Google Ads agency in Pune"]],
   },
-  "/locations/digital-marketing-agency-in-pune": {
+  "/digital-marketing-agency-in-pune": {
     title: "Digital marketing agency in Pune | Nyxgen IT",
     description: "Looking for a digital marketing agency in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN PUNE",
     lede: "Looking for a digital marketing agency in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     sections: [{"h": "MORE IN PUNE.", "items": []}, {"h": "GROW YOUR BUSINESS IN PUNE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-pune", "SEO agency in Pune"], ["/locations/seo-company-in-pune", "SEO company in Pune"], ["/locations/local-seo-services-in-pune", "Local SEO services in Pune"], ["/locations/google-ads-agency-in-pune", "Google Ads agency in Pune"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-pune", "SEO agency in Pune"], ["/seo-company-in-pune", "SEO company in Pune"], ["/local-seo-services-in-pune", "Local SEO services in Pune"], ["/google-ads-agency-in-pune", "Google Ads agency in Pune"]],
   },
-  "/locations/google-ads-agency-in-pune": {
+  "/google-ads-agency-in-pune": {
     title: "Google Ads agency in Pune | Nyxgen IT",
     description: "Looking for a google ads agency in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN PUNE",
     lede: "Looking for a google ads agency in Pune? NyxGen IT works with businesses in Pune to win more customers online.",
     sections: [{"h": "MORE IN PUNE.", "items": []}, {"h": "GROW YOUR BUSINESS IN PUNE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-pune", "SEO agency in Pune"], ["/locations/seo-company-in-pune", "SEO company in Pune"], ["/locations/local-seo-services-in-pune", "Local SEO services in Pune"], ["/locations/digital-marketing-agency-in-pune", "Digital marketing agency in Pune"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-pune", "SEO agency in Pune"], ["/seo-company-in-pune", "SEO company in Pune"], ["/local-seo-services-in-pune", "Local SEO services in Pune"], ["/digital-marketing-agency-in-pune", "Digital marketing agency in Pune"]],
   },
-  "/locations/seo-agency-in-hyderabad": {
+  "/seo-agency-in-hyderabad": {
     title: "SEO agency in Hyderabad | Nyxgen IT",
     description: "Looking for a seo agency in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     h1: "SEO AGENCY IN HYDERABAD",
     lede: "Looking for a seo agency in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     sections: [{"h": "MORE IN HYDERABAD.", "items": []}, {"h": "GROW YOUR BUSINESS IN HYDERABAD", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-hyderabad", "SEO company in Hyderabad"], ["/locations/local-seo-services-in-hyderabad", "Local SEO services in Hyderabad"], ["/locations/digital-marketing-agency-in-hyderabad", "Digital marketing agency in Hyderabad"], ["/locations/google-ads-agency-in-hyderabad", "Google Ads agency in Hyderabad"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-hyderabad", "SEO company in Hyderabad"], ["/local-seo-services-in-hyderabad", "Local SEO services in Hyderabad"], ["/digital-marketing-agency-in-hyderabad", "Digital marketing agency in Hyderabad"], ["/google-ads-agency-in-hyderabad", "Google Ads agency in Hyderabad"]],
   },
-  "/locations/seo-company-in-hyderabad": {
+  "/seo-company-in-hyderabad": {
     title: "SEO company in Hyderabad | Nyxgen IT",
     description: "Looking for a seo company in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     h1: "SEO COMPANY IN HYDERABAD",
     lede: "Looking for a seo company in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     sections: [{"h": "MORE IN HYDERABAD.", "items": []}, {"h": "GROW YOUR BUSINESS IN HYDERABAD", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-hyderabad", "SEO agency in Hyderabad"], ["/locations/local-seo-services-in-hyderabad", "Local SEO services in Hyderabad"], ["/locations/digital-marketing-agency-in-hyderabad", "Digital marketing agency in Hyderabad"], ["/locations/google-ads-agency-in-hyderabad", "Google Ads agency in Hyderabad"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-hyderabad", "SEO agency in Hyderabad"], ["/local-seo-services-in-hyderabad", "Local SEO services in Hyderabad"], ["/digital-marketing-agency-in-hyderabad", "Digital marketing agency in Hyderabad"], ["/google-ads-agency-in-hyderabad", "Google Ads agency in Hyderabad"]],
   },
-  "/locations/local-seo-services-in-hyderabad": {
+  "/local-seo-services-in-hyderabad": {
     title: "Local SEO services in Hyderabad | Nyxgen IT",
     description: "Looking for a local seo services in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     h1: "LOCAL SEO SERVICES IN HYDERABAD",
     lede: "Looking for a local seo services in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     sections: [{"h": "MORE IN HYDERABAD.", "items": []}, {"h": "GROW YOUR BUSINESS IN HYDERABAD", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-hyderabad", "SEO agency in Hyderabad"], ["/locations/seo-company-in-hyderabad", "SEO company in Hyderabad"], ["/locations/digital-marketing-agency-in-hyderabad", "Digital marketing agency in Hyderabad"], ["/locations/google-ads-agency-in-hyderabad", "Google Ads agency in Hyderabad"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-hyderabad", "SEO agency in Hyderabad"], ["/seo-company-in-hyderabad", "SEO company in Hyderabad"], ["/digital-marketing-agency-in-hyderabad", "Digital marketing agency in Hyderabad"], ["/google-ads-agency-in-hyderabad", "Google Ads agency in Hyderabad"]],
   },
-  "/locations/digital-marketing-agency-in-hyderabad": {
+  "/digital-marketing-agency-in-hyderabad": {
     title: "Digital marketing agency in Hyderabad | Nyxgen IT",
     description: "Looking for a digital marketing agency in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN HYDERABAD",
     lede: "Looking for a digital marketing agency in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     sections: [{"h": "MORE IN HYDERABAD.", "items": []}, {"h": "GROW YOUR BUSINESS IN HYDERABAD", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-hyderabad", "SEO agency in Hyderabad"], ["/locations/seo-company-in-hyderabad", "SEO company in Hyderabad"], ["/locations/local-seo-services-in-hyderabad", "Local SEO services in Hyderabad"], ["/locations/google-ads-agency-in-hyderabad", "Google Ads agency in Hyderabad"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-hyderabad", "SEO agency in Hyderabad"], ["/seo-company-in-hyderabad", "SEO company in Hyderabad"], ["/local-seo-services-in-hyderabad", "Local SEO services in Hyderabad"], ["/google-ads-agency-in-hyderabad", "Google Ads agency in Hyderabad"]],
   },
-  "/locations/google-ads-agency-in-hyderabad": {
+  "/google-ads-agency-in-hyderabad": {
     title: "Google Ads agency in Hyderabad | Nyxgen IT",
     description: "Looking for a google ads agency in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN HYDERABAD",
     lede: "Looking for a google ads agency in Hyderabad? NyxGen IT works with businesses in Hyderabad to win more customers online.",
     sections: [{"h": "MORE IN HYDERABAD.", "items": []}, {"h": "GROW YOUR BUSINESS IN HYDERABAD", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-hyderabad", "SEO agency in Hyderabad"], ["/locations/seo-company-in-hyderabad", "SEO company in Hyderabad"], ["/locations/local-seo-services-in-hyderabad", "Local SEO services in Hyderabad"], ["/locations/digital-marketing-agency-in-hyderabad", "Digital marketing agency in Hyderabad"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-hyderabad", "SEO agency in Hyderabad"], ["/seo-company-in-hyderabad", "SEO company in Hyderabad"], ["/local-seo-services-in-hyderabad", "Local SEO services in Hyderabad"], ["/digital-marketing-agency-in-hyderabad", "Digital marketing agency in Hyderabad"]],
   },
-  "/locations/seo-agency-in-bangalore": {
+  "/seo-agency-in-bangalore": {
     title: "SEO agency in Bangalore | Nyxgen IT",
     description: "Looking for a seo agency in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     h1: "SEO AGENCY IN BANGALORE",
     lede: "Looking for a seo agency in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     sections: [{"h": "MORE IN BANGALORE.", "items": []}, {"h": "GROW YOUR BUSINESS IN BANGALORE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-bangalore", "SEO company in Bangalore"], ["/locations/local-seo-services-in-bangalore", "Local SEO services in Bangalore"], ["/locations/digital-marketing-agency-in-bangalore", "Digital marketing agency in Bangalore"], ["/locations/google-ads-agency-in-bangalore", "Google Ads agency in Bangalore"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-bangalore", "SEO company in Bangalore"], ["/local-seo-services-in-bangalore", "Local SEO services in Bangalore"], ["/digital-marketing-agency-in-bangalore", "Digital marketing agency in Bangalore"], ["/google-ads-agency-in-bangalore", "Google Ads agency in Bangalore"]],
   },
-  "/locations/seo-company-in-bangalore": {
+  "/seo-company-in-bangalore": {
     title: "SEO company in Bangalore | Nyxgen IT",
     description: "Looking for a seo company in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     h1: "SEO COMPANY IN BANGALORE",
     lede: "Looking for a seo company in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     sections: [{"h": "MORE IN BANGALORE.", "items": []}, {"h": "GROW YOUR BUSINESS IN BANGALORE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-bangalore", "SEO agency in Bangalore"], ["/locations/local-seo-services-in-bangalore", "Local SEO services in Bangalore"], ["/locations/digital-marketing-agency-in-bangalore", "Digital marketing agency in Bangalore"], ["/locations/google-ads-agency-in-bangalore", "Google Ads agency in Bangalore"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-bangalore", "SEO agency in Bangalore"], ["/local-seo-services-in-bangalore", "Local SEO services in Bangalore"], ["/digital-marketing-agency-in-bangalore", "Digital marketing agency in Bangalore"], ["/google-ads-agency-in-bangalore", "Google Ads agency in Bangalore"]],
   },
-  "/locations/local-seo-services-in-bangalore": {
+  "/local-seo-services-in-bangalore": {
     title: "Local SEO services in Bangalore | Nyxgen IT",
     description: "Looking for a local seo services in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     h1: "LOCAL SEO SERVICES IN BANGALORE",
     lede: "Looking for a local seo services in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     sections: [{"h": "MORE IN BANGALORE.", "items": []}, {"h": "GROW YOUR BUSINESS IN BANGALORE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-bangalore", "SEO agency in Bangalore"], ["/locations/seo-company-in-bangalore", "SEO company in Bangalore"], ["/locations/digital-marketing-agency-in-bangalore", "Digital marketing agency in Bangalore"], ["/locations/google-ads-agency-in-bangalore", "Google Ads agency in Bangalore"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-bangalore", "SEO agency in Bangalore"], ["/seo-company-in-bangalore", "SEO company in Bangalore"], ["/digital-marketing-agency-in-bangalore", "Digital marketing agency in Bangalore"], ["/google-ads-agency-in-bangalore", "Google Ads agency in Bangalore"]],
   },
-  "/locations/digital-marketing-agency-in-bangalore": {
+  "/digital-marketing-agency-in-bangalore": {
     title: "Digital marketing agency in Bangalore | Nyxgen IT",
     description: "Looking for a digital marketing agency in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN BANGALORE",
     lede: "Looking for a digital marketing agency in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     sections: [{"h": "MORE IN BANGALORE.", "items": []}, {"h": "GROW YOUR BUSINESS IN BANGALORE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-bangalore", "SEO agency in Bangalore"], ["/locations/seo-company-in-bangalore", "SEO company in Bangalore"], ["/locations/local-seo-services-in-bangalore", "Local SEO services in Bangalore"], ["/locations/google-ads-agency-in-bangalore", "Google Ads agency in Bangalore"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-bangalore", "SEO agency in Bangalore"], ["/seo-company-in-bangalore", "SEO company in Bangalore"], ["/local-seo-services-in-bangalore", "Local SEO services in Bangalore"], ["/google-ads-agency-in-bangalore", "Google Ads agency in Bangalore"]],
   },
-  "/locations/google-ads-agency-in-bangalore": {
+  "/google-ads-agency-in-bangalore": {
     title: "Google Ads agency in Bangalore | Nyxgen IT",
     description: "Looking for a google ads agency in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN BANGALORE",
     lede: "Looking for a google ads agency in Bangalore? NyxGen IT works with businesses in Bangalore to win more customers online.",
     sections: [{"h": "MORE IN BANGALORE.", "items": []}, {"h": "GROW YOUR BUSINESS IN BANGALORE", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-bangalore", "SEO agency in Bangalore"], ["/locations/seo-company-in-bangalore", "SEO company in Bangalore"], ["/locations/local-seo-services-in-bangalore", "Local SEO services in Bangalore"], ["/locations/digital-marketing-agency-in-bangalore", "Digital marketing agency in Bangalore"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-bangalore", "SEO agency in Bangalore"], ["/seo-company-in-bangalore", "SEO company in Bangalore"], ["/local-seo-services-in-bangalore", "Local SEO services in Bangalore"], ["/digital-marketing-agency-in-bangalore", "Digital marketing agency in Bangalore"]],
   },
-  "/locations/seo-agency-in-kerala": {
+  "/seo-agency-in-kerala": {
     title: "SEO agency in Kerala | Nyxgen IT",
     description: "Looking for a seo agency in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     h1: "SEO AGENCY IN KERALA",
     lede: "Looking for a seo agency in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     sections: [{"h": "MORE IN KERALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN KERALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-kerala", "SEO company in Kerala"], ["/locations/local-seo-services-in-kerala", "Local SEO services in Kerala"], ["/locations/digital-marketing-agency-in-kerala", "Digital marketing agency in Kerala"], ["/locations/google-ads-agency-in-kerala", "Google Ads agency in Kerala"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-kerala", "SEO company in Kerala"], ["/local-seo-services-in-kerala", "Local SEO services in Kerala"], ["/digital-marketing-agency-in-kerala", "Digital marketing agency in Kerala"], ["/google-ads-agency-in-kerala", "Google Ads agency in Kerala"]],
   },
-  "/locations/seo-company-in-kerala": {
+  "/seo-company-in-kerala": {
     title: "SEO company in Kerala | Nyxgen IT",
     description: "Looking for a seo company in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     h1: "SEO COMPANY IN KERALA",
     lede: "Looking for a seo company in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     sections: [{"h": "MORE IN KERALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN KERALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-kerala", "SEO agency in Kerala"], ["/locations/local-seo-services-in-kerala", "Local SEO services in Kerala"], ["/locations/digital-marketing-agency-in-kerala", "Digital marketing agency in Kerala"], ["/locations/google-ads-agency-in-kerala", "Google Ads agency in Kerala"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-kerala", "SEO agency in Kerala"], ["/local-seo-services-in-kerala", "Local SEO services in Kerala"], ["/digital-marketing-agency-in-kerala", "Digital marketing agency in Kerala"], ["/google-ads-agency-in-kerala", "Google Ads agency in Kerala"]],
   },
-  "/locations/local-seo-services-in-kerala": {
+  "/local-seo-services-in-kerala": {
     title: "Local SEO services in Kerala | Nyxgen IT",
     description: "Looking for a local seo services in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     h1: "LOCAL SEO SERVICES IN KERALA",
     lede: "Looking for a local seo services in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     sections: [{"h": "MORE IN KERALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN KERALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-kerala", "SEO agency in Kerala"], ["/locations/seo-company-in-kerala", "SEO company in Kerala"], ["/locations/digital-marketing-agency-in-kerala", "Digital marketing agency in Kerala"], ["/locations/google-ads-agency-in-kerala", "Google Ads agency in Kerala"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-kerala", "SEO agency in Kerala"], ["/seo-company-in-kerala", "SEO company in Kerala"], ["/digital-marketing-agency-in-kerala", "Digital marketing agency in Kerala"], ["/google-ads-agency-in-kerala", "Google Ads agency in Kerala"]],
   },
-  "/locations/digital-marketing-agency-in-kerala": {
+  "/digital-marketing-agency-in-kerala": {
     title: "Digital marketing agency in Kerala | Nyxgen IT",
     description: "Looking for a digital marketing agency in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN KERALA",
     lede: "Looking for a digital marketing agency in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     sections: [{"h": "MORE IN KERALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN KERALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-kerala", "SEO agency in Kerala"], ["/locations/seo-company-in-kerala", "SEO company in Kerala"], ["/locations/local-seo-services-in-kerala", "Local SEO services in Kerala"], ["/locations/google-ads-agency-in-kerala", "Google Ads agency in Kerala"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-kerala", "SEO agency in Kerala"], ["/seo-company-in-kerala", "SEO company in Kerala"], ["/local-seo-services-in-kerala", "Local SEO services in Kerala"], ["/google-ads-agency-in-kerala", "Google Ads agency in Kerala"]],
   },
-  "/locations/google-ads-agency-in-kerala": {
+  "/google-ads-agency-in-kerala": {
     title: "Google Ads agency in Kerala | Nyxgen IT",
     description: "Looking for a google ads agency in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN KERALA",
     lede: "Looking for a google ads agency in Kerala? NyxGen IT works with businesses in Kerala to win more customers online.",
     sections: [{"h": "MORE IN KERALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN KERALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-kerala", "SEO agency in Kerala"], ["/locations/seo-company-in-kerala", "SEO company in Kerala"], ["/locations/local-seo-services-in-kerala", "Local SEO services in Kerala"], ["/locations/digital-marketing-agency-in-kerala", "Digital marketing agency in Kerala"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-kerala", "SEO agency in Kerala"], ["/seo-company-in-kerala", "SEO company in Kerala"], ["/local-seo-services-in-kerala", "Local SEO services in Kerala"], ["/digital-marketing-agency-in-kerala", "Digital marketing agency in Kerala"]],
   },
-  "/locations/seo-agency-in-patiala": {
+  "/seo-agency-in-patiala": {
     title: "SEO agency in Patiala | Nyxgen IT",
     description: "Looking for a seo agency in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     h1: "SEO AGENCY IN PATIALA",
     lede: "Looking for a seo agency in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     sections: [{"h": "MORE IN PATIALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PATIALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-company-in-patiala", "SEO company in Patiala"], ["/locations/local-seo-services-in-patiala", "Local SEO services in Patiala"], ["/locations/digital-marketing-agency-in-patiala", "Digital marketing agency in Patiala"], ["/locations/google-ads-agency-in-patiala", "Google Ads agency in Patiala"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-company-in-patiala", "SEO company in Patiala"], ["/local-seo-services-in-patiala", "Local SEO services in Patiala"], ["/digital-marketing-agency-in-patiala", "Digital marketing agency in Patiala"], ["/google-ads-agency-in-patiala", "Google Ads agency in Patiala"]],
   },
-  "/locations/seo-company-in-patiala": {
+  "/seo-company-in-patiala": {
     title: "SEO company in Patiala | Nyxgen IT",
     description: "Looking for a seo company in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     h1: "SEO COMPANY IN PATIALA",
     lede: "Looking for a seo company in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     sections: [{"h": "MORE IN PATIALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PATIALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/seo-services", "See what's included"], ["/locations/seo-agency-in-patiala", "SEO agency in Patiala"], ["/locations/local-seo-services-in-patiala", "Local SEO services in Patiala"], ["/locations/digital-marketing-agency-in-patiala", "Digital marketing agency in Patiala"], ["/locations/google-ads-agency-in-patiala", "Google Ads agency in Patiala"]],
+    links: [["/services/seo-services", "See what's included"], ["/seo-agency-in-patiala", "SEO agency in Patiala"], ["/local-seo-services-in-patiala", "Local SEO services in Patiala"], ["/digital-marketing-agency-in-patiala", "Digital marketing agency in Patiala"], ["/google-ads-agency-in-patiala", "Google Ads agency in Patiala"]],
   },
-  "/locations/local-seo-services-in-patiala": {
+  "/local-seo-services-in-patiala": {
     title: "Local SEO services in Patiala | Nyxgen IT",
     description: "Looking for a local seo services in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     h1: "LOCAL SEO SERVICES IN PATIALA",
     lede: "Looking for a local seo services in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     sections: [{"h": "MORE IN PATIALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PATIALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/local-seo", "See what's included"], ["/locations/seo-agency-in-patiala", "SEO agency in Patiala"], ["/locations/seo-company-in-patiala", "SEO company in Patiala"], ["/locations/digital-marketing-agency-in-patiala", "Digital marketing agency in Patiala"], ["/locations/google-ads-agency-in-patiala", "Google Ads agency in Patiala"]],
+    links: [["/services/local-seo", "See what's included"], ["/seo-agency-in-patiala", "SEO agency in Patiala"], ["/seo-company-in-patiala", "SEO company in Patiala"], ["/digital-marketing-agency-in-patiala", "Digital marketing agency in Patiala"], ["/google-ads-agency-in-patiala", "Google Ads agency in Patiala"]],
   },
-  "/locations/digital-marketing-agency-in-patiala": {
+  "/digital-marketing-agency-in-patiala": {
     title: "Digital marketing agency in Patiala | Nyxgen IT",
     description: "Looking for a digital marketing agency in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     h1: "DIGITAL MARKETING AGENCY IN PATIALA",
     lede: "Looking for a digital marketing agency in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     sections: [{"h": "MORE IN PATIALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PATIALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/digital-marketing", "See what's included"], ["/locations/seo-agency-in-patiala", "SEO agency in Patiala"], ["/locations/seo-company-in-patiala", "SEO company in Patiala"], ["/locations/local-seo-services-in-patiala", "Local SEO services in Patiala"], ["/locations/google-ads-agency-in-patiala", "Google Ads agency in Patiala"]],
+    links: [["/digital-marketing", "See what's included"], ["/seo-agency-in-patiala", "SEO agency in Patiala"], ["/seo-company-in-patiala", "SEO company in Patiala"], ["/local-seo-services-in-patiala", "Local SEO services in Patiala"], ["/google-ads-agency-in-patiala", "Google Ads agency in Patiala"]],
   },
-  "/locations/google-ads-agency-in-patiala": {
+  "/google-ads-agency-in-patiala": {
     title: "Google Ads agency in Patiala | Nyxgen IT",
     description: "Looking for a google ads agency in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     h1: "GOOGLE ADS AGENCY IN PATIALA",
     lede: "Looking for a google ads agency in Patiala? NyxGen IT works with businesses in Patiala to win more customers online.",
     sections: [{"h": "MORE IN PATIALA.", "items": []}, {"h": "GROW YOUR BUSINESS IN PATIALA", "items": ["SEND US THE BRIEF"]}],
-    links: [["/services/google-ads", "See what's included"], ["/locations/seo-agency-in-patiala", "SEO agency in Patiala"], ["/locations/seo-company-in-patiala", "SEO company in Patiala"], ["/locations/local-seo-services-in-patiala", "Local SEO services in Patiala"], ["/locations/digital-marketing-agency-in-patiala", "Digital marketing agency in Patiala"]],
+    links: [["/services/google-ads", "See what's included"], ["/seo-agency-in-patiala", "SEO agency in Patiala"], ["/seo-company-in-patiala", "SEO company in Patiala"], ["/local-seo-services-in-patiala", "Local SEO services in Patiala"], ["/digital-marketing-agency-in-patiala", "Digital marketing agency in Patiala"]],
   },
 };

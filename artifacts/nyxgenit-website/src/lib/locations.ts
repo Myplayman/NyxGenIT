@@ -1,6 +1,6 @@
 /**
  * Target locations for the footer's "Locations we serve" list (from nyxgenit_target_locations_95_seo_keywords.xlsx).
- * Every location gets the same five search phrases; each phrase has its own page at /locations/<slug>,
+ * Every location gets the same five search phrases; each phrase has its own page at /<slug>,
  * which links on to the service page that answers it.
  */
 export const TARGET_LOCATIONS = [
