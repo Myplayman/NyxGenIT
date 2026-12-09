@@ -20,6 +20,7 @@ const schema = z.object({
     .email("Please enter a valid email address")
     .max(L.submitContactBodyEmailMax, `Email must be ${L.submitContactBodyEmailMax} characters or fewer`),
   phone: z.string().max(L.submitContactBodyPhoneMax, `Phone must be ${L.submitContactBodyPhoneMax} characters or fewer`).regex(/^\+?\d*$/, "Numbers only").optional(),
+  dial: z.string(),
   service: z.string().min(1, "Please select a service").max(L.submitContactBodyServiceMax),
   message: z
     .string()
@@ -52,6 +53,13 @@ function fallbackLinks(data: FormData) {
     whatsapp: `https://wa.me/${CONTACT.phoneIndia.href.replace(/\D/g, "")}?text=${bodyEncoded}`,
   };
 }
+
+/** Country codes for the phone field: where our clients are (see Markets). A number typed with its own "+" wins. */
+const DIAL_CODES = [
+  ["+91", "India"], ["+1", "USA / Canada"], ["+44", "UK"], ["+971", "UAE"], ["+966", "Saudi Arabia"], ["+974", "Qatar"],
+  ["+61", "Australia"], ["+64", "New Zealand"], ["+65", "Singapore"], ["+49", "Germany"], ["+33", "France"],
+  ["+31", "Netherlands"], ["+353", "Ireland"], ["+34", "Spain"], ["+39", "Italy"], ["+27", "South Africa"],
+];
 
 /** Phone field: digits only, plus one leading "+" for the country code. Pasted spaces, dashes and letters drop out. */
 export const onlyDigits = (v: string) => v.replace(/(?!^)\+|[^\d+]/g, "");
@@ -88,11 +96,12 @@ export function ContactForm({
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FormData>({ resolver: zodResolver(schema) });
+  } = useForm<FormData>({ resolver: zodResolver(schema), defaultValues: { dial: "+91" } });
   const phoneField = register("phone");
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = async (form: FormData) => {
     setSubmitError(null);
+    const data = { ...form, phone: form.phone && (form.phone.startsWith("+") ? form.phone : form.dial + form.phone) };
     try {
       await submitContact({
         name: data.name,
@@ -192,7 +201,17 @@ export function ContactForm({
           </div>
           <div>
             <label htmlFor={`${uid}-phone`} className={labelClass}>Phone</label>
-            <input id={`${uid}-phone`} {...phoneField} onChange={(e) => { e.target.value = onlyDigits(e.target.value); phoneField.onChange(e); }} type="tel" inputMode="tel" autoComplete="tel" className="nyx-field" />
+            <div className="flex items-end gap-3">
+              <div className="relative shrink-0">
+                <select {...register("dial")} aria-label="Country code" autoComplete="tel-country-code" className="nyx-field w-[6.5rem] truncate pr-6">
+                  {DIAL_CODES.map(([code, country]) => (
+                    <option key={code} value={code}>{`${code} ${country}`}</option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-0 bottom-4 h-4 w-4 nyx-muted" aria-hidden="true" />
+              </div>
+              <input id={`${uid}-phone`} {...phoneField} onChange={(e) => { e.target.value = onlyDigits(e.target.value); phoneField.onChange(e); }} type="tel" inputMode="tel" autoComplete="tel-national" className="nyx-field min-w-0 flex-1" />
+            </div>
           </div>
         </div>
 
