@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight } from "lucide-react";
@@ -24,9 +25,9 @@ export function WorkSection() {
         />
         <div role="tablist" aria-label="Service" className="mt-10 flex flex-wrap gap-2">
           {TABS.map((d) => (
-            <button key={d.key} role="tab" type="button" aria-selected={tab === d.key} onClick={() => setTab(d.key)} className={`nyx-pill border-transparent! px-5! py-2.5! h-auto! min-h-11 whitespace-nowrap rounded-full font-semibold ${tab === d.key ? "bg-white! text-[#0b0b0f]!" : "bg-[var(--orange)]! text-[#0b0b0f]! hover:brightness-110"}`}>
+            <Button key={d.key} role="tab" type="button" aria-selected={tab === d.key} onClick={() => setTab(d.key)} variant="primary" size="sm" className={`min-h-10 h-10 px-4 rounded-full ${tab === d.key ? "bg-white! text-[#0b0b0f]! hover:bg-white!" : ""}`}>
               {d.long}
-            </button>
+            </Button>
           ))}
         </div>
         <div role="tabpanel" className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
