@@ -63,7 +63,7 @@ export default function CaseStudiesPage() {
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-6">
           <h2 id="cs-index" className="nyx-display-md">Every report</h2>
           {filters.length > 0 && (
-            <div role="group" aria-label="Filter by discipline" className="flex gap-2">
+            <div role="group" aria-label="Filter by discipline" className="flex flex-wrap gap-2">
               {[{ key: "all" as const, label: "All" }, ...filters].map((f) => (
                 <Button key={f.key} type="button" aria-pressed={filter === f.key} onClick={() => setFilter(f.key)} variant="primary" size="sm" className={`min-h-10 h-10 px-4 rounded-full ${filter === f.key ? "bg-white! text-[#0b0b0f]! hover:bg-white!" : ""}`}>
                   {f.label}

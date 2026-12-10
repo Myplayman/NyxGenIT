@@ -1,6 +1,11 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { motionAllowed } from "@/lib/motion";
-import { inSeason } from "./SantaFlyby";
+
+
+export function inSeason(d = new Date()) {
+  const m = d.getMonth();
+  return m === 11 || (m === 0 && d.getDate() <= 6);
+}
 
 /**
  * Seasonal dressing on the hero headline. Instead of scattering items,
@@ -10,7 +15,7 @@ import { inSeason } from "./SantaFlyby";
  *   2. The A of MAKE becomes a tree with a star on top; a bauble hangs from the full stop of WORK.
  *   3. The hat on the last E of the second MAKE, holly on the full stop of WORK.
  * All sizes are in cap heights, so the set scales with the headline. Visual only:
- * click-through and hidden from screen readers. Same season window as the Santa flyby.
+ * click-through and hidden from screen readers. Shown 1 December to 6 January.
  */
 
 /** `line` counts the headline's words from 0 ("We make it. Then we make it work."). */

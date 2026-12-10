@@ -133,7 +133,17 @@ async def check(p, browser_name, dev, results):
                     row["fail"].append(f"scroll {sc['fps']} fps (under {floor})")
                 elif sc["long"] > 3:
                     row["warn"].append(f"{sc['long']} frames over 100 ms while scrolling")
-                # SEO audit: phones go to the full page; bigger screens get a popup that opens, closes, comes back fresh.
+                # SEO audit: locked behind the contact form until it is sent (sessionStorage flag set on success).
+                await pg.evaluate("window.dispatchEvent(new Event('nyx:open-seo-audit'))")
+                await pg.wait_for_timeout(1500)
+                if await pg.get_by_text("then run the audit").count() == 0:
+                    row["fail"].append("SEO audit opened without the contact form first")
+                await pg.keyboard.press("Escape")
+                if w < 768:
+                    await pg.go_back()
+                await pg.wait_for_timeout(700)
+                await pg.evaluate("sessionStorage.setItem('nyx-audit-ok', '1')")
+                # Unlocked: phones go to the full page; bigger screens get a popup that opens, closes, comes back fresh.
                 await pg.evaluate("window.dispatchEvent(new Event('nyx:open-seo-audit'))")
                 await pg.wait_for_timeout(1500)
                 inp = pg.locator("[role=dialog] input[inputmode=url]")

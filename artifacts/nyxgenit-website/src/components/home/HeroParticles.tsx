@@ -7,13 +7,13 @@ export function HeroParticles() {
     const cv = ref.current;
     if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = cv.getContext("2d")!;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = 1; // soft specks need no retina pixels; 1x keeps the full-screen redraw cheap
     let w = 0, h = 0, raf = 0, on = true;
     const count = innerWidth < 768 ? 28 : 60;
     const ps = Array.from({ length: count }, () => ({
       x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8,
       vx: (Math.random() - 0.5) * 0.00012, vy: -0.00005 - Math.random() * 0.00016,
-      a: 0.15 + Math.random() * 0.45, orange: Math.random() < 0.35, t: Math.random() * 6.28,
+      orange: Math.random() < 0.35, t: Math.random() * 6.28,
     }));
     const size = () => {
       w = cv.clientWidth; h = cv.clientHeight;
@@ -29,9 +29,18 @@ export function HeroParticles() {
         p.y += p.vy * dt;
         if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
         if (p.x < -0.02) p.x = 1.02; else if (p.x > 1.02) p.x = -0.02;
-        ctx.globalAlpha = p.a * (0.7 + 0.3 * Math.sin(p.t * 1.7));
-        ctx.fillStyle = p.orange ? "#ff671e" : "#faf7f2";
-        ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, 6.283); ctx.fill();
+      }
+      // Two batched paths (one per colour) instead of one fill per speck.
+      for (const orange of [false, true]) {
+        ctx.fillStyle = orange ? "#ff671e" : "#faf7f2";
+        ctx.globalAlpha = orange ? 0.45 : 0.3;
+        ctx.beginPath();
+        for (const p of ps) {
+          if (p.orange !== orange) continue;
+          const x = p.x * w, y = p.y * h, r = p.r * (0.7 + 0.3 * Math.sin(p.t * 1.7));
+          ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.283);
+        }
+        ctx.fill();
       }
       if (on) raf = requestAnimationFrame(tick);
     };
