@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { desktopMotion, scrollToY } from "@/lib/motion";
+import { desktopMotion, scrollBehavior, scrollToY } from "@/lib/motion";
+import { isLite } from "@/lib/perf";
 
 /** Client videos (public/videos/work, 720p h264 with a poster each). Tags are only what the videos themselves show. */
 export const REELS = [
@@ -60,11 +61,28 @@ export function WorkReel() {
     const lefts = [...ul.children].map((el) => (el as HTMLElement).offsetLeft - pad);
     const x = ul.scrollLeft;
     const to = dir > 0 ? lefts.find((l) => l > x + 2) : [...lefts].reverse().find((l) => l < x - 2);
-    if (to !== undefined) ul.scrollTo({ left: to, behavior: "smooth" });
+    if (to !== undefined) ul.scrollTo({ left: to, behavior: scrollBehavior() });
   };
-  const [pinned] = useState(desktopMotion);
+  const [pinned, setPinned] = useState(desktopMotion);
   const [active, setActive] = useState(0);
   const [view, setView] = useState<number | "all" | null>(null);
+  const activeRef = useRef(active);
+  const viewRef = useRef(view);
+  activeRef.current = active;
+  viewRef.current = view;
+
+  useEffect(() => {
+    if (isLite()) return;
+    const desktopMq = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPinned(desktopMotion());
+    desktopMq.addEventListener("change", sync);
+    reducedMq.addEventListener("change", sync);
+    return () => {
+      desktopMq.removeEventListener("change", sync);
+      reducedMq.removeEventListener("change", sync);
+    };
+  }, []);
 
   const span = () => {
     const el = root.current!;
@@ -85,6 +103,7 @@ export function WorkReel() {
     if (!pinned || !sec) return;
     const cards = [...sec.querySelectorAll<HTMLElement>("[data-card]")];
     const videos = cards.map((c) => c.querySelector("video")!);
+    const stage = sec.firstElementChild as HTMLElement;
     let f = 0;
     let shown = -1;
     let live = false;
@@ -96,30 +115,27 @@ export function WorkReel() {
     let ty = 0;
     let last = "";
     let then = performance.now();
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let cachedGoal = 0;
+    let cachedNear = false;
+    let glowPrefetched = false;
 
-    const goal = () => {
+    const measureScroll = () => {
       const r = sec.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
+      const spanPx = Math.max(1, r.height - vh);
+      const p = Math.min(1, Math.max(0, -r.top / spanPx));
       const raw = p * (N - 1);
       const i = Math.min(N - 2, Math.floor(raw));
       const t = raw - i;
-      return i + t * t * (3 - 2 * t); // smoothstep: rests on each project, glides between them
+      cachedGoal = i + t * t * (3 - 2 * t); // smoothstep: rests on each project, glides between them
+      cachedNear = r.top < vh / 2;
     };
 
-    const frame = () => {
-      raf = on ? requestAnimationFrame(frame) : 0;
-      const now = performance.now();
-      const ease = 1 - Math.pow(0.72, Math.min(4, (now - then) / 16.7)); // same feel at any frame rate
-      then = now;
-      const g = goal();
-      const v = (g - f) * ease;
-      f = Math.abs(g - f) < 0.0004 ? g : f + v;
-      px += (tx - px) * ease * 0.6;
-      py += (ty - py) * ease * 0.6;
-      const sig = `${f.toFixed(4)} ${px.toFixed(3)} ${py.toFixed(3)}`;
-      if (sig === last) return; // settled: nothing to redraw
+    const apply = (v: number) => {
+      const sig = `${f.toFixed(4)} ${px.toFixed(3)} ${py.toFixed(3)} ${vw}`;
+      if (sig === last) return;
       last = sig;
-      const w = window.innerWidth;
       // Only transform and opacity change per frame, so the cards move on the GPU without repainting.
       cards.forEach((c, i) => {
         const d = i - f;
@@ -127,48 +143,120 @@ export function WorkReel() {
         const off = a > 1.35; // past this the card is off screen: don't draw it
         const vis = off ? "hidden" : "";
         if (c.style.visibility !== vis) c.style.visibility = vis;
+        const wc = off ? "" : "transform";
+        if (c.style.willChange !== wc) c.style.willChange = wc;
         if (off) return;
         const ry = Math.max(-38, Math.min(38, -d * 30)) + (a < 1 ? px * 6 * (1 - a) : 0) - v * 140;
         const rx = 5 - (a < 1 ? py * 5 * (1 - a) : 0);
-        c.style.transform = `translate(-50%, -50%) translate3d(${d * w * 0.72}px, ${a * 18}px, ${-a * 220}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - Math.min(a, 1.5) * 0.16})`;
+        c.style.transform = `translate(-50%, -50%) translate3d(${d * vw * 0.72}px, ${a * 18}px, ${-a * 220}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${1 - Math.min(a, 1.5) * 0.16})`;
         c.style.opacity = String(Math.max(0, Math.min(1, 1.9 - a)));
       });
 
       const idx = Math.round(f);
       // Play only once the reel is half up the screen: playing starts the download, and the first reel alone is 2 MB.
-      const near = sec.getBoundingClientRect().top < window.innerHeight / 2;
-      if (idx !== shown || near !== live) {
+      if (idx !== shown || cachedNear !== live) {
         if (idx !== shown) setActive(idx);
         shown = idx;
-        live = near;
-        videos.forEach((vid, i) => (i === idx && near ? void vid.play().catch(() => {}) : vid.pause()));
+        live = cachedNear;
+        videos.forEach((vid, i) => {
+          if (i === idx && cachedNear) void vid.play().catch(() => {});
+          else if (!vid.paused) vid.pause();
+        });
       }
     };
 
-    const stage = sec.firstElementChild as HTMLElement;
+    const frame = () => {
+      raf = 0;
+      if (!on) return;
+      const now = performance.now();
+      const ease = 1 - Math.pow(0.72, Math.min(4, (now - then) / 16.7)); // same feel at any frame rate
+      then = now;
+      const g = cachedGoal;
+      const df = g - f;
+      const snapF = Math.abs(df) < 0.0004;
+      const v = snapF ? 0 : df * ease;
+      f = snapF ? g : f + v;
+      px = Math.abs(tx - px) < 0.0005 ? tx : px + (tx - px) * ease * 0.6;
+      py = Math.abs(ty - py) < 0.0005 ? ty : py + (ty - py) * ease * 0.6;
+      apply(v);
+
+      if (f !== g || px !== tx || py !== ty) {
+        raf = requestAnimationFrame(frame);
+      }
+    };
+
+    const kick = () => {
+      if (!on || raf) return;
+      then = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+
+    const onScroll = () => {
+      if (!on) return;
+      measureScroll();
+      kick();
+    };
+
+    const onResize = () => {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      if (on) {
+        measureScroll();
+        last = "";
+        kick();
+      }
+    };
+
     const io = new IntersectionObserver(([e]) => {
       on = e.isIntersecting;
       // Off screen the 3D stage still costs the compositor every frame (most on Mac screens): stop drawing it.
       stage.style.visibility = on ? "" : "hidden";
-      if (on && !raf) raf = requestAnimationFrame(frame);
-      if (!on) {
-        videos.forEach((vid) => vid.pause());
+      if (on) {
+        if (!glowPrefetched) {
+          glowPrefetched = true;
+          REELS.forEach((item) => {
+            const img = new Image();
+            img.src = blurred(item.slug, "glow");
+          });
+        }
+        measureScroll();
+        last = "";
+        kick();
+      } else {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        cards.forEach((c) => {
+          if (c.style.willChange) c.style.willChange = "";
+        });
+        videos.forEach((vid) => {
+          if (!vid.paused) vid.pause();
+        });
         live = false; // the next frame on screen decides again
       }
     });
     io.observe(sec);
 
     const move = (e: PointerEvent) => {
-      tx = (e.clientX / window.innerWidth) * 2 - 1;
-      ty = (e.clientY / window.innerHeight) * 2 - 1;
+      tx = (e.clientX / Math.max(1, vw)) * 2 - 1;
+      ty = (e.clientY / Math.max(1, vh)) * 2 - 1;
+      kick();
     };
-    const leave = () => (tx = ty = 0);
-    stage.addEventListener("pointermove", move);
+    const leave = () => {
+      tx = ty = 0;
+      kick();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    stage.addEventListener("pointermove", move, { passive: true });
     stage.addEventListener("pointerleave", leave);
     return () => {
       on = false;
       cancelAnimationFrame(raf);
       io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
       stage.removeEventListener("pointermove", move);
       stage.removeEventListener("pointerleave", leave);
     };
@@ -178,16 +266,17 @@ export function WorkReel() {
   useEffect(() => {
     if (!pinned) return;
     const key = (e: KeyboardEvent) => {
-      if ((e.key !== "ArrowRight" && e.key !== "ArrowLeft") || view !== null || e.altKey || e.ctrlKey || e.metaKey) return;
+      if ((e.key !== "ArrowRight" && e.key !== "ArrowLeft") || viewRef.current !== null || e.altKey || e.ctrlKey || e.metaKey) return;
       if ((e.target as HTMLElement).closest?.("input, textarea, select, [contenteditable]")) return;
       const r = root.current!.getBoundingClientRect();
       if (r.top > 1 || r.bottom < window.innerHeight - 1) return;
       e.preventDefault();
-      goTo(active + (e.key === "ArrowRight" ? 1 : -1));
+      goTo(activeRef.current + (e.key === "ArrowRight" ? 1 : -1));
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pinned]);
 
   const r = REELS[active];
   const controls = (
@@ -212,7 +301,7 @@ export function WorkReel() {
       {pinned ? (
         <div className="reel-stage sticky top-0 h-screen overflow-hidden">
           {/* The active poster, blown up and blurred, lights the stage. */}
-          <img key={r.slug} src={blurred(r.slug, "glow")} alt="" aria-hidden="true" className="reel-glow" />
+          <img src={blurred(r.slug, "glow")} alt="" aria-hidden="true" className="reel-glow" />
 
           <p className="nyx-label absolute left-[var(--gutter)] top-24 z-10">Selected work</p>
           <h2 id="reel-title" className="sr-only">
@@ -226,7 +315,7 @@ export function WorkReel() {
                 data-card
                 aria-hidden="true"
                 onClick={() => (i === active ? setView(i) : goTo(i))}
-                className="absolute left-1/2 top-[56%] cursor-pointer will-change-transform"
+                className="absolute left-1/2 top-[56%] cursor-pointer"
               >
                 <Glass r={x} video row className="h-[min(calc(100svh-24rem),34vw,36rem)]" />
               </div>
@@ -325,10 +414,12 @@ function Viewer({ view, setView }: { view: number | "all"; setView: (v: number |
   useEffect(() => {
     const d = dlg.current!;
     const back = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
     d.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      if (d.open) d.close();
+      document.body.style.overflow = prevOverflow;
       back?.focus({ preventScroll: true });
     };
   }, []);
@@ -339,6 +430,7 @@ function Viewer({ view, setView }: { view: number | "all"; setView: (v: number |
   return (
     <dialog
       ref={dlg}
+      data-lenis-prevent
       aria-label={r ? `${r.name} reel` : "All work"}
       onClose={() => setView(null)}
       onKeyDown={(e) => {
