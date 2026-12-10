@@ -33,4 +33,3 @@ Agreed next steps for nyxgenit.com, in rough order. Tick them off as they land.
 ## Other
 - [ ] Remove unused Claude Code plugins (hyperframes and ponytail locally; remotion and design in claude.ai settings) once chosen.
 
-- [ ] Set `CASE_STUDY_SECRET` (32+ random chars) on Vercel before deploying case studies, or unlocks return 503. See docs/case-studies.md.

@@ -21,7 +21,7 @@ Gated, anonymized Google Ads case studies at `/case-studies`. The public preview
 
 ## Environment
 
-- `CASE_STUDY_SECRET`: 32+ random characters. **Required in production**: without it, unlocks return 503. Set it on Vercel.
+- `CASE_STUDY_SECRET`: optional. Without it the gate derives its key from the contact form's `SMTP_PASS` / `ENQUIRY_KEY`; with neither, unlocks return 503.
 - `CASE_STUDY_PDF_DIR`: optional; set by `scripts/vercel-build.mjs`.
 - Lead delivery uses the contact form's settings (`SMTP_*`, `CMS_URL`, `ENQUIRY_KEY`).
 

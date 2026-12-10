@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
  * Signed access pass for unlocked case studies, kept in an HttpOnly cookie scoped to /api/case-studies.
@@ -20,10 +20,13 @@ export interface AccessPass {
 
 let devSecret: string | undefined;
 
-/** CASE_STUDY_SECRET (32+ chars). Production without one returns null: the gate stays shut rather than guessable. */
+/** CASE_STUDY_SECRET (32+ chars), else derived from SMTP_PASS / ENQUIRY_KEY. Production with neither returns null: the gate stays shut. */
 export function accessSecret(env = process.env): string | null {
   const s = env["CASE_STUDY_SECRET"];
   if (s && s.length >= 32) return s;
+  // No own secret: derive one from the contact form's existing server keys (hashed, so they never leave the server).
+  const keys = [env["SMTP_PASS"], env["ENQUIRY_KEY"]].filter(Boolean).join("|");
+  if (keys.length >= 12) return createHash("sha256").update(`nyx-case-studies|${keys}`).digest("hex");
   if (env["NODE_ENV"] === "production") return null;
   // shortcut: a per-process secret in development only; passes don't survive a restart, which is fine locally.
   return (devSecret ??= randomBytes(32).toString("hex"));
