@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SplitReveal } from "@/components/nyx/Type";
 import { Chapter, KeyList } from "@/components/nyx/Sections";
+import { AuditGate } from "@/components/shared/SeoAuditPopup";
 import { AuditForm, AuditProgress, Report, useSeoAudit } from "@/components/shared/SeoAuditTool";
 
 export default function SeoAuditPage() {
@@ -31,7 +32,7 @@ export default function SeoAuditPage() {
           <div className="nyx-wrap">
             <div className="nyx-label nyx-muted flex items-center gap-2.5 border-b border-white/10 pb-4 nyx-load">
               <span className="h-1.5 w-1.5 bg-[var(--orange)]" aria-hidden="true" />
-              Free tool · No signup · About 20 seconds
+              Free tool · About 20 seconds
             </div>
             <SplitReveal
               as="h1"
@@ -44,7 +45,7 @@ export default function SeoAuditPage() {
               Enter your address for a graded SEO report: 38 checks across six categories, with the fixes ranked by impact.
             </p>
             <div className="mt-10 max-w-3xl nyx-load" style={{ ["--d" as string]: 500 } as CSSProperties}>
-              <AuditForm audit={audit} />
+              <AuditGate><AuditForm audit={audit} /></AuditGate>
             </div>
           </div>
         </section>

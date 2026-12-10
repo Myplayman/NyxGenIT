@@ -80,12 +80,15 @@ interface ContactFormProps {
   dark?: boolean;
   title?: string;
   subtitle?: string;
+  /** Runs once the enquiry is recorded. */
+  onSuccess?: () => void;
 }
 
 export function ContactForm({
   dark: _dark = false,
   title = "Let's Talk About Your Growth",
   subtitle = "Tell us about your business and we'll be in touch within one business day.",
+  onSuccess,
 }: ContactFormProps) {
   const uid = useId();
   const [submitted, setSubmitted] = useState(false);
@@ -112,6 +115,7 @@ export function ContactForm({
         ...(data.phone ? { phone: data.phone } : {}),
       });
       setSubmitted(true);
+      onSuccess?.();
     } catch (err) {
       // 4xx → the server rejected the payload; show the message and let the
       // visitor correct it (don't silently fall back to mailto on bad input).
