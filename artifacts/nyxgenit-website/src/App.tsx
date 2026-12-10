@@ -32,8 +32,6 @@ const AboutPage = lazy(() => import("@/pages/AboutPage"));
 const TechStackPage = lazy(() => import("@/pages/TechStackPage"));
 const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogArticlePage = lazy(() => import("@/pages/BlogArticlePage"));
-const WorkPage = lazy(() => import("@/pages/WorkPage"));
-const CaseStudyPage = lazy(() => import("@/pages/CaseStudyPage"));
 const CaseStudiesPage = lazy(() => import("@/pages/CaseStudiesPage"));
 const CaseStudyReportPage = lazy(() => import("@/pages/CaseStudyReportPage"));
 // Google Ads studies moved behind the case study gate; old links keep working.
@@ -113,11 +111,11 @@ function AnimatedRoutes() {
             <Route path="/blog" component={BlogPage} />
             <Route path="/blog/:slug" component={BlogArticlePage} />
             <Route path="/contact" component={ContactPage} />
-            <Route path="/work" component={WorkPage} />
+            <Route path="/work"><Redirect to="/case-studies" replace /></Route>
             {Object.entries(MOVED_WORK).map(([from, to]) => (
               <Route key={from} path={`/work/${from}`}><Redirect to={`/case-studies/${to}`} replace /></Route>
             ))}
-            <Route path="/work/:slug" component={CaseStudyPage} />
+            <Route path="/work/:slug">{(p) => <Redirect to={`/case-studies/${p.slug}`} replace />}</Route>
             <Route path="/case-studies" component={CaseStudiesPage} />
             <Route path="/case-studies/:slug" component={CaseStudyReportPage} />
             <Route path="/seo-audit" component={SeoAuditPage} />

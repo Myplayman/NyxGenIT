@@ -65,7 +65,7 @@ export default function CaseStudiesPage() {
           {filters.length > 0 && (
             <div role="group" aria-label="Filter by discipline" className="flex gap-2">
               {[{ key: "all" as const, label: "All" }, ...filters].map((f) => (
-                <button key={f.key} type="button" aria-pressed={filter === f.key} onClick={() => setFilter(f.key)} className={`nyx-pill ${filter === f.key ? "bg-white text-[#0b0b0f]" : ""}`}>
+                <button key={f.key} type="button" aria-pressed={filter === f.key} onClick={() => setFilter(f.key)} className={`nyx-pill border-transparent! px-5! py-2.5! h-auto! min-h-11 whitespace-nowrap rounded-full font-semibold ${filter === f.key ? "bg-white! text-[#0b0b0f]!" : "bg-[var(--orange)]! text-[#0b0b0f]! hover:brightness-110"}`}>
                   {f.label}
                 </button>
               ))}

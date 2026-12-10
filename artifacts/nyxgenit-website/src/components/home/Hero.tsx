@@ -69,7 +69,7 @@ export function Hero() {
                 <ArrowUpRight />
               </Button>
               <Mascot />
-              <Link href="/work" className="group inline-flex min-h-11 items-center gap-2 font-bold" data-testid="button-hero-secondary">
+              <Link href="/case-studies" className="group inline-flex min-h-11 items-center gap-2 font-bold" data-testid="button-hero-secondary">
                 <span className="nyx-ulink">See our work</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-500 group-hover:-rotate-45" aria-hidden="true" />
               </Link>

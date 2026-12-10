@@ -126,7 +126,7 @@ function CardGraph({ cs }: { cs: CaseStudy }) {
 
 /** Case-study card in the iMark-style grid. */
 export function WorkCard({ cs, index = 0, enter = false }: { cs: CaseStudy; index?: number; enter?: boolean }) {
-  const href = `/work/${cs.slug}`;
+  const href = `/case-studies/${cs.slug}`;
   return (
     <article
       className={`surface-ink nyx-gborder group relative flex flex-col overflow-hidden rounded-[var(--radius-xl)] ${enter ? "nyx-work-enter" : ""}`}

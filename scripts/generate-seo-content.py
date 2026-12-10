@@ -29,7 +29,7 @@ ROUTES += ["/services/" + m for m in re.findall(r's\("([a-z0-9-]+)"', _src[:_spl
 ROUTES += ["/industries/" + m for m in re.findall(r's\("([a-z0-9-]+)"', _src[_split:])]
 # Case studies (src/lib/work.ts): /work and /work/<slug>.
 WORK = os.path.join(os.path.dirname(__file__), "..", "artifacts", "nyxgenit-website", "src", "lib", "work.ts")
-ROUTES += ["/work"] + ["/work/" + m for m in re.findall(r'slug: "([a-z0-9-]+)"', open(WORK, encoding="utf-8").read())]
+ROUTES += ["/case-studies/" + m for m in re.findall(r'slug: "([a-z0-9-]+)"', open(WORK, encoding="utf-8").read())]
 # Gated case studies (src/lib/caseStudies.ts): only the public preview is crawled.
 CS = os.path.join(os.path.dirname(__file__), "..", "artifacts", "nyxgenit-website", "src", "lib", "caseStudies.ts")
 ROUTES += ["/case-studies"] + ["/case-studies/" + m for m in re.findall(r'^    slug: "([a-z0-9-]+)"', open(CS, encoding="utf-8").read(), re.M)]

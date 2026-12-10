@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { AuditForm, AuditProgress, Report, useSeoAudit } from "@/components/shared/SeoAuditTool";
 import { Dialog } from "@/components/shared/Dialog";
+import { ContactForm } from "@/components/shared/ContactForm";
 
 /** Mounted once in App. */
 export function SeoAuditPopup({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -31,6 +32,9 @@ export function SeoAuditPopup({ open, onClose }: { open: boolean; onClose: () =>
           </div>
         )}
         {audit.result && <Report r={audit.result} onReset={audit.reset} />}
+        <div className="mt-12 border-t border-white/12 pt-10">
+          <ContactForm dark title="Want us to fix it?" subtitle="Send your details and we'll walk you through the results." />
+        </div>
       </div>
     </Dialog>
   );

@@ -8,13 +8,17 @@
  * them here. Original client PDFs stay in case-studies-source/ (gitignored). See docs/case-studies.md.
  */
 import files from "./caseStudyFiles.json";
+import { CASE_STUDIES, isReal, type Metric } from "./work";
 
-export type Discipline = "ppc" | "seo";
+export type Discipline = "ppc" | "seo" | "web" | "ai" | "sales";
 
 /** Filters; the archive shows only the ones with at least one report. */
 export const DISCIPLINES: { key: Discipline; label: string; long: string }[] = [
   { key: "ppc", label: "PPC", long: "PPC & Google Ads" },
   { key: "seo", label: "SEO", long: "SEO & local search" },
+  { key: "web", label: "Web & apps", long: "Websites & apps" },
+  { key: "ai", label: "AI", long: "AI integration" },
+  { key: "sales", label: "Lead closing", long: "Lead closing" },
 ];
 
 export interface Figure {
@@ -70,6 +74,10 @@ const MOTIF = {
   sun: '<circle cx="82" cy="34" r="13"/><path d="M82 13v-5M82 60v-5M61 34h-5M108 34h-5M67 19l-4-4M101 53l-4-4M67 49l-4 4M101 15l-4 4"/><path d="M12 72c9-7 18-7 27 0s18 7 27 0 18-7 27 0 18 7 27 0"/><path d="M12 86c9-7 18-7 27 0s18 7 27 0 18-7 27 0 18 7 27 0"/><path d="M12 100c9-7 18-7 27 0s18 7 27 0 18-7 27 0 18 7 27 0"/>',
   graph: '<path d="M16 100h92M16 100V18"/><path d="M24 88l20-18 16 10 22-26 20-16"/><circle cx="44" cy="70" r="3"/><circle cx="60" cy="80" r="3"/><circle cx="82" cy="54" r="3"/><path d="M92 30h10v10"/>',
   pin: '<path d="M60 104S28 70 28 46a32 32 0 0 1 64 0c0 24-32 58-32 58z"/><circle cx="60" cy="46" r="12"/><path d="M20 104h80"/>',
+  browser: '<rect x="14" y="22" width="92" height="70" rx="4"/><path d="M14 36h92"/><circle cx="24" cy="29" r="2"/><circle cx="32" cy="29" r="2"/><path d="M28 52h40M28 62h56M28 72h30"/><path d="M44 104h32M60 92v12"/>',
+  phone: '<rect x="38" y="12" width="44" height="96" rx="8"/><path d="M54 20h12"/><circle cx="52" cy="52" r="8"/><circle cx="70" cy="64" r="8"/><path d="M58 56l6 4"/><path d="M52 92h16"/>',
+  spark: '<path d="M60 14l8 26 26 8-26 8-8 26-8-26-26-8 26-8z"/><path d="M92 78l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><path d="M26 84l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  funnel: '<path d="M16 20h88L70 62v32l-20 10V62z"/><path d="M30 34h60"/>',
   shield: '<path d="M60 12l38 13v29c0 27-17 45-38 54-21-9-38-27-38-54V25z"/><ellipse cx="60" cy="64" rx="10" ry="15"/><circle cx="60" cy="44" r="6"/><path d="M50 56l-12-6M50 66H36M50 76l-12 7M70 56l12-6M70 66h14M70 76l12 7M57 39l-4-7M63 39l4-7"/>',
 };
 
@@ -267,6 +275,39 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
     review: REVIEW,
   },
 ];
+
+/** Our own /work projects, shown as reports too. Figures as supplied by NyxGen, not checked against a source report. */
+const FILTER_TO: Record<string, { d: Discipline; pages: string[] }> = {
+  "web-software": { d: "web", pages: ["/web-software"] },
+  "digital-marketing": { d: "seo", pages: ["/digital-marketing"] },
+  crm: { d: "web", pages: ["/hubspot-crm"] },
+  seo: { d: "seo", pages: SEO_PAGES },
+  ai: { d: "ai", pages: ["/ai-integration"] },
+  "lead-closing": { d: "sales", pages: ["/lead-closing"] },
+};
+const fmt = (m: Metric) => `${m.prefix ?? ""}${m.value}${m.suffix ?? ""}`;
+const motifFor = (tag: string, mockup: string) => (tag === "AI" ? MOTIF.spark : tag === "Lead Closing" ? MOTIF.funnel : tag === "SEO" ? MOTIF.graph : mockup === "phone" ? MOTIF.phone : MOTIF.browser);
+const BANDS = Object.values(BAND);
+const PROJECT_CARDS: CaseStudyCard[] = CASE_STUDIES.map((c, i) => {
+  const figs = [...(c.kpis ?? []), ...c.metrics].filter(isReal).slice(0, 3);
+  return {
+    slug: c.slug,
+    name: c.title.split(":")[0]!,
+    headline: c.results[0] ?? c.summary,
+    industry: c.industry,
+    disciplines: [...new Set(c.filters.map((f) => FILTER_TO[f]?.d).filter((d): d is Discipline => !!d))],
+    service: c.tag,
+    period: "Client project",
+    market: c.client,
+    summary: c.summary,
+    figures: figs.map((m) => ({ value: fmt(m), label: m.label })),
+    contents: ["The challenge", "What we built", "Results", "The figures in charts"],
+    cover: { band: BANDS[i % BANDS.length]!, motif: motifFor(c.tag, c.mockup) },
+    pages: [...new Set(c.filters.flatMap((f) => FILTER_TO[f]?.pages ?? []))],
+    review: { ...REVIEW, note: "NyxGen's own project write-up; figures as supplied by NyxGen." },
+  };
+});
+CASE_STUDY_CARDS.push(...PROJECT_CARDS);
 
 /** Only approved, reviewed studies reach the site. */
 export const CASE_STUDY_LIST = CASE_STUDY_CARDS.filter((c) => c.review.publication === "approved" && c.review.confidentiality === "reviewed");

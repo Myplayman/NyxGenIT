@@ -2,12 +2,12 @@
   "technical-seo-wellness": {
     "file": "nyxgen-technical-seo-wellness-case-study.pdf",
     "pages": 8,
-    "bytes": 504785
+    "bytes": 504777
   },
   "local-seo-service-businesses": {
     "file": "nyxgen-local-seo-service-businesses-case-study.pdf",
     "pages": 8,
-    "bytes": 484554
+    "bytes": 484551
   },
   "food-delivery": {
     "file": "nyxgen-food-delivery-case-study.pdf",
@@ -22,12 +22,12 @@
   "early-learning": {
     "file": "nyxgen-early-learning-case-study.pdf",
     "pages": 8,
-    "bytes": 531462
+    "bytes": 531458
   },
   "chiropractic-wellness": {
     "file": "nyxgen-chiropractic-wellness-case-study.pdf",
     "pages": 8,
-    "bytes": 530152
+    "bytes": 530180
   },
   "energy-services": {
     "file": "nyxgen-energy-services-case-study.pdf",
@@ -42,6 +42,36 @@
   "pest-management": {
     "file": "nyxgen-pest-management-case-study.pdf",
     "pages": 8,
-    "bytes": 524713
+    "bytes": 524722
+  },
+  "money-skills-washington-website": {
+    "file": "nyxgen-money-skills-washington-website-case-study.pdf",
+    "pages": 7,
+    "bytes": 339005
+  },
+  "consumer-appliances-corporate-website": {
+    "file": "nyxgen-consumer-appliances-corporate-website-case-study.pdf",
+    "pages": 8,
+    "bytes": 416492
+  },
+  "dating-friend-finder-app": {
+    "file": "nyxgen-dating-friend-finder-app-case-study.pdf",
+    "pages": 8,
+    "bytes": 401488
+  },
+  "seo-organic-growth": {
+    "file": "nyxgen-seo-organic-growth-case-study.pdf",
+    "pages": 8,
+    "bytes": 402756
+  },
+  "ai-integration-automation": {
+    "file": "nyxgen-ai-integration-automation-case-study.pdf",
+    "pages": 8,
+    "bytes": 405074
+  },
+  "lead-closing-sales-pipeline": {
+    "file": "nyxgen-lead-closing-sales-pipeline-case-study.pdf",
+    "pages": 8,
+    "bytes": 411969
   }
 }

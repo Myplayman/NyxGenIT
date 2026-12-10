@@ -102,7 +102,7 @@ test("every page, in the sitemap and in the site's own lists, is a known route a
   const fromCode = [
     ...slugs(catalog.slice(0, split), /s\("([a-z0-9-]+)"/g).map((x) => `/services/${x}`),
     ...slugs(catalog.slice(split), /s\("([a-z0-9-]+)"/g).map((x) => `/industries/${x}`),
-    ...slugs(await read("src/lib/work.ts"), /slug: "([a-z0-9-]+)"/g).map((x) => `/work/${x}`),
+    ...slugs(await read("src/lib/work.ts"), /slug: "([a-z0-9-]+)"/g).map((x) => `/case-studies/${x}`),
     ...[...slugs(markets, /slug: "([a-z0-9-]+)"/g), ...slugs(markets, /^\s*\["([a-z0-9-]+)", "[A-Z]/gm)].map((x) => `/markets/${x}`),
   ];
   assert.ok(fromCode.length > 50, "could not read the page lists");

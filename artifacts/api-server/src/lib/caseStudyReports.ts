@@ -648,3 +648,35 @@ export const REPORTS: Report[] = [
 ];
 
 export const findReport = (slug: string) => REPORTS.find((r) => r.slug === slug);
+
+// NyxGen's own /work projects as full reports. The content is already public on the site; the PDF is what's gated.
+import { CASE_STUDIES, isReal, type Metric } from "../../../nyxgenit-website/src/lib/work";
+const fmt = (m: Metric) => `${m.prefix ?? ""}${m.value}${m.suffix ?? ""}`;
+for (const c of CASE_STUDIES) {
+  const charts: Chart[] = (c.charts ?? []).map((ch) => ({
+    title: ch.title,
+    bars: (ch.points ?? []).map((p) => ({ label: p.label, value: p.value, display: String(p.value) })),
+    note: "As reported for this project.",
+  }));
+  if (c.graph?.kind === "bars") charts.push({ title: c.graph.caption, bars: c.graph.bars, note: "As reported for this project." });
+  if (c.graph?.kind === "ring") charts.push({ title: c.graph.caption, bars: c.graph.rings.map((r) => ({ ...r, display: `${r.value}%` })), note: "Survey figures that shaped the brief." });
+  REPORTS.push({
+    slug: c.slug,
+    name: c.title.split(":")[0]!,
+    period: "Client project",
+    comparison: "Before the project",
+    market: c.client,
+    channel: c.tag,
+    summary: [c.summary],
+    context: c.intro,
+    kpis: [...(c.kpis ?? []), ...c.metrics].filter(isReal).map((m) => ({ label: m.label, value: fmt(m) })),
+    tables: [
+      { title: "The challenge", columns: ["What stood in the way"], rows: c.challenges.map((x) => [x]) },
+      { title: "What we built", columns: ["The work"], rows: c.solution.map((x) => [x]) },
+    ],
+    charts,
+    findings: c.results.map((r) => ({ title: r, body: "" })),
+    nextSteps: ["Book a free call to talk through a project like this one."],
+    notes: ["NyxGen's own project write-up; figures as supplied by the NyxGen team."],
+  });
+}

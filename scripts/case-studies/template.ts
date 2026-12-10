@@ -121,7 +121,7 @@ function table(t: Table): string {
     .join("")}</tbody></table>${t.note ? `<p class="tnote">${e(t.note)}</p>` : ""}`;
 }
 
-export const kind = (c: CaseStudyCard) => (c.disciplines.includes("seo") ? "SEO" : "Google Ads");
+export const kind = (c: CaseStudyCard) => ({ ppc: "Google Ads", seo: "SEO", web: "Web & apps", ai: "AI", sales: "Lead closing" })[c.disciplines[0] ?? "ppc"];
 
 const changeCls = (k: { change?: string; good?: boolean }) => (!k.change ? "flat" : k.good === undefined ? "flat" : k.good ? "up" : "down");
 
@@ -135,7 +135,7 @@ export function renderReport(card: CaseStudyCard, r: Report, fonts: string, logo
   pages.push(
     () => `<section class="page cover">
 <div class="imprint"><img src="${logos.ink}" alt="Nyxgen IT"><span><span class="mark"></span>Case study &middot; ${e(card.period)}</span></div>
-<h1 class="display title">${e(r.name)}</h1>
+<h1 class="display title" style="font-size:${Math.min(50, 470 / (1.15 * Math.max(...r.name.split(/\s+/).map((w) => w.length))))}pt">${e(r.name)}</h1>
 <div class="stripe band"></div>
 <div class="motif"><svg viewBox="0 0 120 120" aria-hidden="true">${card.cover.motif}</svg></div>
 <div class="foot"><p class="headline">${e(card.headline)}</p><div class="meta"><span>${e(card.industry)}</span><span>${e(card.service.split(":")[0])}</span><span>${e(r.market)}</span></div></div>
@@ -159,14 +159,14 @@ ${r.summary.map((p, i) => `<p class="${i === 0 ? "lede" : ""}" style="margin-bot
 <h2>The starting point</h2>
 <p class="lede">${e(r.context)}</p>
 <div class="rule" style="margin:0.35in 0 0.2in"></div>
-<table class="kpi"><caption>Account results, ${e(r.period)}</caption><thead><tr><th scope="col">Metric</th><th scope="col">This period</th><th scope="col">Change vs ${e(r.comparison.toLowerCase())}</th></tr></thead><tbody>${r.kpis
+${r.kpis.length ? `<table class="kpi"><caption>Account results, ${e(r.period)}</caption><thead><tr><th scope="col">Metric</th><th scope="col">This period</th><th scope="col">Change vs ${e(r.comparison.toLowerCase())}</th></tr></thead><tbody>${r.kpis
       .map((k) => `<tr><td>${e(k.label)}</td><td class="v">${e(k.value)}</td><td class="${changeCls(k)}">${e(k.change ?? "–")}</td></tr>`)
-      .join("")}</tbody></table>
+      .join("")}</tbody></table>` : ""}
 <p class="tnote">Green: the change helps the business. Red: it costs the business. Spend changes are shown without colour.</p>
 </section>`,
   );
   // 4 Charts
-  pages.push(
+  if (r.charts.length) pages.push(
     (n, t) => `<section class="page ivory">${run(n, t)}
 <h2>What moved</h2>
 <div class="charts">${r.charts.map((c) => bars(c, band)).join("")}</div>
@@ -188,7 +188,7 @@ ${group.map((tb) => `<div style="margin-bottom:0.35in">${table(tb)}</div>`).join
     (n, t) => `<section class="page ink">${run(n, t)}
 <h2>Key findings</h2>
 <div class="find">${r.findings.map((f) => `<div><h3>${e(f.title)}</h3><p>${e(f.body)}</p></div>`).join("")}</div>
-<div class="pull"><span class="display" style="color:${band}">${e(card.figures[0].value)}</span><span>${e(card.figures[0].label)}${card.figures[0].change ? `, ${e(card.figures[0].change)} vs ${e(r.comparison.toLowerCase())}` : ""}</span></div>
+${card.figures[0] ? `<div class="pull"><span class="display" style="color:${band}">${e(card.figures[0].value)}</span><span>${e(card.figures[0].label)}${card.figures[0].change ? `, ${e(card.figures[0].change)} vs ${e(r.comparison.toLowerCase())}` : ""}</span></div>` : ""}
 </section>`,
   );
   // 7 Next steps + notes
@@ -199,7 +199,7 @@ ${group.map((tb) => `<div style="margin-bottom:0.35in">${table(tb)}</div>`).join
 <div class="rule" style="margin-top:0.4in"></div>
 <h3>About the data</h3>
 <ul class="notes">${r.notes.map((s) => `<li>${e(s)}</li>`).join("")}</ul>
-<p class="small muted" style="margin-top:8pt">Anonymized: client names, brand keywords, locations and account details have been removed. Campaign work by the Nyxgen IT team.</p>
+${card.review.note.startsWith("Anonymized") ? `<p class="small muted" style="margin-top:8pt">Anonymized: client names, brand keywords, locations and account details have been removed. Campaign work by the Nyxgen IT team.</p>` : ""}
 </section>`,
   );
   // 8 Back cover (ink)

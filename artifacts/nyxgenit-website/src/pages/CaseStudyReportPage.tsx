@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ReportCover } from "@/components/caseStudies/ReportCover";
 import { UnlockDialog } from "@/components/caseStudies/UnlockDialog";
 import { FullReport } from "@/components/caseStudies/FullReport";
-import { caseStudyFile, findCaseStudyCard, formatBytes, relatedTo } from "@/lib/caseStudies";
+import { DISCIPLINES, caseStudyFile, findCaseStudyCard, formatBytes, relatedTo } from "@/lib/caseStudies";
 import { downloadPdf, fetchReport, track, type ReportState } from "@/lib/caseStudyApi";
 import { webPageJsonLd } from "@/lib/seo";
 import NotFound from "@/pages/not-found";
@@ -22,7 +22,10 @@ export default function CaseStudyReportPage() {
   useEffect(() => {
     if (!cs) return;
     track("Case study preview", slug);
-    fetchReport(slug).then(setState);
+    fetchReport(slug).then((s) => {
+      setState(s);
+      if (s.status !== "unlocked") setDialog("view");
+    });
   }, [slug, cs]);
 
   const download = useCallback(async () => {
@@ -58,7 +61,7 @@ export default function CaseStudyReportPage() {
 
   return (
     <main id="main" className="bg-[#0b0b0f] text-white">
-      <SeoHead title={`${cs.name}: ${cs.disciplines.includes("seo") ? "SEO" : "Google Ads"} case study | Nyxgen IT`} description={cs.summary} path={path} breadcrumbName={cs.name} jsonLd={webPageJsonLd({ path, name: `${cs.name}: case study`, description: cs.summary })} />
+      <SeoHead title={`${cs.name}: ${DISCIPLINES.find((d) => d.key === cs.disciplines[0])?.long ?? ""} case study | Nyxgen IT`} description={cs.summary} path={path} breadcrumbName={cs.name} jsonLd={webPageJsonLd({ path, name: `${cs.name}: case study`, description: cs.summary })} />
 
       <section className="nyx-wrap grid gap-12 pb-20 pt-32 md:grid-cols-12 md:gap-16 md:pt-40">
         <div className="md:col-span-5">

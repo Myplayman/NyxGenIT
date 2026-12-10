@@ -98,10 +98,13 @@ if (process.env.NODE_ENV === "production") {
     "/work/heating-cooling-google-ads":      "/case-studies/energy-services",
     "/work/pool-construction-google-ads":    "/case-studies/pool-solar-services",
     "/work/pest-control-google-ads":         "/case-studies/pest-management",
+    "/work":                                 "/case-studies",
   };
   for (const [from, to] of Object.entries(serviceRedirects)) {
     app.get(from, (_req, res) => res.redirect(301, to));
   }
+  // Every /work project now lives in the case studies section.
+  app.get("/work/:slug", (req, res) => res.redirect(301, `/case-studies/${encodeURIComponent(req.params.slug)}`));
 
   // SPA fallback — injects per-route SEO meta tags and a crawlable outline into
   // index.html. Unknown paths get a real 404 status (the app still renders its
