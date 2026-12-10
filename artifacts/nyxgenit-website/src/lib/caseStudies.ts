@@ -14,8 +14,8 @@ export type Discipline = "ppc" | "seo" | "web" | "ai" | "sales";
 
 /** Filters; the archive shows only the ones with at least one report. */
 export const DISCIPLINES: { key: Discipline; label: string; long: string }[] = [
-  { key: "ppc", label: "PPC", long: "PPC & Google Ads" },
   { key: "seo", label: "SEO", long: "SEO & local search" },
+  { key: "ppc", label: "PPC", long: "PPC & Google Ads" },
   { key: "web", label: "Web & apps", long: "Websites & apps" },
   { key: "ai", label: "AI", long: "AI integration" },
   { key: "sales", label: "Lead closing", long: "Lead closing" },
@@ -48,7 +48,7 @@ export interface CaseStudyCard {
   /** What the full report holds, so the preview can say what unlocking gives. Section names only. */
   contents: string[];
   /** Cover art: a printed band colour and a line-drawn industry motif (SVG markup, viewBox 0 0 120 120). */
-  cover: { band: string; motif: string };
+  cover: { band: string; motif: string; /** Cropped before/after screenshots in public/case-studies (no identifying UI). */ shots?: { before: string; after: string } };
   /** Industry pages (/industries/<slug>) and service pages (path) where this study is shown. */
   pages: string[];
   review: { confidentiality: "reviewed" | "pending"; publication: "approved" | "pending"; note: string };
@@ -88,21 +88,21 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
   {
     slug: "technical-seo-wellness",
     name: "Wellness Technology Brand",
-    headline: "10.5% more clicks from Google in 28 days.",
+    headline: "5.7% more clicks from Google in 28 days.",
     industry: "Health & wellness",
     disciplines: ["seo"],
     service: "Technical SEO: structured data, canonicals, internal links",
     period: "28 days vs previous 28",
     market: "United States",
     summary:
-      "A maker of non-invasive therapy equipment for clinics. After structured data, a canonical setup and an internal linking plan went in, Google Search clicks rose from 2.87K to 3.17K and impressions from 37.5K to 49.7K, with average position improving from 6.7 to 6.3.",
+      "A maker of non-invasive therapy equipment for clinics. After structured data, a canonical setup and an internal linking plan went in, Google Search clicks rose from 3K to 3.17K and impressions from 39.3K to 49.7K, with average position improving from 6.7 to 6.3.",
     figures: [
-      { value: "3.17K", label: "Clicks from Google Search, 28 days", change: "+10.5%" },
-      { value: "49.7K", label: "Search impressions, 28 days", change: "+32.5%" },
+      { value: "3.17K", label: "Clicks from Google Search, 28 days", change: "+5.7%" },
+      { value: "49.7K", label: "Search impressions, 28 days", change: "+26.5%" },
       { value: "6.3", label: "Average position, from 6.7" },
     ],
     contents: ["Search Console results against the previous 28 days", "The structured data and canonical work", "The internal linking plan", "The 30-day plan"],
-    cover: { band: BAND.sage, motif: MOTIF.graph },
+    cover: { band: BAND.sage, motif: MOTIF.graph, shots: { before: "/case-studies/technical-seo-wellness-before.png", after: "/case-studies/technical-seo-wellness-after.png" } },
     pages: SEO_PAGES.concat("/services/technical-seo", "/industries/healthcare"),
     review: REVIEW_SEO,
   },

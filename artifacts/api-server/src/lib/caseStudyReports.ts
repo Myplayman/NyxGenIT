@@ -62,15 +62,15 @@ export const REPORTS: Report[] = [
     market: "United States",
     channel: "Organic search (Google Search Console)",
     summary: [
-      "In the 28 days after the work, the site earned 3.17K clicks from Google Search, up from 2.87K. Impressions rose from 37.5K to 49.7K.",
+      "In the 28 days after the work, the site earned 3.17K clicks from Google Search, up from 3K. Impressions rose from 39.3K to 49.7K.",
       "Average position improved from 6.7 to 6.3. Click-through rate fell from 7.6% to 6.4%, which is common when a site starts showing for many new, broader searches.",
       "The work was technical and low-effort: structured data, a canonical tag and an internal linking plan between two key blog posts.",
     ],
     context:
       "A company selling non-invasive acoustic wave therapy equipment to private clinics, on a WordPress site with Yoast SEO. The brief was small, measurable improvements in the first 30 days without heavy effort.",
     kpis: [
-      { label: "Clicks", value: "3.17K", change: "+10.5%", good: true },
-      { label: "Impressions", value: "49.7K", change: "+32.5%", good: true },
+      { label: "Clicks", value: "3.17K", change: "+5.7%", good: true },
+      { label: "Impressions", value: "49.7K", change: "+26.5%", good: true },
       { label: "Click-through rate", value: "6.4%", change: "from 7.6%", good: false },
       { label: "Average position", value: "6.3", change: "from 6.7", good: true },
     ],
@@ -79,8 +79,8 @@ export const REPORTS: Report[] = [
         title: "Google Search Console, 28 days against the previous 28",
         columns: ["Metric", "Previous 28 days", "Current 28 days"],
         rows: [
-          ["Clicks", "2.87K", "3.17K"],
-          ["Impressions", "37.5K", "49.7K"],
+          ["Clicks", "3K", "3.17K"],
+          ["Impressions", "39.3K", "49.7K"],
           ["Click-through rate", "7.6%", "6.4%"],
           ["Average position", "6.7", "6.3"],
         ],
@@ -96,13 +96,13 @@ export const REPORTS: Report[] = [
       },
     ],
     charts: [
-      { title: "Clicks", bars: [{ label: "Previous 28 days", value: 2870, display: "2.87K" }, { label: "Current 28 days", value: 3170, display: "3.17K" }], note: "From Google Search Console." },
-      { title: "Impressions", bars: [{ label: "Previous 28 days", value: 37500, display: "37.5K" }, { label: "Current 28 days", value: 49700, display: "49.7K" }], note: "From Google Search Console." },
+      { title: "Clicks", bars: [{ label: "Previous 28 days", value: 3000, display: "3K" }, { label: "Current 28 days", value: 3170, display: "3.17K" }], note: "From Google Search Console." },
+      { title: "Impressions", bars: [{ label: "Previous 28 days", value: 39300, display: "39.3K" }, { label: "Current 28 days", value: 49700, display: "49.7K" }], note: "From Google Search Console." },
       { title: "Average position (lower is better)", bars: [{ label: "Previous 28 days", value: 6.7, display: "6.7" }, { label: "Current 28 days", value: 6.3, display: "6.3" }], note: "From Google Search Console." },
     ],
     findings: [
-      { title: "Google shows the site far more often", body: "Impressions rose 32.5%, from 37.5K to 49.7K in 28 days: the site is appearing for more searches than before." },
-      { title: "More visits, not just more views", body: "Clicks rose 10.5% to 3.17K. Extra impressions turned into extra visitors." },
+      { title: "Google shows the site far more often", body: "Impressions rose 26.5%, from 39.3K to 49.7K in 28 days: the site is appearing for more searches than before." },
+      { title: "More visits, not just more views", body: "Clicks rose 5.7% to 3.17K. Extra impressions turned into extra visitors." },
       { title: "Rankings edged up", body: "Average position moved from 6.7 to 6.3, closer to the top five results where most clicks go." },
       { title: "Click-through rate needs work next", body: "CTR fell from 7.6% to 6.4% as the site showed for broader searches. Sharper titles and descriptions are the next lever." },
     ],
@@ -114,7 +114,7 @@ export const REPORTS: Report[] = [
       "Tune page titles and meta descriptions to win back click-through rate.",
     ],
     notes: [
-      "Figures are Google Search Console's 28-day comparison as recorded in the project write-up; exact dates aren't stated.",
+      "Figures are from the before and after Google Search Console screenshots in the project write-up.",
       "Search results move for many reasons; these figures show what changed after the work, not that the work alone caused it.",
     ],
   },

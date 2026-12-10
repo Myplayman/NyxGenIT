@@ -51,6 +51,10 @@ p { max-width: 5.6in; }
 .cover .headline { font-size: 17pt; line-height: 1.25; max-width: 4.6in; font-weight: 500; }
 .cover .meta { margin-top: 0.22in; display: flex; gap: 0.3in; font-size: 8.5pt; letter-spacing: 0.04em; text-transform: uppercase; }
 .cover .mark { display: inline-block; width: 7pt; height: 7pt; background: ${ORANGE}; margin-right: 6pt; vertical-align: 0; }
+.cover .shots { position: absolute; left: 0.7in; right: 0.7in; top: 4.15in; display: grid; gap: 0.16in; }
+.cover .shots figure { position: relative; background: #fff; border-radius: 6pt; overflow: hidden; box-shadow: 0 6pt 18pt rgba(0,0,0,0.18); }
+.cover .shots img { display: block; width: 100%; }
+.cover .shots figcaption { position: absolute; right: 8pt; top: 8pt; background: ${INK}; color: #fff; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3pt 8pt; border-radius: 99pt; }
 /* figures */
 .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.3in; }
 .fig .v { font-family: Syne, sans-serif; font-weight: 800; font-size: 34pt; line-height: 1; letter-spacing: -0.02em; }
@@ -125,7 +129,7 @@ export const kind = (c: CaseStudyCard) => ({ ppc: "Google Ads", seo: "SEO", web:
 
 const changeCls = (k: { change?: string; good?: boolean }) => (!k.change ? "flat" : k.good === undefined ? "flat" : k.good ? "up" : "down");
 
-export function renderReport(card: CaseStudyCard, r: Report, fonts: string, logos: { ink: string; paper: string }): { html: string; pages: number } {
+export function renderReport(card: CaseStudyCard, r: Report, fonts: string, logos: { ink: string; paper: string }, shotsBase = ""): { html: string; pages: number } {
   const band = card.cover.band;
   const pages: ((n: number, total: number) => string)[] = [];
   const run = (n: number, total: number) =>
@@ -137,7 +141,7 @@ export function renderReport(card: CaseStudyCard, r: Report, fonts: string, logo
 <div class="imprint"><img src="${logos.ink}" alt="Nyxgen IT"><span><span class="mark"></span>Case study &middot; ${e(card.period)}</span></div>
 <h1 class="display title" style="font-size:${Math.min(50, 470 / (1.15 * Math.max(...r.name.split(/\s+/).map((w) => w.length))))}pt">${e(r.name)}</h1>
 <div class="stripe band"></div>
-<div class="motif"><svg viewBox="0 0 120 120" aria-hidden="true">${card.cover.motif}</svg></div>
+${card.cover.shots ? `<div class="shots">${(["before", "after"] as const).map((k) => `<figure><img src="${shotsBase}${card.cover.shots![k]}" alt="${k} screenshot"><figcaption>${k}</figcaption></figure>`).join("")}</div>` : `<div class="motif"><svg viewBox="0 0 120 120" aria-hidden="true">${card.cover.motif}</svg></div>`}
 <div class="foot"><p class="headline">${e(card.headline)}</p><div class="meta"><span>${e(card.industry)}</span><span>${e(card.service.split(":")[0])}</span><span>${e(r.market)}</span></div></div>
 </section>`,
   );

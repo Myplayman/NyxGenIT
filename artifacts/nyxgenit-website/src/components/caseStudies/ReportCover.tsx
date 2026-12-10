@@ -23,7 +23,18 @@ export function ReportCover({ cs, stack = true, className = "" }: { cs: CaseStud
         </div>
         <p className="absolute inset-x-[8%] top-[15%] font-display text-[7.6cqw] [overflow-wrap:normal] font-extrabold uppercase leading-[0.92] tracking-[-0.02em]">{cs.name}</p>
         <span className="absolute inset-x-0 top-[56%] h-[14%]" style={{ background: cs.cover.band }} />
+        {cs.cover.shots ? (
+          <div className="absolute inset-x-[8%] top-[40%] grid gap-[2.5cqw]">
+            {(["before", "after"] as const).map((k) => (
+              <figure key={k} className="relative overflow-hidden rounded-[1.2cqw] bg-white shadow-[0_1cqw_3cqw_rgba(0,0,0,0.18)]">
+                <img src={cs.cover.shots![k]} alt="" className="block w-full" draggable={false} loading="lazy" />
+                <figcaption className="absolute right-[2cqw] top-[2cqw] rounded-full bg-[#0b0b0f] px-[2cqw] py-[0.6cqw] text-[2.6cqw] font-bold uppercase tracking-[0.06em] text-white">{k}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
         <svg viewBox="0 0 120 120" className="absolute right-[6%] top-[42%] w-[42%] fill-none stroke-[#0b0b0f] [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.6]" dangerouslySetInnerHTML={{ __html: cs.cover.motif }} />
+        )}
         <p className="absolute inset-x-[8%] bottom-[7%] text-[3.6cqw] font-medium leading-tight">{cs.headline}</p>
       </div>
     </div>
