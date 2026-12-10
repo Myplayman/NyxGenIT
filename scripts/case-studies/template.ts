@@ -121,13 +121,15 @@ function table(t: Table): string {
     .join("")}</tbody></table>${t.note ? `<p class="tnote">${e(t.note)}</p>` : ""}`;
 }
 
+export const kind = (c: CaseStudyCard) => (c.disciplines.includes("seo") ? "SEO" : "Google Ads");
+
 const changeCls = (k: { change?: string; good?: boolean }) => (!k.change ? "flat" : k.good === undefined ? "flat" : k.good ? "up" : "down");
 
 export function renderReport(card: CaseStudyCard, r: Report, fonts: string, logos: { ink: string; paper: string }): { html: string; pages: number } {
   const band = card.cover.band;
   const pages: ((n: number, total: number) => string)[] = [];
   const run = (n: number, total: number) =>
-    `<div class="run top"><span><b>Nyxgen IT</b> &nbsp;Case study</span><span>${e(r.name)}</span></div><div class="run bot"><span>Google Ads &middot; ${e(card.period)}</span><span>${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span></div>`;
+    `<div class="run top"><span><b>Nyxgen IT</b> &nbsp;Case study</span><span>${e(r.name)}</span></div><div class="run bot"><span>${kind(card)} &middot; ${e(card.period)}</span><span>${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span></div>`;
 
   // 1 Cover
   pages.push(
@@ -154,13 +156,13 @@ ${r.summary.map((p, i) => `<p class="${i === 0 ? "lede" : ""}" style="margin-bot
   // 3 Context + account metrics
   pages.push(
     (n, t) => `<section class="page">${run(n, t)}
-<h2>The account and the month</h2>
+<h2>The starting point</h2>
 <p class="lede">${e(r.context)}</p>
 <div class="rule" style="margin:0.35in 0 0.2in"></div>
 <table class="kpi"><caption>Account results, ${e(r.period)}</caption><thead><tr><th scope="col">Metric</th><th scope="col">This period</th><th scope="col">Change vs ${e(r.comparison.toLowerCase())}</th></tr></thead><tbody>${r.kpis
-      .map((k) => `<tr><td>${e(k.label)}</td><td class="v">${e(k.value)}</td><td class="${changeCls(k)}">${e(k.change ?? "Not reported")}</td></tr>`)
+      .map((k) => `<tr><td>${e(k.label)}</td><td class="v">${e(k.value)}</td><td class="${changeCls(k)}">${e(k.change ?? "–")}</td></tr>`)
       .join("")}</tbody></table>
-<p class="tnote">Green: the change helps the business. Red: it costs the business. Spend changes are shown without colour. Figures as reported by Google Ads.</p>
+<p class="tnote">Green: the change helps the business. Red: it costs the business. Spend changes are shown without colour.</p>
 </section>`,
   );
   // 4 Charts
@@ -176,7 +178,7 @@ ${r.summary.map((p, i) => `<p class="${i === 0 ? "lede" : ""}" style="margin-bot
   split.forEach((group, gi) =>
     pages.push(
       (n, t) => `<section class="page">${run(n, t)}
-<h2>${gi === 0 ? "Campaign by campaign" : "Campaign by campaign, continued"}</h2>
+<h2>${gi === 0 ? "The breakdown" : "The breakdown, continued"}</h2>
 ${group.map((tb) => `<div style="margin-bottom:0.35in">${table(tb)}</div>`).join("")}
 </section>`,
     ),
@@ -192,7 +194,7 @@ ${group.map((tb) => `<div style="margin-bottom:0.35in">${table(tb)}</div>`).join
   // 7 Next steps + notes
   pages.push(
     (n, t) => `<section class="page">${run(n, t)}
-<h2>The plan for next month</h2>
+<h2>What comes next</h2>
 <ol class="steps">${r.nextSteps.map((s) => `<li>${e(s)}</li>`).join("")}</ol>
 <div class="rule" style="margin-top:0.4in"></div>
 <h3>About the data</h3>
@@ -205,7 +207,7 @@ ${group.map((tb) => `<div style="margin-bottom:0.35in">${table(tb)}</div>`).join
     () => `<section class="page ink back">
 <img src="${logos.paper}" alt="Nyxgen IT" style="height:0.4in">
 <p class="display big">Want results like these? <span class="accent">Let&rsquo;s talk.</span></p>
-<p class="lede" style="margin-top:0.3in;opacity:0.8">Book a free discovery call and we&rsquo;ll look at your Google Ads account with you.</p>
+<p class="lede" style="margin-top:0.3in;opacity:0.8">Book a free discovery call and we&rsquo;ll look at your marketing with you.</p>
 <p style="margin-top:0.2in"><a href="${SITE}/contact?utm_source=case-study-pdf&amp;utm_medium=pdf&amp;utm_campaign=${e(card.slug)}" style="color:${ORANGE};font-weight:700;font-size:13pt">nyxgenit.com/contact</a></p>
 <dl class="contact"><div><dt>Email</dt><dd><a href="mailto:info@nyxgenit.com">info@nyxgenit.com</a></dd></div><div><dt>Phone</dt><dd>+1 707 354 6709<br>+91 70099 56389</dd></div><div><dt>More case studies</dt><dd><a href="${SITE}/case-studies">nyxgenit.com/case-studies</a></dd></div></dl>
 </section>`,
@@ -213,7 +215,7 @@ ${group.map((tb) => `<div style="margin-bottom:0.35in">${table(tb)}</div>`).join
 
   const total = pages.length;
   const body = pages.map((p, i) => p(i + 1, total)).join("\n");
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${e(r.name)}: Google Ads case study | Nyxgen IT</title><style>${css(fonts, band)}</style></head><body>${body}</body></html>`;
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${e(r.name)}: ${kind(card)} case study | Nyxgen IT</title><style>${css(fonts, band)}</style></head><body>${body}</body></html>`;
   return { html, pages: total };
 }
 

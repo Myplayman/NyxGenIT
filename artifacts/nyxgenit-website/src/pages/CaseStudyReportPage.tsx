@@ -58,7 +58,7 @@ export default function CaseStudyReportPage() {
 
   return (
     <main id="main" className="bg-[#0b0b0f] text-white">
-      <SeoHead title={`${cs.name}: Google Ads case study | Nyxgen IT`} description={cs.summary} path={path} breadcrumbName={cs.name} jsonLd={webPageJsonLd({ path, name: `${cs.name}: Google Ads case study`, description: cs.summary })} />
+      <SeoHead title={`${cs.name}: ${cs.disciplines.includes("seo") ? "SEO" : "Google Ads"} case study | Nyxgen IT`} description={cs.summary} path={path} breadcrumbName={cs.name} jsonLd={webPageJsonLd({ path, name: `${cs.name}: case study`, description: cs.summary })} />
 
       <section className="nyx-wrap grid gap-12 pb-20 pt-32 md:grid-cols-12 md:gap-16 md:pt-40">
         <div className="md:col-span-5">

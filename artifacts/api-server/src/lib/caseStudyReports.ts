@@ -55,6 +55,134 @@ const prevNote = "Previous period worked back from the change the report states.
 
 export const REPORTS: Report[] = [
   {
+    slug: "technical-seo-wellness",
+    name: "Wellness Technology Brand",
+    period: "28 days, after the changes went live",
+    comparison: "Previous 28 days",
+    market: "United States",
+    channel: "Organic search (Google Search Console)",
+    summary: [
+      "In the 28 days after the work, the site earned 3.17K clicks from Google Search, up from 2.87K. Impressions rose from 37.5K to 49.7K.",
+      "Average position improved from 6.7 to 6.3. Click-through rate fell from 7.6% to 6.4%, which is common when a site starts showing for many new, broader searches.",
+      "The work was technical and low-effort: structured data, a canonical tag and an internal linking plan between two key blog posts.",
+    ],
+    context:
+      "A company selling non-invasive acoustic wave therapy equipment to private clinics, on a WordPress site with Yoast SEO. The brief was small, measurable improvements in the first 30 days without heavy effort.",
+    kpis: [
+      { label: "Clicks", value: "3.17K", change: "+10.5%", good: true },
+      { label: "Impressions", value: "49.7K", change: "+32.5%", good: true },
+      { label: "Click-through rate", value: "6.4%", change: "from 7.6%", good: false },
+      { label: "Average position", value: "6.3", change: "from 6.7", good: true },
+    ],
+    tables: [
+      {
+        title: "Google Search Console, 28 days against the previous 28",
+        columns: ["Metric", "Previous 28 days", "Current 28 days"],
+        rows: [
+          ["Clicks", "2.87K", "3.17K"],
+          ["Impressions", "37.5K", "49.7K"],
+          ["Click-through rate", "7.6%", "6.4%"],
+          ["Average position", "6.7", "6.3"],
+        ],
+      },
+      {
+        title: "What was implemented",
+        columns: ["Change", "Detail"],
+        rows: [
+          ["Structured data", "Organization, WebPage, BreadcrumbList and WebSite schema (JSON-LD, via Yoast)"],
+          ["Canonical tag", "One canonical URL for the homepage, so duplicate versions aren't indexed"],
+          ["Internal links", "Linked two high-intent blog posts: a treatment explainer and a clinic revenue guide"],
+        ],
+      },
+    ],
+    charts: [
+      { title: "Clicks", bars: [{ label: "Previous 28 days", value: 2870, display: "2.87K" }, { label: "Current 28 days", value: 3170, display: "3.17K" }], note: "From Google Search Console." },
+      { title: "Impressions", bars: [{ label: "Previous 28 days", value: 37500, display: "37.5K" }, { label: "Current 28 days", value: 49700, display: "49.7K" }], note: "From Google Search Console." },
+      { title: "Average position (lower is better)", bars: [{ label: "Previous 28 days", value: 6.7, display: "6.7" }, { label: "Current 28 days", value: 6.3, display: "6.3" }], note: "From Google Search Console." },
+    ],
+    findings: [
+      { title: "Google shows the site far more often", body: "Impressions rose 32.5%, from 37.5K to 49.7K in 28 days: the site is appearing for more searches than before." },
+      { title: "More visits, not just more views", body: "Clicks rose 10.5% to 3.17K. Extra impressions turned into extra visitors." },
+      { title: "Rankings edged up", body: "Average position moved from 6.7 to 6.3, closer to the top five results where most clicks go." },
+      { title: "Click-through rate needs work next", body: "CTR fell from 7.6% to 6.4% as the site showed for broader searches. Sharper titles and descriptions are the next lever." },
+    ],
+    nextSteps: [
+      "Check indexed pages and fix any that are missing or blocked.",
+      "Watch Core Web Vitals and fix quick wins such as oversized images.",
+      "Validate the structured data on every key page.",
+      "Add two or three more internal links from the main pages.",
+      "Tune page titles and meta descriptions to win back click-through rate.",
+    ],
+    notes: [
+      "Figures are Google Search Console's 28-day comparison as recorded in the project write-up; exact dates aren't stated.",
+      "Search results move for many reasons; these figures show what changed after the work, not that the work alone caused it.",
+    ],
+  },
+  {
+    slug: "local-seo-service-businesses",
+    name: "Three Local Service Businesses",
+    period: "Project snapshot",
+    comparison: "Starting point",
+    market: "United States and Canada",
+    channel: "Local search: Google Business Profile and Maps",
+    summary: [
+      "Three local businesses, the same problem: low visibility on Google Maps, few inbound calls or visits, and no rankings for local searches.",
+      "After Business Profile optimisation, local website changes, a review system and new citations, the renovation contractor and the law firm reached position 2 in the Map Pack, and the spa position 3.",
+      "Between them the three now rank for 25 tracked local keywords.",
+    ],
+    context:
+      "A basement development and renovation contractor in a Canadian city, a debt relief and personal injury law firm in the US, and a day spa in the US. Each got the same local SEO programme, adapted to its services and area.",
+    kpis: [
+      { label: "Map Pack, renovation contractor", value: "2nd" },
+      { label: "Map Pack, law firm", value: "2nd" },
+      { label: "Map Pack, day spa", value: "3rd" },
+      { label: "Local keywords ranking", value: "25" },
+    ],
+    tables: [
+      {
+        title: "Results by business",
+        columns: ["Business", "Market", "Map Pack position", "Local keywords ranking", "Listings built"],
+        rows: [
+          ["Basement renovation contractor", "Canada", "2nd", "8", "6"],
+          ["Debt relief and injury law firm", "United States", "2nd", "7", "5"],
+          ["Day spa", "United States", "3rd", "10", "5"],
+        ],
+        note: "Keywords are the local searches each business was tracked for, such as \"basement contractors [city]\", \"bankruptcy attorney [city]\" and \"spa [county]\".",
+      },
+      {
+        title: "Work done for each business",
+        columns: ["Area", "What we did"],
+        rows: [
+          ["Business Profile", "Consistent name, address and phone; right categories; keyword-led description; every service listed; geo-tagged photos; messaging and call tracking; weekly posts"],
+          ["Website", "Local titles and meta descriptions, service pages with local intent, map on the contact page, local schema, a contact page built to convert"],
+          ["Reviews", "A review request message, post-service follow-up, keyword-aware replies, a monthly review plan"],
+          ["Citations", "Bing Places, Yelp and local directories for each; Canadian directories for the contractor; Foursquare and Hotfrog for the US businesses"],
+        ],
+      },
+    ],
+    charts: [
+      { title: "Local keywords ranking", bars: [{ label: "Renovation contractor", value: 8, display: "8" }, { label: "Law firm", value: 7, display: "7" }, { label: "Day spa", value: 10, display: "10" }], note: "Tracked local keywords each business ranks for." },
+      { title: "Listings built", bars: [{ label: "Renovation contractor", value: 6, display: "6" }, { label: "Law firm", value: 5, display: "5" }, { label: "Day spa", value: 5, display: "5" }], note: "Directories and map listings created or cleaned up." },
+      { title: "Map Pack position", bars: [{ label: "Renovation contractor", value: 2, display: "2nd" }, { label: "Law firm", value: 2, display: "2nd" }, { label: "Day spa", value: 1, display: "3rd" }], note: "Position in Google's local three-pack at the time of the write-up. A longer bar means a higher position." },
+    ],
+    findings: [
+      { title: "The Business Profile does the heavy lifting", body: "Every business got the same profile work first. That is what puts a business in the Map Pack, above the ordinary results." },
+      { title: "Consistency is what Google checks", body: "Name, address and phone were made identical across the profile, the website and every listing, so Google can trust them." },
+      { title: "Reviews are a system, not luck", body: "Each business now asks every customer, follows up after the job and replies to reviews, so the profile keeps getting stronger." },
+      { title: "Local pages back up the profile", body: "Service pages written for the area, a map and local schema give Google a website that matches the profile." },
+    ],
+    nextSteps: [
+      "Push each business into the top three for more of its tracked keywords.",
+      "Keep weekly Business Profile posts going.",
+      "Grow reviews every month with the follow-up system.",
+      "Track calls and profile views to measure what the rankings bring in.",
+    ],
+    notes: [
+      "Map Pack positions and keywords are as recorded in the project write-ups; dates and traffic figures aren't stated in text, so none are shown.",
+      "The write-ups also list expected results (more calls, top-three rankings); those are goals, not results, and are left out here.",
+    ],
+  },
+  {
     slug: "food-delivery",
     name: "Food Delivery Platform",
     period: "June 1 to 30, 2025",
@@ -380,6 +508,7 @@ export const REPORTS: Report[] = [
     charts: [
       { title: "Conversions by campaign", bars: [{ label: "AC & heating", value: 25, display: "25" }, { label: "HVAC repair", value: 13, display: "13" }], note: "From the report's campaign notes." },
       { title: "Cost per conversion by campaign", bars: [{ label: "AC & heating", value: 13.09, display: "$13.09" }, { label: "HVAC repair", value: 26.93, display: "$26.93" }, { label: "Whole account", value: 21.89, display: "$21.89" }], note: "From the report's campaign notes and dashboard." },
+      { title: "Conversions by ad group", bars: [{ label: "AC & heating, brand", value: 24, display: "24" }, { label: "AC repair", value: 10, display: "10" }, { label: "HVAC repair", value: 3, display: "3" }, { label: "AC & heating, generic", value: 1, display: "1" }], note: "From the dashboard's ad group rows." },
     ],
     findings: [
       { title: "Fewer visitors, more leads", body: "Clicks fell 22.6% but conversions rose 18.8% and conversion rate reached 13.3%. The people who did click were much more likely to get in touch." },

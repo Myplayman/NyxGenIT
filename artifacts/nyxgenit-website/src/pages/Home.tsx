@@ -8,7 +8,6 @@ import { WhoWeAre } from "@/components/home/WhoWeAre";
 import { Services } from "@/components/home/Services";
 import { Process } from "@/components/home/Process";
 import { WorkSection } from "@/components/home/WorkSection";
-import { CaseStudyStrip } from "@/components/caseStudies/CaseStudyStrip";
 import { WorkReel } from "@/components/home/WorkReel";
 import { Gallery } from "@/components/home/Gallery";
 import { ClientStory } from "@/components/home/ClientStory";
@@ -39,7 +38,6 @@ export default function Home() {
         <Services />
         <Process />
         <WorkSection />
-        <CaseStudyStrip />
         <Industries />
         <Team />
         <Engagement />

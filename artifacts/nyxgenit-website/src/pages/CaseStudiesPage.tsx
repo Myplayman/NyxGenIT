@@ -10,7 +10,7 @@ import { desktopMotion, loadMotion } from "@/lib/motion";
 import { openBooking } from "@/lib/popups";
 
 const PATH = "/case-studies";
-const DESC = "Anonymized Google Ads case studies from real client accounts: the figures, the campaign breakdowns and what we changed next. Read the summary, then unlock the full report.";
+const DESC = "Anonymized Google Ads and SEO case studies from real client work: the figures, the breakdowns and what we changed next. Read the summary, then unlock the full report.";
 
 /** Archive: a shelf of printed reports. Hovering a row slides its cover out (desktop, motion allowed). */
 export default function CaseStudiesPage() {
@@ -36,13 +36,13 @@ export default function CaseStudiesPage() {
 
   return (
     <main id="main" className="bg-[#0b0b0f] text-white">
-      <SeoHead title="Case Studies | Google Ads results from real accounts | Nyxgen IT" description={DESC} path={PATH} breadcrumbName="Case studies" jsonLd={webPageJsonLd({ path: PATH, name: "Case studies", description: DESC, type: "CollectionPage" })} />
+      <SeoHead title="Case Studies | Google Ads and SEO results | Nyxgen IT" description={DESC} path={PATH} breadcrumbName="Case studies" jsonLd={webPageJsonLd({ path: PATH, name: "Case studies", description: DESC, type: "CollectionPage" })} />
 
       <section className="nyx-wrap grid gap-12 pb-20 pt-36 xl:grid-cols-12 md:pt-44">
         <div className="xl:col-span-7">
           <h1 className="nyx-display-lg max-w-[12ch] [overflow-wrap:normal] [word-break:keep-all]">The work behind the results.</h1>
           <p className="nyx-lede mt-8 max-w-[38rem] text-white/75">
-            Seven Google Ads accounts, one month each, written up from the real dashboards. Client names are removed; the figures are not rounded up.
+            Google Ads accounts and SEO projects, written up from the real dashboards and reports. Client names are removed; the figures are not rounded up.
           </p>
           <Button asChild variant="primary" size="xl" className="mt-10">
             <Link href={`/case-studies/${featured.slug}`}>
@@ -98,7 +98,7 @@ export default function CaseStudiesPage() {
         <div className="nyx-wrap grid gap-10 md:grid-cols-12">
           <h2 className="nyx-display-lg md:col-span-7">Want your account written up like this?</h2>
           <div className="md:col-span-5">
-            <p className="nyx-body">Every study here started with an audit. We'll look at your Google Ads account with you, free, and tell you what we'd change first.</p>
+            <p className="nyx-body">Every study here started with an audit. We'll look at your account with you, free, and tell you what we'd change first.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button variant="primary" size="xl" onClick={() => openBooking()}>Book a free call <ArrowUpRight /></Button>
               <Button asChild variant="outline" size="xl"><Link href="/services/google-ads">Google Ads management</Link></Button>

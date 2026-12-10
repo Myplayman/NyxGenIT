@@ -1,37 +1,47 @@
 {
+  "technical-seo-wellness": {
+    "file": "nyxgen-technical-seo-wellness-case-study.pdf",
+    "pages": 8,
+    "bytes": 504785
+  },
+  "local-seo-service-businesses": {
+    "file": "nyxgen-local-seo-service-businesses-case-study.pdf",
+    "pages": 8,
+    "bytes": 484554
+  },
   "food-delivery": {
     "file": "nyxgen-food-delivery-case-study.pdf",
     "pages": 8,
-    "bytes": 535261
+    "bytes": 534284
   },
   "hvac-services": {
     "file": "nyxgen-hvac-services-case-study.pdf",
     "pages": 8,
-    "bytes": 566869
+    "bytes": 565729
   },
   "early-learning": {
     "file": "nyxgen-early-learning-case-study.pdf",
     "pages": 8,
-    "bytes": 533075
+    "bytes": 531462
   },
   "chiropractic-wellness": {
     "file": "nyxgen-chiropractic-wellness-case-study.pdf",
     "pages": 8,
-    "bytes": 531460
+    "bytes": 530152
   },
   "energy-services": {
     "file": "nyxgen-energy-services-case-study.pdf",
     "pages": 8,
-    "bytes": 537169
+    "bytes": 555095
   },
   "pool-solar-services": {
     "file": "nyxgen-pool-solar-services-case-study.pdf",
     "pages": 8,
-    "bytes": 505107
+    "bytes": 503353
   },
   "pest-management": {
     "file": "nyxgen-pest-management-case-study.pdf",
     "pages": 8,
-    "bytes": 525903
+    "bytes": 524713
   }
 }

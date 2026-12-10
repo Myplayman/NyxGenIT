@@ -234,9 +234,12 @@ export function ContactForm({
             {...register("message")}
             required
             rows={4}
+            // Grow with the text so nothing scrolls out of sight (smooth scroll swallows scrolling inside it).
+            onInput={(e) => { const t = e.currentTarget; t.style.height = "auto"; t.style.height = `${t.scrollHeight}px`; }}
+            data-lenis-prevent
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? `${uid}-message-e` : undefined}
-            className="nyx-field resize-y"
+            className="nyx-field resize-none overflow-hidden"
           />
           {err(errors.message?.message, `${uid}-message-e`)}
         </div>

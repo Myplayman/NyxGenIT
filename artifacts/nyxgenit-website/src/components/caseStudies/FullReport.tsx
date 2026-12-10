@@ -30,7 +30,7 @@ export function FullReport({ report: r, band, onDownload, meta, busy }: { report
             <div key={k.label} className="border-t border-white/15 pt-4">
               <dt className="text-[0.875rem] text-white/60">{k.label}</dt>
               <dd className="mt-2 font-display text-[1.9rem] font-extrabold leading-none">{k.value}</dd>
-              <dd className={`mt-2 text-[0.8125rem] font-semibold ${k.good === undefined ? "text-white/60" : k.good ? "text-[#9fd36a]" : "text-[#f08a8c]"}`}>{k.change ?? "No comparison reported"}</dd>
+              <dd className={`mt-2 text-[0.8125rem] font-semibold ${k.good === undefined ? "text-white/60" : k.good ? "text-[#9fd36a]" : "text-[#f08a8c]"}`}>{k.change ?? "–"}</dd>
             </div>
           ))}
         </dl>
@@ -60,7 +60,7 @@ export function FullReport({ report: r, band, onDownload, meta, busy }: { report
 
       <section className="surface-paper py-20 text-[#0b0b0f]">
         <div className="nyx-wrap space-y-14">
-          <h2 className="nyx-display-md">Campaign by campaign</h2>
+          <h2 className="nyx-display-md">The breakdown</h2>
           {r.tables.map((t) => (
             <div key={t.title} className="overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-[0.875rem] tabular-nums">
@@ -92,7 +92,7 @@ export function FullReport({ report: r, band, onDownload, meta, busy }: { report
             </div>
           ))}
         </div>
-        <h2 className="nyx-display-md mt-24">The plan for next month</h2>
+        <h2 className="nyx-display-md mt-24">What comes next</h2>
         <ol className="mt-8 max-w-[52rem] list-decimal space-y-4 pl-6 marker:font-semibold marker:text-white/50">
           {r.nextSteps.map((s) => <li key={s} className="pl-2 text-[1.0625rem]">{s}</li>)}
         </ol>

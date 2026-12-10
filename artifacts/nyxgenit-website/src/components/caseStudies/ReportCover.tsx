@@ -21,7 +21,7 @@ export function ReportCover({ cs, stack = true, className = "" }: { cs: CaseStud
             {cs.period}
           </span>
         </div>
-        <p className="absolute inset-x-[8%] top-[15%] font-display text-[9.4cqw] font-extrabold uppercase leading-[0.92] tracking-[-0.02em]">{cs.name}</p>
+        <p className="absolute inset-x-[8%] top-[15%] font-display text-[7.6cqw] [overflow-wrap:normal] font-extrabold uppercase leading-[0.92] tracking-[-0.02em]">{cs.name}</p>
         <span className="absolute inset-x-0 top-[56%] h-[14%]" style={{ background: cs.cover.band }} />
         <svg viewBox="0 0 120 120" className="absolute right-[6%] top-[42%] w-[42%] fill-none stroke-[#0b0b0f] [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.6]" dangerouslySetInnerHTML={{ __html: cs.cover.motif }} />
         <p className="absolute inset-x-[8%] bottom-[7%] text-[3.6cqw] font-medium leading-tight">{cs.headline}</p>

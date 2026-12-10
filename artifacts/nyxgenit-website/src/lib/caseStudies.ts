@@ -9,11 +9,12 @@
  */
 import files from "./caseStudyFiles.json";
 
-export type Discipline = "ppc";
+export type Discipline = "ppc" | "seo";
 
-/** Only disciplines that have at least one report. Add SEO or social here once a real report exists. */
+/** Filters; the archive shows only the ones with at least one report. */
 export const DISCIPLINES: { key: Discipline; label: string; long: string }[] = [
   { key: "ppc", label: "PPC", long: "PPC & Google Ads" },
+  { key: "seo", label: "SEO", long: "SEO & local search" },
 ];
 
 export interface Figure {
@@ -55,6 +56,8 @@ const REVIEW = {
   note: "Anonymized 2026-12-10. Delivery partner gave written permission; credited to the NyxGen team (white-label).",
 } as const;
 
+const REVIEW_SEO = { ...REVIEW, note: "Anonymized 2026-12-10 from the NyxGen team's own project write-ups. Expected results left out." } as const;
+const SEO_PAGES = ["/digital-marketing", "/services/seo-services", "/seo-audit"];
 const PPC_PAGES = ["/digital-marketing", "/services/google-ads", "/services/ppc-management", "/services/performance-max", "/services/white-label-ppc"];
 
 /** Line motifs, drawn in ink on the cover. Static markup authored here, never user input. */
@@ -65,6 +68,8 @@ const MOTIF = {
   spine: '<path d="M60 12c-8 20 8 38 0 52s-8 30 0 44"/><rect x="47" y="14" width="22" height="9" rx="4.5" transform="rotate(-6 58 18)"/><rect x="48" y="30" width="22" height="9" rx="4.5" transform="rotate(4 59 34)"/><rect x="50" y="46" width="22" height="9" rx="4.5" transform="rotate(10 61 50)"/><rect x="48" y="62" width="22" height="9" rx="4.5" transform="rotate(-4 59 66)"/><rect x="45" y="78" width="22" height="9" rx="4.5" transform="rotate(-10 56 82)"/><rect x="45" y="94" width="22" height="9" rx="4.5" transform="rotate(4 56 98)"/>',
   dial: '<circle cx="60" cy="62" r="42"/><circle cx="60" cy="62" r="28"/><path d="M60 62l14-16"/><circle cx="60" cy="62" r="3"/><path d="M28 86l-6 4M22 62h-6M28 38l-6-4M60 20v-6M92 38l6-4M98 62h6M92 86l6 4"/><path d="M56 104c-6-6 2-10 4-16 2 6 10 10 4 16"/>',
   sun: '<circle cx="82" cy="34" r="13"/><path d="M82 13v-5M82 60v-5M61 34h-5M108 34h-5M67 19l-4-4M101 53l-4-4M67 49l-4 4M101 15l-4 4"/><path d="M12 72c9-7 18-7 27 0s18 7 27 0 18-7 27 0 18 7 27 0"/><path d="M12 86c9-7 18-7 27 0s18 7 27 0 18-7 27 0 18 7 27 0"/><path d="M12 100c9-7 18-7 27 0s18 7 27 0 18-7 27 0 18 7 27 0"/>',
+  graph: '<path d="M16 100h92M16 100V18"/><path d="M24 88l20-18 16 10 22-26 20-16"/><circle cx="44" cy="70" r="3"/><circle cx="60" cy="80" r="3"/><circle cx="82" cy="54" r="3"/><path d="M92 30h10v10"/>',
+  pin: '<path d="M60 104S28 70 28 46a32 32 0 0 1 64 0c0 24-32 58-32 58z"/><circle cx="60" cy="46" r="12"/><path d="M20 104h80"/>',
   shield: '<path d="M60 12l38 13v29c0 27-17 45-38 54-21-9-38-27-38-54V25z"/><ellipse cx="60" cy="64" rx="10" ry="15"/><circle cx="60" cy="44" r="6"/><path d="M50 56l-12-6M50 66H36M50 76l-12 7M70 56l12-6M70 66h14M70 76l12 7M57 39l-4-7M63 39l4-7"/>',
 };
 
@@ -72,6 +77,48 @@ const MOTIF = {
 const BAND = { ochre: "#B49600", rose: "#CD5F61", sage: "#85AE47", magenta: "#D572A9", terracotta: "#CA653D" };
 
 export const CASE_STUDY_CARDS: CaseStudyCard[] = [
+  {
+    slug: "technical-seo-wellness",
+    name: "Wellness Technology Brand",
+    headline: "10.5% more clicks from Google in 28 days.",
+    industry: "Health & wellness",
+    disciplines: ["seo"],
+    service: "Technical SEO: structured data, canonicals, internal links",
+    period: "28 days vs previous 28",
+    market: "United States",
+    summary:
+      "A maker of non-invasive therapy equipment for clinics. After structured data, a canonical setup and an internal linking plan went in, Google Search clicks rose from 2.87K to 3.17K and impressions from 37.5K to 49.7K, with average position improving from 6.7 to 6.3.",
+    figures: [
+      { value: "3.17K", label: "Clicks from Google Search, 28 days", change: "+10.5%" },
+      { value: "49.7K", label: "Search impressions, 28 days", change: "+32.5%" },
+      { value: "6.3", label: "Average position, from 6.7" },
+    ],
+    contents: ["Search Console results against the previous 28 days", "The structured data and canonical work", "The internal linking plan", "The 30-day plan"],
+    cover: { band: BAND.sage, motif: MOTIF.graph },
+    pages: SEO_PAGES.concat("/services/technical-seo", "/industries/healthcare"),
+    review: REVIEW_SEO,
+  },
+  {
+    slug: "local-seo-service-businesses",
+    name: "Three Local Service Businesses",
+    headline: "Into the Google Map Pack for all three.",
+    industry: "Home services, legal, spa",
+    disciplines: ["seo"],
+    service: "Local SEO: Google Business Profile, citations, reviews",
+    period: "Project snapshot",
+    market: "United States and Canada",
+    summary:
+      "A basement renovation contractor, a debt relief and injury law firm, and a day spa, all starting with low Google Maps visibility and few calls. After Business Profile, website, review and citation work, the profiles reached positions 2, 2 and 3 in the Map Pack, ranking for 25 tracked local keywords between them.",
+    figures: [
+      { value: "2nd", label: "Map Pack position, renovation contractor and law firm" },
+      { value: "3rd", label: "Map Pack position, day spa" },
+      { value: "25", label: "Local keywords ranking across the three" },
+    ],
+    contents: ["Where each business started", "Business Profile, website and review work", "Ranking local keywords by business", "Citations and listings built"],
+    cover: { band: BAND.ochre, motif: MOTIF.pin },
+    pages: SEO_PAGES.concat("/services/local-seo", "/industries/construction", "/industries/legal"),
+    review: REVIEW_SEO,
+  },
   {
     slug: "food-delivery",
     name: "Food Delivery Platform",
