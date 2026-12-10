@@ -1,4 +1,5 @@
 import { Link, useParams } from "wouter";
+import { CaseStudyStrip } from "@/components/caseStudies/CaseStudyStrip";
 import { ArrowUpRight } from "lucide-react";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { serviceJsonLd } from "@/lib/seo";
@@ -66,6 +67,7 @@ export default function CatalogServicePage() {
         </Chapter>
 
         <PageContact n="04" title={`Talk to us about ${svc.name}`} subtitle="Tell us where you are and what you need. We'll reply with a plan and a price." />
+        <CaseStudyStrip path={`/services/${slug}`} title="Results from real accounts." />
       </main>
       <Footer />
     </div>

@@ -1,0 +1,37 @@
+{
+  "food-delivery": {
+    "file": "nyxgen-food-delivery-case-study.pdf",
+    "pages": 8,
+    "bytes": 535261
+  },
+  "hvac-services": {
+    "file": "nyxgen-hvac-services-case-study.pdf",
+    "pages": 8,
+    "bytes": 566869
+  },
+  "early-learning": {
+    "file": "nyxgen-early-learning-case-study.pdf",
+    "pages": 8,
+    "bytes": 533075
+  },
+  "chiropractic-wellness": {
+    "file": "nyxgen-chiropractic-wellness-case-study.pdf",
+    "pages": 8,
+    "bytes": 531460
+  },
+  "energy-services": {
+    "file": "nyxgen-energy-services-case-study.pdf",
+    "pages": 8,
+    "bytes": 537169
+  },
+  "pool-solar-services": {
+    "file": "nyxgen-pool-solar-services-case-study.pdf",
+    "pages": 8,
+    "bytes": 505107
+  },
+  "pest-management": {
+    "file": "nyxgen-pest-management-case-study.pdf",
+    "pages": 8,
+    "bytes": 525903
+  }
+}

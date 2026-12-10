@@ -34,6 +34,18 @@ const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogArticlePage = lazy(() => import("@/pages/BlogArticlePage"));
 const WorkPage = lazy(() => import("@/pages/WorkPage"));
 const CaseStudyPage = lazy(() => import("@/pages/CaseStudyPage"));
+const CaseStudiesPage = lazy(() => import("@/pages/CaseStudiesPage"));
+const CaseStudyReportPage = lazy(() => import("@/pages/CaseStudyReportPage"));
+// Google Ads studies moved behind the case study gate; old links keep working.
+const MOVED_WORK: Record<string, string> = {
+  "meal-delivery-google-ads": "food-delivery",
+  "hvac-contractor-google-ads": "hvac-services",
+  "childcare-centre-google-ads": "early-learning",
+  "chiropractic-clinic-google-ads": "chiropractic-wellness",
+  "heating-cooling-google-ads": "energy-services",
+  "pool-construction-google-ads": "pool-solar-services",
+  "pest-control-google-ads": "pest-management",
+};
 
 /** Shown while a page chunk downloads. Same spinning favicon as the boot screen. */
 function PageLoader() {
@@ -102,7 +114,12 @@ function AnimatedRoutes() {
             <Route path="/blog/:slug" component={BlogArticlePage} />
             <Route path="/contact" component={ContactPage} />
             <Route path="/work" component={WorkPage} />
+            {Object.entries(MOVED_WORK).map(([from, to]) => (
+              <Route key={from} path={`/work/${from}`}><Redirect to={`/case-studies/${to}`} replace /></Route>
+            ))}
             <Route path="/work/:slug" component={CaseStudyPage} />
+            <Route path="/case-studies" component={CaseStudiesPage} />
+            <Route path="/case-studies/:slug" component={CaseStudyReportPage} />
             <Route path="/seo-audit" component={SeoAuditPage} />
             <Route path="/privacy-policy" component={PrivacyPolicyPage} />
             <Route path="/terms-of-service" component={TermsPage} />

@@ -27,6 +27,8 @@ const { bundleServer } = await import("../artifacts/api-server/build.mjs");
 await bundleServer({ entry: "src/app.ts", outdir: func, bundle: ["nodemailer"] });
 mkdirSync(path.join(func, "public"));
 cpSync(path.join(site, "index.html"), path.join(func, "public", "index.html"));
+// Gated case study PDFs ride inside the function only; the CDN never has them.
+cpSync(path.join(root, "artifacts", "api-server", "private"), path.join(func, "private"), { recursive: true });
 
 writeFileSync(
   path.join(func, ".vc-config.json"),
@@ -37,7 +39,7 @@ writeFileSync(
       launcherType: "Nodejs",
       shouldAddHelpers: false,
       maxDuration: 60, // the SEO audit fetches another site; contact email has its own 10 to 20 s limits
-      environment: { NODE_ENV: "production", STATIC_DIR: "public" },
+      environment: { NODE_ENV: "production", STATIC_DIR: "public", CASE_STUDY_PDF_DIR: "private/case-studies" },
     },
     null,
     2,

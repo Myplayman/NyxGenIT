@@ -1,3 +1,4 @@
+import { CaseStudyStrip } from "@/components/caseStudies/CaseStudyStrip";
 import { Chapter, Prose, KeyList, IndexList, StatBand, DeepDive, Steps, Comparison, PageContact } from "@/components/nyx/Sections";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { serviceJsonLd } from "@/lib/seo";
@@ -325,6 +326,7 @@ export default function DigitalMarketingPage() {
           <FAQAccordion items={dmFaqs} />
         </Chapter>
 
+        <CaseStudyStrip path="/digital-marketing" title="Results from real accounts." />
         <section className="surface-paper py-24 md:py-32">
           <div className="mx-auto max-w-[1440px] px-5 md:px-10">
             <RelatedLinks

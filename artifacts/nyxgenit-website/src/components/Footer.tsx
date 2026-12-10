@@ -13,6 +13,7 @@ const allServices = [...ALL_SERVICES].sort((a, b) => a.name.localeCompare(b.name
 const studio = [
   { href: "/about", label: "About Nyxgen IT" },
   { href: "/tech-stack", label: "Tech stack" },
+  { href: "/case-studies", label: "Case studies" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];

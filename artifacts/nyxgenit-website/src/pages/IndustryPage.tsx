@@ -1,4 +1,5 @@
 import { Link, useParams } from "wouter";
+import { CaseStudyStrip } from "@/components/caseStudies/CaseStudyStrip";
 import { ArrowUpRight } from "lucide-react";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { serviceJsonLd } from "@/lib/seo";
@@ -53,6 +54,7 @@ export default function IndustryPage() {
         </Chapter>
 
         <PageContact n="05" title={`Grow your ${ind.name.replace(/ (Marketing|SEO|& SEO|Marketing & SEO)$/i, "").toLowerCase()} business`} subtitle="Tell us about your business and goals. We'll reply with a plan and a price." />
+        <CaseStudyStrip path={`/industries/${slug}`} title="Results from real accounts." />
       </main>
       <Footer />
     </div>

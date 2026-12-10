@@ -127,6 +127,7 @@ export function Navbar() {
   const items: { key: string; label: string; menu?: MenuKey; href?: string; action?: () => void }[] = [
     { key: "services", label: "Services", menu: "services" },
     { key: "about", label: "About", menu: "about" },
+    { key: "case-studies", label: "Case studies", href: "/case-studies" },
     { key: "blog", label: "Blog", href: "/blog" },
     { key: "seo-audit", label: "Free SEO audit", action: openSeoAudit },
     { key: "team", label: "Our Team", href: "/#team" },
@@ -240,7 +241,7 @@ export function Navbar() {
               ))}
             </MobileGroup>
             <MobileGroup label="Studio">
-              {[...aboutLinks, { href: "/blog", label: "Blog" }, { href: "/contact", label: "Contact" }].map((l) => (
+              {[...aboutLinks, { href: "/case-studies", label: "Case studies" }, { href: "/blog", label: "Blog" }, { href: "/contact", label: "Contact" }].map((l) => (
                 <MobileLink key={l.href} href={l.href} active={location === l.href}>
                   {l.label}
                 </MobileLink>

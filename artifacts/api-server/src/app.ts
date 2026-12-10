@@ -90,6 +90,14 @@ if (process.env.NODE_ENV === "production") {
     "/services/ai-integration":    "/ai-integration",
     "/services/lead-closing":      "/lead-closing",
     "/services/customer-support":  "/customer-support",
+    // Google Ads studies moved behind the case study gate (Dec 2026).
+    "/work/meal-delivery-google-ads":        "/case-studies/food-delivery",
+    "/work/hvac-contractor-google-ads":      "/case-studies/hvac-services",
+    "/work/childcare-centre-google-ads":     "/case-studies/early-learning",
+    "/work/chiropractic-clinic-google-ads":  "/case-studies/chiropractic-wellness",
+    "/work/heating-cooling-google-ads":      "/case-studies/energy-services",
+    "/work/pool-construction-google-ads":    "/case-studies/pool-solar-services",
+    "/work/pest-control-google-ads":         "/case-studies/pest-management",
   };
   for (const [from, to] of Object.entries(serviceRedirects)) {
     app.get(from, (_req, res) => res.redirect(301, to));

@@ -62,3 +62,6 @@ graphify-out/
 
 .vercel
 .env*
+
+# Original client reports (confidential, never commit)
+case-studies-source/

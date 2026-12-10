@@ -199,3 +199,51 @@ test("blog: posts are read through the server, drafts stay hidden, a CMS outage 
     delete process.env.CMS_URL;
   }
 });
+
+test("case study gate: forged, missing and expired passes are refused; a real unlock opens only its report", async () => {
+  process.env["CASE_STUDY_SECRET"] = "x".repeat(40);
+  delete process.env["SMTP_HOST"];
+  // Production rules (set by the contact test): the lead must reach the CMS before anything unlocks.
+  const leads: Record<string, unknown>[] = [];
+  const cms = express().use(express.json()).post("/api/enquiries", (req, res) => void (leads.push(req.body), res.status(201).json({ ok: true }))).listen(0);
+  process.env["CMS_URL"] = `http://127.0.0.1:${(cms.address() as { port: number }).port}`;
+  process.env["ENQUIRY_KEY"] = "k";
+  const { default: router } = await load("../src/routes/caseStudies.ts");
+  const { signPass } = await load("../src/lib/caseStudyAccess.ts");
+  const app = express().use(express.json()).use("/api", router);
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${(server.address() as { port: number }).port}/api/case-studies`;
+  try {
+    const get = (p: string, cookie?: string) => fetch(base + p, { headers: cookie ? { cookie } : {} });
+    assert.equal((await get("/pest-management/report")).status, 401);
+    assert.equal((await get("/pest-management/pdf")).status, 401);
+    assert.equal((await get("/pest-management/report", "nyx_cs=abc.def")).status, 401);
+    const forged = signPass({ s: ["pest-management"], e: Date.now() + 1e6, l: "x" }, "wrong-secret-".repeat(4));
+    assert.equal((await get("/pest-management/report", `nyx_cs=${forged}`)).status, 401);
+    const old = signPass({ s: ["pest-management"], e: Date.now() - 1, l: "x" }, process.env["CASE_STUDY_SECRET"]!);
+    assert.equal((await (await get("/pest-management/report", `nyx_cs=${old}`)).json()).error, "expired");
+    assert.equal((await get("/nope/report")).status, 404);
+
+    const body = { slug: "pest-management", name: "Test Person", email: "t@example.com", elapsed: 5000, website: "", utm: {} };
+    const post = (b: object) => fetch(base + "/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+    assert.equal((await post({ ...body, website: "spam.com" })).status, 400, "honeypot");
+    assert.equal((await post({ ...body, elapsed: 100 })).status, 400, "too fast");
+    assert.equal((await post({ ...body, email: "nope" })).status, 400, "bad email");
+    const ok = await post(body);
+    assert.equal(ok.status, 200);
+    const cookie = ok.headers.get("set-cookie")!;
+    assert.match(cookie, /HttpOnly/);
+    assert.match(cookie, /Path=\/api\/case-studies/);
+    const pass = cookie.split(";")[0]!;
+    const rep = await get("/pest-management/report", pass);
+    assert.equal(rep.status, 200);
+    assert.match(rep.headers.get("cache-control")!, /no-store/);
+    assert.equal((await rep.json()).report.slug, "pest-management");
+    assert.equal((await get("/hvac-services/report", pass)).status, 401, "other reports stay locked");
+    assert.equal(leads.length, 1);
+    assert.equal(leads[0]!["email"], "t@example.com");
+  } finally {
+    server.close();
+    cms.close();
+  }
+});
