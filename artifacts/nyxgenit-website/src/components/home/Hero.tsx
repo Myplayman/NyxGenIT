@@ -9,6 +9,7 @@ import { openBooking } from "@/lib/popups";
 import { SantaFlyby } from "./SantaFlyby";
 import { HeadlineDecor } from "./HeadlineDecor";
 import { Mascot } from "./Mascot";
+import { HeroParticles } from "./HeroParticles";
 
 const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
 
@@ -30,6 +31,7 @@ export function Hero() {
       aria-labelledby="hero-title"
     >
       <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 overflow-hidden" />
+      <HeroParticles />
       <SantaFlyby />
       <div className="nyx-wrap relative flex flex-1 flex-col">
         <p className="nyx-label nyx-load" style={d(60)}>
