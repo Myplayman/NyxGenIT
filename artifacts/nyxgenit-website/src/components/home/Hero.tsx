@@ -76,19 +76,19 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="nyx-load mt-10 grid grid-cols-12 items-end gap-x-6 gap-y-8 border-t border-white/15 pt-6" style={d(560)}>
-          <dl className="col-span-12 grid grid-cols-3 gap-4 max-md:gap-2 max-md:pr-16 md:col-span-9">{/* pr-16: room for the fixed WhatsApp button on phones */}
+        <div className="nyx-load mt-10 grid grid-cols-1 items-center gap-x-6 gap-y-8 border-t border-white/15 pt-6 md:grid-cols-4" style={d(560)}>
+          <dl className="grid grid-cols-3 gap-4 max-md:gap-2 md:col-span-3">
             {STATS.map((s) => (
-              <div key={s.label} className="@container flex flex-col-reverse justify-end gap-2">
+              <div key={s.label} className="@container flex flex-col-reverse items-center justify-end gap-2 text-center">
                 <dt className="text-[0.8125rem] leading-snug text-[#faf7f2]/75">{s.label}</dt>
                 {/* Words, not numbers: the regular face, sized to its column (the wide display face won't fit). */}
-                <dd className="flex h-[clamp(1.25rem,min(5vw,7svh),4rem)] items-end whitespace-nowrap text-[min(14cqw,2.25rem)] font-extrabold uppercase leading-none tracking-[-0.01em]">
+                <dd className="flex h-[clamp(1.25rem,min(5vw,7svh),4rem)] items-end justify-center whitespace-nowrap text-[min(14cqw,2.25rem)] font-extrabold uppercase leading-none tracking-[-0.01em]">
                   {s.text}
                 </dd>
               </div>
             ))}
           </dl>
-          <div className="col-span-12 md:col-span-3 md:justify-self-end">
+          <div className="flex justify-center">
             <GoogleBadge />
           </div>
         </div>
