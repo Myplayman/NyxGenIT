@@ -141,7 +141,7 @@ export function renderReport(card: CaseStudyCard, r: Report, fonts: string, logo
 <div class="imprint"><img src="${logos.ink}" alt="Nyxgen IT"><span><span class="mark"></span>Case study &middot; ${e(card.period)}</span></div>
 <h1 class="display title" style="font-size:${Math.min(50, 470 / (1.15 * Math.max(...r.name.split(/\s+/).map((w) => w.length))))}pt">${e(r.name)}</h1>
 <div class="stripe band"></div>
-${card.cover.shots ? `<div class="shots">${(["before", "after"] as const).map((k) => `<figure><img src="${shotsBase}${card.cover.shots![k]}" alt="${k} screenshot"><figcaption>${k}</figcaption></figure>`).join("")}</div>` : `<div class="motif"><svg viewBox="0 0 120 120" aria-hidden="true">${card.cover.motif}</svg></div>`}
+${card.cover.shots ? `<div class="shots">${card.cover.shots.map((s) => `<figure><img src="${shotsBase}${s.src}" alt="${s.label} screenshot"><figcaption>${s.label}</figcaption></figure>`).join("")}</div>` : `<div class="motif"><svg viewBox="0 0 120 120" aria-hidden="true">${card.cover.motif}</svg></div>`}
 <div class="foot"><p class="headline">${e(card.headline)}</p><div class="meta"><span>${e(card.industry)}</span><span>${e(card.service.split(":")[0])}</span><span>${e(r.market)}</span></div></div>
 </section>`,
   );

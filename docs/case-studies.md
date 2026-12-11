@@ -28,6 +28,7 @@ Gated, anonymized Google Ads case studies at `/case-studies`. The public preview
 ## Adding a case study
 
 1. Put the original in `case-studies-source/` and add its client names, brand keywords, places and domains to `forbidden.txt`.
+For Google Ads reports, cover crops: crop the "kpis" (scorecard rows) and "trends" (three "over time" charts) strips from the original dashboard to `public/case-studies/<slug>-kpis.png` / `-trends.png`, excluding the header, tables and prose, and check the clip text against `forbidden.txt` first. Add them as `cover.shots`.
 2. Add the preview to `CASE_STUDY_CARDS` (set `review` only after the checklist below) and the full report to `REPORTS`, using the same slug.
 3. Run `python scripts/build-case-study-pdfs.py`. It fails if any forbidden word reaches a PDF.
 4. Add the URL to `public/sitemap.xml`, rebuild, and run `scripts/generate-seo-content.py` (see its header).
