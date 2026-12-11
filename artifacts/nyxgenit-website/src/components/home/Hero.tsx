@@ -13,7 +13,7 @@ const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
 
 const STATS = [
   { text: "Worldwide", label: "Clients served" },
-  { text: "One team", label: "Strategy, build and growth" },
+  { text: "Your ambition", label: "Our execution" },
   { text: "Results", label: "Measured from day one" },
 ];
 
