@@ -45,7 +45,7 @@ export function Hero() {
               trigger="load"
               delay={0.1}
               className="nyx-display-xl text-[clamp(min(2.25rem,8.8vw),min(5.2vw,9svh),5rem)] !leading-[0.88]"
-              lines={["We make it.", "Then we make", { text: "it work.", className: "nyx-grad-words" }]}
+              lines={["Your ambition.", { text: "Our execution.", className: "nyx-grad-words" }]}
             />
             <HeadlineDecor titleId="hero-title" />
           </div>
