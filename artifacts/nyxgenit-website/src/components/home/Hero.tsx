@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GoogleBadge } from "@/components/shared/GoogleBadge";
-import { CountUp } from "@/components/shared/CountUp";
 import { SplitReveal } from "@/components/nyx/Type";
 import { openBooking } from "@/lib/popups";
 import { HeadlineDecor } from "./HeadlineDecor";
@@ -12,10 +11,10 @@ import { HeroParticles } from "./HeroParticles";
 
 const d = (ms: number) => ({ ["--d" as string]: ms }) as CSSProperties;
 
-const STATS: ({ to: number; suffix: string; label: string } | { text: string; label: string })[] = [
+const STATS = [
   { text: "Worldwide", label: "Clients served" },
-  { to: 500, suffix: "+", label: "Projects delivered" },
-  { to: 50, suffix: "+", label: "Specialists" },
+  { text: "One team", label: "Strategy, build and growth" },
+  { text: "Results", label: "Measured from day one" },
 ];
 
 /**
@@ -82,16 +81,10 @@ export function Hero() {
             {STATS.map((s) => (
               <div key={s.label} className="@container flex flex-col-reverse justify-end gap-2">
                 <dt className="text-[0.8125rem] leading-snug text-[#faf7f2]/75">{s.label}</dt>
-                {"text" in s ? (
-                  // A word, not a number: the regular face, sized to its column (the wide display face won't fit), on the figures' line.
-                  <dd className="flex h-[clamp(1.25rem,min(5vw,7svh),4rem)] items-end whitespace-nowrap text-[min(14cqw,2.25rem)] font-extrabold uppercase leading-none tracking-[-0.01em]">
-                    {s.text}
-                  </dd>
-                ) : (
-                  <dd className="whitespace-nowrap font-display text-[clamp(1.25rem,min(5vw,7svh),4rem)] font-extrabold leading-none">
-                    <CountUp to={s.to} suffix={s.suffix} />
-                  </dd>
-                )}
+                {/* Words, not numbers: the regular face, sized to its column (the wide display face won't fit). */}
+                <dd className="flex h-[clamp(1.25rem,min(5vw,7svh),4rem)] items-end whitespace-nowrap text-[min(14cqw,2.25rem)] font-extrabold uppercase leading-none tracking-[-0.01em]">
+                  {s.text}
+                </dd>
               </div>
             ))}
           </dl>
