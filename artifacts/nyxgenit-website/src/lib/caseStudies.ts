@@ -14,8 +14,8 @@ export type Discipline = "ppc" | "seo" | "web" | "ai" | "sales";
 
 /** Filters; the archive shows only the ones with at least one report. */
 export const DISCIPLINES: { key: Discipline; label: string; long: string }[] = [
-  { key: "seo", label: "SEO", long: "SEO & local search" },
   { key: "ppc", label: "PPC", long: "PPC & Google Ads" },
+  { key: "seo", label: "SEO", long: "SEO & local search" },
   { key: "web", label: "Web & apps", long: "Websites & apps" },
   { key: "ai", label: "AI", long: "AI integration" },
   { key: "sales", label: "Lead closing", long: "Lead closing" },
