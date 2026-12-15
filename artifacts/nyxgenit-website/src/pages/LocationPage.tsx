@@ -41,7 +41,7 @@ export default function LocationPage() {
   const intro = `Looking for a ${label.toLowerCase()} in ${loc}? NyxGen IT works with businesses in ${loc} to win more customers online.`;
   const services = service.slugs.map(findService).filter((x) => x !== undefined);
   const process = services[0]?.category.process ?? [];
-  const others = LOCATION_PAGES.filter((x) => x.loc === loc && x.slug !== p.slug);
+  const others = LOCATION_PAGES.filter((x) => x.group === p.group && x.slug !== p.slug);
   const google = REVIEW_PLATFORMS.find((r) => r.name === "Google");
   const clutch = REVIEW_PLATFORMS.find((r) => r.name === "Clutch");
   const stats = [
@@ -77,7 +77,7 @@ export default function LocationPage() {
     },
   ];
   // shortcut: "Tricity" alone is ambiguous on the map, so point it at Chandigarh. Add more aliases if other names misplace.
-  const mapQuery = encodeURIComponent(`${loc === "Tricity" ? "Chandigarh" : loc}, India`);
+  const mapQuery = encodeURIComponent(`${loc === "Tricity" ? "Chandigarh" : loc}, ${p.country === "India" ? "India" : "USA"}`);
 
   return (
     <div className="min-h-screen bg-black text-foreground" style={{ ["--chapter" as string]: "#ff671e" }}>
@@ -250,7 +250,7 @@ export default function LocationPage() {
           </div>
           {others.length > 0 && (
             <div className="nyx-wrap mt-20">
-              <h2 className="nyx-label nyx-muted">Also in {loc}</h2>
+              <h2 className="nyx-label nyx-muted">Also in {p.group}</h2>
               <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
                 {others.map((x) => (
                   <li key={x.slug} className="border-t" style={{ borderColor: line }}>

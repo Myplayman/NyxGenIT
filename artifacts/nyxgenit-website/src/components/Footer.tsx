@@ -4,7 +4,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { BrandLockup } from "@/components/shared/BrandLockup";
 import { SERVICES, CONTACT } from "@/lib/brand";
 import { ALL_SERVICES, INDUSTRIES, IMPORTANT_SLUGS, findService } from "@/lib/catalog";
-import { LOCATION_PAGES, TARGET_LOCATIONS } from "@/lib/locations";
+import { LOCATION_PAGES, TARGET_LOCATIONS, US_LOCATIONS } from "@/lib/locations";
 import { SplitReveal } from "@/components/nyx/Type";
 
 const important = IMPORTANT_SLUGS.map(findService).filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -171,12 +171,17 @@ export function Footer() {
             </ul>
           </Drop>
           <Drop title="Locations we serve" count={LOCATION_PAGES.length}>
+            {[
+              { country: "India", groups: TARGET_LOCATIONS },
+              { country: "United States", groups: US_LOCATIONS.map(([state]) => state) },
+            ].map(({ country, groups }) => (
+            <Drop key={country} title={country} count={LOCATION_PAGES.filter((pg) => pg.country === country).length}>
             <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3 lg:grid-cols-5">
-              {TARGET_LOCATIONS.map((loc) => (
+              {groups.map((loc) => (
                 <div key={loc}>
                   <p className="nyx-label text-foreground/80">{loc}</p>
                   <ul className="mt-2 space-y-1.5">
-                    {LOCATION_PAGES.filter((pg) => pg.loc === loc).map((pg) => (
+                    {LOCATION_PAGES.filter((pg) => pg.country === country && pg.group === loc).map((pg) => (
                       <li key={pg.slug}>
                         <Link href={`/${pg.slug}`} className="nyx-link text-foreground/60 hover:text-foreground">
                           {pg.name}
@@ -187,6 +192,8 @@ export function Footer() {
                 </div>
               ))}
             </div>
+            </Drop>
+            ))}
           </Drop>
           <Drop title="All services" count={allServices.length}>
             <ul className="columns-2 lg:columns-4 gap-6 space-y-1.5">

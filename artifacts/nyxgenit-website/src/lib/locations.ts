@@ -18,9 +18,81 @@ export const LOCATION_SERVICES = [
   { label: "Google Ads agency", href: "/services/google-ads", slugs: ["google-ads", "performance-max", "shopping-ads", "google-local-service-ads", "remarketing-ads", "youtube-ads"] },
 ];
 
-const kebab = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
+/** US states and cities: one "Digital Marketing Agency <place>" page each, grouped by state. */
+export const US_LOCATIONS: [string, string[]][] = [
+  ["Alabama", ["Birmingham", "Huntsville"]],
+  ["Alaska", ["Anchorage"]],
+  ["Arizona", ["Scottsdale", "Phoenix"]],
+  ["Arkansas", ["Bentonville", "Little Rock"]],
+  ["California", ["Los Angeles", "San Francisco", "San Jose", "Beverly Hills", "San Diego", "Irvine", "Palo Alto", "Santa Monica", "Pleasanton"]],
+  ["Colorado", ["Denver", "Boulder"]],
+  ["Connecticut", ["Greenwich", "Stamford"]],
+  ["Delaware", ["Wilmington"]],
+  ["Florida", ["Miami", "Fort Lauderdale", "Naples", "West Palm Beach", "Tampa"]],
+  ["Georgia", ["Atlanta"]],
+  ["Hawaii", ["Honolulu"]],
+  ["Idaho", ["Boise"]],
+  ["Illinois", ["Chicago", "Naperville"]],
+  ["Indiana", ["Carmel"]],
+  ["Iowa", ["Des Moines"]],
+  ["Kansas", ["Overland Park"]],
+  ["Kentucky", ["Louisville"]],
+  ["Louisiana", ["New Orleans"]],
+  ["Maine", ["Portland"]],
+  ["Maryland", ["Bethesda", "Baltimore"]],
+  ["Massachusetts", ["Boston", "Cambridge"]],
+  ["Michigan", ["Troy"]],
+  ["Minnesota", ["Minneapolis"]],
+  ["Mississippi", ["Jackson"]],
+  ["Missouri", ["Kansas City"]],
+  ["Montana", ["Bozeman"]],
+  ["Nebraska", ["Omaha"]],
+  ["Nevada", ["Las Vegas"]],
+  ["New Hampshire", ["Manchester"]],
+  ["New Jersey", ["Jersey City", "Princeton"]],
+  ["New Mexico", ["Santa Fe"]],
+  ["New York", ["New York"]],
+  ["North Carolina", ["Charlotte", "Raleigh"]],
+  ["North Dakota", ["Fargo"]],
+  ["Ohio", ["Columbus"]],
+  ["Oklahoma", ["Oklahoma City"]],
+  ["Oregon", ["Portland"]],
+  ["Pennsylvania", ["Philadelphia"]],
+  ["Rhode Island", ["Providence"]],
+  ["South Carolina", ["Charleston"]],
+  ["South Dakota", ["Sioux Falls"]],
+  ["Tennessee", ["Nashville"]],
+  ["Texas", ["Austin", "Dallas", "Houston", "Plano"]],
+  ["Utah", ["Salt Lake City"]],
+  ["Vermont", ["Burlington"]],
+  ["Virginia", ["Arlington"]],
+  ["Washington", ["Seattle", "Bellevue"]],
+  ["West Virginia", ["Charleston"]],
+  ["Wisconsin", ["Milwaukee"]],
+  ["Wyoming", ["Jackson"]],
+  ["District of Columbia", ["Washington"]],
+];
 
-/** One page per phrase, e.g. { slug: "seo-agency-in-panchkula", name: "SEO agency in Panchkula" }. */
-export const LOCATION_PAGES = TARGET_LOCATIONS.flatMap((loc) =>
-  LOCATION_SERVICES.map((service) => ({ slug: `${kebab(service.label)}-in-${kebab(loc)}`, name: `${service.label} in ${loc}`, loc, service })),
-);
+const kebab = (s: string) => s.toLowerCase().replace(/,/g, "").replace(/\s+/g, "-");
+const US_SERVICE = { label: "Digital Marketing Agency", href: "/digital-marketing", slugs: LOCATION_SERVICES[3].slugs };
+
+/**
+ * One page per phrase, e.g. { slug: "seo-agency-in-panchkula", name: "SEO agency in Panchkula" } (India)
+ * or { slug: "digital-marketing-agency-boston-massachusetts", name: "Digital Marketing Agency Boston, Massachusetts" } (US).
+ * `group` is the city (India) or state (US) that the footer and "More in" list group by.
+ */
+export const LOCATION_PAGES = [
+  ...TARGET_LOCATIONS.flatMap((loc) =>
+    LOCATION_SERVICES.map((service) => ({ slug: `${kebab(service.label)}-in-${kebab(loc)}`, name: `${service.label} in ${loc}`, loc, group: loc, country: "India", service })),
+  ),
+  ...US_LOCATIONS.flatMap(([state, cities]) =>
+    [state, ...cities.map((c) => `${c}, ${state}`)].map((loc) => ({
+      slug: `digital-marketing-agency-${kebab(loc)}`,
+      name: `Digital Marketing Agency ${loc}`,
+      loc,
+      group: state,
+      country: "United States",
+      service: US_SERVICE,
+    })),
+  ),
+];
