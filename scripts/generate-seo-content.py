@@ -40,7 +40,8 @@ ROUTES += ["/markets/" + m for m in re.findall(r'slug: "([a-z0-9-]+)"', _m) + re
 # Location pages (src/lib/locations.ts): /<service>-in-<place>, the footer's "Locations we serve".
 LOC = open(os.path.join(os.path.dirname(__file__), "..", "artifacts", "nyxgenit-website", "src", "lib", "locations.ts"), encoding="utf-8").read()
 _kebab = lambda t: re.sub(r"\s+", "-", t.lower())
-_places = re.findall(r'"([A-Z][A-Za-z ]+)"', LOC[LOC.index("TARGET_LOCATIONS"):LOC.index("LOCATION_SERVICES")])
+# Comments are stripped first: a quoted phrase in one (e.g. "What we do") is not a place.
+_places = re.findall(r'"([A-Z][A-Za-z ]+)"', re.sub(r"/\*.*?\*/|//[^\n]*", "", LOC[LOC.index("TARGET_LOCATIONS"):LOC.index("LOCATION_SERVICES")], flags=re.S))
 _labels = re.findall(r'label: "([^"]+)"', LOC[LOC.index("LOCATION_SERVICES"):LOC.index("US_LOCATIONS")])
 ROUTES += ["/" + _kebab(l) + "-in-" + _kebab(p) for p in _places for l in _labels]
 # US pages: /digital-marketing-agency-<state> and /digital-marketing-agency-<city>-<state>.

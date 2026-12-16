@@ -303,12 +303,21 @@ const PROJECT_CARDS: CaseStudyCard[] = CASE_STUDIES.map((c, i) => {
     summary: c.summary,
     figures: figs.map((m) => ({ value: fmt(m), label: m.label })),
     contents: ["The challenge", "What we built", "Results", "The figures in charts"],
-    cover: { band: BANDS[i % BANDS.length]!, motif: motifFor(c.tag, c.mockup) },
+    cover: { band: BANDS[i % BANDS.length]!, motif: motifFor(c.tag, c.mockup), shots: c.screens?.map((s, j) => ({ src: `${s.src}-640.webp`, label: j ? "Inside" : "Home" })) },
     pages: [...new Set([...c.filters.flatMap((f) => FILTER_TO[f]?.pages ?? []), ...(c.pages ?? [])])],
     review: { ...REVIEW, note: "NyxGen's own project write-up; figures as supplied by NyxGen." },
   };
 });
 CASE_STUDY_CARDS.push(...PROJECT_CARDS);
+
+// The Realtor Team study leads the shelf, with dashboard and over-time shots like the Google Ads reports.
+const realtorAt = CASE_STUDY_CARDS.findIndex((c) => c.slug === "realtor-buyer-seller-leads");
+const [realtor] = CASE_STUDY_CARDS.splice(realtorAt, 1);
+realtor!.cover.shots = [
+  { src: "/case-studies/realtor-buyer-seller-leads-kpis.png", label: "Dashboard" },
+  { src: "/case-studies/realtor-buyer-seller-leads-trends.png", label: "Over time" },
+];
+CASE_STUDY_CARDS.unshift(realtor!);
 
 /** Only approved, reviewed studies reach the site. */
 export const CASE_STUDY_LIST = CASE_STUDY_CARDS.filter((c) => c.review.publication === "approved" && c.review.confidentiality === "reviewed");

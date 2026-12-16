@@ -477,7 +477,7 @@ CASE_STUDIES.push(
   }),
 );
 
-CASE_STUDIES.splice(1, 0, {
+CASE_STUDIES.unshift({
   // Written from the live site, https://stems-and-smiles-three.vercel.app/
   slug: "stems-and-smiles-plant-shop",
   title: "Stems & Smiles: Online Plant Shop",
@@ -489,6 +489,10 @@ CASE_STUDIES.splice(1, 0, {
   summary:
     "An image-led online shop for real plants: 32 plants in five categories, photographed where they grow, with a simple order-by-list flow where the price is confirmed before anything is final.",
   mockup: "laptop",
+  screens: [
+    { src: "/work/stems-and-smiles/hero", alt: "Stems & Smiles home page: Let the wild in. Real plants, photographed where they grow" },
+    { src: "/work/stems-and-smiles/shop", alt: "Stems & Smiles shop: all 32 plants by category, with search, colour filters and sorting" },
+  ],
   metrics: [
     { value: 32, label: "Plants in the shop" },
     { value: 5, label: "Plant categories" },
