@@ -26,6 +26,10 @@ $env:PORT='4173'; $env:BASE_PATH='/'; Set-Location artifacts/nyxgenit-website; n
 Then run `python scripts/generate-seo-content.py`, which takes several minutes. When it finishes, stop the preview by its task id.
 If the check below finds a new page returning 404, this step was skipped: do it now, commit, and push again.
 
+A new or changed case study also needs its PDF, or "Download PDF" fails for visitors:
+run `python scripts/build-case-study-pdfs.py`, and commit `artifacts/api-server/private/case-studies/` and `caseStudyFiles.json`.
+Live, the study page then shows "PDF · N pages · size" next to the download button.
+
 ## 2. Wait for the deploy, then check each changed page
 
 List the pages the commit changes (for example `/case-studies/<slug>` and the pages that list it), plus `/`.
