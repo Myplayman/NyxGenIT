@@ -76,6 +76,8 @@ export interface CaseStudy {
   /** Graph-led studies: these charts replace the traffic/keyword pair on the detail page. A chart with no points is left out. */
   charts?: StudyChart[];
   builtWith: string[];
+  /** Extra pages (e.g. /industries/real-estate) where this study's report cover is shown. */
+  pages?: string[];
   seo: { title: string; description: string };
 }
 
@@ -108,6 +110,7 @@ function graphStudy(o: {
   charts: [title: string, kind: StudyChart["kind"], points: [string, number][]][];
   results: string[];
   seoDesc: string;
+  pages?: string[];
 }): CaseStudy {
   return {
     slug: o.slug,
@@ -127,6 +130,7 @@ function graphStudy(o: {
     kpis: o.kpis,
     charts: o.charts.map(([title, kind, pts]) => ({ title, kind, points: pts.map(([label, value]) => ({ label, value })) })),
     builtWith: [],
+    pages: o.pages,
     seo: { title: `${o.title} Case Study`, description: o.seoDesc },
   };
 }
@@ -398,7 +402,123 @@ CASE_STUDIES.push(
     results: ["Lead-to-meeting rate rose from 14% to 38%.", "Close rate grew from 11% to 27%.", "$380K closed over five months."],
     seoDesc: "A Nyxgen IT lead closing case study: fast follow-up, booked meetings and deals worked through to signature.",
   }),
+  // Realtor samples: placeholder figures, like the SEO, AI and lead closing studies above, until real ones arrive.
+  graphStudy({
+    slug: "realtor-buyer-seller-leads",
+    title: "Realtor Team: Buyer and Seller Leads from Google Ads",
+    client: "Independent real estate team",
+    industry: "Real estate",
+    monogram: "RE",
+    tag: "PPC",
+    filter: "ppc",
+    pages: ["/industries/real-estate", "/digital-marketing"],
+    summary: "Search and Performance Max campaigns for a realtor team, split by buyers and sellers, with every lead routed to the CRM in minutes.",
+    intro: "A Google Ads programme for a local real estate team that wanted a steady flow of buyer and seller leads instead of relying on portals and referrals.",
+    challenges: [
+      "Most leads came from property portals, shared with competing agents.",
+      "Seller leads, the most valuable kind, were rare and expensive.",
+      "Leads sat in an inbox for hours before an agent called back.",
+    ],
+    solution: [
+      "Separate campaigns for buyers, sellers and home valuations, each with its own landing page.",
+      "A free home valuation offer to bring in seller leads.",
+      "Neighbourhood and listing ad groups with negative keywords for rentals and jobs.",
+      "Leads sent straight to the CRM and the on-duty agent's phone.",
+    ],
+    kpis: [
+      { value: 214, label: "Leads per month" },
+      { value: 18, prefix: "$", label: "Cost per lead" },
+      { value: 46, label: "Seller valuation requests per month" },
+      { value: 9, label: "Closed deals in 6 months" },
+    ],
+    charts: [
+      ["Leads per month", "line", [["M1", 62], ["M2", 95], ["M3", 128], ["M4", 160], ["M5", 190], ["M6", 214]]],
+      ["Cost per lead ($)", "bars", [["Before", 47], ["After", 18]]],
+      ["Seller valuation requests per month", "bars", [["M1", 8], ["M2", 15], ["M3", 24], ["M4", 31], ["M5", 39], ["M6", 46]]],
+    ],
+    results: ["Leads grew from 62 to 214 a month.", "Cost per lead fell from $47 to $18.", "Nine closed deals traced to the campaigns in six months."],
+    seoDesc: "A Nyxgen IT real estate case study: Google Ads for a realtor team that grew buyer and seller leads and cut cost per lead.",
+  }),
+  graphStudy({
+    slug: "realtor-local-seo-listings",
+    title: "Real Estate Brokerage: Local SEO and Neighbourhood Pages",
+    client: "Real estate brokerage",
+    industry: "Real estate",
+    monogram: "RB",
+    tag: "SEO",
+    filter: "seo",
+    pages: ["/industries/real-estate"],
+    summary: "Neighbourhood guides, a stronger Google Business Profile and review work that put a brokerage in the Map Pack for its key areas.",
+    intro: "A local SEO programme for a brokerage that wanted to own searches like \"homes for sale\" and \"realtor near me\" in the neighbourhoods it serves.",
+    challenges: [
+      "Portals outranked the brokerage for every neighbourhood search.",
+      "The Google Business Profile had few reviews and little activity.",
+      "Listing pages were thin and hard for search engines to understand.",
+    ],
+    solution: [
+      "A guide page for each neighbourhood: schools, prices, commute and current listings.",
+      "Google Business Profile posts, photos and a review request after every closing.",
+      "Structured data for listings and agents, and faster listing pages.",
+      "Local citations on real estate and city directories.",
+    ],
+    kpis: [
+      { value: 240, suffix: "%", label: "Organic traffic growth" },
+      { value: 31, label: "Keywords in Google's top 3" },
+      { value: 3, label: "Map Pack position, from unranked" },
+      { value: 58, label: "Organic leads per month" },
+    ],
+    charts: [
+      ["Organic visits per month", "line", [["M1", 900], ["M2", 1100], ["M3", 1400], ["M4", 1800], ["M5", 2200], ["M6", 2600], ["M7", 2850], ["M8", 3060]]],
+      ["Keywords in Google's top 3", "bars", [["Before", 2], ["After", 31]]],
+      ["Organic leads per month", "line", [["M1", 12], ["M2", 16], ["M3", 22], ["M4", 30], ["M5", 38], ["M6", 45], ["M7", 52], ["M8", 58]]],
+    ],
+    results: ["Organic visits grew 240% over eight months.", "Keywords in Google's top 3 went from 2 to 31.", "The brokerage reached third place in the Map Pack."],
+    seoDesc: "A Nyxgen IT real estate SEO case study: neighbourhood pages and local search that grew organic leads for a brokerage.",
+  }),
 );
+
+CASE_STUDIES.splice(1, 0, {
+  // Written from the live site, https://stems-and-smiles-three.vercel.app/
+  slug: "stems-and-smiles-plant-shop",
+  title: "Stems & Smiles: Online Plant Shop",
+  client: "Stems & Smiles",
+  industry: "Plants & garden retail",
+  monogram: "SS",
+  tag: "Web & Software",
+  filters: ["web-software"],
+  summary:
+    "An image-led online shop for real plants: 32 plants in five categories, photographed where they grow, with a simple order-by-list flow where the price is confirmed before anything is final.",
+  mockup: "laptop",
+  metrics: [
+    { value: 32, label: "Plants in the shop" },
+    { value: 5, label: "Plant categories" },
+  ],
+  intro:
+    "Stems & Smiles sells real plants, from flowering and foliage plants to succulents, shrubs, palms and herbs. We designed and built a website that lets the plants sell themselves and keeps ordering simple.",
+  challenges: [
+    "Plants sell on how they look, so the site had to be led by large, real photography without getting slow.",
+    "Prices depend on size and availability, so a fixed-price checkout did not fit the business.",
+    "Visitors needed to find the right plant quickly across a growing catalogue.",
+  ],
+  solution: [
+    "A bold home page, \"Let the wild in.\", with real plant photos in modern AVIF and WebP formats.",
+    "A shop of 32 plants in five categories, with search and featured plant cards.",
+    "An ordering flow where customers pick plants, send the list and get the price confirmed before anything is final.",
+    "Clear pages for how ordering works, delivery and returns, about and contact.",
+    "Accessible from the start, with a skip-to-content link and a responsive layout, hosted on Vercel.",
+  ],
+  results: [
+    "A fast, photo-led plant shop that is live at stems-and-smiles-three.vercel.app.",
+    "An ordering process that fits how the business prices its plants.",
+  ],
+  kpis: [],
+  builtWith: ["Vercel", "AVIF & WebP images", "Responsive design"],
+  seo: {
+    title: "Stems & Smiles Online Plant Shop Case Study",
+    description:
+      "How Nyxgen IT designed and built Stems & Smiles, an image-led online plant shop with 32 plants in five categories and a simple order-by-list flow.",
+  },
+});
 
 export const findCaseStudy = (slug: string) => CASE_STUDIES.find((c) => c.slug === slug);
 

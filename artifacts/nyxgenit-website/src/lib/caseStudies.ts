@@ -282,6 +282,7 @@ const FILTER_TO: Record<string, { d: Discipline; pages: string[] }> = {
   "digital-marketing": { d: "seo", pages: ["/digital-marketing"] },
   crm: { d: "web", pages: ["/hubspot-crm"] },
   seo: { d: "seo", pages: SEO_PAGES },
+  ppc: { d: "ppc", pages: PPC_PAGES },
   ai: { d: "ai", pages: ["/ai-integration"] },
   "lead-closing": { d: "sales", pages: ["/lead-closing"] },
 };
@@ -303,7 +304,7 @@ const PROJECT_CARDS: CaseStudyCard[] = CASE_STUDIES.map((c, i) => {
     figures: figs.map((m) => ({ value: fmt(m), label: m.label })),
     contents: ["The challenge", "What we built", "Results", "The figures in charts"],
     cover: { band: BANDS[i % BANDS.length]!, motif: motifFor(c.tag, c.mockup) },
-    pages: [...new Set(c.filters.flatMap((f) => FILTER_TO[f]?.pages ?? []))],
+    pages: [...new Set([...c.filters.flatMap((f) => FILTER_TO[f]?.pages ?? []), ...(c.pages ?? [])])],
     review: { ...REVIEW, note: "NyxGen's own project write-up; figures as supplied by NyxGen." },
   };
 });
