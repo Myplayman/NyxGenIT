@@ -31,7 +31,7 @@ const MODELS = [
 /** 08, Engagement models: four ways to work together, each with a "Best for" line. */
 export function Engagement() {
   return (
-    <section className="surface-yellow nyx-section relative" aria-labelledby="engage-title">
+    <section className="surface-yellow surface-butter nyx-section relative" aria-labelledby="engage-title">
       <div className="nyx-wrap">
         <SectionHead
           n="07"

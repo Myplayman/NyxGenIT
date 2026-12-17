@@ -54,7 +54,7 @@ const FILL = [CHART[0], CHART[3], CHART[1], "#faf7f2"];
  */
 export function Industries() {
   return (
-    <section className="surface-orange nyx-section relative" aria-labelledby="industries-title">
+    <section className="surface-orange surface-peach nyx-section relative" aria-labelledby="industries-title">
       <div className="nyx-wrap">
         <SectionHead n="05" label="Industries" id="industries-title" lines={["Industries", { text: "we know well.", className: "text-black/60" }]} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3" data-reveal="stagger">
