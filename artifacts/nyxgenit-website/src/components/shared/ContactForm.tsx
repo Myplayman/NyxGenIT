@@ -19,7 +19,7 @@ const schema = z.object({
     .string()
     .email("Please enter a valid email address")
     .max(L.submitContactBodyEmailMax, `Email must be ${L.submitContactBodyEmailMax} characters or fewer`),
-  phone: z.string().max(L.submitContactBodyPhoneMax, `Phone must be ${L.submitContactBodyPhoneMax} characters or fewer`).regex(/^\+?\d*$/, "Numbers only").optional(),
+  phone: z.string().min(6, "Please enter your phone number").max(L.submitContactBodyPhoneMax, `Phone must be ${L.submitContactBodyPhoneMax} characters or fewer`).regex(/^\+?\d*$/, "Numbers only"),
   dial: z.string(),
   service: z.string().min(1, "Please select a service").max(L.submitContactBodyServiceMax),
   message: z
@@ -36,7 +36,7 @@ function fallbackLinks(data: FormData) {
     `Name: ${data.name}`,
     data.company ? `Company: ${data.company}` : "",
     `Email: ${data.email}`,
-    data.phone ? `Phone: ${data.phone}` : "",
+    `Phone: ${data.phone}`,
     `Service Interested In: ${data.service}`,
     `\nMessage:\n${data.message}`,
   ]
@@ -104,7 +104,7 @@ export function ContactForm({
 
   const onSubmit = async (form: FormData) => {
     setSubmitError(null);
-    const data = { ...form, phone: form.phone && (form.phone.startsWith("+") ? form.phone : form.dial + form.phone) };
+    const data = { ...form, phone: form.phone.startsWith("+") ? form.phone : form.dial + form.phone };
     try {
       await submitContact({
         name: data.name,
@@ -112,7 +112,7 @@ export function ContactForm({
         service: data.service,
         message: data.message,
         ...(data.company ? { company: data.company } : {}),
-        ...(data.phone ? { phone: data.phone } : {}),
+        phone: data.phone,
       });
       setSubmitted(true);
       onSuccess?.();
@@ -184,8 +184,8 @@ export function ContactForm({
         <p className="nyx-body nyx-muted">{subtitle}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-        <div className="grid sm:grid-cols-2 gap-6">
+      <form onSubmit={handleSubmit(onSubmit)} className="@container space-y-6" noValidate>
+        <div className="grid @xl:grid-cols-2 gap-6">
           <div>
             <label htmlFor={`${uid}-name`} className={labelClass}>Full name *</label>
             <input id={`${uid}-name`} {...register("name")} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-e` : undefined} className="nyx-field" />
@@ -197,14 +197,14 @@ export function ContactForm({
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid @xl:grid-cols-2 gap-6">
           <div>
             <label htmlFor={`${uid}-email`} className={labelClass}>Email *</label>
             <input id={`${uid}-email`} {...register("email")} required type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-e` : undefined} className="nyx-field" />
             {err(errors.email?.message, `${uid}-email-e`)}
           </div>
           <div>
-            <label htmlFor={`${uid}-phone`} className={labelClass}>Phone</label>
+            <label htmlFor={`${uid}-phone`} className={labelClass}>Phone *</label>
             <div className="flex items-end gap-3">
               <div className="relative shrink-0">
                 <select {...register("dial")} aria-label="Country code" autoComplete="tel-country-code" className="nyx-field w-[6.5rem] truncate pr-6">
@@ -214,8 +214,9 @@ export function ContactForm({
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-0 bottom-4 h-4 w-4 nyx-muted" aria-hidden="true" />
               </div>
-              <input id={`${uid}-phone`} {...phoneField} onChange={(e) => { e.target.value = onlyDigits(e.target.value); phoneField.onChange(e); }} type="tel" inputMode="tel" autoComplete="tel-national" className="nyx-field min-w-0 flex-1" />
+              <input id={`${uid}-phone`} {...phoneField} onChange={(e) => { e.target.value = onlyDigits(e.target.value); phoneField.onChange(e); }} type="tel" inputMode="tel" autoComplete="tel-national" required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${uid}-phone-e` : undefined} className="nyx-field min-w-0 flex-1" />
             </div>
+            {err(errors.phone?.message, `${uid}-phone-e`)}
           </div>
         </div>
 

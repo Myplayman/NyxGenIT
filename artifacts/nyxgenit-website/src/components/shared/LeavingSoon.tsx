@@ -3,7 +3,7 @@ import { openBooking } from "@/lib/popups";
 import { useLocation } from "wouter";
 import { ArrowUpRight } from "lucide-react";
 import { Dialog } from "@/components/shared/Dialog";
-import { Button } from "@/components/ui/button";
+import { ContactForm } from "@/components/shared/ContactForm";
 import { CONTACT } from "@/lib/brand";
 const STORAGE_KEY = "nyx-leaving-soon-shown";
 // Random moment, 25–70 seconds after the page opens.
@@ -81,30 +81,32 @@ export function LeavingSoon() {
 
   return (
     <Dialog open={open} onClose={close} labelledBy="leaving-title" className="max-w-[40rem]">
-      <div className="p-8 md:p-12">
+      <div className="p-6 md:p-12">
         <div className="nyx-label nyx-muted flex items-center gap-2.5">
           <span className="h-1.5 w-1.5 bg-[var(--orange)]" aria-hidden="true" />
           Before you go
         </div>
-        <h2 id="leaving-title" className="mt-6 nyx-display-md">
+        <h2 id="leaving-title" className="mt-6 nyx-display-md pr-10">
           Leaving so soon?
         </h2>
-        <p className="mt-6 nyx-lede nyx-muted max-w-md">
-          Tell us what you're trying to achieve and a senior strategist will reply within one business day, with ideas, not a sales pitch.
-        </p>
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Button
-            variant="primary"
-            size="xl"
-            data-autofocus
+        <div className="mt-8">
+          <ContactForm
+            dark
+            title="Tell us what you're trying to achieve"
+            subtitle="A senior strategist will reply within one business day, with ideas, not a sales pitch."
+          />
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <button
+            type="button"
             onClick={() => {
               close();
               openBooking();
             }}
+            className="nyx-ulink font-medium inline-flex items-center gap-1.5"
           >
-            Book a free strategy call
-            <ArrowUpRight />
-          </Button>
+            Or book a free strategy call <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </button>
           <button type="button" onClick={close} className="nyx-ulink font-medium">
             Keep browsing
           </button>
