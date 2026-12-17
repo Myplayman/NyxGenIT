@@ -2,7 +2,7 @@ import { SectionHead } from "./SectionHead";
 
 const CEO = { name: "Shubham Sharma", role: "Chief Executive Officer", slug: "shubham-sharma" };
 const TEAM = [
-  { name: "Abhishek Kaushik", role: "Business Head", slug: "abhishek-kaushik" },
+  { name: "Abhishek Kaushik", role: "Business Head - Client projects & Client Communications", slug: "abhishek-kaushik" },
   { name: "Aman K Bhardwaj", role: "Business Development Manager", slug: "aman-k-bhardwaj" },
   { name: "Adityaveer Singh", role: "Digital Strategist & Operations", slug: "adityaveer-singh" },
 ];
@@ -13,7 +13,7 @@ function Portrait({ slug, name, sizes }: { slug: string; name: string; sizes: st
       <div className="overflow-hidden rounded-[calc(var(--radius-xl)-3px)] bg-white/5">
         <img
           src={`/team/${slug}-280.webp`}
-          srcSet={`/team/${slug}-280.webp 280w, /team/${slug}.webp 420w`}
+          srcSet={`/team/${slug}-280.webp 280w, /team/${slug}.webp 840w`}
           sizes={sizes}
           width={280}
           height={360}
