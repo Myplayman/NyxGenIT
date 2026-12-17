@@ -14,7 +14,7 @@ const values = [
 
 const story = [
   { year: "2021", title: "Founded in Punjab, India.", desc: "A founder-led studio in SAS Nagar, started by a strategist and an engineer who wanted CRM, marketing and engineering under one plan. Remote-first from day one." },
-  { year: "2022", title: "First long-running CRM and marketing retainers.", desc: "Long-term clients in B2B SaaS and professional services, with one team across strategy, build and operations." },
+  { year: "2022", title: "First long-running CRM and marketing retainers.", desc: "Long-term clients in B2B SaaS and professional services, with a quality team across strategy, build and operations." },
   { year: "2023", title: "Practice expands across CRM, paid and SEO.", desc: "Certified HubSpot, Salesforce and Marketo work added alongside performance marketing and content." },
   { year: "2024", title: "Responsible-AI practice opens.", desc: "A formal AI practice, built on human review, evaluation first and published policy templates." },
   { year: "Last 12 months", title: "Deep on AI-led web development.", desc: "Bespoke web apps and software with AI built into the product from the start." },

@@ -27,7 +27,7 @@ export function Services() {
           label="What we do"
           id="services-title"
           lines={["Six services.", { text: "One growth team.", className: "text-white/60" }]}
-          lede="Pick one service or combine them. Every project gets one team that plans the marketing, the software and the follow-up together."
+          lede="Pick one service or combine them. Every project gets a quality team that plans the marketing, the software and the follow-up together."
         />
         <div className="mt-10 flex justify-end gap-3 md:mt-14">
           <button type="button" onClick={() => step(-1)} aria-label="Previous services" className={arrow}>

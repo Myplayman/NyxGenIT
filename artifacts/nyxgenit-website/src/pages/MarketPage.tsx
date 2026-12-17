@@ -34,7 +34,7 @@ export default function MarketPage() {
       <main id="main">
         <ServiceHero eyebrow={`Markets / ${m.name}`} title={m.name} subtitle={m.intro} scrollLabel="What we offer" />
 
-        <Chapter id="included" n="01" label="What we offer" title={["Six services,", { text: "one team.", className: "text-foreground/62" }]} layout="stack" size="md">
+        <Chapter id="included" n="01" label="What we offer" title={["Six services,", { text: "quality team.", className: "text-foreground/62" }]} layout="stack" size="md">
           <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s) => (
               <li key={s.key} className="border-t border-[hsl(var(--foreground)/0.14)]">

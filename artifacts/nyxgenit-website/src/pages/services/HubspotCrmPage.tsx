@@ -141,7 +141,7 @@ const whyExpert = [
   { stat: "6–10 wks", desc: "for a typical onboarding, live and trained" },
   { stat: "8–14 wks", desc: "for a migration from a legacy CRM" },
   { stat: "0", desc: "records lost, every migration is reconciled" },
-  { stat: "3", desc: "platforms, one team" },
+  { stat: "3", desc: "platforms, quality team" },
 ];
 
 const crmTimeline: TimelinePhase[] = [

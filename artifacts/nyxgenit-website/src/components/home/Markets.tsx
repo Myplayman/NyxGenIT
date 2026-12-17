@@ -110,7 +110,7 @@ const LANDMARKS: Record<string, string> = {
   world: "M36 36a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M36 36H84M60 12V60M60 12C48 22 48 50 60 60C72 50 72 22 60 12M40 24H80M40 48H80",
 };
 
-const ALL = "digital marketing, websites and software, CRM, AI, lead closing and customer support, all from one team";
+const ALL = "digital marketing, websites and software, CRM, AI, lead closing and customer support, all from a quality team";
 
 /** One page each at /markets/<slug>. The copy only states what the site already says: HQ in Punjab, serving these regions. */
 export const MARKETS: { slug: string; name: string; region: string; text: string; intro: string; flags: string[]; art: string }[] = [

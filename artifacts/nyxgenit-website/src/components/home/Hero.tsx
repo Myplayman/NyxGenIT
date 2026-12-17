@@ -58,7 +58,7 @@ export function Hero() {
               <span>Real results</span>
             </p>
             <p className="nyx-lede nyx-muted nyx-load nyx-load-solid mt-4 max-w-[30rem]" style={d(400)}>
-              Digital marketing, web and software, CRM, AI and lead closing from one team. Based in India, working with clients worldwide.
+              Digital marketing, web and software, CRM, AI and lead closing from a quality team. Based in India, working with clients worldwide.
             </p>
           </div>
           <div className="col-span-12 md:col-span-5 lg:col-span-6 md:justify-self-end">

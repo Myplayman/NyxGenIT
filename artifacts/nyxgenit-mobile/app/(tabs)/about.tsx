@@ -22,7 +22,7 @@ const STORY = [
   },
   {
     title: "Marketing and technology, under one roof",
-    body: "We refuse the false split between creative agencies and dev shops. Brand, performance, software and AI are run by one team with one P&L.",
+    body: "We refuse the false split between creative agencies and dev shops. Brand, performance, software and AI are run by a quality team with one P&L.",
   },
   {
     title: "Honest about fit",

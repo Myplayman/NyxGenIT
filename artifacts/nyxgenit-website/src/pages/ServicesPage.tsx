@@ -191,9 +191,9 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-black text-foreground">
       <SeoHead
         title="Digital Marketing, Software, CRM & AI Services"
-        description="Digital marketing, custom web and software, HubSpot/Salesforce/Marketo, AI integration, outbound lead qualification and customer support, from one team."
+        description="Digital marketing, custom web and software, HubSpot/Salesforce/Marketo, AI integration, outbound lead qualification and customer support, from a quality team."
         path="/services"
-      jsonLd={webPageJsonLd({ path: "/services", name: "Digital Marketing, Software, CRM & AI Services", description: "Digital marketing, custom web and software, HubSpot/Salesforce/Marketo, AI integration, outbound lead qualification and customer support, from one team.", type: "CollectionPage" })}
+      jsonLd={webPageJsonLd({ path: "/services", name: "Digital Marketing, Software, CRM & AI Services", description: "Digital marketing, custom web and software, HubSpot/Salesforce/Marketo, AI integration, outbound lead qualification and customer support, from a quality team.", type: "CollectionPage" })}
       />
       <Navbar />
       <main id="main">
@@ -201,7 +201,7 @@ export default function ServicesPage() {
           eyebrow="What we do"
           title="Marketing, software,"
           titleAccent="CRM and AI services."
-          subtitle="Digital marketing, custom software, CRM and AI, planned and delivered by one team."
+          subtitle="Digital marketing, custom software, CRM and AI, planned and delivered by a quality team."
           ctaLabel="Book a free strategy call"
           scrollLabel="See every service"
         />
@@ -210,7 +210,7 @@ export default function ServicesPage() {
           id="services-detail"
           n="01"
           label="Six services"
-          title={["Six services,", { text: "one team.", className: "text-foreground/60" }]}
+          title={["Six services,", { text: "quality team.", className: "text-foreground/60" }]}
           intro="We plan, build and improve your marketing, technology, CRM and AI as one system."
         >
           <div className="border-t border-white/20">
