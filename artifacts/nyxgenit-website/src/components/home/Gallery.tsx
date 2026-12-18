@@ -23,7 +23,7 @@ const PANELS: Panel[] = [
   { src: "/mockups/holographic-pouch", ink: "light", name: "One partner, every need", alt: "NyxGen Media mockup: holographic pouches printed with One partner, every need" },
   { src: "/work/rajeev-jewellery-house/panel.webp", video: "/work/rajeev-jewellery-house/panel.mp4", ink: "dark", name: "Rajeev Jewellery House", alt: "Rajeev Jewellery House website: Some treasures are meant to be timeless, with a gold necklace" },
   { src: "/mockups/construction-banner", ink: "light", name: "Idea. Innovate. Grow.", alt: "NyxGen Media mockup: a site banner reading Idea. Innovate. Grow." },
-  { src: "/mockups/ipad-pro", ink: "light", name: "One partner, every need", alt: "NyxGen Media mockup: a tablet showing One partner, every need" },
+  { src: "/work/diamond-glass-house/panel.webp", video: "/work/diamond-glass-house/panel.mp4", ink: "light", name: "Diamond Glass House", alt: "Diamond Glass House website: Glass façades & cladding, with photos of finished glass buildings" },
   { src: "/mockups/iphone-duo", ink: "light", name: "NyxGen in hand", alt: "NyxGen mockup: two phones in pink and yellow NyxGen branding" },
 ];
 
