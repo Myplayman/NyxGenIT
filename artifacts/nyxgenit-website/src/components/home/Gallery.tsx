@@ -9,7 +9,6 @@ import { wantsLessMotion } from "@/lib/perf";
 interface Panel {
   src: string;
   name: string;
-  kind: string;
   alt: string;
   /** Heading colour that reads best on it (contrast measured on the lower third). */
   ink: "dark" | "light";
@@ -19,18 +18,18 @@ interface Panel {
 
 /** Websites: public/work (1080 wide, 3:2). NyxGen brand mockups: public/mockups (640 and 1280 wide). */
 const PANELS: Panel[] = [
-  { src: "/work/stems-and-smiles/panel.webp", video: "/work/stems-and-smiles/panel.mp4", ink: "dark", name: "Stems & Smiles", kind: "Website", alt: "Stems & Smiles website: Let the wild in, with plants growing in from the edges" },
-  { src: "/mockups/building-wall", ink: "light", name: "Built for results", kind: "Brand mockup", alt: "NyxGen Media mockup: a building wall painted with Built for results, priced for growth" },
-  { src: "/mockups/holographic-pouch", ink: "light", name: "One partner, every need", kind: "Packaging mockup", alt: "NyxGen Media mockup: holographic pouches printed with One partner, every need" },
-  { src: "/work/rajeev-jewellery-house/panel.webp", video: "/work/rajeev-jewellery-house/panel.mp4", ink: "dark", name: "Rajeev Jewellery House", kind: "Website", alt: "Rajeev Jewellery House website: Some treasures are meant to be timeless, with a gold necklace" },
-  { src: "/mockups/construction-banner", ink: "light", name: "Idea. Innovate. Grow.", kind: "Brand mockup", alt: "NyxGen Media mockup: a site banner reading Idea. Innovate. Grow." },
-  { src: "/mockups/ipad-pro", ink: "light", name: "One partner, every need", kind: "Tablet mockup", alt: "NyxGen Media mockup: a tablet showing One partner, every need" },
-  { src: "/mockups/iphone-duo", ink: "light", name: "NyxGen in hand", kind: "Phone mockup", alt: "NyxGen mockup: two phones in pink and yellow NyxGen branding" },
+  { src: "/work/stems-and-smiles/panel.webp", video: "/work/stems-and-smiles/panel.mp4", ink: "dark", name: "Stems & Smiles", alt: "Stems & Smiles website: Let the wild in, with plants growing in from the edges" },
+  { src: "/mockups/building-wall", ink: "light", name: "Built for results", alt: "NyxGen Media mockup: a building wall painted with Built for results, priced for growth" },
+  { src: "/mockups/holographic-pouch", ink: "light", name: "One partner, every need", alt: "NyxGen Media mockup: holographic pouches printed with One partner, every need" },
+  { src: "/work/rajeev-jewellery-house/panel.webp", video: "/work/rajeev-jewellery-house/panel.mp4", ink: "dark", name: "Rajeev Jewellery House", alt: "Rajeev Jewellery House website: Some treasures are meant to be timeless, with a gold necklace" },
+  { src: "/mockups/construction-banner", ink: "light", name: "Idea. Innovate. Grow.", alt: "NyxGen Media mockup: a site banner reading Idea. Innovate. Grow." },
+  { src: "/mockups/ipad-pro", ink: "light", name: "One partner, every need", alt: "NyxGen Media mockup: a tablet showing One partner, every need" },
+  { src: "/mockups/iphone-duo", ink: "light", name: "NyxGen in hand", alt: "NyxGen mockup: two phones in pink and yellow NyxGen branding" },
 ];
 
 const N = PANELS.length;
 const RADIUS = 0.5 / Math.tan(Math.PI / N); // centre to face, in panel widths
-const WORDS = ["A look", "inside", "the studio."]; // on the left, front and right face
+const WORDS = ["A look", "inside", "the studio."]; // over the left, front and right face
 const HOLD = 2400; // ms a picture faces front, turn included
 const ctl = "flex h-11 w-11 items-center justify-center rounded-full border border-white/20 hover:border-[var(--orange)]";
 
@@ -61,7 +60,7 @@ function Ring() {
   const drag = useRef({ x: 0, y: 0, turn: 0, width: 1, at: 0, speed: 0 });
   const run = playing && seen && !dragging;
 
-  // Drag sideways to spin, up or down to tilt (10 degrees at most, so the ring stays inside the section). Letting go eases to the nearest face and the normal tilt.
+  // Drag sideways to spin, up or down to tilt (a few degrees, so the ring stays inside the section and off the buttons). Letting go eases to the nearest face and the normal tilt.
   const grab = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || !e.isPrimary) return;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -78,7 +77,7 @@ function Ring() {
     const face = Math.round(at);
     if (face !== turn) flushSync(() => setTurn(face)); // same frame as --spin below, or the ring would jump
     e.currentTarget.style.setProperty("--spin", `${((face - at) * 360) / N}deg`);
-    e.currentTarget.style.setProperty("--tilt", `${Math.max(-10, Math.min(10, (d.y - e.clientY) * 0.08))}deg`);
+    e.currentTarget.style.setProperty("--tilt", `${Math.max(-7, Math.min(10, (d.y - e.clientY) * 0.08))}deg`);
   };
   const release = (e: PointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
@@ -163,14 +162,12 @@ function Ring() {
 
   return (
     <section ref={root} className="nyx-studio relative isolate overflow-hidden py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
-      <h2 id="gallery-title" className="sr-only">A look inside the studio.</h2>
-      <div className="nyx-ring-stage" data-dragging={dragging || undefined} onPointerDown={grab} onPointerMove={move} onPointerUp={release} onPointerCancel={release}>
-        <ul key={slow && !dragging ? turn : 0} data-slow={slow || undefined} className="nyx-ring" style={{ "--radius": RADIUS } as CSSProperties}>
+      <div className="nyx-ring-stage" style={{ "--radius": RADIUS } as CSSProperties} data-dragging={dragging || undefined} onPointerDown={grab} onPointerMove={move} onPointerUp={release} onPointerCancel={release}>
+        <ul key={slow && !dragging ? turn : 0} data-slow={slow || undefined} className="nyx-ring">
           {PANELS.map((p, i) => {
-            const side = offset(i, front);
-            const away = Math.abs(side);
+            const away = Math.abs(offset(i, front));
             return (
-              <li key={p.src} className="nyx-ring-panel" style={{ "--angle": `${((i - turn) * 360) / N}deg`, "--shade": [0, 0.3, 0.45, 0.2][away], zIndex: N - away } as CSSProperties}>
+              <li key={p.src} className="nyx-ring-panel" data-ink={p.ink} style={{ "--angle": `${((i - turn) * 360) / N}deg`, "--shade": [0, 0.3, 0.45, 0.2][away], zIndex: N - away } as CSSProperties}>
                 {p.video && withVideo ? (
                   <video
                     ref={(v) => void (videos.current[i] = v)}
@@ -194,22 +191,20 @@ function Ring() {
                     className="h-full w-full object-cover"
                   />
                 )}
-                {/* Every face carries all three words and shows the one for where it stands, so the heading turns with the ring. */}
-                {WORDS.map((word, w) => (
-                  <span key={word} aria-hidden="true" data-ink={p.ink} data-on={w === side + 1 || undefined} className="nyx-ring-word font-display font-extrabold uppercase">
-                    {word}
-                  </span>
-                ))}
               </li>
             );
           })}
         </ul>
+        <h2 id="gallery-title" className="nyx-ring-title font-display font-extrabold uppercase">
+          {WORDS.map((word, w) => (
+            <span key={word} data-ink={PANELS[(front + w - 1 + N) % N].ink} style={{ "--angle": `${((w - 1) * 360) / N}deg` } as CSSProperties}>
+              {word}{" "}
+            </span>
+          ))}
+        </h2>
       </div>
       <div className="nyx-wrap relative z-10 flex flex-col items-center gap-5">
-        <p className={`text-center transition-opacity ${dragging ? "opacity-0" : ""}`}>
-          <span className="block font-bold">{PANELS[front].name}</span>
-          <span className="mt-1 block text-[0.875rem] text-white/60">{PANELS[front].kind}</span>
-        </p>
+        <p className={`text-center font-bold transition-opacity ${dragging ? "opacity-0" : ""}`}>{PANELS[front].name}</p>
         <div className="flex gap-3">
           <button type="button" className={ctl} aria-label="Previous panel" onClick={() => setTurn((n) => n - 1)}>
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />

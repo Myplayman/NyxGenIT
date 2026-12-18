@@ -499,23 +499,33 @@
 /* Studio ring (Gallery): panels stand in a circle, seen slightly from above so the far side shows over the top.
    Each panel carries the whole 3D transform and a z-index, so no browser has to depth-sort them (preserve-3d). */
 .nyx-ring-stage { --w: min(46vw, 72vh, 48rem); position: relative; margin-block: calc(var(--w) * 0.04) calc(var(--w) * 0.2); } /* the whole ring is 1.97 x --w wide; margins fit what perspective adds */
+.nyx-ring-stage { --r: calc(var(--w) * var(--radius)); } /* worked out in Gallery.tsx: CSS tan() is missing in older browsers */
 .nyx-ring {
-  --r: calc(var(--w) * var(--radius)); /* worked out in Gallery.tsx: CSS tan() is missing in older browsers */
   position: relative;
   width: var(--w);
   height: calc(var(--w) * 2 / 3);
   margin-inline: auto;
 }
 .nyx-ring[data-slow] { animation: nyx-fade 0.4s ease-out; }
-.nyx-ring-panel {
+.nyx-ring-panel, .nyx-ring-title span {
   position: absolute;
   inset: 0 -0.5px;
-  overflow: hidden;
-  background: #17171d;
   transform: perspective(calc(var(--w) * 5)) translateZ(calc(var(--r) * -1)) rotateX(calc(-9deg + var(--tilt, 0deg))) rotateY(calc(var(--angle) + var(--spin, 0deg))) translateZ(var(--r));
   transition: transform 1.1s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.nyx-ring-panel {
+  overflow: hidden;
+  background: #17171d;
   will-change: transform; /* own GPU layer: Safari redraws every panel each frame without this */
 }
+/* Each picture fades a little towards its ink's opposite at the foot, so the flat heading reads on busy ones. */
+.nyx-ring-panel::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgb(11 11 15 / 0.75), rgb(11 11 15 / 0.45) 45%, rgb(11 11 15 / 0.12) 78%, transparent);
+}
+.nyx-ring-panel[data-ink="dark"]::before { top: 70%; background: linear-gradient(to top, rgb(250 245 232 / 0.6), rgb(250 245 232 / 0.45) 50%, transparent); }
 .nyx-ring-panel::after {
   content: "";
   position: absolute;
@@ -528,28 +538,34 @@
 .nyx-ring-stage[data-dragging] { cursor: grabbing; }
 .nyx-ring-stage[data-dragging] .nyx-ring-panel { transition: none; }
 .nyx-ring[data-slow] .nyx-ring-panel, .nyx-ring[data-slow] .nyx-ring-panel::after { transition: none; }
-/* The heading is printed on the three nearest faces, inside each panel, so it gets the panel's own perspective.
-   Each ink is picked for its picture; a blend mode would do it live but slows Safari and greys out on mid tones. */
-.nyx-ring-word {
+/* The heading stays put while the faces turn under it: each word has the transform of the left, front or right face, without the spin.
+   Each ink is picked for the picture below; a blend mode would do it live but slows Safari and greys out on mid tones. */
+.nyx-ring-title {
   position: absolute;
-  z-index: 1; /* above the shade */
-  inset: auto 0 9%;
-  text-align: center;
-  white-space: nowrap;
+  z-index: 10;
+  top: 0;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  height: calc(var(--w) * 2 / 3);
   font-size: calc(var(--w) * 0.075);
   line-height: 1;
-  opacity: 0;
-  transition: opacity 0.25s;
+  white-space: nowrap;
   pointer-events: none;
 }
-.nyx-ring-word[data-on] { opacity: 1; transition: opacity 0.4s 0.55s; } /* waits for the last word to go */
-.nyx-ring-word[data-ink="dark"] { color: #0b0b0f; text-shadow: 0 0.02em 0 #8d867b, 0 0.04em 0 #8d867b, 0 0.06em 0 #8d867b, 0 0 0.5em #faf7f2, 0 0 0.2em rgb(250 247 242 / 0.7); }
-.nyx-ring-word[data-ink="light"] { color: #faf7f2; text-shadow: 0 0.02em 0 #8d867b, 0 0.04em 0 #8d867b, 0 0.06em 0 #8d867b, 0 0.1em 0.5em #0b0b0f, 0 0 0.2em rgb(11 11 15 / 0.7); }
-/* Studio backdrop: an orange light behind the pictures, a faint grid wall and film grain. All static, so nothing repaints while the ring turns. */
-.nyx-studio {
-  background: radial-gradient(ellipse 62% 58% at 50% 46%, rgb(255 84 10 / 0.42), rgb(255 60 20 / 0.14) 55%, transparent 100%),
-    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 50% 0 / 64px 64px, linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 50% 0 / 64px 64px, #0b0b0f;
+.nyx-ring-title span {
+  --spin: 0deg;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: calc(var(--w) * 0.06);
+  transition: transform 1.1s cubic-bezier(0.65, 0, 0.2, 1), color 0.3s 0.35s; /* the new face is half way in by then */
 }
+.nyx-ring-stage[data-dragging] .nyx-ring-title span { transition: color 0.2s; }
+.nyx-ring-title [data-ink="dark"] { color: #0b0b0f; }
+.nyx-ring-title [data-ink="light"] { color: #faf7f2; }
+
+/* Studio backdrop: black with film grain. */
+.nyx-studio { background: #0b0b0f; }
 .nyx-studio::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--grain); opacity: 0.13; pointer-events: none; }
 
 /* Disclosure (FAQ) — height animates via grid rows, no JS measuring. */
