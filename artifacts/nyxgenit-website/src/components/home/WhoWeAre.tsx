@@ -1,3 +1,4 @@
+import { LiveGrain } from "./LiveGrain";
 import { SectionHead } from "./SectionHead";
 
 const PILLARS = [
@@ -13,7 +14,8 @@ const ACCENT = "text-[#c9430a]";
 /** 01, Who we are: a warm-paper break between two dark sections; the story as a statement, then four facts as oversized rows that flood with ink on hover. */
 export function WhoWeAre() {
   return (
-    <section id="about" className="surface-paper surface-apricot nyx-section relative overflow-hidden" aria-labelledby="who-title">
+    <section id="about" className="surface-paper surface-apricot nyx-section relative isolate overflow-hidden" aria-labelledby="who-title">
+      <LiveGrain />
       <div className="nyx-wrap">
         <SectionHead n="01" label="Who we are" id="who-title" lines={["Anything is possible", { text: "if you set your mind to it.", className: ACCENT }]} />
 
