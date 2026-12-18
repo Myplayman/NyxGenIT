@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),iframe,video[controls],[tabindex]:not([tabindex="-1"])';
 
 /**
- * Modal shell shared by the booking, SEO-audit and "leaving so soon" popups:
+ * Modal shell shared by the booking, SEO-audit and "working together" (LeavingSoon) popups:
  * portal, solid backdrop (no blur), Escape / backdrop to close, scroll lock,
  * focus trapped inside and returned to the opener on close.
  */

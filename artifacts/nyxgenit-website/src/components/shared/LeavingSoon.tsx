@@ -25,7 +25,7 @@ function markShown() {
   }
 }
 /**
- * "Leaving so soon?" overlay.
+ * "Interested in working together?" overlay (exit intent or timer).
  *
  * Appears at most once per visit, at a random moment 25 to 70 seconds after the
  * site opens, or sooner if a mouse leaves through the top of the window (exit
@@ -84,16 +84,16 @@ export function LeavingSoon() {
       <div className="p-6 md:p-12">
         <div className="nyx-label nyx-muted flex items-center gap-2.5">
           <span className="h-1.5 w-1.5 bg-[var(--orange)]" aria-hidden="true" />
-          Before you go
+          Let's collaborate
         </div>
         <h2 id="leaving-title" className="mt-6 nyx-display-md pr-10">
-          Leaving so soon?
+          Interested in working together?
         </h2>
         <div className="mt-8">
           <ContactForm
             dark
-            title="Tell us what you're trying to achieve"
-            subtitle="A senior strategist will reply within one business day, with ideas, not a sales pitch."
+            title="Tell us what you have in mind"
+            subtitle="A new project, a partnership or just an early idea. A senior strategist will reply within one business day, with ideas, not a sales pitch."
           />
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
