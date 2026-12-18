@@ -13,6 +13,8 @@ const SIZE: Record<string, [number, number]> = {
   "/clients/titleist.webp": [442, 128],
   "/clients/callaway.webp": [426, 245],
   "/clients/ping.webp": [377, 93],
+  "/clients/money-skills.webp": [552, 142],
+  "/clients/hearsay-digital.webp": [464, 140],
 };
 
 /** Review platform marks: Google's G and a Clutch C drawn inline; GoodFirms' shield from goodfirms.co. */
@@ -91,7 +93,7 @@ export function Clients() {
         </button>
       </div>
       <div className="nyx-marquee-wrap mt-10 md:mt-14" data-paused={paused || undefined}>
-        <Marquee label="Client logos" duration={42} gap="gap-4" className="[--mq-gap:1rem]">
+        <Marquee label="Client logos" duration={54} gap="gap-4" className="[--mq-gap:1rem]">
           {row(CLIENTS)}
         </Marquee>
       </div>

@@ -144,4 +144,6 @@ export const CLIENTS: { name: string; logo?: string }[] = [
   { name: "Callaway", logo: "/clients/callaway.webp" },
   { name: "PING", logo: "/clients/ping.webp" },
   { name: "Golfers Shot" },
+  { name: "Money Skills Washington", logo: "/clients/money-skills.webp" },
+  { name: "Hearsay Digital", logo: "/clients/hearsay-digital.webp" },
 ];
