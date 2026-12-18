@@ -31,6 +31,7 @@ const N = PANELS.length;
 const RADIUS = 0.5 / Math.tan(Math.PI / N); // centre to face, in panel widths
 const WORDS = ["A look", "inside", "the studio."]; // over the left, front and right face
 const HOLD = 2400; // ms a picture faces front, turn included
+const CLICK_GAP = 800; // ms between arrow clicks: the 1.1s turn in index.css has all but settled by then
 const ctl = "flex h-11 w-11 items-center justify-center rounded-full border border-white/20 hover:border-[var(--orange)]";
 
 /** Computers get the ring; phones and tablets the scrolling strip, with stills of the websites. */
@@ -58,6 +59,13 @@ function Ring() {
   const [dragging, setDragging] = useState(false);
   const drag = useRef({ x: 0, y: 0, turn: 0, width: 1, at: 0, speed: 0 });
   const run = playing && seen && !dragging;
+
+  // Clicks during a turn are dropped: stacked up, they swing the panels through each other.
+  const turnedAt = useRef(0);
+  useEffect(() => void (turnedAt.current = performance.now()), [turn]);
+  const step = (by: 1 | -1) => {
+    if (performance.now() - turnedAt.current >= CLICK_GAP) setTurn((n) => n + by);
+  };
 
   // Drag sideways to spin, up or down to tilt (a few degrees, so the ring stays inside the section and off the buttons). Letting go eases to the nearest face and the normal tilt.
   const grab = (e: PointerEvent<HTMLDivElement>) => {
@@ -205,13 +213,13 @@ function Ring() {
       <div className="nyx-wrap relative z-10 flex flex-col items-center gap-5">
         <p className={`text-center font-bold transition-opacity ${dragging ? "opacity-0" : ""}`}>{PANELS[front].name}</p>
         <div className="flex gap-3">
-          <button type="button" className={ctl} aria-label="Previous panel" onClick={() => setTurn((n) => n - 1)}>
+          <button type="button" className={ctl} aria-label="Previous panel" onClick={() => step(-1)}>
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <button type="button" className={ctl} aria-label={playing ? "Pause the ring" : "Play the ring"} onClick={() => setPlaying((p) => !p)}>
             {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
           </button>
-          <button type="button" className={ctl} aria-label="Next panel" onClick={() => setTurn((n) => n + 1)}>
+          <button type="button" className={ctl} aria-label="Next panel" onClick={() => step(1)}>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
