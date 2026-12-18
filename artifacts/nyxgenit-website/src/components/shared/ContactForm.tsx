@@ -80,6 +80,8 @@ interface ContactFormProps {
   dark?: boolean;
   title?: string;
   subtitle?: string;
+  /** Booking popup: spacing follows the screen height so every field and the button show at once. */
+  compact?: boolean;
   /** Runs once the enquiry is recorded. */
   onSuccess?: () => void;
 }
@@ -88,6 +90,7 @@ export function ContactForm({
   dark: _dark = false,
   title = "Let's Talk About Your Growth",
   subtitle = "Tell us about your business and we'll be in touch within one business day.",
+  compact = false,
   onSuccess,
 }: ContactFormProps) {
   const uid = useId();
@@ -135,8 +138,12 @@ export function ContactForm({
     }
   };
 
-  const labelClass = "nyx-label block nyx-muted";
-  const errorClass = "text-[hsl(var(--destructive))] text-sm mt-2";
+  const labelClass = `nyx-label block nyx-muted ${compact ? "tracking-[0.06em]" : ""}`;
+  const errorClass = `text-[hsl(var(--destructive))] ${compact ? "text-xs mt-1" : "text-sm mt-2"}`;
+  const fieldClass = `nyx-field ${compact ? "py-[clamp(0.3rem,1.3dvh,0.85rem)]" : ""}`;
+  const chevronClass = `pointer-events-none absolute right-0 h-4 w-4 nyx-muted ${compact ? "bottom-[clamp(0.5rem,1.6dvh,1rem)]" : "bottom-4"}`;
+  const pairClass = compact ? "contents" : "grid @xl:grid-cols-2 gap-6";
+  const span = (cls: string) => (compact ? cls : "");
   const err = (msg?: string, id?: string) =>
     msg ? (
       <p id={id} className={errorClass}>
@@ -178,85 +185,87 @@ export function ContactForm({
   }
 
   return (
-    <div>
-      <div className="mb-8">
+    <div className="@container">
+      <div className={compact ? "max-lg:sr-only mb-[clamp(0.75rem,2.5dvh,2rem)] pr-12" : "mb-8"}>
         <h3 className="nyx-h3 mb-2">{title}</h3>
-        <p className="nyx-body nyx-muted">{subtitle}</p>
+        <p className={`nyx-body nyx-muted ${compact ? "[@media(max-height:47rem)]:hidden" : ""}`}>{subtitle}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="@container space-y-6" noValidate>
-        <div className="grid @xl:grid-cols-2 gap-6">
-          <div>
+      <form onSubmit={handleSubmit(onSubmit)} className={compact ? "grid grid-cols-2 @md:grid-cols-6 gap-x-4 gap-y-[clamp(0.4rem,1.5dvh,1.5rem)]" : "space-y-6"} noValidate>
+        <div className={pairClass}>
+          <div className={span("@md:col-span-2")}>
             <label htmlFor={`${uid}-name`} className={labelClass}>Full name *</label>
-            <input id={`${uid}-name`} {...register("name")} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-e` : undefined} className="nyx-field" />
+            <input id={`${uid}-name`} {...register("name")} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-e` : undefined} className={fieldClass} />
             {err(errors.name?.message, `${uid}-name-e`)}
           </div>
-          <div>
+          <div className={span("@md:col-span-2")}>
             <label htmlFor={`${uid}-company`} className={labelClass}>Company</label>
-            <input id={`${uid}-company`} {...register("company")} autoComplete="organization" className="nyx-field" />
+            <input id={`${uid}-company`} {...register("company")} autoComplete="organization" className={fieldClass} />
           </div>
         </div>
 
-        <div className="grid @xl:grid-cols-2 gap-6">
-          <div>
+        <div className={pairClass}>
+          <div className={span("col-span-2")}>
             <label htmlFor={`${uid}-email`} className={labelClass}>Email *</label>
-            <input id={`${uid}-email`} {...register("email")} required type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-e` : undefined} className="nyx-field" />
+            <input id={`${uid}-email`} {...register("email")} required type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-e` : undefined} className={fieldClass} />
             {err(errors.email?.message, `${uid}-email-e`)}
           </div>
-          <div>
+          <div className={span("col-span-2 @md:col-span-3")}>
             <label htmlFor={`${uid}-phone`} className={labelClass}>Phone *</label>
             <div className="flex items-end gap-3">
               <div className="relative shrink-0">
-                <select {...register("dial")} aria-label="Country code" autoComplete="tel-country-code" className="nyx-field w-[6.5rem] truncate pr-6">
+                <select {...register("dial")} aria-label="Country code" autoComplete="tel-country-code" className={`${fieldClass} w-[6.5rem] truncate pr-6`}>
                   {DIAL_CODES.map(([code, country]) => (
                     <option key={code} value={code}>{`${code} ${country}`}</option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-0 bottom-4 h-4 w-4 nyx-muted" aria-hidden="true" />
+                <ChevronDown className={chevronClass} aria-hidden="true" />
               </div>
-              <input id={`${uid}-phone`} {...phoneField} onChange={(e) => { e.target.value = onlyDigits(e.target.value); phoneField.onChange(e); }} type="tel" inputMode="tel" autoComplete="tel-national" required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${uid}-phone-e` : undefined} className="nyx-field min-w-0 flex-1" />
+              <input id={`${uid}-phone`} {...phoneField} onChange={(e) => { e.target.value = onlyDigits(e.target.value); phoneField.onChange(e); }} type="tel" inputMode="tel" autoComplete="tel-national" required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${uid}-phone-e` : undefined} className={`${fieldClass} min-w-0 flex-1`} />
             </div>
             {err(errors.phone?.message, `${uid}-phone-e`)}
           </div>
         </div>
 
-        <div className="relative">
+        <div className={span("col-span-2 @md:col-span-3")}>
           <label htmlFor={`${uid}-service`} className={labelClass}>Service *</label>
-          <select id={`${uid}-service`} {...register("service")} required aria-invalid={!!errors.service} aria-describedby={errors.service ? `${uid}-service-e` : undefined} className="nyx-field pr-8">
-            <option value="">Select a service</option>
-            {services.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-0 bottom-4 h-4 w-4 nyx-muted" aria-hidden="true" />
+          <div className="relative">
+            <select id={`${uid}-service`} {...register("service")} required aria-invalid={!!errors.service} aria-describedby={errors.service ? `${uid}-service-e` : undefined} className={`${fieldClass} pr-8`}>
+              <option value="">Select a service</option>
+              {services.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+            <ChevronDown className={chevronClass} aria-hidden="true" />
+          </div>
           {err(errors.service?.message, `${uid}-service-e`)}
         </div>
 
-        <div>
+        <div className={span("col-span-2 @md:col-span-4")}>
           <label htmlFor={`${uid}-message`} className={labelClass}>What are you trying to achieve? *</label>
           <textarea
             id={`${uid}-message`}
             {...register("message")}
             required
-            rows={4}
+            rows={compact ? 1 : 4}
             // Grow with the text so nothing scrolls out of sight (smooth scroll swallows scrolling inside it).
             onInput={(e) => { const t = e.currentTarget; t.style.height = "auto"; t.style.height = `${t.scrollHeight}px`; }}
             data-lenis-prevent
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? `${uid}-message-e` : undefined}
-            className="nyx-field resize-none overflow-hidden"
+            className={`${fieldClass} resize-none overflow-hidden ${compact ? "block min-h-[clamp(2.25rem,9dvh,7.5rem)]" : ""}`}
           />
           {err(errors.message?.message, `${uid}-message-e`)}
         </div>
 
         {submitError && (
-          <div role="alert" className="border-l-2 border-[hsl(var(--destructive))] pl-4 py-2 text-sm">
+          <div role="alert" className={`border-l-2 border-[hsl(var(--destructive))] pl-4 py-2 text-sm ${span("col-span-full")}`}>
             {submitError}
           </div>
         )}
 
-        <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-          <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
+        <div className={compact ? "col-span-2 self-end" : "pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6"}>
+          <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className={compact ? "w-full" : "w-full sm:w-auto"}>
             {isSubmitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
             {isSubmitting ? "Sending…" : "Send enquiry"}
             {!isSubmitting && <ArrowUpRight aria-hidden="true" />}

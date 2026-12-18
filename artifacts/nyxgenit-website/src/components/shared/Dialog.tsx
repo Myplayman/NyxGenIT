@@ -60,7 +60,7 @@ export function Dialog({
 
   if (!open || typeof document === "undefined") return null;
   return createPortal(
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 lg:p-6">
       <div className="nyx-dialog-backdrop absolute inset-0 bg-black/85" onClick={onClose} aria-hidden="true" />
       <div
         ref={ref}
@@ -70,7 +70,7 @@ export function Dialog({
         aria-labelledby={labelledBy}
         tabIndex={-1}
         data-lenis-prevent
-        className={`nyx-dialog relative w-full max-h-[94vh] overflow-y-auto bg-[#0b0b0f] text-foreground border border-white/12 rounded-[24px] outline-none ${className}`}
+        className={`nyx-dialog relative w-full max-h-full overflow-y-auto bg-[#0b0b0f] text-foreground border border-white/12 rounded-[24px] outline-none ${className}`}
       >
         <button
           type="button"

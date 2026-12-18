@@ -13,7 +13,7 @@ export function calendlyUrl(): string {
   return `${CONTACT.calendly}?${params.toString()}`;
 }
 
-export function CalendlyEmbed({ height = 720, className = "" }: { height?: number; className?: string }) {
+export function CalendlyEmbed({ height = 720, className = "" }: { height?: number | string; className?: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <div className={`overflow-hidden ${className}`}>
@@ -27,7 +27,6 @@ export function CalendlyEmbed({ height = 720, className = "" }: { height?: numbe
           title="Book a 30-minute strategy call with Nyxgen IT"
           src={calendlyUrl()}
           width="100%"
-          height={height}
           loading="lazy"
           onLoad={() => setLoaded(true)}
           className="relative block w-full border-0 bg-white"

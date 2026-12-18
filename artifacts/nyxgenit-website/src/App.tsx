@@ -142,13 +142,9 @@ function PopupHost() {
   const [seo, setSeo] = useState({ mounted: false, open: false, n: 0 });
   const [, setLocation] = useLocation();
   useEffect(() => {
-    // Phones get the full page instead of a cramped popup: the calendar inline on Contact, the audit on its own page.
+    // Phones get the SEO audit on its own page instead of a cramped popup.
     const phone = () => window.matchMedia("(max-width: 767px)").matches;
-    const b = () => {
-      if (!phone()) return setBooking({ mounted: true, open: true });
-      if (window.location.pathname === "/contact") scrollToId("book");
-      else setLocation("/contact#book");
-    };
+    const b = () => setBooking({ mounted: true, open: true });
     const s = () => {
       if (!phone()) return setSeo((x) => ({ mounted: true, open: true, n: x.n + 1 }));
       if (window.location.pathname === "/seo-audit") document.querySelector<HTMLInputElement>("main input[inputmode=url]")?.focus();
