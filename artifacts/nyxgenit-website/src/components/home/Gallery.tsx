@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type SyntheticEvent } from "react";
 import { flushSync } from "react-dom";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { SplitReveal } from "@/components/nyx/Type";
@@ -234,11 +234,20 @@ function offset(i: number, front: number): number {
   return d > N / 2 ? d - N : d;
 }
 
+/** A dropped download would leave a broken panel until reload: ask again after 1, 2, 4, 8 and 16 seconds. */
+const retry = (e: SyntheticEvent<HTMLImageElement>) => {
+  const img = e.currentTarget;
+  const tries = Number(img.dataset.tries ?? 0);
+  if (tries === 5) return;
+  img.dataset.tries = String(tries + 1);
+  window.setTimeout(() => img.setAttribute("src", img.getAttribute("src")!), 1000 * 2 ** tries); // setting src, even to the same value, loads again
+};
+
 /** Mockups come in two widths; website stills in one. */
 const picture = (p: Panel, sizes: string) =>
   p.src.endsWith(".webp")
-    ? { src: p.src, width: 1080, height: 720 }
-    : { src: `${p.src}-640.webp`, srcSet: `${p.src}-640.webp 640w, ${p.src}.webp 1280w`, sizes, width: 640, height: 478 };
+    ? { src: p.src, width: 1080, height: 720, onError: retry }
+    : { src: `${p.src}-640.webp`, srcSet: `${p.src}-640.webp 640w, ${p.src}.webp 1280w`, sizes, width: 640, height: 478, onError: retry };
 
 /**
  * Infinite strip of the same panels. A CSS marquee drifts on its own;
