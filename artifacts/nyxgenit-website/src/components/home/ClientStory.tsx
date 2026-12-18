@@ -1,31 +1,27 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Play } from "lucide-react";
+import { Dialog } from "@/components/shared/Dialog";
 import { SplitReveal } from "@/components/nyx/Type";
 import { REELS } from "./WorkReel";
 
-/** Client videos: the Money Skills Washington testimonial (supplied, captions burned in) and the short story from nyxgenit.com. */
+/** The short story from nyxgenit.com, then the client reels. */
 const VIDEOS = [
-  {
-    src: "/videos/money-skills-washington.mp4",
-    poster: "/videos/money-skills-washington.jpg",
-    name: "Bryan Knutson, CFP®",
-    role: "Founder, Money Skills Washington",
-  },
-  { src: "/videos/testimonial.mp4", poster: "/videos/testimonial.jpg", name: "Client story", role: "9 seconds" },
+  { src: "/videos/testimonial.mp4", poster: "/videos/testimonial.jpg", name: "Client story", role: "9 seconds", wide: false },
+  ...REELS.map((r) => ({
+    src: `/videos/work/${r.slug}.mp4`,
+    poster: `/videos/work/${r.slug}.jpg`,
+    name: r.name,
+    role: r.tags.join(" · "),
+    wide: !!r.wide,
+  })),
 ];
 
 /**
- * Client videos with native controls; nothing downloads until play, and the
- * preview images only once the grid is near the screen. All of them share one
- * frame size in an even grid.
+ * Client videos as an Instagram-style grid of posters. Hovering pops a tile up;
+ * clicking opens the whole video with sound, and only then does it download.
  */
 export function ClientStory() {
-  const list = useRef<HTMLUListElement>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "800px 0px" });
-    io.observe(list.current!);
-    return () => io.disconnect();
-  }, []);
+  const [playing, setPlaying] = useState<(typeof VIDEOS)[number] | null>(null);
   return (
     <section className="relative overflow-hidden bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="story-title">
       <div className="nyx-wrap">
@@ -41,34 +37,37 @@ export function ClientStory() {
           </p>
         </div>
 
-        {/* Every video in one even grid, all in the same 9:16 frame (the landscape testimonial is letterboxed, never cropped). */}
-        <ul ref={list} className="mx-auto mt-12 grid max-w-[24rem] grid-cols-2 gap-x-4 gap-y-8 sm:max-w-none sm:grid-cols-4 md:mt-16 xl:grid-cols-8">
-          {[
-            ...VIDEOS.map((v) => ({ key: v.src, src: v.src, poster: v.poster, name: v.name, role: v.role })),
-            ...REELS.map((r) => ({
-              key: r.slug,
-              src: `/videos/work/${r.slug}.mp4`,
-              poster: `/videos/work/${r.slug}.jpg`,
-              name: r.name,
-              role: r.tags.join(" · "),
-            })),
-          ].map((v) => (
-            <li key={v.key} data-reveal="up">
-              <video
-                src={v.src}
-                poster={near ? v.poster : undefined}
-                controls
-                playsInline
-                preload="none"
-                aria-label={`${v.name}, ${v.role}`}
-                className="block aspect-[9/16] w-full rounded-[var(--radius-xl)] bg-black object-contain"
-              />
-              <p className="mt-3 text-[0.9375rem] font-bold leading-snug">{v.name}</p>
-              <p className="mt-1 text-[0.8125rem] text-white/60">{v.role}</p>
+        {/* The landscape video takes two cells, so seven videos fill the grid with no gaps (4 x 2, or 2 x 4 on phones). */}
+        <ul className="mt-12 grid grid-flow-dense grid-cols-2 gap-1 sm:grid-cols-4 md:mt-16">
+          {VIDEOS.map((v) => (
+            <li key={v.src} data-reveal="up" className={v.wide ? "col-span-2 aspect-[8/5] sm:aspect-auto" : "aspect-[4/5]"}>
+              <button type="button" onClick={() => setPlaying(v)} aria-label={`Play ${v.name}, ${v.role}`} className="pop-tile">
+                <img src={v.poster} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[inherit] object-cover" />
+                <Play className="absolute right-3 top-3 h-5 w-5 fill-white text-white drop-shadow-[0_1px_3px_rgb(0_0_0/0.6)]" aria-hidden="true" />
+                <span className="pop-tile-label">
+                  <span className="block text-[0.9375rem] font-bold leading-snug">{v.name}</span>
+                  <span className="mt-0.5 block text-[0.8125rem] text-white/80">{v.role}</span>
+                </span>
+              </button>
             </li>
           ))}
         </ul>
       </div>
+
+      <Dialog open={!!playing} onClose={() => setPlaying(null)} label={playing?.name} className={playing?.wide ? "max-w-5xl" : "max-w-[calc(88dvh*9/16)]"}>
+        {playing && (
+          <video
+            data-autofocus
+            src={playing.src}
+            poster={playing.poster}
+            autoPlay
+            controls
+            playsInline
+            aria-label={`${playing.name}, ${playing.role}`}
+            className={`block w-full bg-black object-contain ${playing.wide ? "aspect-video" : "aspect-[9/16]"}`}
+          />
+        )}
+      </Dialog>
     </section>
   );
 }
