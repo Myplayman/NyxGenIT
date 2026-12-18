@@ -562,9 +562,8 @@
 .nyx-ring-title [data-ink="dark"] { color: #0b0b0f; }
 .nyx-ring-title [data-ink="light"] { color: #faf7f2; }
 
-/* Studio backdrop: black with film grain. */
-.nyx-studio { background: #0b0b0f; }
-.nyx-studio::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--grain); opacity: 0.13; pointer-events: none; }
+/* Studio backdrop: black with a faint grid. */
+.nyx-studio { background: linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 50% 0 / 64px 64px, linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 50% 0 / 64px 64px, #0b0b0f; }
 
 /* Disclosure (FAQ) — height animates via grid rows, no JS measuring. */
 .nyx-disclose { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-nyx); }
