@@ -74,7 +74,7 @@ const csTimeline: TimelinePhase[] = [
 
 const csGuarantees: Guarantee[] = [
   { icon: <ShieldCheck className="h-5 w-5" />, title: "SLAs in writing", desc: "First-response and resolution SLAs per channel are in the contract and reported weekly." },
-  { icon: <Calendar className="h-5 w-5" />, title: "30-day exit", desc: "After the minimum term, support runs month to month on a calendar month's notice." },
+  { icon: <Calendar className="h-5 w-5" />, title: "30-day exit", desc: "Support runs month to month. Leave with 30 days' notice." },
   { icon: <Lock className="h-5 w-5" />, title: "Your tenancy, your data", desc: "Helpdesk, knowledge base, telephony and AI logs live in your accounts. We're admins, never owners." },
   { icon: <Repeat className="h-5 w-5" />, title: "Human-in-the-loop AI", desc: "AI hands off to a person on low confidence, complaints or any topic you rule out, never silently." },
 ];

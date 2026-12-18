@@ -74,7 +74,7 @@ const lcTimeline: TimelinePhase[] = [
 
 const lcGuarantees: Guarantee[] = [
   { icon: <ShieldCheck className="h-5 w-5" />, title: "Qualified, or it's not a meeting", desc: "If a booked meeting doesn't meet the agreed bar, it doesn't count and isn't billed." },
-  { icon: <Calendar className="h-5 w-5" />, title: "30-day exit", desc: "After the minimum term, the engagement runs month to month on a calendar month's notice." },
+  { icon: <Calendar className="h-5 w-5" />, title: "30-day exit", desc: "The engagement runs month to month. Leave with 30 days' notice." },
   { icon: <Lock className="h-5 w-5" />, title: "Your CRM, your numbers", desc: "Contacts, calls, recordings and outcomes live in your CRM and dialler accounts, not ours." },
   { icon: <Repeat className="h-5 w-5" />, title: "Compliance-first", desc: "TCPA, GDPR and DNC compliance built into the dialler setup, with documented suppression and consent." },
 ];

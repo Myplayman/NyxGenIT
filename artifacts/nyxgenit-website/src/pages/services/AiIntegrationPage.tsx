@@ -178,7 +178,7 @@ const aiTiers: TierItem[] = [
     "Human-in-the-loop review workflows",
     "30-day post-launch tuning included",
   ], featured: true },
-  { name: "Embedded AI Pod", range: "Monthly retainer", cadence: "monthly · 6-month minimum", tagline: "Ongoing AI engineering and operations, supervised by senior practitioners.", includes: [
+  { name: "Embedded AI Pod", range: "Monthly retainer", cadence: "monthly · no lock-in", tagline: "Ongoing AI engineering and operations, supervised by senior practitioners.", includes: [
     "Solutions architect + AI engineer + reviewer",
     "Two-week delivery sprints with live demos",
     "Cost and quality monitoring dashboards",

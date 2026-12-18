@@ -124,13 +124,13 @@ const dmTiers: TierItem[] = [
     "Launch and first-30-days optimisation",
     "Hand-off pack for in-house teams",
   ]},
-  { name: "Growth Retainer", range: "Monthly retainer", cadence: "monthly · 6-month minimum", tagline: "Ongoing management of two to four channels by a dedicated team.", includes: [
+  { name: "Growth Retainer", range: "Monthly retainer", cadence: "monthly · no lock-in", tagline: "Ongoing management of two to four channels by a dedicated team.", includes: [
     "Senior strategist + channel specialists",
     "Fortnightly working sessions",
     "Monthly performance and financial report",
     "Continuous testing and creative refresh",
   ], featured: true },
-  { name: "Full-Funnel Partner", range: "Embedded partnership", cadence: "monthly · 12-month minimum", tagline: "Your outsourced demand-generation team across paid and organic.", includes: [
+  { name: "Full-Funnel Partner", range: "Embedded partnership", cadence: "monthly · no lock-in", tagline: "Your outsourced demand-generation team across paid and organic.", includes: [
     "Multi-channel pod with shared OKRs",
     "Quarterly business reviews with leadership",
     "Always-on creative studio capacity",
@@ -141,7 +141,7 @@ const dmTiers: TierItem[] = [
 const dmGuarantees: Guarantee[] = [
   { icon: <BarChart3 className="h-5 w-5" />, title: "Real metrics, in plain English", desc: "Reports show pipeline, revenue and ROAS, not just impressions and clicks." },
   { icon: <Lock className="h-5 w-5" />, title: "Your accounts stay yours", desc: "Ad accounts, analytics, CRM and social handles are in your name. We're admins, never owners." },
-  { icon: <Calendar className="h-5 w-5" />, title: "30-day exit", desc: "After the minimum term, retainers run month to month on a calendar month's notice." },
+  { icon: <Calendar className="h-5 w-5" />, title: "30-day exit", desc: "Retainers run month to month. Leave with 30 days' notice." },
   { icon: <Repeat className="h-5 w-5" />, title: "Rework, on us", desc: "Any deliverable that misses the agreed brief is redone at our cost." },
 ];
 

@@ -151,7 +151,7 @@ const webTiers: TierItem[] = [
     "API integrations with your existing stack",
     "30-day post-launch warranty included",
   ], featured: true },
-  { name: "Product Partnership", range: "Monthly retainer", cadence: "monthly · 6-month minimum", tagline: "An embedded engineering team for products that ship every sprint.", includes: [
+  { name: "Product Partnership", range: "Monthly retainer", cadence: "monthly · no lock-in", tagline: "An embedded engineering team for products that ship every sprint.", includes: [
     "Dedicated senior pod (PM + 2 engs + designer)",
     "Two-week sprint cadence with live demos",
     "On-call cover for critical incidents",

@@ -53,7 +53,7 @@ const contactInfo = [
 const faqs: FAQItem[] = [
   { q: "How quickly can you get started?", a: "Usually within 1–2 weeks of signing, sooner for urgent work. Tell us your deadline and we'll say honestly whether it's realistic." },
   { q: "Do you work with small businesses or only enterprises?", a: "Mostly growing businesses with $2M–$100M in revenue, plus fast-growing startups with a clear budget. Fit depends on goals and budget more than headcount." },
-  { q: "What does a typical engagement look like?", a: "A free 30-minute call, then a fixed-price proposal. Marketing usually runs as a retainer with a 6-month minimum; technology and CRM work is scoped per deliverable." },
+  { q: "What does a typical engagement look like?", a: "A free 30-minute call, then a fixed-price proposal. Marketing usually runs as a month-to-month retainer with no long-term contract; technology and CRM work is scoped per deliverable." },
   { q: "Do you offer ongoing support after launch?", a: "Yes. Most move to a small retainer for maintenance, optimisation and advice. It's optional." },
   { q: "Where are you based, and what time zones do you cover?", a: "Our HQ is in SAS Nagar (Mohali), Punjab, India, and the team is remote-first. Between our India and US lines we cover business hours from Asia-Pacific to North America, and your account lead works in your time zone." },
   { q: "Will I sign an NDA and a clear contract?", a: "Yes. We sign your NDA before you share anything sensitive, and every engagement runs under a written agreement covering IP, confidentiality and termination." },

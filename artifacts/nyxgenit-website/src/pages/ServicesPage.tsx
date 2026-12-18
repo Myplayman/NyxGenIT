@@ -129,7 +129,7 @@ const investmentTiers: TierItem[] = [
   {
     name: "Retainer",
     range: "Monthly retainer",
-    cadence: "monthly · 6-month minimum",
+    cadence: "monthly · no lock-in",
     tagline: "Ongoing strategy and delivery on one or two service lines.",
     includes: [
       "Dedicated lead + specialist pod",
@@ -142,7 +142,7 @@ const investmentTiers: TierItem[] = [
   {
     name: "Embedded Partner",
     range: "Embedded partnership",
-    cadence: "monthly · 12-month minimum",
+    cadence: "monthly · no lock-in",
     tagline: "We act as your full digital, marketing, CRM and AI team.",
     includes: [
       "Multi-discipline embedded team",
@@ -155,7 +155,7 @@ const investmentTiers: TierItem[] = [
 
 const guarantees: Guarantee[] = [
   { icon: <FileCheck className="h-5 w-5" />, title: "Fixed scope, no surprises", desc: "Every project starts with a written scope. If it isn't in the scope, you don't pay for it." },
-  { icon: <Calendar className="h-5 w-5" />, title: "30-day exit on retainers", desc: "After the minimum term, retainers run month to month." },
+  { icon: <Calendar className="h-5 w-5" />, title: "30-day exit on retainers", desc: "Retainers run month to month. Leave with 30 days' notice." },
   { icon: <Lock className="h-5 w-5" />, title: "You own everything", desc: "Code, accounts, integrations, content and data are in your name from day one." },
   { icon: <Repeat className="h-5 w-5" />, title: "Rework, on us", desc: "If a deliverable misses the agreed brief, we redo it at our cost." },
 ];
