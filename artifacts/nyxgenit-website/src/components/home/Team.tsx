@@ -5,6 +5,8 @@ const TEAM = [
   { name: "Abhishek Kaushik", role: "Business Head - Client projects & Client Communications", slug: "abhishek-kaushik" },
   { name: "Aman K Bhardwaj", role: "Business Development Manager", slug: "aman-k-bhardwaj" },
   { name: "Adityaveer Singh", role: "Digital Strategist & Operations", slug: "adityaveer-singh" },
+  { name: "Naman Chhabra", role: "Marketing Head", slug: "naman-chhabra" },
+  { name: "Nidhi Gogna", role: "Social Media Manager", slug: "nidhi-gogna" },
 ];
 
 function Portrait({ slug, name, sizes }: { slug: string; name: string; sizes: string }) {
@@ -27,7 +29,7 @@ function Portrait({ slug, name, sizes }: { slug: string; name: string; sizes: st
   );
 }
 
-/** 07, Team (#team, the nav's "Our Team" target). Photos turn from greyscale to colour on hover. */
+/** 07, Team (#team, the nav's "Our Team" target). Photos share one natural colour grade; a border lights up on hover. */
 export function Team() {
   return (
     <section id="team" className="nyx-section relative scroll-mt-24 bg-[#0b0b0f] text-[#faf7f2]" aria-labelledby="team-title">
@@ -43,7 +45,7 @@ export function Team() {
             <p className="mt-1 text-white/70">{CEO.role}</p>
           </div>
 
-          <div className="col-span-12 flex flex-col lg:col-span-7">
+          <div className="col-span-12 lg:col-span-7">
             <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3" data-reveal="stagger">
               {TEAM.map((m) => (
                 <li key={m.slug} className="group">
@@ -53,17 +55,18 @@ export function Team() {
                 </li>
               ))}
             </ul>
-            <figure className="mt-12 border-t border-white/15 pt-8 lg:mt-auto" data-reveal="up">
-              <blockquote>
-                <p className="font-display text-[clamp(1.375rem,2.4vw,2.25rem)] font-extrabold uppercase leading-[1.05]">
-                  <span className="nyx-grad-text">“</span>NyxGen Transitions was founded on the principle of keeping people first.<span className="nyx-grad-text">”</span>
-                </p>
-              </blockquote>
-              <figcaption className="mt-4 text-[0.875rem] text-white/70">
-                {CEO.name}, {CEO.role}, NyxGen Transitions
-              </figcaption>
-            </figure>
           </div>
+
+          <figure className="col-span-12 border-t border-white/15 pt-8" data-reveal="up">
+            <blockquote>
+              <p className="font-display text-[clamp(1.375rem,2.4vw,2.25rem)] font-extrabold uppercase leading-[1.05]">
+                <span className="nyx-grad-text">“</span>NyxGen Transitions was founded on the principle of keeping people first.<span className="nyx-grad-text">”</span>
+              </p>
+            </blockquote>
+            <figcaption className="mt-4 text-[0.875rem] text-white/70">
+              {CEO.name}, {CEO.role}, NyxGen Transitions
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
