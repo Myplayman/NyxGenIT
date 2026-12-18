@@ -16,6 +16,7 @@ export const LOCATION_SERVICES = [
   { label: "Local SEO services", href: "/services/local-seo", slugs: ["local-seo", "google-business-profile", "online-review-management", "seo-for-small-business", "core-web-vitals", "link-building"] },
   { label: "Digital marketing agency", href: "/digital-marketing", slugs: ["seo-services", "google-ads", "social-media-marketing", "content-marketing", "landing-page-design", "online-reputation-management"] },
   { label: "Google Ads agency", href: "/services/google-ads", slugs: ["google-ads", "performance-max", "shopping-ads", "google-local-service-ads", "remarketing-ads", "youtube-ads"] },
+  { label: "SEO outsourcing company", href: "/services/seo-outsourcing", slugs: ["seo-outsourcing", ...SEO_SLUGS.slice(1)] },
 ];
 
 /** US states and cities: one "Digital Marketing Agency <place>" page each, grouped by state. */
@@ -75,10 +76,12 @@ export const US_LOCATIONS: [string, string[]][] = [
 
 const kebab = (s: string) => s.toLowerCase().replace(/,/g, "").replace(/\s+/g, "-");
 const US_SERVICE = { label: "Digital Marketing Agency", href: "/digital-marketing", slugs: LOCATION_SERVICES[3].slugs };
+const US_SEO_OUTSOURCING = LOCATION_SERVICES[5];
 
 /**
  * One page per phrase, e.g. { slug: "seo-agency-in-panchkula", name: "SEO agency in Panchkula" } (India)
- * or { slug: "digital-marketing-agency-boston-massachusetts", name: "Digital Marketing Agency Boston, Massachusetts" } (US).
+ * or { slug: "digital-marketing-agency-boston-massachusetts", name: "Digital Marketing Agency Boston, Massachusetts" } and
+ * { slug: "seo-outsourcing-company-in-massachusetts", name: "SEO outsourcing company in Massachusetts" } (US).
  * `group` is the city (India) or state (US) that the footer and "More in" list group by.
  */
 export const LOCATION_PAGES = [
@@ -95,4 +98,13 @@ export const LOCATION_PAGES = [
       service: US_SERVICE,
     })),
   ),
+  // One "SEO outsourcing company in <state>" page per US state (states only, not cities), after the agency pages.
+  ...US_LOCATIONS.map(([state]) => ({
+    slug: `seo-outsourcing-company-in-${kebab(state)}`,
+    name: `SEO outsourcing company in ${state}`,
+    loc: state,
+    group: state,
+    country: "United States",
+    service: US_SEO_OUTSOURCING,
+  })),
 ];

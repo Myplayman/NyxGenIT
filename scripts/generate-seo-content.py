@@ -44,10 +44,11 @@ _kebab = lambda t: re.sub(r"\s+", "-", t.lower())
 _places = re.findall(r'"([A-Z][A-Za-z ]+)"', re.sub(r"/\*.*?\*/|//[^\n]*", "", LOC[LOC.index("TARGET_LOCATIONS"):LOC.index("LOCATION_SERVICES")], flags=re.S))
 _labels = re.findall(r'label: "([^"]+)"', LOC[LOC.index("LOCATION_SERVICES"):LOC.index("US_LOCATIONS")])
 ROUTES += ["/" + _kebab(l) + "-in-" + _kebab(p) for p in _places for l in _labels]
-# US pages: /digital-marketing-agency-<state> and /digital-marketing-agency-<city>-<state>.
+# US pages: /digital-marketing-agency-<state> and -<city>-<state>, plus /seo-outsourcing-company-in-<state>.
 for _state, _cities in re.findall(r'\["([A-Za-z ]+)", \[([^\]]*)\]\]', LOC):
     for _p in [_state] + [c + " " + _state for c in re.findall(r'"([^"]+)"', _cities)]:
         ROUTES.append("/digital-marketing-agency-" + _kebab(_p))
+    ROUTES.append("/seo-outsourcing-company-in-" + _kebab(_state))
 NAV = [["/", "Home"], ["/services", "Services"], ["/digital-marketing", "Digital marketing"],
        ["/web-software", "Web & software development"], ["/hubspot-crm", "HubSpot, Salesforce & Marketo"],
        ["/ai-integration", "AI integration"], ["/lead-closing", "Lead closing"], ["/customer-support", "Customer support"],
