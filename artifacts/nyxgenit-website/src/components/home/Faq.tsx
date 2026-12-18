@@ -21,7 +21,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: "Will I be locked in?",
-    a: "Project work has no ongoing commitment. Retainers run for a 6-month minimum (so we can actually deliver compounding results), then go month-to-month with a calendar month's notice. You own all code, accounts, content and data from day one, no exceptions.",
+    a: "No. There are no long-term contracts: project work has no ongoing commitment, and retainers run month to month with 30 days' notice. You own all code, accounts, content and data from day one, no exceptions.",
   },
   {
     q: "Do you guarantee specific results, like leads, rankings or revenue?",
