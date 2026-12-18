@@ -165,6 +165,7 @@
     radial-gradient(ellipse 60% 70% at 92% 85%, #efc9c0 0%, transparent 70%),
     linear-gradient(160deg, #f6e1cb 0%, #f2d6c6 55%, #eecfc4 100%);
 }
+[data-live-grain] { --grain: none; } /* LiveGrain.tsx draws it instead */
 .surface-peach {
   background-color: #f6c3a6;
   background-image: var(--grain),
@@ -497,7 +498,7 @@
 
 /* Studio ring (Gallery): panels stand in a circle, seen slightly from above so the far side shows over the top.
    Each panel carries the whole 3D transform and a z-index, so no browser has to depth-sort them (preserve-3d). */
-.nyx-ring-stage { --w: min(64vw, 60vh, 34rem); position: relative; margin-block: calc(var(--w) * 0.14) calc(var(--w) * 0.2); } /* margins fit what perspective adds */
+.nyx-ring-stage { --w: min(46vw, 72vh, 48rem); position: relative; margin-block: calc(var(--w) * 0.04) calc(var(--w) * 0.2); } /* the whole ring is 1.97 x --w wide; margins fit what perspective adds */
 .nyx-ring {
   --r: calc(var(--w) * var(--radius)); /* worked out in Gallery.tsx: CSS tan() is missing in older browsers */
   position: relative;
@@ -527,29 +528,29 @@
 .nyx-ring-stage[data-dragging] { cursor: grabbing; }
 .nyx-ring-stage[data-dragging] .nyx-ring-panel { transition: none; }
 .nyx-ring[data-slow] .nyx-ring-panel, .nyx-ring[data-slow] .nyx-ring-panel::after { transition: none; }
-/* The heading lies on the ring. Each ink is picked for the panel behind it; a blend mode would do it live but slows Safari and greys out on mid tones. */
-.nyx-ring-title {
+/* The heading is printed on the three nearest faces, inside each panel, so it gets the panel's own perspective.
+   Each ink is picked for its picture; a blend mode would do it live but slows Safari and greys out on mid tones. */
+.nyx-ring-word {
   position: absolute;
-  z-index: 10;
-  left: 50%;
-  top: 104%; /* the tilt draws the front panel lower than its box: this is its bottom quarter */
-  width: calc(var(--w) * 2.2);
-  transform: translate(-50%, -50%);
+  z-index: 1; /* above the shade */
+  inset: auto 0 9%;
   text-align: center;
-  font-size: calc(var(--w) * 0.07);
+  white-space: nowrap;
+  font-size: calc(var(--w) * 0.075);
   line-height: 1;
+  opacity: 0;
+  transition: opacity 0.25s;
   pointer-events: none;
 }
-.nyx-ring-title span { transition: color 0.3s 0.35s, text-shadow 0.3s 0.35s; }
-.nyx-ring-title { transition: color 0.3s 0.35s, text-shadow 0.3s 0.35s, opacity 0.3s; }
-.nyx-ring-stage[data-dragging] .nyx-ring-title { opacity: 0; } /* a tilted ring no longer lines up with the words */
-.nyx-ring-title[data-ink="dark"], .nyx-ring-title [data-ink="dark"] { color: #0b0b0f; text-shadow: 0 0 0.5em #faf7f2, 0 0 0.2em rgb(250 247 242 / 0.7); }
-.nyx-ring-title[data-ink="light"], .nyx-ring-title [data-ink="light"] { color: #faf7f2; text-shadow: 0 0 0.5em #0b0b0f, 0 0 0.2em rgb(11 11 15 / 0.7); }
-@media (min-width: 1024px) {
-  .nyx-ring-title { display: grid; grid-template-columns: 0.6fr 1fr 0.6fr; align-items: center; top: 98%; font-size: calc(var(--w) * 0.055); }
-  .nyx-ring-title > span:first-child { text-align: right; padding-right: 1em; }
-  .nyx-ring-title > span:last-child { text-align: left; padding-left: 1em; }
+.nyx-ring-word[data-on] { opacity: 1; transition: opacity 0.4s 0.55s; } /* waits for the last word to go */
+.nyx-ring-word[data-ink="dark"] { color: #0b0b0f; text-shadow: 0 0.02em 0 #8d867b, 0 0.04em 0 #8d867b, 0 0.06em 0 #8d867b, 0 0 0.5em #faf7f2, 0 0 0.2em rgb(250 247 242 / 0.7); }
+.nyx-ring-word[data-ink="light"] { color: #faf7f2; text-shadow: 0 0.02em 0 #8d867b, 0 0.04em 0 #8d867b, 0 0.06em 0 #8d867b, 0 0.1em 0.5em #0b0b0f, 0 0 0.2em rgb(11 11 15 / 0.7); }
+/* Studio backdrop: an orange light behind the pictures, a faint grid wall and film grain. All static, so nothing repaints while the ring turns. */
+.nyx-studio {
+  background: radial-gradient(ellipse 62% 58% at 50% 46%, rgb(255 84 10 / 0.42), rgb(255 60 20 / 0.14) 55%, transparent 100%),
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 50% 0 / 64px 64px, linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 50% 0 / 64px 64px, #0b0b0f;
 }
+.nyx-studio::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--grain); opacity: 0.13; pointer-events: none; }
 
 /* Disclosure (FAQ) — height animates via grid rows, no JS measuring. */
 .nyx-disclose { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-nyx); }

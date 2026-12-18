@@ -30,6 +30,7 @@ const PANELS: Panel[] = [
 
 const N = PANELS.length;
 const RADIUS = 0.5 / Math.tan(Math.PI / N); // centre to face, in panel widths
+const WORDS = ["A look", "inside", "the studio."]; // on the left, front and right face
 const HOLD = 2400; // ms a picture faces front, turn included
 const ctl = "flex h-11 w-11 items-center justify-center rounded-full border border-white/20 hover:border-[var(--orange)]";
 
@@ -60,7 +61,7 @@ function Ring() {
   const drag = useRef({ x: 0, y: 0, turn: 0, width: 1, at: 0, speed: 0 });
   const run = playing && seen && !dragging;
 
-  // Drag sideways to spin, up or down to tilt. Letting go eases to the nearest face and the normal tilt.
+  // Drag sideways to spin, up or down to tilt (10 degrees at most, so the ring stays inside the section). Letting go eases to the nearest face and the normal tilt.
   const grab = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || !e.isPrimary) return;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -77,7 +78,7 @@ function Ring() {
     const face = Math.round(at);
     if (face !== turn) flushSync(() => setTurn(face)); // same frame as --spin below, or the ring would jump
     e.currentTarget.style.setProperty("--spin", `${((face - at) * 360) / N}deg`);
-    e.currentTarget.style.setProperty("--tilt", `${Math.max(-26, Math.min(20, (d.y - e.clientY) * 0.15))}deg`);
+    e.currentTarget.style.setProperty("--tilt", `${Math.max(-10, Math.min(10, (d.y - e.clientY) * 0.08))}deg`);
   };
   const release = (e: PointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
@@ -108,7 +109,9 @@ function Ring() {
 
   useEffect(() => {
     if (!run) return;
-    const next = () => setTurn((n) => n + 1);
+    // Turn only on a drawn frame: timers keep firing in a hidden tab, and the missed turns would all spin by at once on return.
+    let raf = 0;
+    const next = () => void (raf = requestAnimationFrame(() => setTurn((n) => n + 1)));
     let t = window.setTimeout(() => {
       // Let a video that has started finish. One still loading is skipped and plays next time round.
       const v = videos.current[front];
@@ -116,7 +119,10 @@ function Ring() {
       if (left > 0) t = window.setTimeout(next, left * 1000 + 800);
       else next();
     }, HOLD);
-    return () => window.clearTimeout(t);
+    return () => {
+      window.clearTimeout(t);
+      cancelAnimationFrame(raf);
+    };
   }, [turn, front, run]);
 
   // Watch the frame rate for the first stretch in view. Two slow seconds in a row and the ring fades between faces, with stills
@@ -156,11 +162,13 @@ function Ring() {
   }, [front, run]);
 
   return (
-    <section ref={root} className="relative isolate overflow-hidden bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
+    <section ref={root} className="nyx-studio relative isolate overflow-hidden py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" className="sr-only">A look inside the studio.</h2>
       <div className="nyx-ring-stage" data-dragging={dragging || undefined} onPointerDown={grab} onPointerMove={move} onPointerUp={release} onPointerCancel={release}>
         <ul key={slow && !dragging ? turn : 0} data-slow={slow || undefined} className="nyx-ring" style={{ "--radius": RADIUS } as CSSProperties}>
           {PANELS.map((p, i) => {
-            const away = Math.abs(offset(i, front));
+            const side = offset(i, front);
+            const away = Math.abs(side);
             return (
               <li key={p.src} className="nyx-ring-panel" style={{ "--angle": `${((i - turn) * 360) / N}deg`, "--shade": [0, 0.3, 0.45, 0.2][away], zIndex: N - away } as CSSProperties}>
                 {p.video && withVideo ? (
@@ -178,7 +186,7 @@ function Ring() {
                   />
                 ) : (
                   <img
-                    {...picture(p, "544px")}
+                    {...picture(p, "768px")}
                     alt={p.alt}
                     draggable={false}
                     loading="lazy"
@@ -186,16 +194,19 @@ function Ring() {
                     className="h-full w-full object-cover"
                   />
                 )}
+                {/* Every face carries all three words and shows the one for where it stands, so the heading turns with the ring. */}
+                {WORDS.map((word, w) => (
+                  <span key={word} aria-hidden="true" data-ink={p.ink} data-on={w === side + 1 || undefined} className="nyx-ring-word font-display font-extrabold uppercase">
+                    {word}
+                  </span>
+                ))}
               </li>
             );
           })}
         </ul>
-        <h2 id="gallery-title" className="nyx-ring-title font-display font-extrabold uppercase" data-ink={PANELS[front].ink}>
-          <span data-ink={ink(front - 1)}>A look</span> <span data-ink={ink(front)}>inside</span> <span data-ink={ink(front + 1)}>the studio.</span>
-        </h2>
       </div>
       <div className="nyx-wrap relative z-10 flex flex-col items-center gap-5">
-        <p className="text-center">
+        <p className={`text-center transition-opacity ${dragging ? "opacity-0" : ""}`}>
           <span className="block font-bold">{PANELS[front].name}</span>
           <span className="mt-1 block text-[0.875rem] text-white/60">{PANELS[front].kind}</span>
         </p>
@@ -214,8 +225,6 @@ function Ring() {
     </section>
   );
 }
-
-const ink = (i: number) => PANELS[(i + N) % N].ink;
 
 /** Faces between panel `i` and the front one, the short way round (-3 to 3). */
 function offset(i: number, front: number): number {
@@ -270,7 +279,7 @@ function Strip() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
+    <section className="nyx-studio relative isolate overflow-hidden py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
       <div className="nyx-wrap">
         <SplitReveal id="gallery-title" className="nyx-display-md" lines={["A look inside", { text: "the studio.", className: "text-white/60" }]} />
       </div>
