@@ -497,7 +497,7 @@
 
 /* Studio ring (Gallery): panels stand in a circle, seen slightly from above so the far side shows over the top.
    Each panel carries the whole 3D transform and a z-index, so no browser has to depth-sort them (preserve-3d). */
-.nyx-ring-stage { --w: min(64vw, 60vh, 34rem); position: relative; margin-block: calc(var(--w) * 0.14) calc(var(--w) * 0.2); } /* on phones the side panels run off the edges; margins fit what perspective adds */
+.nyx-ring-stage { --w: min(64vw, 60vh, 34rem); position: relative; margin-block: calc(var(--w) * 0.14) calc(var(--w) * 0.2); } /* margins fit what perspective adds */
 .nyx-ring {
   --r: calc(var(--w) * var(--radius)); /* worked out in Gallery.tsx: CSS tan() is missing in older browsers */
   position: relative;
@@ -545,12 +545,6 @@
 .nyx-ring-stage[data-dragging] .nyx-ring-title { opacity: 0; } /* a tilted ring no longer lines up with the words */
 .nyx-ring-title[data-ink="dark"], .nyx-ring-title [data-ink="dark"] { color: #0b0b0f; text-shadow: 0 0 0.5em #faf7f2, 0 0 0.2em rgb(250 247 242 / 0.7); }
 .nyx-ring-title[data-ink="light"], .nyx-ring-title [data-ink="light"] { color: #faf7f2; text-shadow: 0 0 0.5em #0b0b0f, 0 0 0.2em rgb(11 11 15 / 0.7); }
-@media (max-width: 1023px) {
-  /* The side panels are cut off here, so the whole heading sits on the front one. */
-  .nyx-ring-title { width: var(--w); }
-  .nyx-ring-title > span { color: inherit !important; text-shadow: inherit !important; }
-  .nyx-ring-title > span:last-child { display: block; }
-}
 @media (min-width: 1024px) {
   .nyx-ring-title { display: grid; grid-template-columns: 0.6fr 1fr 0.6fr; align-items: center; top: 98%; font-size: calc(var(--w) * 0.055); }
   .nyx-ring-title > span:first-child { text-align: right; padding-right: 1em; }

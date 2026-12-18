@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { SplitReveal } from "@/components/nyx/Type";
+import { Marquee } from "@/components/shared/Marquee";
 import { motionAllowed } from "@/lib/motion";
 import { wantsLessMotion } from "@/lib/perf";
 
@@ -31,12 +33,18 @@ const RADIUS = 0.5 / Math.tan(Math.PI / N); // centre to face, in panel widths
 const HOLD = 2400; // ms a picture faces front, turn included
 const ctl = "flex h-11 w-11 items-center justify-center rounded-full border border-white/20 hover:border-[var(--orange)]";
 
+/** Computers get the ring; phones and tablets the scrolling strip, with stills of the websites. */
+export function Gallery() {
+  const [computer] = useState(() => window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches);
+  return computer ? <Ring /> : <Strip />;
+}
+
 /**
  * A ring of panels that turns one face at a time (CSS 3D, styles in index.css).
  * Only transform and opacity change, so the graphics card does the work. The
  * website videos are small recordings, fetched before they come into view.
  */
-export function Gallery() {
+function Ring() {
   const root = useRef<HTMLElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [turn, setTurn] = useState(0); // keeps counting up or down, so the ring never spins back
@@ -153,7 +161,6 @@ export function Gallery() {
         <ul key={slow && !dragging ? turn : 0} data-slow={slow || undefined} className="nyx-ring" style={{ "--radius": RADIUS } as CSSProperties}>
           {PANELS.map((p, i) => {
             const away = Math.abs(offset(i, front));
-            const mockup = !p.src.endsWith(".webp");
             return (
               <li key={p.src} className="nyx-ring-panel" style={{ "--angle": `${((i - turn) * 360) / N}deg`, "--shade": [0, 0.3, 0.45, 0.2][away], zIndex: N - away } as CSSProperties}>
                 {p.video && withVideo ? (
@@ -171,9 +178,7 @@ export function Gallery() {
                   />
                 ) : (
                   <img
-                    src={mockup ? `${p.src}-640.webp` : p.src}
-                    srcSet={mockup ? `${p.src}-640.webp 640w, ${p.src}.webp 1280w` : undefined}
-                    sizes={mockup ? "(min-width: 850px) 544px, 64vw" : undefined}
+                    {...picture(p, "544px")}
                     alt={p.alt}
                     draggable={false}
                     loading="lazy"
@@ -216,4 +221,76 @@ const ink = (i: number) => PANELS[(i + N) % N].ink;
 function offset(i: number, front: number): number {
   const d = (i - front + N) % N;
   return d > N / 2 ? d - N : d;
+}
+
+/** Mockups come in two widths; website stills in one. */
+const picture = (p: Panel, sizes: string) =>
+  p.src.endsWith(".webp")
+    ? { src: p.src, width: 1080, height: 720 }
+    : { src: `${p.src}-640.webp`, srcSet: `${p.src}-640.webp 640w, ${p.src}.webp 1280w`, sizes, width: 640, height: 478 };
+
+/**
+ * Infinite strip of the same panels. A CSS marquee drifts on its own;
+ * scrolling the page speeds it up briefly (playbackRate on the running
+ * animation, eased back to 1 in one short rAF loop). Pauses on hover and with
+ * its button.
+ */
+function Strip() {
+  const track = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el || !motionAllowed() || typeof el.getAnimations !== "function") return;
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let rate = 1;
+    let target = 1;
+    let raf = 0;
+    const tick = () => {
+      target += (1 - target) * 0.06;
+      rate += (target - rate) * 0.12;
+      const anim = el.getAnimations()[0];
+      const done = Math.abs(rate - 1) < 0.01 && Math.abs(target - 1) < 0.01;
+      if (anim) anim.playbackRate = done ? 1 : rate;
+      raf = done ? 0 : requestAnimationFrame(tick);
+    };
+    const onScroll = () => {
+      const now = performance.now();
+      const speed = Math.abs(window.scrollY - lastY) / Math.max(16, now - lastT); // px per ms
+      lastY = window.scrollY;
+      lastT = now;
+      target = Math.max(target, Math.min(5, 1 + speed * 2.5));
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <section className="relative overflow-hidden bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
+      <div className="nyx-wrap">
+        <SplitReveal id="gallery-title" className="nyx-display-md" lines={["A look inside", { text: "the studio.", className: "text-white/60" }]} />
+      </div>
+      <Marquee ref={track} label="NyxGen websites and brand mockups" controls duration={70} gap="gap-4 md:gap-5" className="mt-10 md:mt-14 [--mq-gap:1rem] md:[--mq-gap:1.25rem]">
+        {/* Two passes so one copy is wider than a large screen; the second pass is hidden from screen readers. */}
+        {[0, 1].flatMap((pass) =>
+          PANELS.map((p) => (
+            <img
+              key={`${p.src}-${pass}`}
+              {...picture(p, "(min-width: 768px) 430px, 295px")}
+              alt={pass ? "" : p.alt}
+              aria-hidden={pass ? true : undefined}
+              data-repeat={pass ? true : undefined}
+              loading="lazy"
+              decoding="async"
+              className="h-[220px] w-auto shrink-0 rounded-[var(--radius-lg)] object-cover md:h-[320px]"
+            />
+          )),
+        )}
+      </Marquee>
+    </section>
+  );
 }
