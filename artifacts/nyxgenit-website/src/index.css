@@ -506,7 +506,6 @@
   height: calc(var(--w) * 2 / 3);
   margin-inline: auto;
 }
-.nyx-ring[data-slow] { animation: nyx-fade 0.4s ease-out; }
 .nyx-ring-panel, .nyx-ring-title span {
   position: absolute;
   inset: 0 -0.5px;
@@ -537,7 +536,6 @@
 .nyx-ring-stage { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } /* pan-y: swiping up or down still scrolls the page */
 .nyx-ring-stage[data-dragging] { cursor: grabbing; }
 .nyx-ring-stage[data-dragging] .nyx-ring-panel { transition: none; }
-.nyx-ring[data-slow] .nyx-ring-panel, .nyx-ring[data-slow] .nyx-ring-panel::after { transition: none; }
 /* The heading stays put while the faces turn under it: each word has the transform of the left, front or right face, without the spin.
    Each ink is picked for the picture below; a blend mode would do it live but slows Safari and greys out on mid tones. */
 .nyx-ring-title {

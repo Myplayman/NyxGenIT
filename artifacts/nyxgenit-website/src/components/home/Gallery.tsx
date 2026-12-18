@@ -52,7 +52,6 @@ function Ring() {
   const [withVideo, setWithVideo] = useState(motionAllowed);
   const [near, setNear] = useState(false);
   const [seen, setSeen] = useState(false);
-  const [slow, setSlow] = useState(false);
   const strikes = useRef(0);
   const checks = useRef(0);
   const front = ((turn % N) + N) % N;
@@ -113,7 +112,8 @@ function Ring() {
     const next = () => void (raf = requestAnimationFrame(() => setTurn((n) => n + 1)));
     let t = window.setTimeout(() => {
       // Let a video that has started finish. One still loading is skipped and plays next time round.
-      const v = videos.current[front];
+      // Not on the very first face: the ring should be seen turning soon after it comes into view.
+      const v = turn === 0 ? null : videos.current[front];
       const left = v && v.currentTime > 0 ? v.duration - v.currentTime : 0;
       if (left > 0) t = window.setTimeout(next, left * 1000 + 800);
       else next();
@@ -124,10 +124,10 @@ function Ring() {
     };
   }, [turn, front, run]);
 
-  // Watch the frame rate for the first stretch in view. Two slow seconds in a row and the ring fades between faces, with stills
-  // for the videos. Under 24, not 30: iPhones in Low Power Mode are capped at 30 and still look fine.
+  // Watch the frame rate for the first stretch in view. Two slow seconds in a row and stills replace the videos;
+  // the ring itself keeps turning. Under 24, not 30: iPhones in Low Power Mode are capped at 30 and still look fine.
   useEffect(() => {
-    if (!run || slow) return;
+    if (!run || !withVideo) return;
     let start = performance.now();
     let frames = 0;
     let raf = requestAnimationFrame(function tick(now) {
@@ -136,7 +136,6 @@ function Ring() {
         // Under 5 is a covered or background window, not a slow device.
         if (frames >= 5) strikes.current = frames < 24 ? strikes.current + 1 : 0;
         if (strikes.current === 2) {
-          setSlow(true);
           setWithVideo(false);
           return;
         }
@@ -147,7 +146,7 @@ function Ring() {
       raf = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(raf);
-  }, [run, slow]);
+  }, [run, withVideo]);
 
   useEffect(() => {
     videos.current.forEach((v, i) => {
@@ -163,7 +162,7 @@ function Ring() {
   return (
     <section ref={root} className="nyx-studio relative isolate overflow-hidden py-16 text-[#faf7f2] md:py-24" aria-labelledby="gallery-title">
       <div className="nyx-ring-stage" style={{ "--radius": RADIUS } as CSSProperties} data-dragging={dragging || undefined} onPointerDown={grab} onPointerMove={move} onPointerUp={release} onPointerCancel={release}>
-        <ul key={slow && !dragging ? turn : 0} data-slow={slow || undefined} className="nyx-ring">
+        <ul className="nyx-ring">
           {PANELS.map((p, i) => {
             const away = Math.abs(offset(i, front));
             return (
