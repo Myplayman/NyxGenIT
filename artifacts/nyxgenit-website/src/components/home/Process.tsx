@@ -59,7 +59,7 @@ export function Process() {
           {STEPS.map((s, i) => (
             <li
               key={s.title}
-              className="relative isolate flex min-h-[16rem] flex-col overflow-hidden rounded-[var(--radius-2xl)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] p-7 text-[#0b0b0f] md:p-10 lg:min-h-[20rem]"
+              className="relative isolate flex min-h-[16rem] flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 text-[#0b0b0f] md:p-10 lg:min-h-[20rem]"
               style={{ background: CHART[i] }}
             >
               <div className="flex items-start justify-between gap-4">

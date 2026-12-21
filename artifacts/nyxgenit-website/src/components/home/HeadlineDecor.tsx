@@ -13,7 +13,7 @@ export function inSeason(d = new Date()) {
  * a real letterform measured from the font (cap line, baseline, glyph centre):
  *   1. A Santa hat worn by the W of WE, holly tucked on the full stop of WORK.
  *   2. The A of MAKE becomes a tree with a star on top; a bauble hangs from the full stop of WORK.
- *   3. The hat on the last E of the second MAKE, holly on the full stop of WORK.
+ *   3. The hat on the corner of the last E of the second MAKE, holly on the full stop of WORK.
  * All sizes are in cap heights, so the set scales with the headline. Visual only:
  * click-through and hidden from screen readers. Shown 1 December to 6 January.
  */
@@ -47,7 +47,7 @@ const SETS: Piece[][] = [
     { name: "bauble", ratio: BAUBLE, at: { line: 7, char: "period" }, w: 0.58, fit: "hang", tilt: 0 },
   ],
   [
-    { name: "hat", ratio: HAT, at: { line: 5, char: "last-letter" }, w: 1.05, fit: "wear", tilt: 10, dx: -0.02 },
+    { name: "hat", ratio: HAT, at: { line: 5, char: "last-letter" }, w: 0.85, fit: "wear", tilt: 14, dx: 0.6 },
     { name: "holly", ratio: HOLLY, at: { line: 7, char: "period" }, w: 0.8, fit: "dot", tilt: 8 },
   ],
 ];

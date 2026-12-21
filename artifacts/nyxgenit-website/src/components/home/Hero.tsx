@@ -31,26 +31,25 @@ export function Hero() {
       <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 overflow-hidden" />
       <HeroParticles />
       <div className="nyx-wrap relative flex flex-1 flex-col">
-        <p className="nyx-label nyx-load" style={d(60)}>
-          NyxGen Transitions, digital growth studio
-        </p>
-
-        <div className="mt-6 grid flex-1 grid-cols-12 content-end items-end gap-x-6 gap-y-6 md:mt-8">
+        <div className="grid flex-1 grid-cols-12 content-center items-end gap-x-6 gap-y-6">
+          <p className="nyx-label nyx-load col-span-12" style={d(60)}>
+            NyxGen Transitions, digital growth studio
+          </p>
           <div className="relative col-span-12">
-            {/* "THEN WE MAKE" is about 14.3em wide in Syne 800: sized to fit 10 of 12 columns, clear of the mascot, from
-                tablets up. Phones: "WE MAKE IT." stays on one line. Capped by screen height so the call to action shows. */}
+            {/* "THEN WE MAKE" is about 13.4em wide in Syne 800. Phones and tablets: it fills the row on one line. Laptops up:
+                leaves room for the mascot beside it (.guy-slot in index.css uses the same size), capped by screen height. */}
             <SplitReveal
               as="h1"
               id="hero-title"
               trigger="load"
               delay={0.1}
-              className="nyx-display-xl text-[clamp(min(2.25rem,8.8vw),min(5.2vw,9svh),5rem)] !leading-[0.88]"
+              className="nyx-display-xl text-[6.7vw] lg:text-[min(5.2vw,9svh,5rem)] !leading-[0.88]"
               lines={["We make it.", "Then we make", { text: "it work.", className: "nyx-grad-words" }]}
             />
             <HeadlineDecor titleId="hero-title" />
           </div>
-          <div className="col-span-12 md:col-span-7 lg:col-span-6">
-            <p className="nyx-load flex flex-wrap items-center gap-x-3 gap-y-1 text-[1.0625rem] font-bold" style={d(320)}>
+          <div className="col-span-12 lg:col-span-5">
+            <p className="nyx-load flex items-center gap-x-2 whitespace-nowrap text-[min(1.0625rem,3.7vw)] font-bold sm:gap-x-3" style={d(320)}>
               <span>Digital growth</span>
               <span className="text-[var(--orange)]" aria-hidden="true">|</span>
               <span>Creative solutions</span>
@@ -61,8 +60,8 @@ export function Hero() {
               Digital marketing, web and software, CRM, AI and lead closing from a quality team. Based in India, working with clients worldwide.
             </p>
           </div>
-          <div className="col-span-12 md:col-span-5 lg:col-span-6 md:justify-self-end">
-            <div className="nyx-load flex flex-wrap items-center gap-x-6 gap-y-4 max-lg:items-end md:justify-end" style={d(480)}>
+          <div className="col-span-12 lg:col-span-7 lg:justify-self-end">
+            <div className="nyx-load grid grid-cols-[auto_1fr] items-center justify-items-start gap-y-3 max-[349px]:grid-cols-1 sm:grid-cols-[auto_auto_1fr] sm:gap-x-6 lg:flex lg:gap-x-6" style={d(480)}>
               <Button variant="primary" size="xl" onClick={openBooking} data-testid="button-hero-cta">
                 Book a free discovery call
                 <ArrowUpRight />
@@ -76,8 +75,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="nyx-load mt-10 grid grid-cols-1 items-center gap-x-6 gap-y-8 border-t border-white/15 pt-6 md:grid-cols-4" style={d(560)}>
-          <dl className="grid grid-cols-3 gap-4 max-md:gap-2 md:col-span-3">
+        <div className="nyx-load mt-10 grid grid-cols-1 items-center gap-x-6 gap-y-8 border-t border-white/15 pt-6 lg:grid-cols-4 lg:max-xl:pr-16" style={d(560)}>
+          <dl className="grid grid-cols-3 gap-4 max-md:gap-2 lg:col-span-3">
             {STATS.map((s) => (
               <div key={s.label} className="@container flex flex-col-reverse items-center justify-end gap-2 text-center">
                 <dt className="text-[0.8125rem] leading-snug text-[#faf7f2]/75">{s.label}</dt>

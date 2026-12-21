@@ -1,21 +1,22 @@
 import { useEffect, useRef } from "react";
 
-/** Slow drifting specks behind the hero that scatter away from the cursor. Off for reduced motion; paused when the hero is off screen. */
+/** Slow drifting specks behind the hero that scatter away from the cursor. Off for reduced motion, still in Safari; paused when the hero is off screen. */
 export function HeroParticles() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current;
     if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = cv.getContext("2d")!;
+    const still = document.documentElement.dataset.safari !== undefined; // Safari drops frames redrawing a full-screen canvas
     const dpr = 1; // soft specks need no retina pixels; 1x keeps the full-screen redraw cheap
-    let w = 0, h = 0, raf = 0, on = true;
+    let w = 0, h = 0, raf = 0, on = !still;
     const count = innerWidth < 768 ? 28 : 60;
     const ps = Array.from({ length: count }, () => ({
       x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8,
       vx: (Math.random() - 0.5) * 0.00012, vy: -0.00005 - Math.random() * 0.00016,
       orange: Math.random() < 0.35, t: Math.random() * 6.28, ox: 0, oy: 0,
     }));
-    const size = () => {
+    const fit = () => {
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
@@ -56,8 +57,9 @@ export function HeroParticles() {
       }
       if (on) raf = requestAnimationFrame(tick);
     };
+    const size = () => { fit(); if (still) tick(performance.now()); }; // resizing wipes a canvas
     const io = new IntersectionObserver(([e]) => {
-      on = !!e?.isIntersecting;
+      on = !still && !!e?.isIntersecting;
       cancelAnimationFrame(raf);
       if (on) { last = performance.now(); raf = requestAnimationFrame(tick); }
     });
