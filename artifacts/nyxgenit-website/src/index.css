@@ -1067,7 +1067,8 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes guy-hat-off { 0%, 100% { transform: none; } 30% { transform: translate(-6%, -2%) rotate(-30deg); } 46%, 72% { transform: translate(-10%, -1%) rotate(-40deg); } }
 @media (prefers-reduced-motion: reduce) { .guy, .guy * { animation: none !important; } }
 html[data-perf="lite"] :is(.guy, .guy *) { animation: none !important; }
-.guy[data-scrolling] * { animation-play-state: paused !important; }
+/* Safari only (set in main.tsx): the mascot and the moving strips hold still while the page scrolls. */
+html[data-scrolling] :is(.guy *, .nyx-marquee) { animation-play-state: paused !important; }
 
 /* Glass speech bubble: a bright lit edge, a soft sheen and a rim (solid behind, no backdrop blur to redraw). */
 .guy-glass {

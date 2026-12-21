@@ -7,6 +7,20 @@ import "./index.css";
 startReveals();
 createRoot(document.getElementById("root")!).render(<App />);
 
+// Safari redraws the screen for every frame of an endless animation, which makes scrolling stutter: they pause until the scroll ends (index.css).
+if (document.documentElement.dataset.safari !== undefined) {
+  let rest = 0;
+  window.addEventListener(
+    "scroll",
+    () => {
+      document.documentElement.dataset.scrolling = "";
+      window.clearTimeout(rest);
+      rest = window.setTimeout(() => delete document.documentElement.dataset.scrolling, 200);
+    },
+    { passive: true },
+  );
+}
+
 /** Safari loads and decodes lazy pictures mid-scroll, which stutters: fetch them all behind the boot screen instead (about 2 MB on the home page). */
 const pictures = () =>
   Promise.allSettled(

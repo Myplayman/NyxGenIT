@@ -57,7 +57,6 @@ export function Mascot() {
   const [face, setFace] = useState<Face>("neutral");
   const [line, setLine] = useState<string | null>(null);
   const busy = useRef(false);
-  const box = useRef<HTMLDivElement>(null);
   const said = useRef(line);
   said.current = line;
   const hide = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -101,14 +100,6 @@ export function Mascot() {
     };
     nudge();
     window.addEventListener("scroll", nudge, { passive: true });
-    // Safari redraws the hero for every frame he moves, which made scrolling stutter: he holds his pose until the scroll ends.
-    let rest: ReturnType<typeof setTimeout>;
-    const hold = () => {
-      box.current?.setAttribute("data-scrolling", "");
-      clearTimeout(rest);
-      rest = setTimeout(() => box.current?.removeAttribute("data-scrolling"), 200);
-    };
-    if (document.documentElement.dataset.safari !== undefined) window.addEventListener("scroll", hold, { passive: true });
     // Autonomous little actions every 3 to 6 seconds.
     let auto: ReturnType<typeof setTimeout>;
     const next = () => {
@@ -127,9 +118,7 @@ export function Mascot() {
       clearTimeout(auto);
       clearTimeout(hide.current);
       clearTimeout(done.current);
-      clearTimeout(rest);
       window.removeEventListener("scroll", nudge);
-      window.removeEventListener("scroll", hold);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -156,7 +145,6 @@ export function Mascot() {
   const zone = "absolute cursor-pointer";
   const guy = (
     <div
-      ref={box}
       className="guy relative aspect-[300/860] select-none"
       data-act={act ?? undefined}
       onClick={touch}
