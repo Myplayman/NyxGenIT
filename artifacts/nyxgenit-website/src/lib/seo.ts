@@ -2,7 +2,7 @@ import { CONTACT, REVIEWS } from "./brand"; // relative: vite.config.ts imports 
 
 export const SITE_URL = "https://nyxgenit.com";
 export const SITE_NAME = "Nyxgen IT";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph.jpg?v=2`;
 export const DEFAULT_DESCRIPTION =
   "Digital marketing, custom web and software development, CRM implementation and AI automation from one senior team. Based in India, serving clients in the US and worldwide.";
 
