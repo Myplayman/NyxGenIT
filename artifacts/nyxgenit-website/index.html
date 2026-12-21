@@ -42,7 +42,11 @@
         gtag("consent", "default", { ad_storage: c, ad_user_data: c, ad_personalization: c, analytics_storage: c });
         gtag("set", "user_properties", { site_version: document.documentElement.dataset.perf });
       })();
+      // Our own GA4 property (the sharmashubham56389 Google account). Tag Manager's property G-9SZBRXL9R0 keeps running beside it.
+      gtag("js", new Date());
+      gtag("config", "G-6SDKB2CSSN");
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6SDKB2CSSN"></script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

@@ -15,8 +15,8 @@ declare global {
   }
 }
 
-/** Tag Manager loads this property; events that don't name it never arrive. */
-const GA4_ID = "G-9SZBRXL9R0";
+/** GA4 properties: ours (loaded in index.html) and the one Tag Manager loads. Events that don't name them never arrive. */
+const GA4_IDS = ["G-6SDKB2CSSN", "G-9SZBRXL9R0"];
 /** From clarity.microsoft.com: the project's Settings > Overview. Empty = Clarity is off. */
 const CLARITY_ID = "zwpacretxe";
 const CONSENT_KEY = "nyx-consent";
@@ -24,7 +24,7 @@ const LIVE = /(^|\.)nyxgenit\.com$/.test(window.location.hostname);
 
 /** Sends one event to GA4 and Clarity. Names are GA4 style: lower case with underscores. */
 export function track(event: string, params: Record<string, string | number> = {}) {
-  window.gtag?.("event", event, { ...params, send_to: GA4_ID });
+  window.gtag?.("event", event, { ...params, send_to: GA4_IDS });
   window.clarity?.("event", event);
 }
 

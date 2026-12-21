@@ -44,7 +44,7 @@ IGNORE_REQ = ("googletagmanager", "google-analytics", "doubleclick", "calendly",
 
 # The first line is Google's own off switch, so test visits never reach the real GA4 numbers.
 OBSERVE = """
-window['ga-disable-G-9SZBRXL9R0'] = true;
+window['ga-disable-G-9SZBRXL9R0'] = window['ga-disable-G-6SDKB2CSSN'] = true;
 window.__cls = 0; window.__lcp = 0;
 try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({type: 'layout-shift', buffered: true}); } catch (e) {}
 try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({type: 'largest-contentful-paint', buffered: true}); } catch (e) {}
