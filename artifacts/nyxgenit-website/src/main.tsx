@@ -8,6 +8,8 @@ import "./index.css";
 const drawn = new Promise((r) => window.addEventListener("nyx:drawn", r, { once: true }));
 startReveals();
 createRoot(document.getElementById("root")!).render(<App />);
+// Hidden speed meter for testing on real devices (src/lib/fpsMeter.ts); a separate file, so nobody else downloads it.
+if (/[?&]fps\b/.test(location.search)) void import("./lib/fpsMeter").then((m) => m.start());
 
 // Safari redraws the screen for every frame of an endless animation, which makes scrolling stutter: they pause until the scroll ends (index.css).
 if (document.documentElement.dataset.safari !== undefined) {
