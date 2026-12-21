@@ -4,6 +4,8 @@ import App from "./App";
 import { startReveals } from "./lib/reveal";
 import "./index.css";
 
+// Before render: React may announce the page as soon as it is drawn.
+const drawn = new Promise((r) => window.addEventListener("nyx:drawn", r, { once: true }));
 startReveals();
 createRoot(document.getElementById("root")!).render(<App />);
 
@@ -22,13 +24,15 @@ if (document.documentElement.dataset.safari !== undefined) {
 }
 
 /** Safari loads and decodes lazy pictures mid-scroll, which stutters: fetch them all behind the boot screen instead (about 2 MB on the home page). */
-const pictures = () =>
-  Promise.allSettled(
+const pictures = async () => {
+  await drawn;
+  await Promise.allSettled(
     [...document.images].map((img) => {
       img.loading = "eager";
       return img.decode();
     }),
   );
+};
 
 // Hide the boot screen once fonts are ready (at most 1.5s, never shorter than 0.3s); in Safari once the pictures are too (at most 5s).
 const boot = document.getElementById("nyx-boot");
@@ -45,7 +49,8 @@ if (boot) {
   const safari = document.documentElement.dataset.safari !== undefined;
   const ready = fonts ? fonts.ready : Promise.resolve();
   Promise.race([
-    safari ? ready.then(pictures) : ready,
+    // Pictures start alongside the fonts, not after them: Safari is sometimes slow to call fonts ready.
+    safari ? Promise.all([ready, pictures()]) : ready,
     new Promise((r) => window.setTimeout(r, safari ? 5000 : 1500)),
   ]).then(() => requestAnimationFrame(hide));
 }

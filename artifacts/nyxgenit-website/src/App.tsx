@@ -128,6 +128,7 @@ function AnimatedRoutes() {
             <Route path="/:slug" component={LocationPage} />
             <Route component={NotFound} />
           </Switch>
+          <PageDrawn />
           </Suspense>
     </div>
   );
@@ -166,6 +167,12 @@ function PopupHost() {
       <LeavingSoon />
     </Suspense>
   );
+}
+
+/** Tells main.tsx the page is on screen (inside Suspense, so it waits for lazy pages too): Safari then fetches its pictures. */
+function PageDrawn() {
+  useEffect(() => void window.dispatchEvent(new Event("nyx:drawn")), []);
+  return null;
 }
 
 function App() {
