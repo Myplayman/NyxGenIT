@@ -4,6 +4,7 @@ import { useLocation } from "wouter";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { Analytics } from "@/components/shared/Analytics";
+import { CookieBanner } from "@/components/shared/CookieBanner";
 import { WhatsAppWidget } from "@/components/shared/WhatsAppWidget";
 import { Cursor } from "@/components/shared/Cursor";
 import { scrollToId, scrollToTop, startSmoothScroll } from "@/lib/motion";
@@ -175,6 +176,7 @@ function App() {
           <Analytics />
           <ScrollToTop />
           <WhatsAppWidget />
+          <CookieBanner />
           <Cursor />
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[#faf7f2] focus:text-black focus:rounded-full focus:px-4 focus:py-3 focus:font-medium">
             Skip to content

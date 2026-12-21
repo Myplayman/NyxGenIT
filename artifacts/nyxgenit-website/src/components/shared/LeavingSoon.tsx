@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { openBooking } from "@/lib/popups";
 import { useLocation } from "wouter";
 import { ArrowUpRight } from "lucide-react";
@@ -46,6 +47,7 @@ export function LeavingSoon() {
     shownThisSession.current = true;
     markShown();
     setOpen(true);
+    track("work_together_popup_shown");
     return true;
   }, []);
   useEffect(() => {

@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
       />
       <Navbar />
       <main id="main">
-      <LegalHero title="Privacy Policy" updated="1 May 2025" />
+      <LegalHero title="Privacy Policy" updated="22 December 2026" />
 
       <section className="bg-black"><div className="nyx-legal mx-auto max-w-[1000px] px-5 md:px-10 py-16 md:py-24">
         <div className="prose prose-stone max-w-none space-y-10 text-foreground">
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
               {[
                 { title: "Contact & Enquiry Data", desc: "When you submit a contact form or email us: your name, email address, phone number, company name, and the content of your message." },
                 { title: "Service Delivery Data", desc: "Information required to deliver contracted services, which may include access credentials, business data, marketing assets, and customer data you share with us as a data processor." },
-                { title: "Website Analytics Data", desc: "Aggregated, anonymised data about how visitors use our website, including pages visited, time on site, browser type, and referral source, collected via cookies and analytics tools (see our Cookie Policy)." },
+                { title: "Website Analytics Data", desc: "How visitors use our website, including pages visited, time on site, browser type, referral source, clicks, scrolling and mouse movement, collected via cookies and analytics tools (see our Cookie Policy). What you type into our forms is hidden from these tools." },
                 { title: "Communication Records", desc: "Records of correspondence between us, including emails, meeting notes, and call summaries, for the purpose of delivering our services and maintaining accurate records." },
               ].map((item, i) => (
                 <div key={i} className="border-l-4 border-primary/30 pl-6">
@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
             <ul className="space-y-2 text-muted-foreground">
               <li><strong className="text-foreground">Email infrastructure:</strong> For sending and receiving business communications.</li>
               <li><strong className="text-foreground">CRM platforms:</strong> HubSpot and/or Salesforce for managing client relationships.</li>
-              <li><strong className="text-foreground">Analytics:</strong> Google Analytics (anonymised, aggregated data only).</li>
+              <li><strong className="text-foreground">Analytics:</strong> Google Analytics, Google Ads and Microsoft Clarity, to understand how our website and adverts perform.</li>
               <li><strong className="text-foreground">Project management:</strong> Tools used internally to manage project delivery.</li>
             </ul>
             <p className="text-muted-foreground mt-4">All third-party processors are bound by data processing agreements and are required to maintain appropriate security standards.</p>
@@ -98,7 +98,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-2xl font-bold mb-4">6. Data Retention</h2>
             <p className="text-muted-foreground leading-relaxed">
-              We retain contact and enquiry data for up to 3 years after your last interaction with us. Client engagement records are retained for 7 years to comply with financial and legal obligations. Analytics data is retained in aggregated, anonymised form indefinitely. You may request deletion of your personal data at any time (subject to our legal obligations).
+              We retain contact and enquiry data for up to 3 years after your last interaction with us. Client engagement records are retained for 7 years to comply with financial and legal obligations. Analytics data is kept for the periods set by Google and Microsoft. You may request deletion of your personal data at any time (subject to our legal obligations).
             </p>
           </section>
 

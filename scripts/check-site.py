@@ -40,9 +40,11 @@ DEVICES = [
     ("mac", (1440, 900), 2, False, 8, 8, 1, "MacIntel"),
 ]
 BROWSERS = ["chromium", "firefox", "webkit"]
-IGNORE_REQ = ("googletagmanager", "google-analytics", "doubleclick", "calendly")
+IGNORE_REQ = ("googletagmanager", "google-analytics", "doubleclick", "calendly", "clarity.ms")
 
+# The first line is Google's own off switch, so test visits never reach the real GA4 numbers.
 OBSERVE = """
+window['ga-disable-G-9SZBRXL9R0'] = true;
 window.__cls = 0; window.__lcp = 0;
 try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({type: 'layout-shift', buffered: true}); } catch (e) {}
 try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({type: 'largest-contentful-paint', buffered: true}); } catch (e) {}

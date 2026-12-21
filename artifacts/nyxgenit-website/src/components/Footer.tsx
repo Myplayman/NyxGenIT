@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import type { ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { BrandLockup } from "@/components/shared/BrandLockup";
+import { openCookieSettings } from "@/components/shared/CookieBanner";
 import { SERVICES, CONTACT } from "@/lib/brand";
 import { ALL_SERVICES, INDUSTRIES, IMPORTANT_SLUGS, findService } from "@/lib/catalog";
 import { LOCATION_PAGES, TARGET_LOCATIONS, US_LOCATIONS } from "@/lib/locations";
@@ -225,6 +226,9 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <button type="button" onClick={openCookieSettings} className="nyx-link hover:text-foreground">Cookie settings</button>
+            </li>
           </ul>
         </div>
       </div>

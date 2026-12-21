@@ -4,7 +4,8 @@ import { ArrowUpRight, Loader2 } from "lucide-react";
 import { Dialog } from "@/components/shared/Dialog";
 import { Button } from "@/components/ui/button";
 import { ReportCover } from "./ReportCover";
-import { track, unlock, utmParams } from "@/lib/caseStudyApi";
+import { track } from "@/lib/analytics";
+import { unlock, utmParams } from "@/lib/caseStudyApi";
 import type { CaseStudyCard } from "@/lib/caseStudies";
 
 const INTERESTS = ["Google Ads / PPC", "SEO", "Social media marketing", "Web & software", "CRM & automation", "White-label partnership", "Other"];
@@ -26,7 +27,7 @@ export function UnlockDialog({ cs, open, onClose, onUnlocked, expired }: { cs: C
     if (!open) return;
     opened.current = Date.now();
     setErrors({});
-    track("Case study form opened", cs.slug);
+    track("case_study_form_opened", { case_study: cs.slug });
   }, [open, cs.slug]);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -61,7 +62,7 @@ export function UnlockDialog({ cs, open, onClose, onUnlocked, expired }: { cs: C
     });
     setBusy(false);
     if (!res.ok) return setErrors({ form: res.message });
-    track("Case study unlocked", cs.slug);
+    track("generate_lead", { lead_source: "case_study", case_study: cs.slug });
     onUnlocked();
   };
 
@@ -90,7 +91,7 @@ export function UnlockDialog({ cs, open, onClose, onUnlocked, expired }: { cs: C
             </div>
           </dl>
         </div>
-        <form onSubmit={submit} noValidate className="p-6 pt-14 sm:p-10">
+        <form onSubmit={submit} noValidate data-clarity-mask="true" className="p-6 pt-14 sm:p-10">
           <h2 id={`${id}-t`} className="nyx-display-md pr-10">Unlock the full case study.</h2>
           <p className="mt-4 max-w-[34rem] text-white/75">
             {expired

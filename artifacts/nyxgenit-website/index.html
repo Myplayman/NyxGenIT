@@ -27,6 +27,22 @@
         } catch (e) { document.documentElement.dataset.perf = "full"; }
       })();
     </script>
+    <script>
+      /* Cookie consent, before any Google tag runs. A saved answer wins; without one, visitors in Europe start
+         as "denied" and everyone else as "granted" until they choose. See src/lib/analytics.ts
+         shortcut: Europe is judged by the device's time zone, move to the server's country header if that misses people. */
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var c = null, tz = "";
+        try { c = localStorage.getItem("nyx-consent"); } catch (e) {}
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        if (c !== "granted" && c !== "denied") c = !tz || /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/)/.test(tz) ? "denied" : "granted";
+        window.nyxConsent = c;
+        gtag("consent", "default", { ad_storage: c, ad_user_data: c, ad_personalization: c, analytics_storage: c });
+        gtag("set", "user_properties", { site_version: document.documentElement.dataset.perf });
+      })();
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

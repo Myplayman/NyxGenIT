@@ -2,6 +2,7 @@ import { CONTACT } from "@/lib/brand";
 import { webPageJsonLd } from "@/lib/seo";
 import { SeoHead } from "@/components/shared/SeoHead";
 import { Navbar } from "@/components/Navbar";
+import { openCookieSettings } from "@/components/shared/CookieBanner";
 import { Footer } from "@/components/Footer";
 import { LegalHero } from "@/components/nyx/Legal";
 
@@ -16,7 +17,7 @@ export default function CookiePolicyPage() {
       />
       <Navbar />
       <main id="main">
-      <LegalHero title="Cookie Policy" updated="1 May 2025" />
+      <LegalHero title="Cookie Policy" updated="22 December 2026" />
 
       <section className="bg-black"><div className="nyx-legal mx-auto max-w-[1000px] px-5 md:px-10 py-16 md:py-24">
         <div className="space-y-10 text-foreground">
@@ -40,14 +41,20 @@ export default function CookiePolicyPage() {
                 },
                 {
                   type: "Analytics Cookies",
-                  purpose: "We use Google Analytics to collect anonymised, aggregated data about how visitors interact with our website, including pages viewed, time on site, and traffic sources. This helps us understand what content is useful and improve the site. No personally identifiable information is collected via analytics cookies.",
-                  examples: "Google Analytics (_ga, _gid, _gat)",
+                  purpose: "We use Google Analytics to measure pages viewed, time on site, traffic sources and actions such as opening a form. We use Microsoft Clarity to see how pages are used, through heatmaps and recordings of clicks, scrolling and mouse movement. What you type into our forms is hidden from these recordings. This helps us find problems and improve the site.",
+                  examples: "Google Analytics (_ga, _gid, _gat), Microsoft Clarity (_clck, _clsk)",
+                  canOptOut: true,
+                },
+                {
+                  type: "Advertising Cookies",
+                  purpose: "We use Google Ads to measure whether our adverts lead to visits and enquiries.",
+                  examples: "Google Ads (_gcl_au)",
                   canOptOut: true,
                 },
                 {
                   type: "Preference Cookies",
                   purpose: "These cookies remember your preferences and settings to improve your experience on return visits, such as your preferred language or region.",
-                  examples: "Theme preferences, UI state",
+                  examples: "Your cookie choice, UI state",
                   canOptOut: true,
                 },
               ].map((cookie, i) => (
@@ -72,9 +79,15 @@ export default function CookiePolicyPage() {
             </p>
             <ul className="space-y-3 text-muted-foreground">
               <li>
-                <strong className="text-foreground">Google Analytics:</strong>{" "}
+                <strong className="text-foreground">Google Analytics and Google Ads:</strong>{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className="text-primary hover:underline">
                   policies.google.com/privacy
+                </a>
+              </li>
+              <li>
+                <strong className="text-foreground">Microsoft Clarity:</strong>{" "}
+                <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noreferrer" className="text-primary hover:underline">
+                  privacy.microsoft.com/privacystatement
                 </a>
               </li>
             </ul>
@@ -83,7 +96,9 @@ export default function CookiePolicyPage() {
           <section>
             <h2 className="text-2xl font-bold mb-4">4. How to Manage or Disable Cookies</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              You can control and manage cookies through your browser settings. Most browsers allow you to refuse or delete cookies. Note that disabling some cookies may affect the functionality of our website.
+              Visitors in Europe are asked before analytics and advertising cookies are used. Elsewhere they are on until you decline. You can change your choice at any time with{" "}
+              <button type="button" onClick={openCookieSettings} className="text-primary hover:underline">cookie settings</button>.
+              If you decline, Google may still receive basic signals that use no cookies. You can also control cookies through your browser settings. Most browsers allow you to refuse or delete cookies. Note that disabling some cookies may affect the functionality of our website.
             </p>
             <div className="space-y-3 text-muted-foreground text-sm">
               {[

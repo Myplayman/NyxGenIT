@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import { CONTACT } from "@/lib/brand";
 import { submitContact, ApiError } from "@workspace/api-client-react";
 
@@ -33,6 +34,7 @@ export function NewsletterSignup({ className = "", variant = "card" }: Newslette
         message: "Please add me to the Nyxgen IT Blog mailing list.",
       });
       setState("success");
+      track("generate_lead", { lead_source: "newsletter" });
     } catch (err) {
       if (err instanceof ApiError && err.status >= 400 && err.status < 500) {
         const detail = err.data && typeof err.data === "object" && "detail" in err.data ? String((err.data as { detail?: unknown }).detail ?? "") : "";
@@ -75,7 +77,7 @@ Email: ${email}
       : "";
 
   return (
-    <form onSubmit={onSubmit} className={`${wrapperClass} ${className}`} noValidate>
+    <form onSubmit={onSubmit} data-clarity-mask="true" className={`${wrapperClass} ${className}`} noValidate>
       {variant === "card" && (
         <div className="mb-5">
           <div className="inline-flex items-center gap-2 nyx-label text-[#ff671e] mb-4">

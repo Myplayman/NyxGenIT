@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { submitContact, ApiError } from "@workspace/api-client-react";
 import * as L from "@workspace/api-zod";
+import { track } from "@/lib/analytics";
 import { CONTACT } from "@/lib/brand";
 
 // Limits come from the server's own rules (lib/api-zod), so the two can't drift apart; only the wording is ours.
@@ -97,6 +98,7 @@ export function ContactForm({
   const [submitted, setSubmitted] = useState(false);
   const [fallback, setFallback] = useState<ReturnType<typeof fallbackLinks> | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const started = useRef(false);
 
   const {
     register,
@@ -118,6 +120,7 @@ export function ContactForm({
         phone: data.phone,
       });
       setSubmitted(true);
+      track("generate_lead", { lead_source: "contact_form", service: data.service });
       onSuccess?.();
     } catch (err) {
       // 4xx → the server rejected the payload; show the message and let the
@@ -128,6 +131,7 @@ export function ContactForm({
             ? String((err.data as { detail?: unknown }).detail ?? "")
             : "") || "Please check your details and try again.";
         setSubmitError(detail);
+        track("contact_form_error", { reason: "rejected" });
         return;
       }
 
@@ -135,6 +139,7 @@ export function ContactForm({
       // eslint-disable-next-line no-console
       console.warn("Contact API submission failed; offering email and WhatsApp instead.", err);
       setFallback(fallbackLinks(data));
+      track("contact_form_error", { reason: "server_down" });
     }
   };
 
@@ -172,11 +177,12 @@ export function ContactForm({
         </p>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Button asChild variant="primary" size="lg">
-            <a href={fallback.whatsapp} target="_blank" rel="noreferrer">
+            {/* The details go in on tap, not in the href: analytics tools record link addresses. */}
+            <a href="https://wa.me/" onClick={(e) => { e.preventDefault(); window.open(fallback.whatsapp, "_blank", "noopener"); }}>
               Send on WhatsApp <ArrowUpRight aria-hidden="true" />
             </a>
           </Button>
-          <a href={fallback.email} className="inline-flex min-h-11 items-center gap-1.5 font-bold">
+          <a href={`mailto:${CONTACT.email}`} onClick={(e) => { e.preventDefault(); window.location.href = fallback.email; }} className="inline-flex min-h-11 items-center gap-1.5 font-bold">
             <span className="nyx-link">Send by email</span> <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
@@ -191,7 +197,7 @@ export function ContactForm({
         <p className={`nyx-body nyx-muted ${compact ? "[@media(max-height:47rem)]:hidden" : ""}`}>{subtitle}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className={compact ? "grid grid-cols-2 @md:grid-cols-6 gap-x-4 gap-y-[clamp(0.4rem,1.5dvh,1.5rem)]" : "space-y-6"} noValidate>
+      <form onSubmit={handleSubmit(onSubmit)} onChange={() => { if (!started.current) { started.current = true; track("contact_form_start"); } }} data-clarity-mask="true" className={compact ? "grid grid-cols-2 @md:grid-cols-6 gap-x-4 gap-y-[clamp(0.4rem,1.5dvh,1.5rem)]" : "space-y-6"} noValidate>
         <div className={pairClass}>
           <div className={span("@md:col-span-3")}>
             <label htmlFor={`${uid}-name`} className={labelClass}>Full name *</label>

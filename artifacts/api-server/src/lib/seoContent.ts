@@ -152,7 +152,7 @@ export const ROUTE_CONTENT: Record<string, RouteContent> = {
     description: "The cookies and similar technologies used on the Nyxgen IT website, what they do and how to control them.",
     h1: "COOKIE POLICY",
     lede: "Cookies are small text files that are placed on your device when you visit a website. They are widely used to make websites work more efficiently and to provide information to website owners. Cookies do not give us access to your computer or device, they only tell us about your interactions with our website.",
-    sections: [{"h": "1. What Are Cookies?", "items": []}, {"h": "2. Cookies We Use", "items": ["Strictly Necessary Cookies", "Analytics Cookies", "Preference Cookies"]}, {"h": "3. Third-Party Cookies", "items": []}, {"h": "4. How to Manage or Disable Cookies", "items": []}, {"h": "5. Changes to This Policy", "items": []}, {"h": "6. Contact", "items": []}],
+    sections: [{"h": "1. What Are Cookies?", "items": []}, {"h": "2. Cookies We Use", "items": ["Strictly Necessary Cookies", "Analytics Cookies", "Advertising Cookies", "Preference Cookies"]}, {"h": "3. Third-Party Cookies", "items": []}, {"h": "4. How to Manage or Disable Cookies", "items": []}, {"h": "5. Changes to This Policy", "items": []}, {"h": "6. Contact", "items": []}],
     links: [],
   },
   "/industries": {

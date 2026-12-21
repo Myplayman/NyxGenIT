@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Loader2, RotateCcw, ShieldAlert, TriangleAlert } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { openBooking } from "@/lib/popups";
 import { Button } from "@/components/ui/button";
 
@@ -258,6 +259,7 @@ export function useSeoAudit(onDone?: () => void) {
     if (!url.trim()) return setError("Enter your website address, like example.com");
     setBusy(true);
     setResult(null);
+    track("seo_audit_started");
     try {
       const res = await fetch("/api/seo-audit", {
         method: "POST",
@@ -267,8 +269,10 @@ export function useSeoAudit(onDone?: () => void) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
       setResult(data as Result);
+      track("seo_audit_finished", { score: (data as Result).score });
       onDone?.();
     } catch (err) {
+      track("seo_audit_failed");
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setBusy(false);

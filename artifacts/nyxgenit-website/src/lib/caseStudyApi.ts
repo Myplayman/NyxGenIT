@@ -1,3 +1,5 @@
+import { track } from "@/lib/analytics";
+
 /** Browser side of the case study gate. The server decides access; nothing here can unlock a report. */
 export interface ReportKpi { label: string; value: string; change?: string; good?: boolean }
 export interface ReportChart { title: string; bars: { label: string; value: number; display: string }[]; note: string }
@@ -9,9 +11,6 @@ export interface Report {
 }
 
 export type ReportState = { status: "unlocked"; report: Report } | { status: "locked" | "expired" | "error" };
-
-/** Custom analytics events (Plausible). Never carries personal details. */
-export const track = (event: string, slug: string) => window.plausible?.(event, { props: { case_study: slug } });
 
 export async function fetchReport(slug: string): Promise<ReportState> {
   try {
@@ -62,7 +61,7 @@ export async function downloadPdf(slug: string, file: string): Promise<string | 
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30_000);
-    track("Case study PDF download", slug);
+    track("case_study_download", { case_study: slug });
     return null;
   } catch {
     return "The download failed. Check your connection and try again.";

@@ -7,7 +7,8 @@ import { ReportCover } from "@/components/caseStudies/ReportCover";
 import { UnlockDialog } from "@/components/caseStudies/UnlockDialog";
 import { FullReport } from "@/components/caseStudies/FullReport";
 import { DISCIPLINES, caseStudyFile, findCaseStudyCard, formatBytes, relatedTo } from "@/lib/caseStudies";
-import { downloadPdf, fetchReport, track, type ReportState } from "@/lib/caseStudyApi";
+import { track } from "@/lib/analytics";
+import { downloadPdf, fetchReport, type ReportState } from "@/lib/caseStudyApi";
 import { webPageJsonLd } from "@/lib/seo";
 import NotFound from "@/pages/not-found";
 
@@ -21,7 +22,7 @@ export default function CaseStudyReportPage() {
 
   useEffect(() => {
     if (!cs) return;
-    track("Case study preview", slug);
+    track("case_study_preview", { case_study: slug });
     fetchReport(slug).then((s) => {
       setState(s);
       if (s.status !== "unlocked") setDialog("view");
@@ -40,7 +41,7 @@ export default function CaseStudyReportPage() {
   const unlocked = state.status === "unlocked";
 
   const ask = (why: "view" | "download") => {
-    track(why === "view" ? "Case study view click" : "Case study download click", slug);
+    track(why === "view" ? "case_study_view_click" : "case_study_download_click", { case_study: slug });
     if (unlocked) return why === "download" ? void download() : document.getElementById("report")?.scrollIntoView({ behavior: "smooth" });
     setDialog(why);
   };
