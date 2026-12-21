@@ -80,43 +80,49 @@ export function LeavingSoon() {
   const close = useCallback(() => setOpen(false), []);
 
   return (
-    <Dialog open={open} onClose={close} labelledBy="leaving-title" className="max-w-[40rem]">
-      <div className="p-6 md:p-12">
-        <div className="nyx-label nyx-muted flex items-center gap-2.5">
-          <span className="h-1.5 w-1.5 bg-[var(--orange)]" aria-hidden="true" />
-          Let's collaborate
+    <Dialog open={open} onClose={close} labelledBy="leaving-title" className="max-w-[40rem] lg:max-w-6xl">
+      {/* PC: pitch left, form right, spacing follows the screen height so nothing needs scrolling. */}
+      <div className="grid p-6 md:p-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12 lg:px-12 lg:py-[clamp(1.5rem,5dvh,3.5rem)]">
+        <div className="lg:col-start-1 lg:row-start-1">
+          <div className="nyx-label nyx-muted flex items-center gap-2.5">
+            <span className="h-1.5 w-1.5 bg-[var(--orange)]" aria-hidden="true" />
+            Let's collaborate
+          </div>
+          <h2 id="leaving-title" className="mt-6 nyx-display-md pr-10 lg:pr-0 lg:text-[clamp(1.75rem,2.7vw,2.25rem)]">
+            Interested in working together?
+          </h2>
         </div>
-        <h2 id="leaving-title" className="mt-6 nyx-display-md pr-10">
-          Interested in working together?
-        </h2>
-        <div className="mt-8">
+        <div className="mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
           <ContactForm
             dark
+            compact
             title="Tell us what you have in mind"
-            subtitle="A new project, a partnership or just an early idea. A senior strategist will reply within one business day, with ideas, not a sales pitch."
+            subtitle="A senior strategist will reply within one business day, with ideas, not a sales pitch."
           />
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <button
-            type="button"
-            onClick={() => {
-              close();
-              openBooking();
-            }}
-            className="nyx-ulink font-medium inline-flex items-center gap-1.5"
-          >
-            Or book a free strategy call <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button type="button" onClick={close} className="nyx-ulink font-medium">
-            Keep browsing
-          </button>
+        <div className="lg:col-start-1 lg:row-start-2 lg:self-end">
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <button
+              type="button"
+              onClick={() => {
+                close();
+                openBooking();
+              }}
+              className="nyx-ulink font-medium inline-flex items-center gap-1.5"
+            >
+              Or book a free strategy call <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button type="button" onClick={close} className="nyx-ulink font-medium">
+              Keep browsing
+            </button>
+          </div>
+          <p className="mt-6 text-[0.9375rem] nyx-muted">
+            Or email{" "}
+            <a href={`mailto:${CONTACT.email}`} className="nyx-link font-medium text-foreground">
+              {CONTACT.email}
+            </a>
+          </p>
         </div>
-        <p className="mt-8 text-[0.9375rem] nyx-muted">
-          Or email{" "}
-          <a href={`mailto:${CONTACT.email}`} className="nyx-link font-medium text-foreground">
-            {CONTACT.email}
-          </a>
-        </p>
       </div>
     </Dialog>
   );

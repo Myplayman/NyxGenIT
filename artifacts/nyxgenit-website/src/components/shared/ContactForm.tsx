@@ -193,19 +193,19 @@ export function ContactForm({
 
       <form onSubmit={handleSubmit(onSubmit)} className={compact ? "grid grid-cols-2 @md:grid-cols-6 gap-x-4 gap-y-[clamp(0.4rem,1.5dvh,1.5rem)]" : "space-y-6"} noValidate>
         <div className={pairClass}>
-          <div className={span("@md:col-span-2")}>
+          <div className={span("@md:col-span-3")}>
             <label htmlFor={`${uid}-name`} className={labelClass}>Full name *</label>
             <input id={`${uid}-name`} {...register("name")} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-e` : undefined} className={fieldClass} />
             {err(errors.name?.message, `${uid}-name-e`)}
           </div>
-          <div className={span("@md:col-span-2")}>
+          <div className={span("@md:col-span-3")}>
             <label htmlFor={`${uid}-company`} className={labelClass}>Company</label>
             <input id={`${uid}-company`} {...register("company")} autoComplete="organization" className={fieldClass} />
           </div>
         </div>
 
         <div className={pairClass}>
-          <div className={span("col-span-2")}>
+          <div className={span("col-span-2 @md:col-span-3")}>
             <label htmlFor={`${uid}-email`} className={labelClass}>Email *</label>
             <input id={`${uid}-email`} {...register("email")} required type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-e` : undefined} className={fieldClass} />
             {err(errors.email?.message, `${uid}-email-e`)}
@@ -227,7 +227,7 @@ export function ContactForm({
           </div>
         </div>
 
-        <div className={span("col-span-2 @md:col-span-3")}>
+        <div className={span("col-span-full")}>
           <label htmlFor={`${uid}-service`} className={labelClass}>Service *</label>
           <div className="relative">
             <select id={`${uid}-service`} {...register("service")} required aria-invalid={!!errors.service} aria-describedby={errors.service ? `${uid}-service-e` : undefined} className={`${fieldClass} pr-8`}>
