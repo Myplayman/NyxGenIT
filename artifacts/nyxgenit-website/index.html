@@ -22,6 +22,8 @@
             !!(c.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches ||
                (touch ? mem <= 2 || oldAndroid : mem <= 4 || cores <= 4));
           d.dataset.perf = lite ? "lite" : "full";
+          // Safari (and every iPhone browser, all built on it): lighter effects, and pictures load behind the boot screen.
+          if (/AppleWebKit/.test(n.userAgent) && !/Chrome|Chromium|Android/.test(n.userAgent)) d.dataset.safari = "";
         } catch (e) { document.documentElement.dataset.perf = "full"; }
       })();
     </script>

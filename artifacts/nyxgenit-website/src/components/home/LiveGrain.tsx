@@ -36,12 +36,13 @@ void main() {
   color = vec4(vec3(0.54, 0.2, 0.04) * dark + light, dark + light); // burnt-orange and white specks
 }`;
 
-/** Draws the parent section's --grain on a canvas so it drifts and parts around the pointer. The still CSS grain stays for reduced motion or no GPU. */
+/** Draws the parent section's --grain on a canvas so it drifts and parts around the pointer. The still CSS grain stays for reduced motion, Safari or no GPU. */
 export function LiveGrain() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current;
-    if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Safari halves its frame rate redrawing a canvas this tall, so it keeps the still grain too.
+    if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.safari !== undefined) return;
     // No GPU: the caveat flag returns null, so the still grain stays instead of a slideshow.
     const gl = cv.getContext("webgl2", { antialias: false, failIfMajorPerformanceCaveat: true });
     if (!gl) return;
