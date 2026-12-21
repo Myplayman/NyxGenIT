@@ -18,7 +18,7 @@ declare global {
 /** Tag Manager loads this property; events that don't name it never arrive. */
 const GA4_ID = "G-9SZBRXL9R0";
 /** From clarity.microsoft.com: the project's Settings > Overview. Empty = Clarity is off. */
-const CLARITY_ID = "";
+const CLARITY_ID = "zwpacretxe";
 const CONSENT_KEY = "nyx-consent";
 const LIVE = /(^|\.)nyxgenit\.com$/.test(window.location.hostname);
 
