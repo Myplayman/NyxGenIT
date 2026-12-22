@@ -126,6 +126,14 @@ export function webPageJsonLd(opts: { path: string; name: string; description: s
   };
 }
 
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
 export function serviceJsonLd(opts: {
   name: string;
   description: string;

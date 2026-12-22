@@ -86,14 +86,7 @@ export default function LocationPage() {
         description={intro}
         path={path}
         breadcrumbName={p.name}
-        jsonLd={[
-          serviceJsonLd({ name: p.name, description: intro, path, serviceType: label }),
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-          },
-        ]}
+        jsonLd={serviceJsonLd({ name: p.name, description: intro, path, serviceType: label })}
       />
       <Navbar />
       <main id="main">

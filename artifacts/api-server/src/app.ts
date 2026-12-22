@@ -6,8 +6,9 @@ import path from "path";
 import { fileURLToPath } from "url";
 import router from "./routes";
 import { logger } from "./lib/logger";
-import { injectRouteMeta, routeStatus } from "./lib/seoMeta";
-import { publishedPost } from "./lib/blogPosts";
+import { injectRouteMeta, routeStatus, type PageOverride } from "./lib/seoMeta";
+import { publishedPost, publishedPosts } from "./lib/blogPosts";
+import { postList, postPage, postSitemap } from "./lib/blogHtml";
 
 const app: Express = express();
 app.disable("x-powered-by");
@@ -106,19 +107,31 @@ if (process.env.NODE_ENV === "production") {
   // Every /work project now lives in the case studies section.
   app.get("/work/:slug", (req, res) => res.redirect(301, `/case-studies/${encodeURIComponent(req.params.slug)}`));
 
-  // SPA fallback — injects per-route SEO meta tags and a crawlable outline into
+  // Articles come from the CMS, so their sitemap is written on request (robots.txt lists it beside sitemap.xml).
+  app.get("/blog-sitemap.xml", async (_req, res) => {
+    const posts = await publishedPosts();
+    if (!posts) {
+      res.status(503).end();
+      return;
+    }
+    res.type("application/xml").set("Cache-Control", "public, max-age=3600").send(postSitemap([...posts.values()]));
+  });
+
+  // SPA fallback — injects per-route SEO meta tags and the page's text into
   // index.html. Unknown paths get a real 404 status (the app still renders its
   // not-found page) so search engines don't index them as soft 404s.
   app.get("/{*path}", async (req, res) => {
     let status = routeStatus(req.path);
     const blogSlug = /^\/blog\/([^/]+)\/?$/.exec(req.path)?.[1];
-    let page: { title: string; description: string } | undefined;
+    let page: PageOverride | undefined;
     if (blogSlug) {
       let slug = blogSlug;
       try { slug = decodeURIComponent(blogSlug); } catch { /* keep as sent */ }
       const post = await publishedPost(slug);
       if (post === null) status = 404;
-      else if (post) page = { title: [post.title, post.titleAccent].filter(Boolean).join(" "), description: post.excerpt };
+      else if (post) page = postPage(post);
+    } else if (/^\/blog\/?$/.test(req.path)) {
+      page = { html: postList([...((await publishedPosts())?.values() ?? [])]) };
     }
 
     const template = getIndexTemplate();

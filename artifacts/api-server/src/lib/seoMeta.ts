@@ -14,6 +14,9 @@ type RouteMeta = {
   notFound?: boolean;
 };
 
+/** What the blog adds to a page. `html` is already escaped; `jsonLd` goes in <head>, where React leaves it alone. */
+export type PageOverride = { title?: string; description?: string; html?: string; jsonLd?: object };
+
 function canonicalUrl(routePath: string): string {
   const clean = routePath.startsWith("/") ? routePath : `/${routePath}`;
   return `${SITE_URL}${clean === "/" ? "" : clean}`;
@@ -66,38 +69,30 @@ export function routeStatus(rawPathname: string): number {
   return resolveRouteMeta(rawPathname).notFound ? 404 : 200;
 }
 
+const ld = (json: string) => `<script type="application/ld+json">${json.replace(/</g, "\\u003c")}</script>`;
+
 /**
- * Plain-HTML outline of a page (heading, summary, sections, links) for
- * crawlers that don't execute JavaScript. React replaces it on load.
+ * The whole page as plain HTML (text, links, schema) for crawlers that don't
+ * execute JavaScript, which is most AI crawlers. React replaces it on load.
  */
-function crawlableOutline(rawPathname: string): string {
-  const content = ROUTE_CONTENT[normalize(rawPathname)];
+function crawlablePage(rawPathname: string, page?: PageOverride): string {
+  const path = normalize(rawPathname);
+  const content = ROUTE_CONTENT[path];
   const nav =
     `<nav aria-label="Site"><ul>` +
     NAV_LINKS.map(([href, label]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join("") +
     `</ul></nav>`;
-  if (!content && /^\/blog\/[^/]+$/.test(normalize(rawPathname))) {
-    return `${nav}<main><p><a href="/blog">More articles on the Nyxgen IT blog</a></p></main>`;
+  if (!content && /^\/blog\/[^/]+$/.test(path)) {
+    return `${nav}<main>${page?.html ?? ""}<p><a href="/blog">More articles on the Nyxgen IT blog</a></p></main>`;
   }
   if (!content) {
     return `${nav}<main><h1>Page not found</h1><p>The page you're looking for doesn't exist or has moved.</p></main>`;
   }
-  const sections = content.sections
-    .map(
-      (s) =>
-        `<section><h2>${escapeHtml(s.h)}</h2>` +
-        (s.items.length ? `<ul>${s.items.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>` : "") +
-        `</section>`,
-    )
-    .join("");
-  const links = content.links.length
-    ? `<ul>${content.links.map(([href, label]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join("")}</ul>`
-    : "";
-  return `${nav}<main><h1>${escapeHtml(content.h1)}</h1><p>${escapeHtml(content.lede || content.description)}</p>${sections}${links}</main>`;
+  return `${nav}<main>${content.html.replace("<!--posts-->", () => page?.html ?? "")}</main>${content.jsonLd.map(ld).join("")}`;
 }
 
-/** `page` replaces the title and description, e.g. a blog post's own, so shared links preview it. */
-export function injectRouteMeta(htmlTemplate: string, rawPathname: string, page?: { title: string; description: string }): string {
+/** `page` replaces the title and description, e.g. a blog post's own, so shared links preview it, and adds its text. */
+export function injectRouteMeta(htmlTemplate: string, rawPathname: string, page?: PageOverride): string {
   const meta = { ...resolveRouteMeta(rawPathname), ...page };
   const fullTitle = escapeHtml(formatPageTitle(meta.title));
   const description = escapeHtml(meta.description);
@@ -107,6 +102,7 @@ export function injectRouteMeta(htmlTemplate: string, rawPathname: string, page?
 
   // Function replacements: "$$", "$&" or "$'" in a CMS title must stay plain text, not replace() codes.
   return htmlTemplate
+    .replace("</head>", () => `${page?.jsonLd ? ld(JSON.stringify(page.jsonLd)) : ""}</head>`)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${fullTitle}</title>`)
     .replace(/<meta\s+name="description"[^>]*>/, () => `<meta name="description" content="${description}" data-seo-static />`)
     .replace(/<link\s+rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${url}" data-seo-static />`)
@@ -118,5 +114,5 @@ export function injectRouteMeta(htmlTemplate: string, rawPathname: string, page?
     .replace(/<meta\s+name="twitter:title"[^>]*>/, () => `<meta name="twitter:title" content="${fullTitle}" data-seo-static />`)
     .replace(/<meta\s+name="twitter:description"[^>]*>/, () => `<meta name="twitter:description" content="${description}" data-seo-static />`)
     // Goes before the build-time contact footer that index.html already has inside #root.
-    .replace('<div id="root">', () => `<div id="root">${crawlableOutline(rawPathname)}`);
+    .replace('<div id="root">', () => `<div id="root">${crawlablePage(rawPathname, page)}`);
 }

@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { faqJsonLd } from "@/lib/seo";
 
 export interface FAQItem {
   q: string;
@@ -25,6 +26,7 @@ export function FAQAccordion({ items, className = "", defaultOpenIndex = 0 }: FA
 
   return (
     <div className={`border-t ${className}`} style={{ borderColor: line }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(items)).replace(/</g, "\\u003c") }} />
       {items.map((item, i) => {
         const isOpen = open === i;
         const panelId = `${uid}-panel-${i}`;

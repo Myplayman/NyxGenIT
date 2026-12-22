@@ -66,6 +66,31 @@ test("page meta: unknown paths are 404 and the requested path can't inject HTML"
   assert.match(dollars, /content="Range: \$' end"/);
 });
 
+test("crawlers get FAQ answers, page schema and whole articles without JavaScript", async () => {
+  const { injectRouteMeta } = await load("../src/lib/seoMeta.ts");
+  const { postPage, postList } = await load("../src/lib/blogHtml.ts");
+  const template = `<head><title>x</title></head><div id="root"></div>`;
+  const types = (html: string) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1])["@type"]);
+
+  const service = injectRouteMeta(template, "/digital-marketing");
+  assert.match(service, /<p>Paid channels usually show clear signal/);
+  assert.deepEqual(types(service).sort(), ["BreadcrumbList", "FAQPage", "Service"]);
+
+  const text = (t: string) => ({ children: [{ text: t }] });
+  const post = {
+    slug: "a", title: "A & B", titleAccent: null, excerpt: "Short", publishedOn: "2026-06-05T00:00:00Z",
+    content: { document: [
+      { type: "heading", level: 1, ...text("Part") },
+      { type: "paragraph", children: [{ text: "<script>x</script> " }, { type: "link", href: "javascript:alert(1)", ...text("bad") }, { type: "link", href: "/contact", ...text("good") }] },
+      { type: "unordered-list", children: [{ type: "list-item", children: [{ type: "list-item-content", ...text("One") }] }] },
+    ] },
+  };
+  const article = injectRouteMeta(template, "/blog/a", postPage(post));
+  assert.ok(article.includes(`<h1>A &amp; B</h1><p>Short</p><h2>Part</h2><p>&lt;script&gt;x&lt;/script&gt; bad<a href="/contact">good</a></p><ul><li>One</li></ul>`), article);
+  assert.deepEqual(types(article), ["BlogPosting"]);
+  assert.ok(injectRouteMeta(template, "/blog", { html: postList([post]) }).includes(`<a href="/blog/a">A &amp; B</a>`));
+});
+
 test("blog check: requests together share one CMS call, and an outage is remembered", async () => {
   process.env.CMS_URL = "http://cms.test";
   let calls = 0;

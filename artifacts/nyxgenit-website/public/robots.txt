@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://nyxgenit.com/sitemap.xml
+Sitemap: https://nyxgenit.com/blog-sitemap.xml
