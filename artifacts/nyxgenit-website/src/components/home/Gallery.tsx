@@ -20,9 +20,9 @@ interface Panel {
 const PANELS: Panel[] = [
   { src: "/work/stems-and-smiles/panel.webp", video: "/work/stems-and-smiles/panel.mp4", ink: "dark", name: "Stems & Smiles", alt: "Stems & Smiles website: Let the wild in, with plants growing in from the edges" },
   { src: "/mockups/building-wall", ink: "light", name: "Built for results", alt: "NyxGen Media mockup: a building wall painted with Built for results, priced for growth" },
+  { src: "/work/skinvia/panel.webp", video: "/work/skinvia/panel.mp4", ink: "dark", name: "Skinvia", alt: "Skinvia website: Your skincare routine, finally simple, with a phone showing an evening routine in the app" },
   { src: "/mockups/holographic-pouch", ink: "light", name: "One partner, every need", alt: "NyxGen Media mockup: holographic pouches printed with One partner, every need" },
   { src: "/work/rajeev-jewellery-house/panel.webp", video: "/work/rajeev-jewellery-house/panel.mp4", ink: "dark", name: "Rajeev Jewellery House", alt: "Rajeev Jewellery House website: Some treasures are meant to be timeless, with a gold necklace" },
-  { src: "/mockups/construction-banner", ink: "light", name: "Idea. Innovate. Grow.", alt: "NyxGen Media mockup: a site banner reading Idea. Innovate. Grow." },
   { src: "/work/diamond-glass-house/panel.webp", video: "/work/diamond-glass-house/panel.mp4", ink: "light", name: "Diamond Glass House", alt: "Diamond Glass House website: Glass façades & cladding, with photos of finished glass buildings" },
   { src: "/mockups/iphone-duo", ink: "light", name: "NyxGen in hand", alt: "NyxGen mockup: two phones in pink and yellow NyxGen branding" },
 ];
