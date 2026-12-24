@@ -6,7 +6,7 @@ const TEAM = [
   { name: "Aman K Bhardwaj", role: "Business Development Manager", slug: "aman-k-bhardwaj" },
   { name: "Adityaveer Singh", role: "Digital Strategist & Operations", slug: "adityaveer-singh" },
   { name: "Naman Chhabra", role: "Marketing Head", slug: "naman-chhabra" },
-  { name: "Nidhi Gogna", role: "Social Media Manager", slug: "nidhi-gogna" },
+  { name: "Nidhi Gogna", role: "Marketing Head", slug: "nidhi-gogna" },
 ];
 
 function Portrait({ slug, name, sizes }: { slug: string; name: string; sizes: string }) {
