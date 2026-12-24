@@ -44,7 +44,7 @@ const IDLE_ACTS: { act: Act; face: Face; ms: number }[] = [
 
 
 /**
- * The NyxGen guy, cut from the character sheet into layers (public/mascot: body, two
+ * The NyxGen guy, cut from the character sheet into layers (public/mascot/v2: body, two
  * forearms, and the sheet's four expression heads) with a Santa hat drawn on top. He
  * idles like a Sim (shifts his weight, breathes, swings his arms, and waves, stretches,
  * shrugs, nods, looks around or winks) and reacts to
@@ -84,8 +84,9 @@ export function Mascot() {
 
   useEffect(() => {
     let back: ReturnType<typeof setTimeout> | undefined;
+    const roomy = () => window.innerWidth >= 1024; // on phones his bubble covers the intro text, so there he only talks when tapped
     try {
-      if (localStorage.getItem("nyx-guy")) back = setTimeout(() => say(pick(BACK), 4000), 1400);
+      if (roomy() && localStorage.getItem("nyx-guy")) back = setTimeout(() => say(pick(BACK), 4000), 1400);
       localStorage.setItem("nyx-guy", "1");
     } catch {
       /* storage blocked: skip the greeting */
@@ -94,7 +95,7 @@ export function Mascot() {
     const nudge = () => {
       clearTimeout(idle);
       idle = setTimeout(() => {
-        if (window.scrollY < 80) say(pick(IDLE), 5000);
+        if (roomy() && window.scrollY < 80) say(pick(IDLE), 5000);
         nudge();
       }, 9000);
     };
@@ -143,6 +144,8 @@ export function Mascot() {
 
   const cta = line === TOUCH || line === ENOUGH;
   const zone = "absolute cursor-pointer";
+  // The art has 30 px of room on every side (360x920 around the 300x860 figure) for its soft shadow, which is part of the image: a CSS shadow would be redrawn on every frame he moves.
+  const art = "absolute -left-[10%] -top-[3.488%] h-[106.977%] w-[120%] max-w-none";
   const guy = (
     <div
       className="guy relative aspect-[300/860] select-none"
@@ -155,7 +158,7 @@ export function Mascot() {
       {line && (
         <div
           role="status"
-          className={`guy-glass reel-in absolute z-10 w-max max-w-[15rem] rounded-[1.25rem] px-4 py-3 text-[0.875rem] font-semibold leading-snug text-[#faf7f2] right-[92%] top-0 lg:right-[82%] lg:top-[1%]`}
+          className={`guy-glass reel-in absolute z-10 w-max max-w-[15rem] rounded-[1.25rem] px-4 py-3 text-[0.875rem] font-semibold leading-snug text-[#faf7f2] bottom-full right-0 mb-3 lg:bottom-auto lg:right-[82%] lg:top-[1%] lg:mb-0`}
           onPointerEnter={() => clearTimeout(hide.current)}
           onPointerLeave={() => cta && (hide.current = setTimeout(() => setLine(null), 1500))}
         >
@@ -167,31 +170,32 @@ export function Mascot() {
           )}
         </div>
       )}
-      <span aria-hidden="true" className="absolute -inset-x-1/2 inset-y-[5%] rounded-full bg-[radial-gradient(closest-side,rgb(255_106_26/0.2),transparent)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -inset-x-1/4 inset-y-[5%] rounded-full max-lg:hidden bg-[radial-gradient(closest-side,rgb(255_106_26/0.2),transparent)]" />
       <div className="guy-all absolute inset-0">
-        <img src="/mascot/body.webp" alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full" />
+        <img src="/mascot/v2/body.webp" alt="" draggable={false} className={`pointer-events-none ${art}`} />
         <span data-zone="torso" className={`${zone} left-[23%] top-[20%] h-[26%] w-[54%]`} />
         <span data-zone="legs" className={`${zone} left-[8%] top-[46%] h-[54%] w-[84%]`} />
         <span data-zone="knee" className={`${zone} left-[16%] top-[63%] h-[12%] w-[32%]`} />
         <span data-zone="knee" className={`${zone} left-[52%] top-[63%] h-[12%] w-[32%]`} />
         <div className="guy-arm-l absolute inset-0 pointer-events-none">
-          <img src="/mascot/arm-l.webp" alt="" draggable={false} className="absolute inset-0 h-full w-full" />
+          <img src="/mascot/v2/arm-l.webp" alt="" draggable={false} className={art} />
           <span data-zone="arm" className={`${zone} pointer-events-auto left-[7%] top-[36%] h-[20%] w-[20%]`} />
         </div>
         <div className="guy-arm-r absolute inset-0 pointer-events-none">
-          <img src="/mascot/arm-r.webp" alt="" draggable={false} className="absolute inset-0 h-full w-full" />
+          <img src="/mascot/v2/arm-r.webp" alt="" draggable={false} className={art} />
           <span data-zone="arm" className={`${zone} pointer-events-auto left-[73%] top-[36%] h-[20%] w-[20%]`} />
         </div>
         <div className="guy-head absolute inset-0 pointer-events-none">
           {/* opacity, not visibility: Chrome counts every face shown by visibility as a new largest paint (LCP) */}
           {(["neutral", "angry", "wink", "shout"] as Face[]).map((f) => (
-            <img key={f} src={`/mascot/head-${f}.webp`} alt="" draggable={false} className={`absolute inset-0 h-full w-full ${f === face ? "" : "opacity-0"}`} />
+            <img key={f} src={`/mascot/v2/head-${f}.webp`} alt="" draggable={false} className={`${art} ${f === face ? "" : "opacity-0"}`} />
           ))}
           <span className="guy-cheek absolute left-[56%] top-[13.2%] h-[2.2%] w-[11%] rounded-full bg-[#ff4d5a] blur-[3px]" />
           <span data-zone="hair" className={`${zone} pointer-events-auto left-[28%] top-[3%] h-[6%] w-[44%]`} />
           <span data-zone="face" className={`${zone} pointer-events-auto left-[33%] top-[9%] h-[11%] w-[34%]`} />
           {/* Santa hat, drawn flat to match the sheet */}
           <svg viewBox="0 0 300 860" className="guy-hat absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+            <image href="/mascot/v2/hat-shadow.webp" x="70" y="-29" width="200" height="150" />
             <g transform="translate(150 48) rotate(-8) scale(1.1) translate(-150 -40)" data-zone="hat" className="pointer-events-auto cursor-pointer">
               <path d="M96 40 C102 6 142 -14 178 -6 C200 0 216 22 220 52 L206 50 C203 32 194 21 182 17 C184 27 186 33 188 40 Z" fill="#d93a30" />
               <path d="M182 17 C194 21 203 32 206 50 L213 51 C210 32 200 18 188 12 Z" fill="#b3261e" />
@@ -206,6 +210,6 @@ export function Mascot() {
       </div>
     </div>
   );
-  // Sits in the call to action row between the two links (sized in index.css, .guy-slot).
+  // Stands on the stats strip under the hero stage (sized in index.css, .guy-slot).
   return <div className="guy-slot">{guy}</div>;
 }

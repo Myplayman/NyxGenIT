@@ -148,7 +148,7 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
 
   const motion = motionAllowed();
   return (
-    <div ref={host} className="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div ref={host} className="pointer-events-none absolute inset-0 z-[2]" aria-hidden="true">
       {placed.map((p) => {
         const img = (
           <img

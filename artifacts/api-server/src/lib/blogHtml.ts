@@ -38,7 +38,7 @@ export function postPage(p: PostMeta) {
       ...(p.publishedOn ? { datePublished: p.publishedOn } : {}),
       url: postUrl(p),
       mainEntityOfPage: postUrl(p),
-      image: `${SITE_URL}/opengraph.jpg?v=2`,
+      image: `${SITE_URL}/opengraph.jpg?v=3`,
       author: { "@id": `${SITE_URL}/#organization` },
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
