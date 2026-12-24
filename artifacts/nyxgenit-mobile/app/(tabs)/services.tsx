@@ -38,7 +38,7 @@ export default function ServicesScreen() {
               color: colors.primary,
             }}
           >
-            One accountable team.
+            Dedicated team for all services.
           </H1>
         </H1>
         <Body muted style={{ marginTop: 14, fontSize: 15 }}>

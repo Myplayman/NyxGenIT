@@ -263,7 +263,7 @@ export default function HubspotCrmPage() {
           id="platforms"
           n="03"
           label="Platform expertise, in depth"
-          title={["Three platforms.", { text: "One expert team.", className: "text-foreground/60" }]}
+          title={["Three platforms.", { text: "Dedicated team for all services.", className: "text-foreground/60" }]}
           intro="What each platform is, who it suits and what we do on it."
         >
           <DeepDive

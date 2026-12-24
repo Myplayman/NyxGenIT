@@ -4,7 +4,7 @@ export const SITE_URL = "https://nyxgenit.com";
 export const SITE_NAME = "Nyxgen IT";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph.jpg?v=2`;
 export const DEFAULT_DESCRIPTION =
-  "Digital marketing, custom web and software development, CRM implementation and AI automation from one senior team. Based in India, serving clients in the US and worldwide.";
+  "Digital marketing, custom web and software development, CRM implementation and AI automation from a dedicated team for all services. Based in India, serving clients in the US and worldwide.";
 
 export function canonicalUrl(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;

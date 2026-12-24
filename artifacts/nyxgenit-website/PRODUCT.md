@@ -13,7 +13,7 @@ Business owners first, who are weighing an outside team for marketing, software,
 nyxgenit.com is the studio site for Nyxgen IT (NyxGen Transitions), a digital growth team based in India. It turns visits into booked discovery calls, contact enquiries, SEO audit requests and, through the case studies, qualified leads who exchange their contact details for a full report.
 
 ## Positioning
-One senior team covering digital marketing, web and software, CRM, AI and lead closing. Services are also delivered white-label for other agencies; white-label work is presented under the NyxGen name, with the delivery partner's written permission.
+A dedicated team for all services: digital marketing, web and software, CRM, AI and lead closing. Services are also delivered white-label for other agencies; white-label work is presented under the NyxGen name, with the delivery partner's written permission.
 
 ## Capabilities and Constraints
 - React + Vite site, Express server (contact form, SEO audit, blog proxy, page titles for crawlers), Keystone CMS for blog posts and enquiries. Hosting is moving from Railway to Vercel; the server runs as one Vercel function.

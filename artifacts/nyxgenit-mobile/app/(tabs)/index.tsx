@@ -45,8 +45,8 @@ export default function HomeScreen() {
         </H1>
         <Body muted style={{ marginTop: 14, fontSize: 16, lineHeight: 24 }}>
           A marketing and technology agency for ambitious brands. Strategy,
-          creative, software and AI: one accountable team across India and
-          the United States.
+          creative, software and AI: a dedicated team for all services, across India
+          and the United States.
         </Body>
 
         <BrandPlate height={220} style={{ marginTop: 22 }} variant="cube" />

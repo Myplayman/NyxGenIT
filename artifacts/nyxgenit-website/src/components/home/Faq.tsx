@@ -5,7 +5,7 @@ import { SectionHead } from "./SectionHead";
 const FAQS: FAQItem[] = [
   {
     q: "What actually makes Nyxgen IT different from a typical agency?",
-    a: "Most agencies do one thing: paid ads, or websites, or CRM. We do all of them, under one strategy, with one accountable team. That means your marketing, your tech, your CRM and your AI all pull in the same direction instead of fighting each other through three separate Slack channels.",
+    a: "Most agencies do one thing: paid ads, or websites, or CRM. We do all of them, under one strategy, with a dedicated team for all services. That means your marketing, your tech, your CRM and your AI all pull in the same direction instead of fighting each other through three separate Slack channels.",
   },
   {
     q: "What size businesses do you work with?",
