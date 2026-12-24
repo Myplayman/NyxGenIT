@@ -253,6 +253,21 @@ const picture = (p: Panel) => ({ src: p.src, width: 1080, height: 720, onError: 
  */
 function Strip() {
   const track = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+
+  // Lazy images in a clipped strip are only fetched once they drift into view, so they would slide in blank.
+  useEffect(() => {
+    const load = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setNear(true);
+        load.disconnect();
+      },
+      { rootMargin: "150% 0px" },
+    );
+    load.observe(track.current!);
+    return () => load.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = track.current;
@@ -300,7 +315,7 @@ function Strip() {
               alt={pass ? "" : p.alt}
               aria-hidden={pass ? true : undefined}
               data-repeat={pass ? true : undefined}
-              loading="lazy"
+              loading={near ? "eager" : "lazy"}
               decoding="async"
               className="h-[220px] w-auto shrink-0 rounded-[var(--radius-lg)] object-cover md:h-[320px]"
             />
