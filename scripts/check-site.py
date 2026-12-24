@@ -70,11 +70,17 @@ PAGE_INFO = """() => {
            boot: !!boot && !boot.classList.contains('done') };
 }"""
 
+# No test may make a sound. Volume, not muted: muted changes autoplay rules and would hide real autoplay bugs.
+MUTE = {"chromium": {"args": ["--mute-audio"]}, "firefox": {"firefox_user_prefs": {"media.volume_scale": "0.0"}}}
+SILENT = """{ const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.volume = 0; return play.call(this); };
+document.addEventListener('play', e => { e.target.volume = 0; }, true); }
+"""
+
 
 async def check(p, browser_name, dev, results):
     name, (w, h), scale, mobile, cores, mem, cpu, platform = dev
     try:
-        b = await getattr(p, browser_name).launch()
+        b = await getattr(p, browser_name).launch(**MUTE.get(browser_name, {}))
     except Exception:
         results.append({"browser": browser_name, "device": name, "page": "-", "skip": True, "fail": [], "warn": [
             f"NOT CHECKED: {browser_name} is not installed (python -m playwright install {browser_name})"]})
@@ -87,7 +93,7 @@ async def check(p, browser_name, dev, results):
     elif platform == "MacIntel":
         opts["user_agent"] = MAC_UA
     ctx = await b.new_context(**opts)
-    init = OBSERVE + f"Object.defineProperty(navigator,'hardwareConcurrency',{{get:()=>{cores}}});"
+    init = SILENT + OBSERVE + f"Object.defineProperty(navigator,'hardwareConcurrency',{{get:()=>{cores}}});"
     init += f"Object.defineProperty(navigator,'deviceMemory',{{get:()=>{mem}}});"
     if platform:
         init += f"Object.defineProperty(navigator,'platform',{{get:()=>'{platform}'}});"
