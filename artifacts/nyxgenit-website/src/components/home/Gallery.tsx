@@ -16,7 +16,7 @@ interface Panel {
   video?: string;
 }
 
-/** Websites: public/work (1080 wide, 3:2). NyxGen brand mockups: public/mockups (640 and 1280 wide). */
+/** Client websites, in public/work (1080 wide, 3:2). */
 const PANELS: Panel[] = [
   { src: "/work/stems-and-smiles/panel.webp", video: "/work/stems-and-smiles/panel.mp4", ink: "dark", name: "Stems & Smiles", alt: "Stems & Smiles website: Let the wild in, with plants growing in from the edges" },
   { src: "/work/car-yard/panel.webp", video: "/work/car-yard/panel.mp4", ink: "light", name: "Car Yard Mohali", alt: "Car Yard Mohali website: Your next car, closer than you think, with a white Jeep" },
@@ -24,7 +24,7 @@ const PANELS: Panel[] = [
   { src: "/work/m-psychologist/panel.webp", video: "/work/m-psychologist/panel.mp4", ink: "dark", name: "M, Psychologist", alt: "Website of M, a psychologist: Want someone you can speak your mind to?, with her portrait" },
   { src: "/work/rajeev-jewellery-house/panel.webp", video: "/work/rajeev-jewellery-house/panel.mp4", ink: "dark", name: "Rajeev Jewellery House", alt: "Rajeev Jewellery House website: Some treasures are meant to be timeless, with a gold necklace" },
   { src: "/work/diamond-glass-house/panel.webp", video: "/work/diamond-glass-house/panel.mp4", ink: "light", name: "Diamond Glass House", alt: "Diamond Glass House website: Glass façades & cladding, with photos of finished glass buildings" },
-  { src: "/mockups/iphone-duo", ink: "light", name: "NyxGen in hand", alt: "NyxGen mockup: two phones in pink and yellow NyxGen branding" },
+  { src: "/work/jatana-homes/panel.webp", video: "/work/jatana-homes/panel.mp4", ink: "light", name: "Jatana Homes", alt: "Jatana Homes website: Find your place in the Tricity, with a modern villa lit up at dusk" },
 ];
 
 const N = PANELS.length;
@@ -190,7 +190,7 @@ function Ring() {
                   />
                 ) : (
                   <img
-                    {...picture(p, "768px")}
+                    {...picture(p)}
                     alt={p.alt}
                     draggable={false}
                     loading="lazy"
@@ -243,11 +243,7 @@ const retry = (e: SyntheticEvent<HTMLImageElement>) => {
   window.setTimeout(() => img.setAttribute("src", img.getAttribute("src")!), 1000 * 2 ** tries); // setting src, even to the same value, loads again
 };
 
-/** Mockups come in two widths; website stills in one. */
-const picture = (p: Panel, sizes: string) =>
-  p.src.endsWith(".webp")
-    ? { src: p.src, width: 1080, height: 720, onError: retry }
-    : { src: `${p.src}-640.webp`, srcSet: `${p.src}-640.webp 640w, ${p.src}.webp 1280w`, sizes, width: 640, height: 478, onError: retry };
+const picture = (p: Panel) => ({ src: p.src, width: 1080, height: 720, onError: retry });
 
 /**
  * Infinite strip of the same panels. A CSS marquee drifts on its own;
@@ -294,13 +290,13 @@ function Strip() {
       <div className="nyx-wrap">
         <SplitReveal id="gallery-title" className="nyx-display-md" lines={["A look inside", { text: "the studio.", className: "text-white/60" }]} />
       </div>
-      <Marquee ref={track} label="NyxGen websites and brand mockups" controls duration={70} gap="gap-4 md:gap-5" className="mt-10 md:mt-14 [--mq-gap:1rem] md:[--mq-gap:1.25rem]">
+      <Marquee ref={track} label="Websites by NyxGen" controls duration={70} gap="gap-4 md:gap-5" className="mt-10 md:mt-14 [--mq-gap:1rem] md:[--mq-gap:1.25rem]">
         {/* Two passes so one copy is wider than a large screen; the second pass is hidden from screen readers. */}
         {[0, 1].flatMap((pass) =>
           PANELS.map((p) => (
             <img
               key={`${p.src}-${pass}`}
-              {...picture(p, "(min-width: 768px) 430px, 295px")}
+              {...picture(p)}
               alt={pass ? "" : p.alt}
               aria-hidden={pass ? true : undefined}
               data-repeat={pass ? true : undefined}
