@@ -19,7 +19,7 @@ interface Panel {
 /** Websites: public/work (1080 wide, 3:2). NyxGen brand mockups: public/mockups (640 and 1280 wide). */
 const PANELS: Panel[] = [
   { src: "/work/stems-and-smiles/panel.webp", video: "/work/stems-and-smiles/panel.mp4", ink: "dark", name: "Stems & Smiles", alt: "Stems & Smiles website: Let the wild in, with plants growing in from the edges" },
-  { src: "/mockups/building-wall", ink: "light", name: "Built for results", alt: "NyxGen Media mockup: a building wall painted with Built for results, priced for growth" },
+  { src: "/work/car-yard/panel.webp", video: "/work/car-yard/panel.mp4", ink: "light", name: "Car Yard Mohali", alt: "Car Yard Mohali website: Your next car, closer than you think, with a white Jeep" },
   { src: "/work/skinvia/panel.webp", video: "/work/skinvia/panel.mp4", ink: "dark", name: "Skinvia", alt: "Skinvia website: Your skincare routine, finally simple, with a phone showing an evening routine in the app" },
   { src: "/mockups/holographic-pouch", ink: "light", name: "One partner, every need", alt: "NyxGen Media mockup: holographic pouches printed with One partner, every need" },
   { src: "/work/rajeev-jewellery-house/panel.webp", video: "/work/rajeev-jewellery-house/panel.mp4", ink: "dark", name: "Rajeev Jewellery House", alt: "Rajeev Jewellery House website: Some treasures are meant to be timeless, with a gold necklace" },
