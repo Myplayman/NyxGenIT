@@ -1040,7 +1040,7 @@ html:has(.hero-stage:hover) .nyx-cursor-dot { background: var(--paper); }
 @media (max-width: 349px) { .guy-slot { display: none; } } /* no room beside the button */
 @media (min-width: 640px) { .guy-slot { height: clamp(12rem, 34svh, 24rem); } }
 @media (min-width: 1024px) {
-  .hero-stage { --type: min(7.4vw, 15.5svh, 6.8rem); padding-top: 6.5rem; padding-bottom: 2.5rem; grid-template-columns: minmax(0, 27rem) 1fr; }
+  .hero-stage { --type: min(7.4vw, 15.5svh, 6.8rem); padding-top: 7.25rem; padding-bottom: 2.5rem; grid-template-columns: minmax(0, 27rem) 1fr; }
   .guy-slot { position: absolute; right: calc(var(--gutter) + 2vw); bottom: 0; height: min(100% - 12rem, 38vw, 36rem); }
 }
 .guy .guy-all { transform-origin: 50% 100%; animation: guy-sway 5.2s ease-in-out infinite; }

@@ -135,9 +135,9 @@ export function Navbar() {
   ];
 
   const linkCls = (active: boolean) =>
-    `relative inline-flex items-center gap-1.5 h-11 px-3 xl:px-4 text-[0.875rem] xl:text-[1rem] font-medium transition-colors ${
+    `relative inline-flex items-center gap-1.5 h-11 px-3 xl:px-4 2xl:px-5 text-[0.875rem] xl:text-[1.0625rem] 2xl:text-[1.125rem] font-medium transition-colors ${
       active ? "text-foreground" : "text-foreground/70 hover:text-foreground"
-    } after:absolute after:left-3 after:right-3 xl:after:left-4 xl:after:right-4 after:bottom-[10px] after:h-px after:bg-[var(--orange)] after:origin-left after:transition-transform after:duration-500 after:ease-[var(--ease-nyx)] ${
+    } after:absolute after:left-3 after:right-3 xl:after:left-4 xl:after:right-4 2xl:after:left-5 2xl:after:right-5 after:bottom-[10px] after:h-px after:bg-[var(--orange)] after:origin-left after:transition-transform after:duration-500 after:ease-[var(--ease-nyx)] ${
       active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
     }`;
 
@@ -146,15 +146,15 @@ export function Navbar() {
       <header
         className="fixed inset-x-0 top-3 z-50 px-3 pointer-events-none"
       >
-        <div ref={navRef} className="relative mx-auto w-full max-w-[1360px] pointer-events-auto">
+        <div ref={navRef} className="relative mx-auto w-full max-w-[1680px] pointer-events-auto">
           <nav
             aria-label="Primary"
-            className="nyx-pill nyx-pill-nav flex items-center justify-between gap-2 lg:gap-4 h-[60px] lg:h-[68px] pl-5 lg:pl-7 pr-2 lg:pr-2.5"
+            className="nyx-pill nyx-pill-nav flex items-center justify-between gap-2 lg:gap-4 h-[64px] lg:h-[80px] pl-5 lg:pl-7 xl:pl-9 pr-2 lg:pr-3"
             onPointerMove={glow}
           >
             <span className="nyx-glow" aria-hidden="true" />
             <Link href="/" className="flex items-center shrink-0 -ml-1 p-1" aria-label="Nyxgen IT | home" data-testid="img-logo">
-              <BrandLockup size={32} />
+              <BrandLockup size={38} />
             </Link>
 
             <ul className="hidden lg:flex items-center">
@@ -196,7 +196,7 @@ export function Navbar() {
             </ul>
 
             <div className="flex items-center gap-2">
-              <Button variant="primary" size="sm" className="hidden sm:inline-flex min-h-11 h-11 lg:h-12 px-5 xl:px-6 xl:text-[1rem] rounded-full" onClick={openBooking}>
+              <Button variant="primary" size="sm" className="hidden sm:inline-flex min-h-11 h-11 lg:h-14 px-5 xl:px-7 xl:text-[1.0625rem] rounded-full" onClick={openBooking}>
                 Book a call
                 <ArrowUpRight />
               </Button>
