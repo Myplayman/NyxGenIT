@@ -161,7 +161,7 @@ export default function ContactScreen() {
             style={{
               fontSize: 36,
               lineHeight: 40,
-              color: colors.primary,
+              color: colors.tint,
             }}
           >
             your goals.
@@ -187,7 +187,7 @@ export default function ContactScreen() {
             Linking.openURL(`mailto:${STUDIO_EMAIL}`).catch(() => {})
           }
         >
-          <Feather name="mail" size={18} color={colors.primary} />
+          <Feather name="mail" size={18} color={colors.tint} />
           <Body style={{ fontFamily: FONT.bold, fontSize: 13, marginTop: 6 }}>
             Email
           </Body>
@@ -205,7 +205,7 @@ export default function ContactScreen() {
             Linking.openURL("tel:+917009956389").catch(() => {})
           }
         >
-          <Feather name="phone" size={18} color={colors.primary} />
+          <Feather name="phone" size={18} color={colors.tint} />
           <Body style={{ fontFamily: FONT.bold, fontSize: 13, marginTop: 6 }}>
             Call IN
           </Body>
@@ -223,7 +223,7 @@ export default function ContactScreen() {
             Linking.openURL("tel:+17073546709").catch(() => {})
           }
         >
-          <Feather name="phone" size={18} color={colors.primary} />
+          <Feather name="phone" size={18} color={colors.tint} />
           <Body style={{ fontFamily: FONT.bold, fontSize: 13, marginTop: 6 }}>
             Call US
           </Body>
@@ -238,7 +238,7 @@ export default function ContactScreen() {
               { backgroundColor: colors.primary + "1F" },
             ]}
           >
-            <Feather name="check" size={26} color={colors.primary} />
+            <Feather name="check" size={26} color={colors.tint} />
           </View>
           <Body
             style={{

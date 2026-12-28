@@ -1,66 +1,62 @@
+/** Black, orange and paper only: the same palette as the website (nyxgenit-website/docs/palette-decision.md). */
 const colors = {
   light: {
-    text: "#1A1614",
-    tint: "#E4533A",
+    text: "#0b0b0f",
+    /** Orange for text and icons: darker than `primary`, which is too pale on paper. */
+    tint: "#b83c08",
 
-    background: "#F1E9DD",
-    foreground: "#1A1614",
+    background: "#faf7f2",
+    foreground: "#0b0b0f",
 
-    card: "#FFFFFF",
-    cardForeground: "#1A1614",
+    card: "#faf7f2",
+    cardForeground: "#0b0b0f",
 
-    primary: "#E4533A",
-    primaryForeground: "#FFFFFF",
+    primary: "#ff671e",
+    primaryForeground: "#0b0b0f",
 
-    secondary: "#E8DFCF",
-    secondaryForeground: "#1A1614",
+    secondary: "#ffe6d8",
+    secondaryForeground: "#0b0b0f",
 
-    muted: "#E8DFCF",
-    mutedForeground: "#6B6058",
+    muted: "#ffe6d8",
+    mutedForeground: "#5f5e5e",
 
-    accent: "#F4C8B8",
-    accentForeground: "#1A1614",
+    accent: "#ffc9aa",
+    accentForeground: "#0b0b0f",
 
-    destructive: "#D14242",
-    destructiveForeground: "#FFFFFF",
+    destructive: "#b83c08",
+    destructiveForeground: "#faf7f2",
 
-    border: "#D8CCB6",
-    input: "#D8CCB6",
-
-    brandInk: "#1A1614",
-    brandSage: "#7A9A88",
+    border: "#cfcdc9",
+    input: "#cfcdc9",
   },
 
   dark: {
-    text: "#F1E9DD",
-    tint: "#F0775E",
+    text: "#faf7f2",
+    tint: "#ff671e",
 
-    background: "#181311",
-    foreground: "#F1E9DD",
+    background: "#0b0b0f",
+    foreground: "#faf7f2",
 
-    card: "#221B17",
-    cardForeground: "#F1E9DD",
+    card: "#15151b",
+    cardForeground: "#faf7f2",
 
-    primary: "#F0775E",
-    primaryForeground: "#1A1614",
+    primary: "#ff671e",
+    primaryForeground: "#0b0b0f",
 
-    secondary: "#2A211C",
-    secondaryForeground: "#F1E9DD",
+    secondary: "#15151b",
+    secondaryForeground: "#faf7f2",
 
-    muted: "#2A211C",
-    mutedForeground: "#A89A8D",
+    muted: "#15151b",
+    mutedForeground: "#a6a4a3",
 
-    accent: "#3A2521",
-    accentForeground: "#F1E9DD",
+    accent: "#15151b",
+    accentForeground: "#faf7f2",
 
-    destructive: "#E27070",
-    destructiveForeground: "#1A1614",
+    destructive: "#ff671e",
+    destructiveForeground: "#0b0b0f",
 
-    border: "#332A24",
-    input: "#332A24",
-
-    brandInk: "#F1E9DD",
-    brandSage: "#7A9A88",
+    border: "#2b2b31",
+    input: "#2b2b31",
   },
 
   radius: 12,

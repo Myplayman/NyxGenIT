@@ -47,7 +47,7 @@ export default function AboutScreen() {
         <Eyebrow>About Nyxgen IT</Eyebrow>
         <H1 style={{ marginTop: 18, fontSize: 36, lineHeight: 40 }}>
           A small senior team{" "}
-          <H1 style={{ fontSize: 36, lineHeight: 40, color: colors.primary }}>
+          <H1 style={{ fontSize: 36, lineHeight: 40, color: colors.tint }}>
             that ships.
           </H1>
         </H1>
@@ -85,7 +85,7 @@ export default function AboutScreen() {
         <Eyebrow>Find us</Eyebrow>
         <H2 style={{ marginTop: 14 }}>
           Two time zones.{" "}
-          <H2 style={{ color: colors.primary }}>One promise.</H2>
+          <H2 style={{ color: colors.tint }}>One promise.</H2>
         </H2>
         <View style={{ marginTop: 18, gap: 12 }}>
           {CONTACT_INFO.map((info) => {
@@ -106,7 +106,7 @@ export default function AboutScreen() {
                   <Feather
                     name={iconName}
                     size={18}
-                    color={colors.primary}
+                    color={colors.tint}
                   />
                 </View>
                 <View style={{ flex: 1 }}>
@@ -126,7 +126,7 @@ export default function AboutScreen() {
                       fontFamily: FONT.bold,
                       fontSize: 15,
                       marginTop: 4,
-                      color: info.href ? colors.primary : colors.foreground,
+                      color: info.href ? colors.tint : colors.foreground,
                     }}
                   >
                     {info.value}

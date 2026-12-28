@@ -35,7 +35,7 @@ export default function ServicesScreen() {
             style={{
               fontSize: 36,
               lineHeight: 40,
-              color: colors.primary,
+              color: colors.tint,
             }}
           >
             Dedicated team for all services.
@@ -60,7 +60,7 @@ export default function ServicesScreen() {
                 <Feather
                   name={s.icon as keyof typeof Feather.glyphMap}
                   size={20}
-                  color={colors.primary}
+                  color={colors.tint}
                 />
               </View>
               <View style={{ flex: 1 }}>

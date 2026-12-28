@@ -46,7 +46,7 @@ export function Eyebrow({
       <Text
         style={[
           styles.eyebrowText,
-          { color: colors.primary, fontFamily: FONT.bold },
+          { color: colors.tint, fontFamily: FONT.bold },
           style,
         ]}
       >

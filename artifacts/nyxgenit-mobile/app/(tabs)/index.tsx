@@ -41,7 +41,7 @@ export default function HomeScreen() {
         <Eyebrow>Nyxgen IT</Eyebrow>
         <H1 style={{ marginTop: 18 }}>
           Let&apos;s build something{" "}
-          <H1 style={{ color: colors.primary }}>remarkable together.</H1>
+          <H1 style={{ color: colors.tint }}>remarkable together.</H1>
         </H1>
         <Body muted style={{ marginTop: 14, fontSize: 16, lineHeight: 24 }}>
           A marketing and technology agency for ambitious brands. Strategy,
@@ -78,7 +78,7 @@ export default function HomeScreen() {
               style={{
                 fontFamily: FONT.extrabold,
                 fontSize: 22,
-                color: colors.primary,
+                color: colors.tint,
                 letterSpacing: -0.6,
               }}
             >
@@ -95,7 +95,7 @@ export default function HomeScreen() {
       <View style={[styles.section, { paddingTop: 8 }]}>
         <Eyebrow>How we work</Eyebrow>
         <H2 style={{ marginTop: 14 }}>
-          Three steps. <H2 style={{ color: colors.primary }}>No surprises.</H2>
+          Three steps. <H2 style={{ color: colors.tint }}>No surprises.</H2>
         </H2>
         <View style={{ marginTop: 18, gap: 14 }}>
           {PROCESS_STEPS.map((s) => (
@@ -104,7 +104,7 @@ export default function HomeScreen() {
                 style={{
                   fontFamily: FONT.extrabold,
                   fontSize: 32,
-                  color: colors.primary + "55",
+                  color: colors.tint + "55",
                   letterSpacing: -1,
                 }}
               >
@@ -132,7 +132,7 @@ export default function HomeScreen() {
         <Eyebrow>Our reply promises</Eyebrow>
         <H2 style={{ marginTop: 14 }}>
           How we treat{" "}
-          <H2 style={{ color: colors.primary }}>every first message.</H2>
+          <H2 style={{ color: colors.tint }}>every first message.</H2>
         </H2>
         <View style={{ marginTop: 18, gap: 12 }}>
           {SLA_PROMISES.map((p) => (
@@ -146,7 +146,7 @@ export default function HomeScreen() {
                 <Feather
                   name={p.icon as keyof typeof Feather.glyphMap}
                   size={18}
-                  color={colors.primary}
+                  color={colors.tint}
                 />
               </View>
               <View style={{ flex: 1 }}>

@@ -69,8 +69,8 @@ async function recordLead(lead: LeadInput, reportName: string, leadId: string): 
   ];
   const shown = lines.filter(([, v]) => v);
   const text = shown.map(([k, v]) => `${k}: ${v}`).join("\n");
-  const html = `<!DOCTYPE html><html><body style="font-family:system-ui,sans-serif;color:#1a1814;max-width:600px;margin:0 auto;padding:24px">
-<h2 style="margin:0 0 20px;font-size:20px;border-bottom:2px solid #e8552e;padding-bottom:12px">Case study unlocked: ${escapeHtml(reportName)}</h2>
+  const html = `<!DOCTYPE html><html><body style="font-family:system-ui,sans-serif;color:#0b0b0f;max-width:600px;margin:0 auto;padding:24px">
+<h2 style="margin:0 0 20px;font-size:20px;border-bottom:2px solid #ff671e;padding-bottom:12px">Case study unlocked: ${escapeHtml(reportName)}</h2>
 <table style="width:100%;border-collapse:collapse">${shown
     .map(([k, v]) => `<tr><td style="padding:6px 0;width:150px;font-weight:600;vertical-align:top">${escapeHtml(k)}</td><td style="padding:6px 0">${escapeHtml(v!)}</td></tr>`)
     .join("")}</table></body></html>`;

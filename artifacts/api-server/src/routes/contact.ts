@@ -37,19 +37,19 @@ router.post("/contact", async (req, res) => {
 <!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"/></head>
-<body style="font-family:system-ui,sans-serif;color:#1a1814;max-width:600px;margin:0 auto;padding:24px">
-  <h2 style="margin:0 0 24px;font-size:20px;border-bottom:2px solid #e8552e;padding-bottom:12px">
+<body style="font-family:system-ui,sans-serif;color:#0b0b0f;max-width:600px;margin:0 auto;padding:24px">
+  <h2 style="margin:0 0 24px;font-size:20px;border-bottom:2px solid #ff671e;padding-bottom:12px">
     New Contact Inquiry — NyxGen IT
   </h2>
   <table style="width:100%;border-collapse:collapse">
     <tr><td style="padding:8px 0;width:120px;font-weight:600;vertical-align:top">Name</td><td style="padding:8px 0">${escapeHtml(name)}</td></tr>
-    <tr><td style="padding:8px 0;font-weight:600;vertical-align:top">Email</td><td style="padding:8px 0"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
+    <tr><td style="padding:8px 0;font-weight:600;vertical-align:top">Email</td><td style="padding:8px 0"><a style="color:#b83c08" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
     <tr><td style="padding:8px 0;font-weight:600;vertical-align:top">Company</td><td style="padding:8px 0">${escapeHtml(company || "—")}</td></tr>
     <tr><td style="padding:8px 0;font-weight:600;vertical-align:top">Phone</td><td style="padding:8px 0">${escapeHtml(phone || "—")}</td></tr>
     <tr><td style="padding:8px 0;font-weight:600;vertical-align:top">Service</td><td style="padding:8px 0">${escapeHtml(service)}</td></tr>
-    <tr><td style="padding:8px 0;font-weight:600;vertical-align:top;border-top:1px solid #e5e7eb;padding-top:16px">Message</td><td style="padding:8px 0;border-top:1px solid #e5e7eb;padding-top:16px;white-space:pre-wrap">${escapeHtml(message)}</td></tr>
+    <tr><td style="padding:8px 0;font-weight:600;vertical-align:top;border-top:1px solid #cfcdc9;padding-top:16px">Message</td><td style="padding:8px 0;border-top:1px solid #cfcdc9;padding-top:16px;white-space:pre-wrap">${escapeHtml(message)}</td></tr>
   </table>
-  <p style="margin:24px 0 0;font-size:12px;color:#6b7280">Received: ${receivedAt.toISOString()}</p>
+  <p style="margin:24px 0 0;font-size:12px;color:#5f5e5e">Received: ${receivedAt.toISOString()}</p>
 </body>
 </html>`;
 
