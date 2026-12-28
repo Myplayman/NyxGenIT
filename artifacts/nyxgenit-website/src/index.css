@@ -688,6 +688,8 @@ html[data-perf="lite"] .nyx-page { animation: none; }
 }
 .nyx-pill { border-radius: 9999px; }
 .nyx-pill-panel { border-radius: 24px; overflow: hidden; background-color: rgb(8 8 10 / 0.62); }
+/* Over the lit home hero the bar needs a darker tint, or its links fall under 4.5:1. */
+:where(html:has([data-lit] .hero-stage)) .nyx-pill { background-color: rgb(8 8 10 / 0.66); }
 /* Safari also gets the solid tint: it re-blurs everything behind the fixed bar on every scroll frame. */
 html:is([data-perf="lite"], [data-safari]) :is(.nyx-pill, .nyx-pill-panel) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgb(12 12 15 / 0.96); }
 /* So does Firefox: the blur cut its scrolling to a third of the frames. */
@@ -990,34 +992,62 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Hero mascot (components/home/Mascot.tsx). Layers pivot at the neck and sleeves; one animation per [data-act]. */
 /* Idle: weight shifts and breathing on the whole body, the head tilts on its own beat, the arms swing out of step. */
-/* The hero stage (components/home/Hero.tsx). --type is the headline size: "THEN WE" (8em wide) fills a phone,
-   "WE MAKE IT." (10.2em) fills a laptop, both with room for a scrollbar (vw ignores it) and capped by screen height so the stage and the stats fit one screen. */
-.hero-stage { --type: min(10.9vw, 16svh); position: relative; padding-top: 5.75rem; grid-template-columns: minmax(0, 1fr) auto; }
+/* The hero stage (components/home/Hero.tsx). --type is the headline size. All three lines are 10.2em wide, so it is whatever makes 10.3em fill the row (vw ignores the scrollbar). */
+.hero-stage { --type: min((100vw - 2 * var(--gutter)) / 10.3, 12svh); position: relative; padding-top: clamp(5.75rem, 16svh, 9rem); grid-template-columns: minmax(0, 1fr) auto; }
 .hero-type { font-size: var(--type); line-height: 0.88; }
-/* The liquid edge (HeroSeam.tsx sets the sizes). With data-drift, the cut slides one wave along the edge while its contents slide back, in step, so only the edge moves. */
-.hero-tide-box, .hero-tide, .hero-tide-back { position: absolute; inset: 0; }
-.hero-tide { clip-path: var(--wave); }
-.hero-tide-box[data-drift] { inset: 0 auto auto 0; transform-origin: 0 0; will-change: transform; }
-[data-drift] .hero-tide { animation: hero-tide 15s linear infinite; }
-[data-drift] .hero-tide-back { animation: hero-tide-back 15s linear infinite; }
-[data-drift] .hero-tide-slow { animation-duration: 24s; }
-.hero-tide-words { background: url("/hero-paint.webp") center / cover, var(--orange); } /* folds of thick paint: a flat picture, so it costs no frames */
-[data-drift] .hero-tide-words { will-change: transform; }
-@keyframes hero-tide { to { transform: translateY(calc(-1 * var(--tide))); } }
-@keyframes hero-tide-back { to { transform: translateY(var(--tide)); } }
-/* An orange cursor would vanish on the orange half. */
+.hero-work { font-size: 1.754em; margin-top: -0.055em; }
+/* The O of WORK as a switch, in ems of that line: the letter's own box in Syne ExtraBold. */
+.hero-switch {
+  position: absolute; left: 1.834em; bottom: 0.084em; z-index: 3; width: 1.234em; height: 0.703em; padding: 0.075em;
+  font-size: calc(var(--type) * 1.754); border-radius: 99em; background: var(--paper); cursor: pointer;
+  animation: hero-switch-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.95s both;
+}
+.hero-switch span { display: block; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #0b0b0f; transition: transform 0.45s cubic-bezier(0.3, 1.45, 0.5, 1); }
+.hero-switch:hover span { transform: translateX(0.06em); }
+.hero-switch:active span { scale: 1.12 0.94; }
+.hero-switch:focus-visible { outline: 3px solid var(--paper); outline-offset: 5px; box-shadow: 0 0 0 5px #0b0b0f; }
+/* The colours wait for the light to reach past the O: black on black, it would blink out. */
+[data-lit] .hero-switch { background: #0b0b0f; transition: background-color 0s 0.25s; }
+[data-lit] .hero-switch span { background: var(--paper); transform: translateX(0.531em); transition: transform 0.45s cubic-bezier(0.3, 1.45, 0.5, 1), background-color 0s 0.25s; }
+[data-lit] .hero-switch:hover span { transform: translateX(0.471em); }
+@keyframes hero-switch-in { from { opacity: 0; scale: 0.8; } }
+/* The light (HeroLights.tsx sets --sx and --sy, the middle of the switch). The front runs out first and the rings chase it. */
+.hero-lit { --front: #e8430f; background: var(--front); clip-path: circle(0 at var(--sx) var(--sy)); }
+[data-lit] .hero-lit { clip-path: none; } /* not a big circle: any clip left on at rest halves Firefox's frame rate */
+[data-flipped] .hero-lit { animation: hero-suck 0.6s cubic-bezier(0.6, 0, 0.2, 1); }
+[data-flipped][data-lit] .hero-lit { animation: hero-burst 1.1s cubic-bezier(0.3, 0, 0.1, 1) 0.12s backwards; }
+@keyframes hero-burst { from { clip-path: circle(0 at var(--sx) var(--sy)); } to { clip-path: circle(142% at var(--sx) var(--sy)); } }
+@keyframes hero-suck { from { clip-path: circle(142% at var(--sx) var(--sy)); } }
+.hero-ring {
+  position: absolute; left: var(--sx); top: var(--sy); width: var(--size); height: var(--size); margin: calc(var(--size) / -2); border-radius: 50%; scale: 0;
+  translate: calc(var(--px, 0) * (var(--i) + 1) * 2.4vmax) calc(var(--py, 0) * (var(--i) + 1) * 2.4vmax);
+  transition: scale 0.6s cubic-bezier(0.6, 0, 0.2, 1), translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-lit] .hero-ring { scale: 1; transition: scale 1.1s cubic-bezier(0.2, 1.25, 0.35, 1) calc(0.22s + var(--i) * 0.11s), translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* Safari repaints everything inside a moving clip-path, on every frame. It gets a flood of the first tone instead, drawn small and
+   scaled up, while the ink words fade in over it: only finished layers move, and they stay layers so none flash in or out. */
+.hero-flood { display: none; }
+html[data-safari] .hero-lit { clip-path: none; animation: none !important; background: none; }
+html[data-safari] .hero-ring { will-change: transform; }
+html[data-safari] .hero-flood { display: block; }
+html[data-safari] [data-lit] .hero-flood { scale: 7.2; transition: scale 1.1s cubic-bezier(0.3, 0, 0.1, 1) 0.12s; }
+html[data-safari] .hero-lit > .hero-stage { opacity: 0; will-change: opacity; transition: opacity 0.2s linear 0.15s; }
+html[data-safari] [data-lit] .hero-lit > .hero-stage { opacity: 1; transition: opacity 0.2s linear 0.3s; }
+/* An orange cursor would vanish on the orange. */
 html:has(.hero-stage:hover) .nyx-cursor-dot { background: var(--paper); }
+/* On a phone the holly is a smudge over the full stop. */
+@media (max-width: 639px) { .hero-stage .nyx-deco-dot { display: none; } }
 /* Between these widths the stacked buttons sit where the bauble would hang. */
 @media (min-width: 1024px) and (max-width: 1279px) { .hero-stage .nyx-deco-swing { display: none; } }
 /* The mascot stands on the stats strip. Phones and tablets: at the right end, beside the links.
-   Laptops up: beside the headline, from under its first line (which runs the full width) down to the strip; 38vw keeps him clear of the buttons. */
-.guy-slot { z-index: 2; align-self: end; justify-self: end; height: 11rem; }
+   Laptops up: beside the headline, which leaves him 17vw, with room for his speech bubble above. */
+.guy-slot { z-index: 2; align-self: end; justify-self: end; height: min(clamp(11rem, 29svh, 15rem), (100vw - 2 * var(--gutter) - 17rem) * 2.867); } /* never wider than the space the button leaves */
 .guy-slot .guy { height: 100%; }
 @media (max-width: 349px) { .guy-slot { display: none; } } /* no room beside the button */
-@media (min-width: 640px) { .guy-slot { height: 15rem; } }
+@media (min-width: 640px) { .guy-slot { height: clamp(12rem, 34svh, 24rem); } }
 @media (min-width: 1024px) {
-  .hero-stage { --type: min(8.6vw, 12.5svh, 8.2rem); padding-top: 6.5rem; padding-bottom: 2.5rem; grid-template-columns: minmax(0, 27rem) 1fr; }
-  .guy-slot { position: absolute; right: calc(var(--gutter) + 2vw); bottom: 0; height: min(100% - 6.5rem - 1.15 * var(--type), 38vw, 38rem); }
+  .hero-stage { --type: min(7.4vw, 15.5svh, 6.8rem); padding-top: 6.5rem; padding-bottom: 2.5rem; grid-template-columns: minmax(0, 27rem) 1fr; }
+  .guy-slot { position: absolute; right: calc(var(--gutter) + 2vw); bottom: 0; height: min(100% - 12rem, 38vw, 36rem); }
 }
 .guy .guy-all { transform-origin: 50% 100%; animation: guy-sway 5.2s ease-in-out infinite; }
 .guy .guy-head { transform-origin: 49% 19.2%; animation: guy-head 4.4s ease-in-out infinite; }

@@ -40,15 +40,15 @@ const BAUBLE = 149 / 200;
 const SETS: Piece[][] = [
   [
     { name: "hat", ratio: HAT, at: { line: 0, char: "first" }, w: 1.05, fit: "wear", tilt: -12, dx: 0.12 },
-    { name: "holly", ratio: HOLLY, at: { line: 7, char: "period" }, w: 0.86, fit: "dot", tilt: -6 },
+    { name: "holly", ratio: HOLLY, at: { line: 7, char: "period" }, w: 0.5, fit: "dot", tilt: -6 },
   ],
   [
     { name: "star", ratio: STAR, at: { line: 1, char: /a/i }, w: 0.64, fit: "top", tilt: 0 },
-    { name: "bauble", ratio: BAUBLE, at: { line: 7, char: "period" }, w: 0.58, fit: "hang", tilt: 0 },
+    { name: "bauble", ratio: BAUBLE, at: { line: 7, char: "period" }, w: 0.36, fit: "hang", tilt: 0 },
   ],
   [
     { name: "hat", ratio: HAT, at: { line: 5, char: "last-letter" }, w: 0.85, fit: "wear", tilt: 14, dx: 0.6 },
-    { name: "holly", ratio: HOLLY, at: { line: 7, char: "period" }, w: 0.8, fit: "dot", tilt: 8 },
+    { name: "holly", ratio: HOLLY, at: { line: 7, char: "period" }, w: 0.5, fit: "dot", tilt: 8 },
   ],
 ];
 
@@ -96,13 +96,6 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
       const origin = el.getBoundingClientRect();
       const masks = Array.from(title.querySelectorAll<HTMLElement>(".nyx-mask"));
       if (masks.length < 8 || !origin.width || !canvas) return;
-      const cs = getComputedStyle(title);
-      canvas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      const m = canvas.measureText("I");
-      const cap = m.actualBoundingBoxAscent; // cap height in px
-      const asc = m.fontBoundingBoxAscent; // content-area top to baseline
-      const desc = m.fontBoundingBoxDescent;
-      if (!cap || !asc) return;
 
       const out: Placed[] = [];
       for (const p of SETS[set.current]) {
@@ -110,6 +103,13 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
         if (!(node instanceof Text)) continue;
         const ci = findChar(node.data, p.at.char);
         if (ci < 0) continue;
+        const cs = getComputedStyle(masks[p.at.line]); // each line has its own size
+        canvas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const m = canvas.measureText("I");
+        const cap = m.actualBoundingBoxAscent; // cap height in px
+        const asc = m.fontBoundingBoxAscent; // content-area top to baseline
+        const desc = m.fontBoundingBoxDescent;
+        if (!cap || !asc) continue;
         const r = document.createRange();
         r.setStart(node, ci);
         r.setEnd(node, ci + 1);
@@ -130,7 +130,7 @@ export function HeadlineDecor({ titleId }: { titleId: string }) {
         else if (p.fit === "top") y = capTop - h * 0.86; // star's spike rests on the apex
         else if (p.fit === "dot") y = dot - h * 0.55; // berries land on the dot
         else {
-          string = cap * 0.36;
+          string = cap * 0.2;
           y = base + 2; // the wrapper starts at the dot's underside; the string and bauble hang from it
           x = cx - w / 2;
         }

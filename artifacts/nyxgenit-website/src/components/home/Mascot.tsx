@@ -21,6 +21,8 @@ const BACK = ["Oh, you're back again.", "Look who couldn't stay away.", "Missed 
 const pick = (lines: string[]) => lines[Math.floor(Math.random() * lines.length)];
 const TOUCH = "OII, DON'T TOUCH ME.";
 const ENOUGH = "Okay, enough poking. Book a call instead?";
+const DARK = ["Hey! Who killed the lights?", "Very funny. Switch it back on.", "It worked a second ago. Classic."];
+const roomy = () => window.innerWidth >= 1024; // on phones his bubble covers the intro text, so there he only talks when tapped
 
 /** What each touch does: the move, the face he pulls, what he says, and for how long. */
 const REACT: Record<Zone, { act: Act; face: Face; say: string[]; ms: number }> = {
@@ -52,7 +54,7 @@ const IDLE_ACTS: { act: Act; face: Face; ms: number }[] = [
  * poke his legs. Hover says "don't touch me" with a call button; idling at the top and
  * coming back get their own lines. Motion is CSS, so reduced-motion users see him still.
  */
-export function Mascot() {
+export function Mascot({ lit }: { lit: boolean }) {
   const [act, setAct] = useState<Act>(null);
   const [face, setFace] = useState<Face>("neutral");
   const [line, setLine] = useState<string | null>(null);
@@ -82,9 +84,21 @@ export function Mascot() {
     }, ms);
   };
 
+  // The hero's light switch: he hops when the lights come on, and complains when someone turns them off.
+  const wasLit = useRef(lit);
+  useEffect(() => {
+    if (wasLit.current === lit) return;
+    wasLit.current = lit;
+    if (lit) play("hop", "wink", 800);
+    else {
+      play("look", "angry", 2600);
+      if (roomy()) say(pick(DARK), 3500, true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lit]);
+
   useEffect(() => {
     let back: ReturnType<typeof setTimeout> | undefined;
-    const roomy = () => window.innerWidth >= 1024; // on phones his bubble covers the intro text, so there he only talks when tapped
     try {
       if (roomy() && localStorage.getItem("nyx-guy")) back = setTimeout(() => say(pick(BACK), 4000), 1400);
       localStorage.setItem("nyx-guy", "1");
@@ -158,7 +172,7 @@ export function Mascot() {
       {line && (
         <div
           role="status"
-          className={`guy-glass reel-in absolute z-10 w-max max-w-[15rem] rounded-[1.25rem] px-4 py-3 text-[0.875rem] font-semibold leading-snug text-[#faf7f2] bottom-full right-0 mb-3 lg:bottom-auto lg:right-[82%] lg:top-[1%] lg:mb-0`}
+          className={`guy-glass reel-in absolute z-10 w-max max-w-[15rem] rounded-[1.25rem] px-4 py-3 text-[0.875rem] font-semibold leading-snug text-[#faf7f2] bottom-full right-0 mb-3 lg:-right-6 lg:mb-9`}
           onPointerEnter={() => clearTimeout(hide.current)}
           onPointerLeave={() => cta && (hide.current = setTimeout(() => setLine(null), 1500))}
         >
