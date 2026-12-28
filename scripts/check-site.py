@@ -69,7 +69,7 @@ PAGE_INFO = """() => {
   const vis = el => { if (!el) return false; const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && +s.opacity > 0.05; };
   const boot = document.getElementById('nyx-boot');
   return { tier: document.documentElement.dataset.perf, overflowX: document.documentElement.scrollWidth - innerWidth,
-           h1: vis(document.querySelector('h1')), whatsapp: vis(document.querySelector('a[href^="https://wa.me"]')),
+           h1: vis(document.querySelector('h1')), whatsapp: [...document.querySelectorAll('a[aria-label^="Chat with us on WhatsApp"]')].some(vis),
            boot: !!boot && !boot.classList.contains('done') };
 }"""
 

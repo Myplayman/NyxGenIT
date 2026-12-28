@@ -11,7 +11,7 @@ const RINGS = [
   { size: "32vmax", tone: "#ff9a42" },
 ];
 
-/** The O of "WORK." is the light switch. It sits on the real letter (sized in index.css), so the headline stays plain text. */
+/** The O of "WORK." is the light switch. It takes the place of the real letter, which index.css masks out, so the headline stays plain text. */
 export function HeroSwitch({ lit, onToggle }: { lit: boolean; onToggle: () => void }) {
   return (
     <button type="button" role="switch" aria-checked={lit} aria-label="Hero lights" className="hero-switch" onClick={onToggle} data-testid="switch-hero-lights">

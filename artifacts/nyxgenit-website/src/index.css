@@ -619,6 +619,7 @@ html[data-safari] .surface-butter { background-image: url("/grain-soft.webp"), l
 /* Marquees keep moving in lite mode: a CSS transform loop runs on the GPU and costs almost nothing. */
 html[data-perf="lite"] .nyx-load,
 html[data-perf="lite"] .nyx-load-mask .nyx-mask > span,
+html[data-perf="lite"] .hero-switch,
 html[data-perf="lite"] .nyx-page { animation: none; }
 /* Menus, popups and drop-downs keep their short open animation in lite mode: one-off and cheap. */
 
@@ -996,11 +997,12 @@ html.lenis, html.lenis body { height: auto; }
 .hero-stage { --type: min((100vw - 2 * var(--gutter)) / 10.3, 12svh); position: relative; padding-top: clamp(5.75rem, 16svh, 9rem); grid-template-columns: minmax(0, 1fr) auto; }
 .hero-type { font-size: var(--type); line-height: 0.88; }
 .hero-work { font-size: 1.754em; margin-top: -0.055em; }
-/* The O of WORK as a switch, in ems of that line: the letter's own box in Syne ExtraBold. */
+/* The O of WORK as a switch, in ems of that line: the letter's own box in Syne ExtraBold. The letter itself is masked out. */
+.hero-work .nyx-mask > span { mask: linear-gradient(#000 0 0) 0 0 / 1.88em 0.21em no-repeat, linear-gradient(90deg, #000 1.83em, transparent 0 3.09em, #000 0); } /* first layer: the tip of the W, which overhangs the O */
 .hero-switch {
   position: absolute; left: 1.834em; bottom: 0.084em; z-index: 3; width: 1.234em; height: 0.703em; padding: 0.075em;
   font-size: calc(var(--type) * 1.754); border-radius: 99em; background: var(--paper); cursor: pointer;
-  animation: hero-switch-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.95s both;
+  animation: hero-switch-in 0.9s var(--ease-nyx) 0.87s backwards; /* in step with its word: 100ms + 7 words x 110ms */
 }
 .hero-switch span { display: block; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #0b0b0f; transition: transform 0.45s cubic-bezier(0.3, 1.45, 0.5, 1); }
 .hero-switch:hover span { transform: translateX(0.06em); }
@@ -1010,7 +1012,13 @@ html.lenis, html.lenis body { height: auto; }
 [data-lit] .hero-switch { background: #0b0b0f; transition: background-color 0s 0.25s; }
 [data-lit] .hero-switch span { background: var(--paper); transform: translateX(0.531em); transition: transform 0.45s cubic-bezier(0.3, 1.45, 0.5, 1), background-color 0s 0.25s; }
 [data-lit] .hero-switch:hover span { transform: translateX(0.471em); }
-@keyframes hero-switch-in { from { opacity: 0; scale: 0.8; } }
+/* nyx-load-word, clipped at the word's own edge (0.22em under the switch). */
+@keyframes hero-switch-in {
+  from { opacity: 0; transform: translate3d(0, 0.95em, 0); clip-path: inset(0 0 0.73em); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 -0.22em); }
+}
+/* The hero's own WhatsApp button is on screen (Hero.tsx). */
+@media (max-width: 1023px) { html[data-wa-hero] .wa-corner { opacity: 0; visibility: hidden; } }
 /* The light (HeroLights.tsx sets --sx and --sy, the middle of the switch). The front runs out first and the rings chase it. */
 .hero-lit { --front: #e8430f; background: var(--front); clip-path: circle(0 at var(--sx) var(--sy)); }
 [data-lit] .hero-lit { clip-path: none; } /* not a big circle: any clip left on at rest halves Firefox's frame rate */

@@ -1,8 +1,9 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GoogleBadge } from "@/components/shared/GoogleBadge";
+import { WhatsAppButton } from "@/components/shared/WhatsAppWidget";
 import { SplitReveal } from "@/components/nyx/Type";
 import { openBooking } from "@/lib/popups";
 import { motionAllowed } from "@/lib/motion";
@@ -78,6 +79,14 @@ export function Hero() {
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const links = useRef<HTMLDivElement>(null);
+  // Phones: the corner WhatsApp button would cover "Results", so it waits until the one beside the links has scrolled under the navbar.
+  useEffect(() => {
+    const root = document.documentElement;
+    const io = new IntersectionObserver(([e]) => root.toggleAttribute("data-wa-hero", e.isIntersecting), { rootMargin: "-64px 0px 0px" });
+    if (links.current) io.observe(links.current);
+    return () => { io.disconnect(); root.removeAttribute("data-wa-hero"); };
+  }, []);
   return (
     <section
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#0b0b0f] text-[#faf7f2]"
@@ -92,12 +101,15 @@ export function Hero() {
               Book a free discovery call
               <ArrowUpRight />
             </Button>
-            <Button asChild size="xl" className={`${PILL} border-[#faf7f2]/25 bg-[#0b0b0f] text-[#faf7f2]`}>
-              <Link href="/case-studies" data-testid="button-hero-secondary">
-                See our work
-                <ArrowDownRight />
-              </Link>
-            </Button>
+            <div ref={links} className="flex items-center gap-3">
+              <Button asChild size="xl" className={`${PILL} border-[#faf7f2]/25 bg-[#0b0b0f] text-[#faf7f2]`}>
+                <Link href="/case-studies" data-testid="button-hero-secondary">
+                  See our work
+                  <ArrowDownRight />
+                </Link>
+              </Button>
+              <WhatsAppButton className="lg:hidden" />
+            </div>
           </div>
           <Mascot lit={lit} />
         </div>
