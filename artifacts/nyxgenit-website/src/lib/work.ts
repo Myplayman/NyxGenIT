@@ -19,12 +19,8 @@ export const WORK_FILTERS: { key: WorkFilter; label: string }[] = [
   { key: "lead-closing", label: "Lead Closing" },
 ];
 
-/**
- * Muted brand chart colours, always assigned in this order: pink, ochre, rose red, sage, terracotta.
- * The order keeps neighbours apart (dataviz validator, dark card surface: normal-vision dE 17.8,
- * colour-blind dE 7.3, which is allowed because every colour here is labelled). Black text on each is 5:1 or more.
- */
-export const CHART = ["#D572A9", "#B49600", "#CD5F61", "#85AE47", "#CA653D"] as const;
+/** Chart colours, pale to full orange. Neighbours are close in hue, so every mark also carries a text label. */
+export const CHART = ["var(--orange-100)", "var(--orange-200)", "var(--orange-300)", "var(--orange-400)", "var(--orange)"] as const;
 
 export interface Metric {
   /** Number to count up to. Leave out figures we do not have rather than writing a placeholder. */

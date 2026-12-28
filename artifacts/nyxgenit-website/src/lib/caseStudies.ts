@@ -47,8 +47,8 @@ export interface CaseStudyCard {
   figures: Figure[];
   /** What the full report holds, so the preview can say what unlocking gives. Section names only. */
   contents: string[];
-  /** Cover art: a printed band colour and a line-drawn industry motif (SVG markup, viewBox 0 0 120 120). */
-  cover: { band: string; motif: string; /** Cropped screenshots in public/case-studies, stacked on the cover (no identifying UI); label is the corner tag. */ shots?: { src: string; label: string }[] };
+  /** Cover art: a line-drawn industry motif (SVG markup, viewBox 0 0 120 120). */
+  cover: { motif: string; /** Cropped screenshots in public/case-studies, stacked on the cover (no identifying UI); label is the corner tag. */ shots?: { src: string; label: string }[] };
   /** Industry pages (/industries/<slug>) and service pages (path) where this study is shown. */
   pages: string[];
   review: { confidentiality: "reviewed" | "pending"; publication: "approved" | "pending"; note: string };
@@ -81,9 +81,6 @@ const MOTIF = {
   shield: '<path d="M60 12l38 13v29c0 27-17 45-38 54-21-9-38-27-38-54V25z"/><ellipse cx="60" cy="64" rx="10" ry="15"/><circle cx="60" cy="44" r="6"/><path d="M50 56l-12-6M50 66H36M50 76l-12 7M70 56l12-6M70 66h14M70 76l12 7M57 39l-4-7M63 39l4-7"/>',
 };
 
-/** Muted brand chart colours (lib/work CHART); neighbours on the shelf never share one. */
-const BAND = { ochre: "#B49600", rose: "#CD5F61", sage: "#85AE47", magenta: "#D572A9", terracotta: "#CA653D" };
-
 export const CASE_STUDY_CARDS: CaseStudyCard[] = [
   {
     slug: "technical-seo-wellness",
@@ -102,7 +99,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "6.3", label: "Average position, from 6.7" },
     ],
     contents: ["Search Console results against the previous 28 days", "The structured data and canonical work", "The internal linking plan", "The 30-day plan"],
-    cover: { band: BAND.sage, motif: MOTIF.graph, shots: [{ src: "/case-studies/technical-seo-wellness-before.png", label: "before" }, { src: "/case-studies/technical-seo-wellness-after.png", label: "after" }] },
+    cover: { motif: MOTIF.graph, shots: [{ src: "/case-studies/technical-seo-wellness-before.png", label: "before" }, { src: "/case-studies/technical-seo-wellness-after.png", label: "after" }] },
     pages: SEO_PAGES.concat("/services/technical-seo", "/industries/healthcare"),
     review: REVIEW_SEO,
   },
@@ -123,7 +120,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "25", label: "Local keywords ranking across the three" },
     ],
     contents: ["Where each business started", "Business Profile, website and review work", "Ranking local keywords by business", "Citations and listings built"],
-    cover: { band: BAND.ochre, motif: MOTIF.pin },
+    cover: { motif: MOTIF.pin },
     pages: SEO_PAGES.concat("/services/local-seo", "/industries/construction", "/industries/legal"),
     review: REVIEW_SEO,
   },
@@ -144,7 +141,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "8.3%", label: "Click-through rate", change: "+89.6%" },
     ],
     contents: ["Account results against the previous 30 days", "Campaign and ad group breakdown", "Brand and local search findings", "Next month's plan"],
-    cover: { band: BAND.ochre, motif: MOTIF.bowl, shots: [{ src: "/case-studies/food-delivery-kpis.png", label: "Dashboard" }, { src: "/case-studies/food-delivery-trends.png", label: "Over time" }] },
+    cover: { motif: MOTIF.bowl, shots: [{ src: "/case-studies/food-delivery-kpis.png", label: "Dashboard" }, { src: "/case-studies/food-delivery-trends.png", label: "Over time" }] },
     pages: [...PPC_PAGES, "/industries/restaurants"],
     review: REVIEW,
   },
@@ -165,7 +162,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "$21.27", label: "Cost per conversion, HVAC contractor campaign" },
     ],
     contents: ["Account results against the previous 30 days", "Campaign breakdown, including two new campaign types", "What the conversion-rate drop does and doesn't mean", "Next month's plan"],
-    cover: { band: BAND.rose, motif: MOTIF.fan, shots: [{ src: "/case-studies/hvac-services-kpis.png", label: "Dashboard" }, { src: "/case-studies/hvac-services-trends.png", label: "Over time" }] },
+    cover: { motif: MOTIF.fan, shots: [{ src: "/case-studies/hvac-services-kpis.png", label: "Dashboard" }, { src: "/case-studies/hvac-services-trends.png", label: "Over time" }] },
     pages: [...PPC_PAGES, "/industries/hvac"],
     review: REVIEW,
   },
@@ -186,7 +183,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "4.6%", label: "Conversion rate", change: "+43.8%" },
     ],
     contents: ["Account results against the previous 30 days", "Eight campaigns compared", "Where budget was wasted", "Next month's plan"],
-    cover: { band: BAND.sage, motif: MOTIF.blocks, shots: [{ src: "/case-studies/early-learning-kpis.png", label: "Dashboard" }, { src: "/case-studies/early-learning-trends.png", label: "Over time" }] },
+    cover: { motif: MOTIF.blocks, shots: [{ src: "/case-studies/early-learning-kpis.png", label: "Dashboard" }, { src: "/case-studies/early-learning-trends.png", label: "Over time" }] },
     pages: [...PPC_PAGES, "/industries/education"],
     review: REVIEW,
   },
@@ -207,7 +204,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "23.66%", label: "Conversion rate, search campaign" },
     ],
     contents: ["Account results for the month", "Search and display compared", "Ad group breakdown by treatment", "Next month's plan"],
-    cover: { band: BAND.magenta, motif: MOTIF.spine, shots: [{ src: "/case-studies/chiropractic-wellness-kpis.png", label: "Dashboard" }, { src: "/case-studies/chiropractic-wellness-trends.png", label: "Over time" }] },
+    cover: { motif: MOTIF.spine, shots: [{ src: "/case-studies/chiropractic-wellness-kpis.png", label: "Dashboard" }, { src: "/case-studies/chiropractic-wellness-trends.png", label: "Over time" }] },
     pages: [...PPC_PAGES, "/industries/chiropractors", "/industries/healthcare"],
     review: REVIEW,
   },
@@ -228,7 +225,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "$13.09", label: "Cost per conversion, AC & heating campaign" },
     ],
     contents: ["Account results against the previous 30 days", "AC & heating and repair campaigns compared", "Why fewer clicks still meant more leads", "Next month's plan"],
-    cover: { band: BAND.terracotta, motif: MOTIF.dial, shots: [{ src: "/case-studies/energy-services-kpis.png", label: "Dashboard" }, { src: "/case-studies/energy-services-trends.png", label: "Over time" }] },
+    cover: { motif: MOTIF.dial, shots: [{ src: "/case-studies/energy-services-kpis.png", label: "Dashboard" }, { src: "/case-studies/energy-services-trends.png", label: "Over time" }] },
     pages: [...PPC_PAGES, "/industries/hvac"],
     review: REVIEW,
   },
@@ -249,7 +246,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "9.1%", label: "Conversion rate", change: "+40.9%" },
     ],
     contents: ["Account results against the previous 30 days", "Renovation and new-build ad groups compared", "The risk of a one-campaign account", "Next month's plan"],
-    cover: { band: BAND.ochre, motif: MOTIF.sun, shots: [{ src: "/case-studies/pool-solar-services-kpis.png", label: "Dashboard" }, { src: "/case-studies/pool-solar-services-trends.png", label: "Over time" }] },
+    cover: { motif: MOTIF.sun, shots: [{ src: "/case-studies/pool-solar-services-kpis.png", label: "Dashboard" }, { src: "/case-studies/pool-solar-services-trends.png", label: "Over time" }] },
     pages: [...PPC_PAGES, "/industries/construction"],
     review: REVIEW,
   },
@@ -270,7 +267,7 @@ export const CASE_STUDY_CARDS: CaseStudyCard[] = [
       { value: "31.58%", label: "Conversion rate, pest control campaign" },
     ],
     contents: ["Account results against the previous 30 days", "Pest and termite campaigns compared", "How fewer impressions produced more leads", "Six-point plan for next month"],
-    cover: { band: BAND.rose, motif: MOTIF.shield, shots: [{ src: "/case-studies/pest-management-kpis.png", label: "Dashboard" }, { src: "/case-studies/pest-management-trends.png", label: "Over time" }] },
+    cover: { motif: MOTIF.shield, shots: [{ src: "/case-studies/pest-management-kpis.png", label: "Dashboard" }, { src: "/case-studies/pest-management-trends.png", label: "Over time" }] },
     pages: PPC_PAGES,
     review: REVIEW,
   },
@@ -288,8 +285,7 @@ const FILTER_TO: Record<string, { d: Discipline; pages: string[] }> = {
 };
 const fmt = (m: Metric) => `${m.prefix ?? ""}${m.value}${m.suffix ?? ""}`;
 const motifFor = (tag: string, mockup: string) => (tag === "AI" ? MOTIF.spark : tag === "Lead Closing" ? MOTIF.funnel : tag === "SEO" ? MOTIF.graph : mockup === "phone" ? MOTIF.phone : MOTIF.browser);
-const BANDS = Object.values(BAND);
-const PROJECT_CARDS: CaseStudyCard[] = CASE_STUDIES.map((c, i) => {
+const PROJECT_CARDS: CaseStudyCard[] = CASE_STUDIES.map((c) => {
   const figs = [...(c.kpis ?? []), ...c.metrics].filter(isReal).slice(0, 3);
   return {
     slug: c.slug,
@@ -303,7 +299,7 @@ const PROJECT_CARDS: CaseStudyCard[] = CASE_STUDIES.map((c, i) => {
     summary: c.summary,
     figures: figs.map((m) => ({ value: fmt(m), label: m.label })),
     contents: ["The challenge", "What we built", "Results", "The figures in charts"],
-    cover: { band: BANDS[i % BANDS.length]!, motif: motifFor(c.tag, c.mockup), shots: c.screens?.map((s, j) => ({ src: `${s.src}-640.webp`, label: j ? "Inside" : "Home" })) },
+    cover: { motif: motifFor(c.tag, c.mockup), shots: c.screens?.map((s, j) => ({ src: `${s.src}-640.webp`, label: j ? "Inside" : "Home" })) },
     pages: [...new Set([...c.filters.flatMap((f) => FILTER_TO[f]?.pages ?? []), ...(c.pages ?? [])])],
     review: { ...REVIEW, note: "NyxGen's own project write-up; figures as supplied by NyxGen." },
   };

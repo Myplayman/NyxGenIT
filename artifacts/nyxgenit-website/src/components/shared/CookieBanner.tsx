@@ -21,7 +21,7 @@ export function CookieBanner() {
     setOpen(false);
   };
   return (
-    <section aria-label="Cookie choice" className="fixed inset-x-3 bottom-20 z-[45] rounded-2xl border border-white/20 bg-[#15151b] p-4 text-white shadow-[0_12px_40px_rgb(0_0_0/0.5)] sm:p-5 md:inset-x-auto md:bottom-6 md:left-6 md:w-[24rem]">
+    <section aria-label="Cookie choice" className="fixed inset-x-3 bottom-20 z-[45] rounded-2xl border border-white/20 bg-[var(--charcoal)] p-4 text-white shadow-[0_12px_40px_rgb(0_0_0/0.5)] sm:p-5 md:inset-x-auto md:bottom-6 md:left-6 md:w-[24rem]">
       <p className="text-[0.875rem] leading-relaxed text-white/85">
         We use cookies to see how visitors use this site and to measure our ads.{" "}
         <Link href="/cookie-policy" className="underline underline-offset-2 hover:text-[var(--orange)]">Cookie policy</Link>

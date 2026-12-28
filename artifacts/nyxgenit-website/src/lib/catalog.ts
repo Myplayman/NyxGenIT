@@ -79,7 +79,7 @@ export const CATEGORIES: Category[] = [
     key: "seo",
     label: "SEO & AI Search",
     hub: MARKETING,
-    color: PALETTE.pink,
+    color: PALETTE.orange,
     blurb: "Rank in Google and get cited by ChatGPT, Gemini and Perplexity.",
     process: SEO_PROCESS,
     items: [
@@ -131,7 +131,7 @@ export const CATEGORIES: Category[] = [
     key: "ads",
     label: "Paid Advertising",
     hub: MARKETING,
-    color: PALETTE.pink,
+    color: PALETTE.orange,
     blurb: "Search, social, shopping and video ads managed for cost per lead.",
     process: ADS_PROCESS,
     items: [
@@ -163,7 +163,7 @@ export const CATEGORIES: Category[] = [
     key: "social-content",
     label: "Social, Content & Brand",
     hub: MARKETING,
-    color: PALETTE.pink,
+    color: PALETTE.orange,
     blurb: "Social media, content, copy and design that build a recognisable brand.",
     process: [
       ["Strategy", "Audience, channels, tone and content pillars agreed first."],
@@ -198,7 +198,7 @@ export const CATEGORIES: Category[] = [
     key: "ecommerce",
     label: "E-commerce & Marketplaces",
     hub: MARKETING,
-    color: PALETTE.pink,
+    color: PALETTE.orange,
     blurb: "Grow online stores and marketplace sales.",
     process: ADS_PROCESS,
     items: [
@@ -218,7 +218,7 @@ export const CATEGORIES: Category[] = [
     key: "web",
     label: "Web Design & Development",
     hub: SOFTWARE,
-    color: PALETTE.lime,
+    color: PALETTE.orange,
     blurb: "Fast, secure websites, stores and web apps.",
     process: BUILD_PROCESS,
     items: [
@@ -251,7 +251,7 @@ export const CATEGORIES: Category[] = [
     key: "mobile",
     label: "Mobile App Development",
     hub: SOFTWARE,
-    color: PALETTE.lime,
+    color: PALETTE.orange,
     blurb: "iOS, Android and cross-platform apps.",
     process: BUILD_PROCESS,
     items: [
@@ -276,7 +276,7 @@ export const CATEGORIES: Category[] = [
     key: "ai",
     label: "AI & Automation",
     hub: AI,
-    color: PALETTE.red,
+    color: PALETTE.orange,
     blurb: "AI agents, chatbots and automations with people in control.",
     process: AI_PROCESS,
     items: [
@@ -293,7 +293,7 @@ export const CATEGORIES: Category[] = [
     key: "crm",
     label: "CRM & Sales Platforms",
     hub: CRM,
-    color: PALETTE.yellow,
+    color: PALETTE.orange,
     blurb: "HubSpot, Salesforce and Marketo set up, integrated and run.",
     process: CRM_PROCESS,
     items: [

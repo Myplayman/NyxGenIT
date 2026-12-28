@@ -44,7 +44,7 @@ export function Process() {
             data-layer
             aria-hidden="true"
             className={`absolute inset-0 -z-10 ${i ? "opacity-0" : ""}`}
-            style={{ background: `color-mix(in srgb, ${c} 9%, #0b0b0f)` }}
+            style={{ background: `color-mix(in srgb, var(--orange) ${2 + i * 2}%, var(--ink))` }}
           />
         ))}
         <div className="nyx-wrap">
@@ -63,7 +63,7 @@ export function Process() {
               style={{ background: CHART[i] }}
             >
               <div className="flex items-start justify-between gap-4">
-                <span className="nyx-label text-black/65">
+                <span className="nyx-label text-black/80">
                   Step {i + 1} of {STEPS.length}
                 </span>
                 {i < STEPS.length - 1 ? (

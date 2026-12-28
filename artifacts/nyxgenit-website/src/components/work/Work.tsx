@@ -36,7 +36,7 @@ export function DeviceMockup({ kind, shot }: { kind: CaseStudy["mockup"]; shot?:
         {[0, 1].map((p) => (
           <div
             key={p}
-            className={`w-[34%] aspect-[9/18.5] rounded-[20px] border-[3px] border-[#2c2c34] bg-[#16161c] p-[3%] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ${p ? "translate-y-[10%]" : ""}`}
+            className={`w-[34%] aspect-[9/18.5] rounded-[20px] border-[3px] border-border bg-[var(--charcoal)] p-[3%] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ${p ? "translate-y-[10%]" : ""}`}
           >
             <div className="nyx-zoom flex h-full flex-col gap-[6%] overflow-hidden rounded-[14px] bg-[#faf7f2] p-[8%]">
               <div className="mx-auto h-[3%] w-[30%] rounded-full bg-[#0b0b0f]/15" />
@@ -76,7 +76,7 @@ export function DeviceMockup({ kind, shot }: { kind: CaseStudy["mockup"]; shot?:
   }
   return (
     <div className="flex h-full flex-col items-center justify-end pb-[9%]" aria-hidden="true">
-      <div className="w-[82%] rounded-t-[12px] border-[3px] border-b-0 border-[#2c2c34] bg-[#16161c] p-[2.2%] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
+      <div className="w-[82%] rounded-t-[12px] border-[3px] border-b-0 border-border bg-[var(--charcoal)] p-[2.2%] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
         <div className="aspect-[16/10] overflow-hidden rounded-[4px] bg-[#faf7f2]">
           {screen ? (
             <img
@@ -113,7 +113,7 @@ export function DeviceMockup({ kind, shot }: { kind: CaseStudy["mockup"]; shot?:
           )}
         </div>
       </div>
-      <div className="h-[10px] w-[96%] rounded-b-[10px] bg-gradient-to-b from-[#3a3a44] to-[#22222a]" />
+      <div className="h-[10px] w-[96%] rounded-b-[10px] bg-gradient-to-b from-[hsl(var(--border))] to-[var(--charcoal)]" />
     </div>
   );
 }
@@ -133,7 +133,7 @@ export function WorkCard({ cs, index = 0, enter = false }: { cs: CaseStudy; inde
       style={{ ["--i" as string]: index } as CSSProperties}
     >
       <Link href={href} data-cursor="view" tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/3] overflow-hidden">
-        <div className="absolute inset-0 bg-[#121218]" />
+        <div className="absolute inset-0 bg-[var(--charcoal)]" />
         <div className="relative h-full">
           {cs.mockup === "chart" && cs.charts?.[0] ? (
             <div className="flex h-full flex-col justify-center p-[7%] text-[#faf7f2]">

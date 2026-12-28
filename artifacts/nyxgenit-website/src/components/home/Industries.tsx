@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight, Car, Gamepad2, GraduationCap, HeartPulse, ShoppingCart, Store, type LucideIcon } from "lucide-react";
-import { CHART } from "@/lib/work";
+import { PALETTE } from "@/lib/brand";
 import { SectionHead } from "./SectionHead";
 
 const INDUSTRIES: { name: string; text: string; href?: string; icon: LucideIcon }[] = [
@@ -44,7 +44,7 @@ const INDUSTRIES: { name: string; text: string; href?: string; icon: LucideIcon 
 /** Bento spans on large screens: wide, narrow / narrow, wide / wide, narrow. */
 const SPAN = ["lg:col-span-2", "", "", "lg:col-span-2", "lg:col-span-2", ""];
 /** Hover colours that stand out on the orange section. */
-const FILL = [CHART[0], CHART[3], CHART[1], "#faf7f2"];
+const FILL = [PALETTE.orange, PALETTE.pale, PALETTE.soft, PALETTE.paper];
 
 /**
  * 06, Industries: a bento grid of ink windows on orange. Hovering or focusing

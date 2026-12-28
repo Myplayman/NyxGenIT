@@ -10,7 +10,7 @@ const REASONS = [
 ];
 
 // Darker than --orange so orange type keeps contrast on paper.
-const ACCENT = "text-[#c9430a]";
+const ACCENT = "text-[var(--orange-700)]";
 
 /** 01, Who we are: a warm-paper break between two dark sections; the story as a statement, then five reasons to pick us as rows that flood with ink on hover. */
 export function WhoWeAre() {

@@ -30,8 +30,6 @@ const platforms = [
   {
     icon: <SiHubspot className="text-5xl" />,
     name: "HubSpot",
-    color: "from-transparent to-transparent",
-    borderColor: "border-[#E4533A]/30",
     cert: "HubSpot Certified Partner",
     whatIsIt: "An all-in-one CRM covering marketing automation, sales pipeline, customer service and content, so marketing and sales work from the same records.",
     bestFor: "Best for: Growing businesses (50–5,000 employees) that want marketing and sales fully aligned under one platform.",
@@ -49,8 +47,6 @@ const platforms = [
   {
     icon: <SiSalesforce className="text-5xl" />,
     name: "Salesforce",
-    color: "from-transparent to-transparent",
-    borderColor: "border-[#C26240]/30",
     cert: "Salesforce Certified Expert",
     whatIsIt: "The most customisable enterprise CRM, able to model almost any sales process through custom objects, Flow automation and thousands of AppExchange integrations.",
     bestFor: "Best for: Mid-market and enterprise organisations (500+ employees) with complex, multi-team sales processes and enterprise data requirements.",
@@ -68,8 +64,6 @@ const platforms = [
   {
     icon: <Zap className="text-5xl" />,
     name: "Marketo Engage",
-    color: "from-transparent to-transparent",
-    borderColor: "border-[#D29A2C]/30",
     cert: "Marketo Engage Expert",
     whatIsIt: "Adobe's B2B marketing automation platform, built for lead scoring, multi-touch attribution, account-based marketing and large personalised email programmes.",
     bestFor: "Best for: Enterprise marketing teams (1,000+ employees) running complex, multi-channel demand generation with large prospect databases.",

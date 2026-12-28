@@ -11,10 +11,10 @@ const STEPS = [
   { title: "Grow Together", text: "Regular reviews and reports" },
 ];
 
-/** Final call to action (home section 10): a flat dark panel on paper. */
+/** Final call to action (home section 10): a flat dark panel on orange. */
 export function FinalCta({ n }: { n?: string }) {
   return (
-    <section id="contact" className="surface-pink relative py-[clamp(3rem,7vw,6rem)]" aria-labelledby="cta-title">
+    <section id="contact" className="surface-orange relative py-[clamp(3rem,7vw,6rem)]" aria-labelledby="cta-title">
       <div className="nyx-wrap">
         <div className="relative isolate overflow-hidden rounded-[var(--radius-3xl)] bg-[#0b0b0f] px-6 py-14 text-[#faf7f2] md:px-14 md:py-20">
           <div className="grid grid-cols-12 items-end gap-x-6 gap-y-10">

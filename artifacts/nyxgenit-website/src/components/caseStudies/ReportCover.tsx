@@ -9,11 +9,11 @@ export function ReportCover({ cs, stack = true, className = "" }: { cs: CaseStud
     <div className={`cs-cover relative aspect-[8.5/11] ${className}`} aria-hidden="true">
       {stack && (
         <>
-          <span className="cs-sheet absolute inset-0 translate-x-[5%] translate-y-[3%] rotate-[3deg] bg-[#ddd6c8]" />
-          <span className="cs-sheet absolute inset-0 translate-x-[2.5%] translate-y-[1.5%] rotate-[1.5deg] bg-[#e8e2d5]" />
+          <span className="cs-sheet absolute inset-0 translate-x-[5%] translate-y-[3%] rotate-[3deg] bg-[var(--orange-200)]" />
+          <span className="cs-sheet absolute inset-0 translate-x-[2.5%] translate-y-[1.5%] rotate-[1.5deg] bg-[var(--orange-100)]" />
         </>
       )}
-      <div className="cs-face absolute inset-0 overflow-hidden bg-[#f3eee4] text-[#0b0b0f] [container-type:inline-size]">
+      <div className="cs-face absolute inset-0 overflow-hidden bg-[var(--paper)] text-[#0b0b0f] [container-type:inline-size]">
         <div className="absolute inset-x-[8%] top-[5.5%] flex items-center justify-between text-[3.2cqw] font-semibold tracking-[0.04em]">
           <img src="/logo-full.webp" alt="" className="h-[4.2cqw] w-auto" draggable={false} />
           <span className="flex items-center gap-[1.5cqw]">
@@ -22,7 +22,7 @@ export function ReportCover({ cs, stack = true, className = "" }: { cs: CaseStud
           </span>
         </div>
         <p className="absolute inset-x-[8%] top-[15%] font-display text-[7.6cqw] [overflow-wrap:normal] font-extrabold uppercase leading-[0.92] tracking-[-0.02em]">{cs.name}</p>
-        <span className="absolute inset-x-0 top-[56%] h-[14%]" style={{ background: cs.cover.band }} />
+        <span className="absolute inset-x-0 top-[56%] h-[14%] bg-[var(--orange)]" />
         {cs.cover.shots ? (
           <div className="absolute inset-x-[8%] top-[40%] grid gap-[2.5cqw]">
             {cs.cover.shots.map((s) => (

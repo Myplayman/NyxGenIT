@@ -1,7 +1,7 @@
 /**
  * HTML for the redesigned case study PDFs (printed by scripts/build-case-study-pdfs.py).
  * US Letter pages, the site's type (Syne display, Bricolage Grotesque body), ink and ivory pages,
- * the study's printed band colour, orange only as the brand mark and links.
+ * brand orange as the one accent.
  * Content: public card (website lib) + protected report (server lib); nothing else.
  */
 import { CASE_STUDY_LIST, type CaseStudyCard } from "../../artifacts/nyxgenit-website/src/lib/caseStudies";
@@ -9,12 +9,12 @@ import { REPORTS, type Chart, type Report, type Table } from "../../artifacts/ap
 import { escapeHtml as e } from "../../artifacts/api-server/src/lib/escapeHtml";
 
 const INK = "#0b0b0f";
-const IVORY = "#f3eee4";
 const PAPER = "#faf7f2";
 const ORANGE = "#ff671e";
+const ORANGE_DARK = "#b83c08"; // orange type on paper
 const SITE = "https://nyxgenit.com";
 
-function css(fonts: string, band: string) {
+function css(fonts: string) {
   return `
 @font-face { font-family: Syne; font-weight: 800; src: url("${fonts}/syne-800.woff2") format("woff2"); }
 @font-face { font-family: Bricolage; font-weight: 200 800; src: url("${fonts}/bricolage-grotesque.woff2") format("woff2"); }
@@ -26,7 +26,7 @@ a { color: inherit; text-decoration-color: ${ORANGE}; text-underline-offset: 2px
 .page { width: 8.5in; height: 11in; position: relative; overflow: hidden; page-break-after: always; break-after: page; padding: 0.85in 0.8in 0.9in; background: ${PAPER}; }
 .page:last-child { page-break-after: auto; break-after: auto; }
 .ink { background: ${INK}; color: ${PAPER}; }
-.ivory { background: ${IVORY}; }
+.ivory { background: ${PAPER}; }
 .display { font-family: Syne, "Arial Black", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.92; }
 .run { position: absolute; left: 0.8in; right: 0.8in; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: 0.04em; opacity: 0.62; }
 .run.top { top: 0.42in; } .run.bot { bottom: 0.42in; }
@@ -38,9 +38,9 @@ p { max-width: 5.6in; }
 .muted { opacity: 0.68; }
 .small { font-size: 8.5pt; line-height: 1.45; }
 .rule { height: 1px; background: currentColor; opacity: 0.18; margin: 0.22in 0; }
-.band { background: ${band}; }
+.band { background: ${ORANGE}; }
 /* cover */
-.cover { padding: 0; background: ${IVORY}; }
+.cover { padding: 0; background: ${PAPER}; }
 .cover .imprint { position: absolute; top: 0.6in; left: 0.7in; right: 0.7in; display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; letter-spacing: 0.05em; }
 .cover .imprint img { height: 0.34in; }
 .cover .title { position: absolute; left: 0.7in; right: 0.7in; top: 1.55in; font-size: 50pt; }
@@ -73,18 +73,18 @@ td:first-child { font-weight: 600; }
 .tnote { margin-top: 5pt; font-size: 7.8pt; opacity: 0.68; max-width: none; }
 .kpi td { font-size: 11pt; padding: 8pt 6pt; }
 .kpi td.v { font-family: Syne, sans-serif; font-weight: 800; font-size: 15pt; }
-.up { color: #3d6b12; } .down { color: #a33b3d; } .flat { opacity: 0.7; }
+.up { color: ${ORANGE_DARK}; font-weight: 700; } .down { font-weight: 700; } .flat { opacity: 0.7; }
 /* charts */
 .charts { display: grid; gap: 0.32in; }
 .chart h3 { margin-bottom: 8pt; }
 .chart svg text { font-family: Bricolage, sans-serif; }
 /* findings */
 .find { display: grid; grid-template-columns: 1fr 1fr; gap: 0.32in 0.4in; }
-.find div { border-top: 1.4pt solid ${band}; padding-top: 10pt; }
+.find div { border-top: 1.4pt solid ${ORANGE}; padding-top: 10pt; }
 .find p { font-size: 10pt; opacity: 0.85; }
 ol.steps { list-style: none; counter-reset: s; }
 ol.steps li { counter-increment: s; display: grid; grid-template-columns: 0.45in 1fr; padding: 9pt 0; border-top: 0.5pt solid rgba(11,11,15,0.2); font-size: 11pt; line-height: 1.4; }
-ol.steps li::before { content: counter(s, decimal-leading-zero); font-family: Syne, sans-serif; font-weight: 800; color: ${band}; filter: brightness(0.75); }
+ol.steps li::before { content: counter(s, decimal-leading-zero); font-family: Syne, sans-serif; font-weight: 800; color: ${ORANGE_DARK}; }
 .notes li { margin-left: 12pt; margin-bottom: 4pt; font-size: 8.6pt; }
 .pull { position: absolute; left: 0.8in; right: 0.8in; bottom: 1in; display: flex; align-items: flex-end; gap: 0.3in; border-top: 0.5pt solid rgba(250,247,242,0.25); padding-top: 0.3in; }
 .pull .display { font-size: 96pt; line-height: 0.8; }
@@ -98,7 +98,7 @@ ol.steps li::before { content: counter(s, decimal-leading-zero); font-family: Sy
 `;
 }
 
-function bars(c: Chart, band: string): string {
+function bars(c: Chart): string {
   const max = Math.max(...c.bars.map((b) => b.value));
   const rowH = 26;
   const labelW = 150;
@@ -110,7 +110,7 @@ function bars(c: Chart, band: string): string {
       const y = i * rowH;
       const last = i === c.bars.length - 1;
       return `<text x="0" y="${y + 19}" font-size="9.5" fill="${INK}">${e(b.label)}</text>
-<rect x="${labelW}" y="${y + 6}" width="${w}" height="18" fill="${last ? band : "rgba(11,11,15,0.22)"}"/>
+<rect x="${labelW}" y="${y + 6}" width="${w}" height="18" fill="${last ? ORANGE : "rgba(11,11,15,0.22)"}"/>
 <text x="${labelW + w + 8}" y="${y + 19.5}" font-size="10" font-weight="700" fill="${INK}">${e(b.display)}</text>`;
     })
     .join("");
@@ -130,7 +130,6 @@ export const kind = (c: CaseStudyCard) => ({ ppc: "Google Ads", seo: "SEO", web:
 const changeCls = (k: { change?: string; good?: boolean }) => (!k.change ? "flat" : k.good === undefined ? "flat" : k.good ? "up" : "down");
 
 export function renderReport(card: CaseStudyCard, r: Report, fonts: string, logos: { ink: string; paper: string }, shotsBase = ""): { html: string; pages: number } {
-  const band = card.cover.band;
   const pages: ((n: number, total: number) => string)[] = [];
   const run = (n: number, total: number) =>
     `<div class="run top"><span><b>Nyxgen IT</b> &nbsp;Case study</span><span>${e(r.name)}</span></div><div class="run bot"><span>${kind(card)} &middot; ${e(card.period)}</span><span>${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span></div>`;
@@ -151,7 +150,7 @@ ${card.cover.shots ? `<div class="shots">${card.cover.shots.map((s) => `<figure>
 <h2>Executive summary</h2>
 ${r.summary.map((p, i) => `<p class="${i === 0 ? "lede" : ""}" style="margin-bottom:10pt">${e(p)}</p>`).join("")}
 <div class="figs">${card.figures
-      .map((f) => `<div class="fig"><div class="v" style="color:${band}">${e(f.value)}</div><div class="l">${e(f.label)}</div>${f.change ? `<div class="c">${e(f.change)} vs ${e(r.comparison.toLowerCase())}</div>` : ""}</div>`)
+      .map((f) => `<div class="fig"><div class="v" style="color:${ORANGE}">${e(f.value)}</div><div class="l">${e(f.label)}</div>${f.change ? `<div class="c">${e(f.change)} vs ${e(r.comparison.toLowerCase())}</div>` : ""}</div>`)
       .join("")}</div>
 <div class="rule" style="margin-top:0.45in"></div>
 <dl class="facts"><div><dt>Reporting period</dt><dd>${e(r.period)}</dd></div><div><dt>Compared with</dt><dd>${e(r.comparison)}</dd></div><div><dt>Market</dt><dd>${e(r.market)}</dd></div><div><dt>Channel</dt><dd>${e(r.channel)}</dd></div></dl>
@@ -166,14 +165,14 @@ ${r.summary.map((p, i) => `<p class="${i === 0 ? "lede" : ""}" style="margin-bot
 ${r.kpis.length ? `<table class="kpi"><caption>Account results, ${e(r.period)}</caption><thead><tr><th scope="col">Metric</th><th scope="col">This period</th><th scope="col">Change vs ${e(r.comparison.toLowerCase())}</th></tr></thead><tbody>${r.kpis
       .map((k) => `<tr><td>${e(k.label)}</td><td class="v">${e(k.value)}</td><td class="${changeCls(k)}">${e(k.change ?? "–")}</td></tr>`)
       .join("")}</tbody></table>` : ""}
-<p class="tnote">Green: the change helps the business. Red: it costs the business. Spend changes are shown without colour.</p>
+<p class="tnote">Orange: the change helps the business. Black: it costs the business. Spend changes are shown in grey.</p>
 </section>`,
   );
   // 4 Charts
   if (r.charts.length) pages.push(
     (n, t) => `<section class="page ivory">${run(n, t)}
 <h2>What moved</h2>
-<div class="charts">${r.charts.map((c) => bars(c, band)).join("")}</div>
+<div class="charts">${r.charts.map((c) => bars(c)).join("")}</div>
 </section>`,
   );
   // 5 Campaigns (one page, or two when there are three tables)
@@ -192,7 +191,7 @@ ${group.map((tb) => `<div style="margin-bottom:0.35in">${table(tb)}</div>`).join
     (n, t) => `<section class="page ink">${run(n, t)}
 <h2>Key findings</h2>
 <div class="find">${r.findings.map((f) => `<div><h3>${e(f.title)}</h3><p>${e(f.body)}</p></div>`).join("")}</div>
-${card.figures[0] ? `<div class="pull"><span class="display" style="color:${band}">${e(card.figures[0].value)}</span><span>${e(card.figures[0].label)}${card.figures[0].change ? `, ${e(card.figures[0].change)} vs ${e(r.comparison.toLowerCase())}` : ""}</span></div>` : ""}
+${card.figures[0] ? `<div class="pull"><span class="display" style="color:${ORANGE}">${e(card.figures[0].value)}</span><span>${e(card.figures[0].label)}${card.figures[0].change ? `, ${e(card.figures[0].change)} vs ${e(r.comparison.toLowerCase())}` : ""}</span></div>` : ""}
 </section>`,
   );
   // 7 Next steps + notes
@@ -219,7 +218,7 @@ ${card.review.note.startsWith("Anonymized") ? `<p class="small muted" style="mar
 
   const total = pages.length;
   const body = pages.map((p, i) => p(i + 1, total)).join("\n");
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${e(r.name)}: ${kind(card)} case study | Nyxgen IT</title><style>${css(fonts, band)}</style></head><body>${body}</body></html>`;
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${e(r.name)}: ${kind(card)} case study | Nyxgen IT</title><style>${css(fonts)}</style></head><body>${body}</body></html>`;
   return { html, pages: total };
 }
 

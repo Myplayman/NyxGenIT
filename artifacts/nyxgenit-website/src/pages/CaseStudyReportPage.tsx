@@ -78,7 +78,7 @@ export default function CaseStudyReportPage() {
             {cs.figures.map((f) => (
               <div key={f.label}>
                 <dt className="sr-only">{f.label}</dt>
-                <dd className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-extrabold leading-none" style={{ color: cs.cover.band }}>{f.value}</dd>
+                <dd className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-extrabold leading-none text-[var(--orange)]">{f.value}</dd>
                 <dd className="mt-2 text-[0.875rem] leading-snug text-white/70">{f.label}</dd>
                 {f.change && <dd className="mt-1 text-[0.8125rem] font-semibold">{f.change} vs previous period</dd>}
               </div>
@@ -99,7 +99,7 @@ export default function CaseStudyReportPage() {
       </section>
 
       {unlocked ? (
-        <FullReport report={state.report} band={cs.cover.band} onDownload={download} meta={meta} busy={dl.busy} />
+        <FullReport report={state.report} onDownload={download} meta={meta} busy={dl.busy} />
       ) : (
         <section className="surface-paper py-20 text-[#0b0b0f]">
           <div className="nyx-wrap grid gap-10 md:grid-cols-12">

@@ -34,7 +34,7 @@ export function GoogleBadge({ className = "", style }: { className?: string; sty
           <defs>
             <linearGradient id="nyx-star-fill" x1="0" x2="1" y1="0" y2="0">
               <stop offset={`${pct}%`} stopColor="#ff671e" />
-              <stop offset={`${pct}%`} stopColor="rgba(244,241,234,0.25)" />
+              <stop offset={`${pct}%`} stopColor="rgba(250,247,242,0.25)" />
             </linearGradient>
           </defs>
           {[0, 1, 2, 3, 4].map((i) => (

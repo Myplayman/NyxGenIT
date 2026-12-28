@@ -23,11 +23,11 @@ export default function RefundPolicyPage() {
         <div className="space-y-10 text-foreground">
 
           {/* Important notice */}
-          <div className="bg-[#D29A2C]/10 border border-[#D29A2C]/30 rounded-2xl p-6 flex gap-4">
-            <AlertCircle className="h-6 w-6 text-[#D29A2C] flex-shrink-0 mt-1" />
+          <div className="bg-[var(--orange)]/10 border border-[var(--orange)]/30 rounded-2xl p-6 flex gap-4">
+            <AlertCircle className="h-6 w-6 text-[var(--orange)] flex-shrink-0 mt-1" />
             <div>
-              <h2 className="nyx-callout-h font-bold text-[#E8C77A] mb-2">Important: Nature of Digital Services</h2>
-              <p className="text-[#D9C394] text-sm leading-relaxed">
+              <h2 className="nyx-callout-h font-bold text-[var(--orange-300)] mb-2">Important: Nature of Digital Services</h2>
+              <p className="text-foreground/80 text-sm leading-relaxed">
                 NyxGen IT provides digital and professional services, not physical products. Unlike tangible goods, digital services begin delivery immediately upon commencement and cannot be "returned." This policy reflects the nature of our work and is designed to be fair to both parties. Please read it carefully before engaging our services.
               </p>
             </div>

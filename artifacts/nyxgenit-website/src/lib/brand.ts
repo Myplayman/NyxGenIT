@@ -1,20 +1,14 @@
 /**
  * NyxGen IT brand constants.
  *
- * Each service line owns exactly one accent from the palette. Use these
- * instead of ad-hoc colours so the colour story stays consistent site-wide.
+ * Colours are the variables in index.css (docs/palette-decision.md): black, orange and paper only.
  */
 
 export const PALETTE = {
-  black: "#000000",
-  charcoal: "#111111",
-  paper: "#F4F1EA",
-  // Muted brand set; the full-strength call-to-action orange lives in CSS as --orange.
-  orange: "#CA653D",
-  pink: "#D572A9",
-  red: "#CD5F61",
-  yellow: "#B49600",
-  lime: "#85AE47",
+  paper: "var(--paper)",
+  pale: "var(--orange-200)",
+  soft: "var(--orange-300)",
+  orange: "var(--orange)",
 } as const;
 
 export type ServiceKey =
@@ -43,7 +37,7 @@ export const SERVICES: ServiceMeta[] = [
     label: "Digital & Social Marketing",
     short: "Marketing",
     desc: "SEO, AEO/GEO, paid ads, social, B2B+B2C lead-gen",
-    color: PALETTE.pink,
+    color: PALETTE.orange,
   },
   {
     key: "web-software",
@@ -52,7 +46,7 @@ export const SERVICES: ServiceMeta[] = [
     label: "Web & Software Development",
     short: "Software",
     desc: "Custom websites, AI-led web apps & software",
-    color: PALETTE.lime,
+    color: PALETTE.soft,
   },
   {
     key: "hubspot-crm",
@@ -61,7 +55,7 @@ export const SERVICES: ServiceMeta[] = [
     label: "HubSpot / Salesforce / Marketo",
     short: "CRM",
     desc: "CRM implementation & automation",
-    color: PALETTE.yellow,
+    color: PALETTE.pale,
   },
   {
     key: "ai-integration",
@@ -70,7 +64,7 @@ export const SERVICES: ServiceMeta[] = [
     label: "AI Integration",
     short: "AI",
     desc: "AI agents, automation & strategy",
-    color: PALETTE.red,
+    color: PALETTE.orange,
   },
   {
     key: "lead-closing",
@@ -79,7 +73,7 @@ export const SERVICES: ServiceMeta[] = [
     label: "Lead Closing",
     short: "Lead closing",
     desc: "Outbound dialler + qualified hand-off to your sales team",
-    color: PALETTE.orange,
+    color: PALETTE.soft,
   },
   {
     key: "customer-support",
@@ -88,7 +82,7 @@ export const SERVICES: ServiceMeta[] = [
     label: "Customer Support",
     short: "Support",
     desc: "Voice, email, SMS and AI agent support, 24/7",
-    color: PALETTE.pink,
+    color: PALETTE.pale,
   },
 ];
 

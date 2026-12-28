@@ -78,7 +78,7 @@ export function UnlockDialog({ cs, open, onClose, onUnlocked, expired }: { cs: C
   return (
     <Dialog open={open} onClose={onClose} labelledBy={`${id}-t`} className="cs-dialog max-w-[960px]">
       <div className="grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div className="relative hidden overflow-hidden rounded-l-[23px] bg-[#15151b] p-10 md:flex md:flex-col md:justify-between">
+        <div className="relative hidden overflow-hidden rounded-l-[23px] bg-[var(--charcoal)] p-10 md:flex md:flex-col md:justify-between">
           <ReportCover cs={cs} className="mx-auto w-[78%]" />
           <dl className="mt-10 grid grid-cols-2 gap-4 text-[0.8125rem]">
             <div>

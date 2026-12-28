@@ -15,8 +15,8 @@ export interface Result {
   durationMs: number;
 }
 
-const FAIL = "#f0524a";
-const STATUS_COLOR: Record<Status, string> = { pass: "rgba(244,241,234,0.7)", warn: "#ff671e", fail: FAIL };
+const FAIL = "var(--orange)";
+const STATUS_COLOR: Record<Status, string> = { pass: "rgba(250,247,242,0.7)", warn: "var(--orange-300)", fail: FAIL };
 const STATUS_LABEL: Record<Status, string> = { pass: "Passed", warn: "Needs work", fail: "Failing" };
 const IMPACT_LABEL = { high: "High", medium: "Medium", low: "Low" } as const;
 
@@ -27,7 +27,7 @@ const IMPACT_LABEL = { high: "High", medium: "Medium", low: "Low" } as const;
 const PILL = {
   solid: "bg-[var(--orange)] text-black border-[var(--orange)]",
   outline: "border-[var(--orange)] text-[var(--orange)]",
-  soft: "bg-[var(--orange)]/12 border-transparent text-[#ffb48f]",
+  soft: "bg-[var(--orange)]/12 border-transparent text-[var(--orange-300)]",
 } as const;
 function Pill({ tone, children, title }: { tone: keyof typeof PILL; children: ReactNode; title?: string }) {
   return (
@@ -46,7 +46,7 @@ function ResultPills({ status, impact }: { status: Status; impact: Check["impact
     </span>
   );
 }
-const gradeColor = (score: number) => (score >= 80 ? "#f4f1ea" : score >= 55 ? "#ff671e" : FAIL);
+const gradeColor = (score: number) => (score >= 80 ? "var(--paper)" : score >= 55 ? "var(--orange-300)" : FAIL);
 
 export const STEPS = [
   "Fetching your page",

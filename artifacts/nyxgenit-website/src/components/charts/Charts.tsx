@@ -5,11 +5,10 @@ import { CHART, type StudyChart } from "@/lib/work";
  * Inline SVG charts, no chart library. Each one draws in once when its
  * [data-reveal="chart"] wrapper scrolls into view (CSS in index.css).
  *
- * Colour: series take the brand order (magenta, red-pink, orange, yellow,
- * lime); single-series marks (rings, dots, lines) are solid orange. That palette
- * fails colour-blind separation for some neighbours (yellow / lime, orange /
- * red-pink), so every mark also carries a direct text label: colour is never
- * the only way to tell values apart. Text always uses the text colour.
+ * Colour: series run from pale to full orange; single-series marks (rings,
+ * dots, lines) are solid orange. Neighbouring tints are close, so every mark
+ * also carries a direct text label: colour is never the only way to tell
+ * values apart. Text always uses the text colour.
  */
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;

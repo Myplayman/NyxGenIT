@@ -184,7 +184,7 @@ export function Mascot({ lit }: { lit: boolean }) {
           )}
         </div>
       )}
-      <span aria-hidden="true" className="pointer-events-none absolute -inset-x-1/4 inset-y-[5%] rounded-full max-lg:hidden bg-[radial-gradient(closest-side,rgb(255_106_26/0.2),transparent)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -inset-x-1/4 inset-y-[5%] rounded-full max-lg:hidden bg-[radial-gradient(closest-side,rgb(255_103_30/0.2),transparent)]" />
       <div className="guy-all absolute inset-0">
         <img src="/mascot/v2/body.webp" alt="" draggable={false} className={`pointer-events-none ${art}`} />
         <span data-zone="torso" className={`${zone} left-[23%] top-[20%] h-[26%] w-[54%]`} />

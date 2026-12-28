@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import type { Report } from "@/lib/caseStudyApi";
 
 /** The unlocked report, rendered from the server's response (never bundled). */
-export function FullReport({ report: r, band, onDownload, meta, busy }: { report: Report; band: string; onDownload: () => void; meta: string | null; busy: boolean }) {
+export function FullReport({ report: r, onDownload, meta, busy }: { report: Report; onDownload: () => void; meta: string | null; busy: boolean }) {
   return (
     <article id="report" className="scroll-mt-24">
       <section className="surface-paper py-20 text-[#0b0b0f]">
@@ -30,7 +30,7 @@ export function FullReport({ report: r, band, onDownload, meta, busy }: { report
             <div key={k.label} className="border-t border-white/15 pt-4">
               <dt className="text-[0.875rem] text-white/60">{k.label}</dt>
               <dd className="mt-2 font-display text-[1.9rem] font-extrabold leading-none">{k.value}</dd>
-              <dd className={`mt-2 text-[0.8125rem] font-semibold ${k.good === undefined ? "text-white/60" : k.good ? "text-[#9fd36a]" : "text-[#f08a8c]"}`}>{k.change ?? "–"}</dd>
+              <dd className={`mt-2 text-[0.8125rem] font-semibold ${k.good === undefined ? "text-white/60" : k.good ? "text-[var(--orange)]" : "text-white"}`}>{k.change ?? "–"}</dd>
             </div>
           ))}
         </dl>
@@ -47,7 +47,7 @@ export function FullReport({ report: r, band, onDownload, meta, busy }: { report
                   <li key={b.label} className="text-[0.875rem]">
                     <div className="flex justify-between text-white/70"><span>{b.label}</span><span className="font-semibold text-white">{b.display}</span></div>
                     <div className="mt-1.5 h-2.5 bg-white/8">
-                      <div className="h-full" style={{ width: `${Math.max(2, (b.value / max) * 100)}%`, background: i === c.bars.length - 1 ? band : "rgba(255,255,255,0.35)" }} />
+                      <div className="h-full" style={{ width: `${Math.max(2, (b.value / max) * 100)}%`, background: i === c.bars.length - 1 ? "var(--orange)" : "rgba(255,255,255,0.35)" }} />
                     </div>
                   </li>
                 ))}
@@ -86,7 +86,7 @@ export function FullReport({ report: r, band, onDownload, meta, busy }: { report
         <h2 className="nyx-display-md">Key findings</h2>
         <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {r.findings.map((f) => (
-            <div key={f.title} className="border-t-2 pt-5" style={{ borderColor: band }}>
+            <div key={f.title} className="border-t-2 border-[var(--orange)] pt-5">
               <h3 className="text-[1.25rem] font-semibold">{f.title}</h3>
               <p className="mt-3 text-white/75">{f.body}</p>
             </div>

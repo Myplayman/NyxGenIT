@@ -243,7 +243,7 @@ export default function AiIntegrationPage() {
           subtitle="Chatbots, automation, API integrations and AI strategy across your marketing, software, CRM and operations, with experienced people overseeing every system."
         />
 
-        <section className="surface-accent py-16 md:py-24" style={{ ["--mark" as string]: "#000", ["--mark-text" as string]: "#000" }}>
+        <section className="py-16 md:py-24">
           <div className="mx-auto max-w-[1440px] px-5 md:px-10">
             <StatBand items={aiStats} />
           </div>

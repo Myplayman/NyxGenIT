@@ -15,7 +15,7 @@ Audience and job: business owners (agencies second) judging whether NyxGen gets 
 
 THESIS: The case study is a printed report you can hold, not a card. The archive is a shelf of seven bound reports; it refuses the thumbnail-plus-metric card grid.
 
-OWN-WORLD: Covers are ivory paper (#f3eee4) with an ink title in Syne, one line-drawn industry motif in ink, a single muted brand colour (magenta, ochre, rose, sage, terracotta) as a printed band, and a small Nyxgen imprint. Pages stack behind each cover with offset and soft shadow. Around them, the site's near-black and warm-paper chapters, hairline rules, orange only on actions.
+OWN-WORLD: Covers are paper (#faf7f2) with an ink title in Syne, one line-drawn industry motif in ink, the brand orange (#ff671e) as a printed band, and a small Nyxgen imprint. Pages stack behind each cover with offset and soft shadow. Around them, the site's near-black and warm-paper chapters, hairline rules, orange only on actions.
 
 STORY: The visitor sees that these are real reports from real accounts, picks one by industry, sees one verified figure and what is inside, unlocks it with name and email, reads it on the page and downloads the PDF.
 

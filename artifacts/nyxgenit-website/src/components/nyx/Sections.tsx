@@ -404,7 +404,7 @@ export function ContactChapter({
 
 export function NextChapter({ href, label, title }: { href: string; label: string; title: string }) {
   return (
-    <Link href={href} className="group block bg-black text-foreground border-t border-white/10 hover:bg-[#f4f1ea] hover:text-black transition-colors duration-500">
+    <Link href={href} className="group block bg-black text-foreground border-t border-white/10 hover:bg-[var(--paper)] hover:text-black transition-colors duration-500">
       <div className="nyx-wrap py-16 md:py-24 flex items-end justify-between gap-8">
         <div>
           <div className="nyx-label opacity-70 mb-6">{label}</div>

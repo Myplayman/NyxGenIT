@@ -5,10 +5,10 @@ const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 /** Widest first. Every tone keeps ink text readable (4.5:1 or better). */
 const RINGS = [
-  { size: "126vmax", tone: "#f5521a" },
-  { size: "88vmax", tone: "#ff671e" },
-  { size: "57vmax", tone: "#ff7f2b" },
-  { size: "32vmax", tone: "#ff9a42" },
+  { size: "126vmax", tone: "color-mix(in srgb, var(--orange-600), var(--orange))" },
+  { size: "88vmax", tone: "var(--orange)" },
+  { size: "57vmax", tone: "var(--orange-400)" },
+  { size: "32vmax", tone: "var(--orange-300)" },
 ];
 
 /** The O of "WORK." is the light switch. It takes the place of the real letter, which index.css masks out, so the headline stays plain text. */
