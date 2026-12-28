@@ -14,9 +14,11 @@ and the production server running (see the addi skill):
 Usage:
   python scripts/check-site.py [base_url] [--out DIR] [--quick]
 --quick checks only the home page. Exit code 1 when anything FAILs.
+A page that crashes is tried once more: that is usually this computer running out of memory, not the site.
 """
 
 import asyncio
+import ctypes
 import json
 import os
 import sys
@@ -26,6 +28,7 @@ from playwright.async_api import async_playwright
 BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:5055").rstrip("/")
 OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(os.getcwd(), "check-out")
 QUICK = "--quick" in sys.argv
+LIMIT = 120 if QUICK else 360  # seconds for one device: a crashed page can leave a call waiting forever
 PAGES = ["/"] if QUICK else ["/", "/contact", "/seo-audit", "/markets/india", "/work"]
 
 MAC_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
@@ -77,11 +80,44 @@ document.addEventListener('play', e => { e.target.volume = 0; }, true); }
 """
 
 
+def free_gb():
+    """Memory Windows can still hand out (RAM plus page file), in GB; None on other systems."""
+    if sys.platform != "win32":
+        return None
+    # MEMORYSTATUSEX as eight 64-bit numbers: [0] is its size and the load, [4] the free RAM plus page file
+    m = (ctypes.c_ulonglong * 8)(64)
+    return round(m[4] / 2**30, 1) if ctypes.windll.kernel32.GlobalMemoryStatusEx(m) else None
+
+
+async def check_twice(browser_name, dev, results):
+    """Checks one device, and once more from a fresh browser if a page crashed or stopped answering."""
+    for last in (False, True):
+        rows, died = [], ""
+        try:
+            async with async_playwright() as p:  # its own Playwright each time: leaving it also ends a stuck browser
+                await asyncio.wait_for(check(p, browser_name, dev, rows), LIMIT)
+        except asyncio.TimeoutError:
+            died = f"stuck for over {LIMIT} s (page crashed?)"
+        except Exception as e:  # the whole browser went down
+            died = "browser crashed: " + (str(e).splitlines() or [repr(e)])[0][:160]
+        if died:
+            rows.append({"browser": browser_name, "device": dev[0], "page": "-", "warn": [], "fail": ["could not run: " + died]})
+        if last:
+            rows[0]["warn"].append(f"a page crashed, so this ran twice ({free} GB memory was free after the crash: under about 3 GB, suspect this computer)")
+            break
+        if not any(f.startswith("could not run") and ("crash" in f or "closed" in f) for r in rows for f in r["fail"]):
+            break
+        free = free_gb()
+    results += rows
+
+
 async def check(p, browser_name, dev, results):
     name, (w, h), scale, mobile, cores, mem, cpu, platform = dev
     try:
         b = await getattr(p, browser_name).launch(**MUTE.get(browser_name, {}))
-    except Exception:
+    except Exception as e:
+        if "Executable doesn't exist" not in str(e):  # installed but failed to start: a failure, not a skip
+            raise
         results.append({"browser": browser_name, "device": name, "page": "-", "skip": True, "fail": [], "warn": [
             f"NOT CHECKED: {browser_name} is not installed (python -m playwright install {browser_name})"]})
         return
@@ -184,10 +220,11 @@ async def check(p, browser_name, dev, results):
 async def main():
     os.makedirs(OUT, exist_ok=True)
     results = []
-    async with async_playwright() as p:
-        for br in BROWSERS:
-            for dev in DEVICES:
-                await check(p, br, dev, results)
+    if (gb := free_gb()) is not None:
+        print(f"{gb} GB memory free" + (": low, pages may crash or run slow. Close other apps and test browsers first." if gb < 3 else ""), flush=True)
+    for br in BROWSERS:
+        for dev in DEVICES:
+            await check_twice(br, dev, results)
     failed = [r for r in results if r["fail"]]
     for r in results:
         mark = "FAIL" if r["fail"] else ("SKIP" if r.get("skip") else "warn" if r["warn"] else "ok  ")
