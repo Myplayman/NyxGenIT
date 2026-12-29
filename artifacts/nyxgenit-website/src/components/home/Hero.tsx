@@ -50,7 +50,7 @@ function Words({ lit = false, on = false, onToggle }: { lit?: boolean; on?: bool
           <span className={lit ? "" : "text-[var(--orange)]"} aria-hidden="true">|</span>
           <span>Real results</span>
         </p>
-        <p className="nyx-lede nyx-load nyx-load-solid mt-3 max-w-[30rem]" style={d(400)}>
+        <p className="nyx-lede nyx-load nyx-load-solid mt-3 max-w-[30rem] lg:text-[1.0625rem]" style={d(400)}>
           Digital marketing, web and software, CRM, AI and lead closing from a quality team. Based in India, working with clients worldwide.
         </p>
       </div>
@@ -127,7 +127,7 @@ export function Hero() {
               <div key={s.label} className="@container flex flex-col-reverse items-center justify-end gap-2 text-center">
                 <dt className="text-[0.8125rem] leading-snug text-[#faf7f2]/75">{s.label}</dt>
                 {/* Words, not numbers: the regular face, sized to its column (the wide display face won't fit). */}
-                <dd className="flex items-end justify-center whitespace-nowrap text-[min(14cqw,2.25rem)] font-extrabold uppercase leading-none tracking-[-0.01em]">
+                <dd className="flex items-end justify-center whitespace-nowrap text-[min(14cqw,1.5rem)] font-extrabold uppercase leading-none tracking-[-0.01em]">
                   {s.text}
                 </dd>
               </div>

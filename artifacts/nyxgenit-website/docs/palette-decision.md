@@ -23,4 +23,4 @@ Greys are ink or paper at lower opacity (`text-white/70`, `text-black/70`).
 2. Orange type on a light background is `--orange-700`; `--orange` is too pale there (2.7:1).
 3. Charts run from `--orange-100` to `--orange`, and every mark also has a text label.
 4. Errors are orange and "yes" is the text colour, always with words or an icon beside them.
-5. Not recoloured, because they belong to someone else or show something real: country flags, the Google "G", client and review-site logos, photos, videos, screenshots, and the mascot's seasonal hat.
+5. Not recoloured, because they belong to someone else or show something real: country flags, the Google "G", the WhatsApp button (its own green, `#25d366`, with a white icon), client and review-site logos, photos, videos, screenshots, and the mascot's seasonal hat.

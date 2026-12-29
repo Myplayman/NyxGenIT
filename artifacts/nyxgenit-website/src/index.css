@@ -979,8 +979,8 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Hero mascot (components/home/Mascot.tsx). Layers pivot at the neck and sleeves; one animation per [data-act]. */
 /* Idle: weight shifts and breathing on the whole body, the head tilts on its own beat, the arms swing out of step. */
-/* The hero stage (components/home/Hero.tsx). --type is the headline size. All three lines are 10.2em wide, so it is whatever makes 10.3em fill the row (vw ignores the scrollbar). */
-.hero-stage { --type: min((100vw - 2 * var(--gutter)) / 10.3, 12svh); position: relative; padding-top: clamp(5.75rem, 16svh, 9rem); grid-template-columns: minmax(0, 1fr) auto; }
+/* The hero stage (components/home/Hero.tsx). --type is the headline size. All three lines are 10.2em wide, so on phones it is whatever makes 10.3em fill the row (vw ignores the scrollbar); wider screens cap it. */
+.hero-stage { --type: min((100vw - 2 * var(--gutter)) / 10.3, 12svh, 3.5rem); position: relative; padding-top: clamp(5.75rem, 16svh, 9rem); grid-template-columns: minmax(0, 1fr) auto; }
 .hero-type { font-size: var(--type); line-height: 0.88; }
 .hero-work { font-size: 1.754em; margin-top: -0.055em; }
 /* The O of WORK as a switch, in ems of that line: the letter's own box in Syne ExtraBold. The letter itself is masked out. */
@@ -1040,7 +1040,7 @@ html:has(.hero-stage:hover) .nyx-cursor-dot { background: var(--paper); }
 @media (max-width: 349px) { .guy-slot { display: none; } } /* no room beside the button */
 @media (min-width: 640px) { .guy-slot { height: clamp(12rem, 34svh, 24rem); } }
 @media (min-width: 1024px) {
-  .hero-stage { --type: min(7.4vw, 15.5svh, 6.8rem); padding-top: 7.25rem; padding-bottom: 2.5rem; grid-template-columns: minmax(0, 27rem) 1fr; }
+  .hero-stage { --type: min(5.6vw, 12svh, 5.25rem); padding-top: 7.25rem; padding-bottom: 2.5rem; grid-template-columns: minmax(0, 27rem) 1fr; }
   .guy-slot { position: absolute; right: calc(var(--gutter) + 2vw); bottom: 0; height: min(100% - 12rem, 38vw, 36rem); }
 }
 .guy .guy-all { transform-origin: 50% 100%; animation: guy-sway 5.2s ease-in-out infinite; }
