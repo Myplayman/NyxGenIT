@@ -17,7 +17,7 @@ export function WorkSection() {
     <section id="work" className="relative bg-[#0b0b0f] py-[clamp(3.5rem,7vw,6rem)] text-white" aria-labelledby="work-title">
       <div className="nyx-wrap">
         <SectionHead
-          n="04"
+          n="03"
           label="Our work"
           id="work-title"
           lines={["Results we're", { text: "proud of.", className: "text-white/55" }]}

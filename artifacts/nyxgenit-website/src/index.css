@@ -854,7 +854,7 @@ html.lenis, html.lenis body { height: auto; }
 /* Marquee pause buttons are hidden where the strip is already static. */
 @media (prefers-reduced-motion: reduce) { .nyx-marquee-ctl { display: none; } }
 
-/* Process: horizontal pinned track on desktop with motion; a vertical stack elsewhere. */
+/* PinnedTrack (What we do, How we work): horizontal pinned track on desktop with motion; a vertical stack elsewhere. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .js-motion .nyx-hscroll { height: 420vh; }
   /* Everything must fit one screen while pinned: room for the nav at the top, heading and cards scale with height. */
@@ -863,6 +863,12 @@ html.lenis, html.lenis body { height: auto; }
   .js-motion .nyx-hscroll-track { display: flex; flex-direction: row; flex-wrap: nowrap; width: max-content; transition: none; /* GSAP moves it every frame; the [data-reveal] transition would make it lag and stick */ margin-top: min(2.5rem, 4vh); }
   .js-motion .nyx-hscroll-track > * { flex: none; width: min(64vw, 50rem); min-height: min(20rem, 36vh); }
   .js-motion .nyx-hscroll-progress { display: block; }
+  /* What we do: scrolling moves the cards, so no arrows and no scrolling of its own. */
+  .js-motion .nyx-cards-arrows { display: none; }
+  .js-motion #services .nyx-display-lg { font-size: clamp(1.5rem, min(3.6vw, 7vh), 3.25rem); } /* two lines, clear of the nav */
+  .js-motion .nyx-hscroll-track.nyx-cards { overflow: visible; }
+  .js-motion .nyx-hscroll-track.nyx-cards > * { width: min(42vw, 34rem); }
+  .js-motion .nyx-hscroll-track.nyx-cards > * > a { height: clamp(18rem, 48vh, 32rem); }
 }
 
 .nyx-hscroll-progress { display: none; }

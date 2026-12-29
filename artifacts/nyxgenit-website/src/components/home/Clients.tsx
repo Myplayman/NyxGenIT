@@ -1,5 +1,4 @@
-import { useState, type ReactNode } from "react";
-import { Pause, Play } from "lucide-react";
+import type { ReactNode } from "react";
 import { CLIENTS, REVIEW_PLATFORMS } from "@/lib/brand";
 import { GoogleG, STAR } from "@/components/shared/GoogleBadge";
 import { Marquee } from "@/components/shared/Marquee";
@@ -68,31 +67,20 @@ function Stars({ value }: { value: number }) {
 
 /**
  * "Trusted by clients worldwide": one logo row drifting sideways (CSS
- * marquee). Greyscale until hover; hovering pauses the strip, and the button
- * pauses it for people who prefer no movement.
+ * marquee). Greyscale until hover; hovering pauses the strip.
  * Below the logos: ratings on Clutch, Google and GoodFirms.
  */
 export function Clients() {
-  const [paused, setPaused] = useState(false);
   const row = (list: typeof CLIENTS) => [
     ...list.map((c) => <Item key={c.name} c={c} />),
     ...list.map((c) => <Item key={`${c.name}-r`} c={c} repeat />),
   ];
   return (
     <section className="relative border-t border-white/10 bg-[#0b0b0f] py-16 text-[#faf7f2] md:py-24" aria-labelledby="clients-title">
-      <div className="nyx-wrap flex flex-wrap items-end justify-between gap-6">
+      <div className="nyx-wrap">
         <SplitReveal id="clients-title" className="nyx-display-md" lines={["Trusted by", { text: "clients worldwide.", className: "text-white/60" }]} />
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          className="nyx-marquee-ctl inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-[0.875rem] font-bold hover:border-[var(--orange)]"
-        >
-          {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-          {paused ? "Play logos" : "Pause logos"}
-        </button>
       </div>
-      <div className="nyx-marquee-wrap mt-10 md:mt-14" data-paused={paused || undefined}>
+      <div className="mt-10 md:mt-14">
         <Marquee label="Client logos" duration={54} gap="gap-4" className="[--mq-gap:1rem]">
           {row(CLIENTS)}
         </Marquee>

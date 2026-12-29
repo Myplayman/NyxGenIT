@@ -6,7 +6,6 @@ import { Hero } from "@/components/home/Hero";
 import { Clients } from "@/components/home/Clients";
 import { WhoWeAre } from "@/components/home/WhoWeAre";
 import { Services } from "@/components/home/Services";
-import { Process } from "@/components/home/Process";
 import { WorkSection } from "@/components/home/WorkSection";
 import { WorkReel } from "@/components/home/WorkReel";
 import { Gallery } from "@/components/home/Gallery";
@@ -36,14 +35,13 @@ export default function Home() {
         <Clients />
         <ServiceMarquee />
         <Services />
-        <Process />
         <WorkSection />
         <Industries />
         <Team />
         <Engagement />
         <Markets />
         <Faq />
-        <FinalCta n="10" />
+        <FinalCta n="09" />
       </main>
       <Footer />
     </div>

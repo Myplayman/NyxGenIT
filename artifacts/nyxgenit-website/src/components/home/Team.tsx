@@ -37,12 +37,12 @@ function Portrait({ slug, name }: { slug: string; name: string }) {
   );
 }
 
-/** 07, Team (#team, the nav's "Our Team" target). Photos are square crops with the eyes at 42% height and heads the same size; a border lights up on hover. */
+/** 05, Team (#team, the nav's "Our Team" target). Photos are square crops with the eyes at 42% height and heads the same size; a border lights up on hover. */
 export function Team() {
   return (
     <section id="team" className="nyx-section relative scroll-mt-24 bg-[#0b0b0f] text-[#faf7f2]" aria-labelledby="team-title">
       <div className="nyx-wrap">
-        <SectionHead n="06" label="Our team" id="team-title" lines={["The people", { text: "behind NyxGen.", className: "text-white/60" }]} />
+        <SectionHead n="05" label="Our team" id="team-title" lines={["The people", { text: "behind NyxGen.", className: "text-white/60" }]} />
 
         {/* Same-size cards, two columns each, mirrored around the CEO: 1+2+2+2 on phones, 1+3+3 on tablets, 3+4 on desktop. */}
         <ul className="mt-14 grid grid-cols-4 gap-x-5 gap-y-8 text-center sm:grid-cols-6 md:mt-20 lg:grid-cols-8 lg:gap-x-6 lg:gap-y-12" data-reveal="stagger">

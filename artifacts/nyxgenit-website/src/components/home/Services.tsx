@@ -3,12 +3,13 @@ import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SERVICES } from "@/lib/brand";
 import { scrollBehavior } from "@/lib/motion";
+import { PinnedTrack } from "./PinnedTrack";
 import { SectionHead } from "./SectionHead";
 
 /**
- * 02, Services: tall cards in a sideways row (names, copy, links and colours
- * unchanged). Each card is a flat field in its service colour with an
- * oversized number. Swipe or trackpad on touch; arrow buttons for a mouse.
+ * 02, Services: tall cards in a sideways row, each a flat field in its service
+ * colour with an oversized number. On desktop with motion scrolling moves the row
+ * (PinnedTrack); elsewhere swipe, or use the arrow buttons.
  */
 export function Services() {
   const track = useRef<HTMLUListElement>(null);
@@ -20,25 +21,30 @@ export function Services() {
   const arrow = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-[var(--orange)] hover:text-[var(--orange)]";
 
   return (
-    <section id="services" className="nyx-section relative bg-[#0b0b0f] text-[#faf7f2]" aria-labelledby="services-title">
-      <div className="nyx-wrap">
-        <SectionHead
-          n="02"
-          label="What we do"
-          id="services-title"
-          lines={["Dedicated team", { text: "for all services.", className: "text-white/60" }]}
-          lede="Pick one service or combine them. Every project gets a quality team that plans the marketing, the software and the follow-up together."
-        />
-        <div className="mt-10 flex justify-end gap-3 md:mt-14">
-          <button type="button" onClick={() => step(-1)} aria-label="Previous services" className={arrow}>
-            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <button type="button" onClick={() => step(1)} aria-label="Next services" className={arrow}>
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-      <ul ref={track} className="nyx-cards mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2" data-reveal="stagger">
+    <PinnedTrack
+      id="services"
+      titleId="services-title"
+      head={
+        <>
+          <SectionHead
+            n="02"
+            label="What we do"
+            id="services-title"
+            lines={["Dedicated team", { text: "for all services.", className: "text-white/60" }]}
+            lede="Pick one service or combine them. Every project gets a quality team that plans the marketing, the software and the follow-up together."
+          />
+          <div className="nyx-cards-arrows mt-10 flex justify-end gap-3 md:mt-14">
+            <button type="button" onClick={() => step(-1)} aria-label="Previous services" className={arrow}>
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => step(1)} aria-label="Next services" className={arrow}>
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </>
+      }
+    >
+      <ul ref={track} className="nyx-cards nyx-hscroll-track mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2" data-reveal="stagger">
         {SERVICES.map((s) => (
           <li key={s.href} className="w-[min(82vw,22rem)] shrink-0 snap-start md:w-[23rem]">
             <Link
@@ -65,6 +71,6 @@ export function Services() {
           </li>
         ))}
       </ul>
-    </section>
+    </PinnedTrack>
   );
 }

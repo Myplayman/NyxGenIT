@@ -28,13 +28,13 @@ const MODELS = [
   },
 ];
 
-/** 08, Engagement models: four ways to work together, each with a "Best for" line. */
+/** 06, Engagement models: four ways to work together, each with a "Best for" line. */
 export function Engagement() {
   return (
     <section className="surface-paper surface-apricot nyx-section relative" aria-labelledby="engage-title">
       <div className="nyx-wrap">
         <SectionHead
-          n="07"
+          n="06"
           label="Engagement models"
           id="engage-title"
           lines={["Work with us", { text: "your way.", className: "text-black/60" }]}

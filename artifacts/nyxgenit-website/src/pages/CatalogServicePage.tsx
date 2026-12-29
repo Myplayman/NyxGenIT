@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { ServiceHero } from "@/components/shared/ServiceHero";
 import { Chapter, Steps, PageContact } from "@/components/nyx/Sections";
 import { IncludedGrid, LinkGrid } from "@/components/catalog/CatalogBlocks";
+import { Process } from "@/components/home/Process";
 import { findService, INDUSTRIES } from "@/lib/catalog";
 import NotFound from "@/pages/not-found";
 
@@ -47,9 +48,13 @@ export default function CatalogServicePage() {
           </p>
         </Chapter>
 
-        <Chapter id="process" n="02" label="How we work" title={["Four steps,", { text: "no surprises.", className: "text-foreground/62" }]} layout="stack">
-          <Steps items={cat.process.map(([title, desc]) => ({ title, desc }))} />
-        </Chapter>
+        {svc.slug === "lead-generation" ? (
+          <Process />
+        ) : (
+          <Chapter id="process" n="02" label="How we work" title={["Four steps,", { text: "no surprises.", className: "text-foreground/62" }]} layout="stack">
+            <Steps items={cat.process.map(([title, desc]) => ({ title, desc }))} />
+          </Chapter>
+        )}
 
         <Chapter id="related" n="03" label={`More ${cat.label}`} title={["Related", { text: "services.", className: "text-foreground/62" }]} layout="stack" size="md">
           <LinkGrid items={related} base="/services" />

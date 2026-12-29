@@ -113,7 +113,7 @@ const LANDMARKS: Record<string, string> = {
 const ALL = "digital marketing, websites and software, CRM, AI, lead closing and customer support, all from a quality team";
 
 /** One page each at /markets/<slug>. The copy only states what the site already says: HQ in Punjab, serving these regions. */
-export const MARKETS: { slug: string; name: string; region: string; text: string; intro: string; flags: string[]; art: string }[] = [
+export const MARKETS: { slug: string; name: string; region: string; text?: string; intro: string; flags: string[]; art: string }[] = [
   { slug: "india", name: "India", region: "India", text: "HQ & Delivery, Punjab", flags: ["india"], art: "india",
     intro: `Our headquarters and delivery team are in Punjab. We work with businesses across India on ${ALL}.` },
   ...(
@@ -130,7 +130,6 @@ export const MARKETS: { slug: string; name: string; region: string; text: string
     slug,
     name,
     region,
-    text: `Serving businesses across ${region}`,
     intro: `We work with businesses across ${region} from our delivery team in Punjab, India: ${ALL}.`,
     flags: [...flags],
     art,
@@ -150,63 +149,59 @@ export function MarketFlags({ m, size = 36 }: { m: (typeof MARKETS)[number]; siz
   );
 }
 
+function Landmark({ art, className = "" }: { art: string; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 72"
+      className={`h-28 w-full text-white transition-colors duration-500 group-hover:text-[var(--orange)] md:h-32 ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={LANDMARKS[art]} />
+    </svg>
+  );
+}
+
 function Card({ m }: { m: (typeof MARKETS)[number] }) {
   return (
     <>
       <div className="flex items-start justify-between gap-4">
-        <MarketFlags m={m} />
+        <MarketFlags m={m} size={60} />
         <ArrowUpRight className="h-5 w-5 text-white/40 transition-colors duration-500 group-hover:text-[var(--orange)]" aria-hidden="true" />
       </div>
-      <svg
-        viewBox="0 0 120 72"
-        className="mt-6 h-20 w-full text-white/55 transition-colors duration-500 group-hover:text-[var(--orange)]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d={LANDMARKS[m.art]} />
-      </svg>
+      <Landmark art={m.art} className="mt-6" />
       <h3 className="mt-6 font-display text-[1.375rem] font-extrabold uppercase leading-none">{m.name}</h3>
-      <p className="mt-2 text-[0.9375rem] text-white/70">{m.text}</p>
+      {m.text && <p className="mt-2 text-[0.9375rem] text-white/70">{m.text}</p>}
     </>
   );
 }
 
-/** 09, Markets: where NyxGen works, one card per region. */
+/** 07, Markets: where NyxGen works, one card per region. */
 export function Markets() {
   return (
     <section className="nyx-section relative bg-[#0b0b0f] text-[#faf7f2]" aria-labelledby="markets-title">
       <div className="nyx-wrap">
         <SectionHead
-          n="08"
+          n="07"
           label="Global reach"
           id="markets-title"
-          lines={["Based in India.", { text: "Working worldwide.", className: "text-white/60" }]}
+          lines={["Working", { text: "worldwide.", className: "text-white/60" }]}
         />
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-3" data-reveal="stagger">
           {MARKETS.map((m) => (
             <li key={m.slug}>
-              <Link href={`/markets/${m.slug}`} className="nyx-card nyx-gborder group flex h-full flex-col p-6 md:p-7" aria-label={`${m.name}: ${m.text}`}>
+              <Link href={`/markets/${m.slug}`} className="nyx-card nyx-gborder group flex h-full flex-col p-6 md:p-7">
                 <Card m={m} />
               </Link>
             </li>
           ))}
           <li>
             <Link href="/contact" className="nyx-card nyx-gborder group flex h-full flex-col p-6 md:p-7">
-              <svg
-                viewBox="0 0 120 72"
-                className="mt-[3rem] h-20 w-full text-white/55 transition-colors duration-500 group-hover:text-[var(--orange)]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.25"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d={LANDMARKS.world} />
-              </svg>
+              <Landmark art="world" className="mt-16" />
               <h3 className="mt-6 font-display text-[1.375rem] font-extrabold uppercase leading-none">Your region</h3>
               <p className="mt-2 inline-flex items-center gap-1.5 text-[0.9375rem] font-bold text-[var(--orange)]">
                 Let's talk

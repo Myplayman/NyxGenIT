@@ -44,7 +44,7 @@ function Glass({ r, video, row, className = "" }: { r: (typeof REELS)[number]; v
 }
 
 /**
- * Selected work. On desktop with motion the section pins and scrolling browses the
+ * Worldwide results. On desktop with motion the section pins and scrolling browses the
  * reels: a coverflow of glass cards, a project index on the
  * right and Play / All work / Skip work controls. Elsewhere it is a swipeable row.
  * Both open the same viewer, which plays each reel with sound.
@@ -214,9 +214,9 @@ export function WorkReel() {
           {/* The active poster, blown up and blurred, lights the stage. */}
           <img key={r.slug} src={blurred(r.slug, "glow")} alt="" aria-hidden="true" className="reel-glow" />
 
-          <p className="nyx-label absolute left-[var(--gutter)] top-24 z-10">Selected work</p>
+          <p className="nyx-label absolute left-[var(--gutter)] top-24 z-10">Worldwide results</p>
           <h2 id="reel-title" className="sr-only">
-            Selected work
+            Worldwide results
           </h2>
 
           <div className="absolute inset-x-0 top-0 bottom-[13.5rem] [perspective:1600px]">
@@ -278,7 +278,7 @@ export function WorkReel() {
         </div>
       ) : (
         <div className="nyx-wrap py-16 md:py-24">
-          <p className="nyx-label">Selected work</p>
+          <p className="nyx-label">Worldwide results</p>
           <h2 id="reel-title" className="nyx-display-md mt-5">
             Reels we made.
           </h2>
