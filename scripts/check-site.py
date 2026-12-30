@@ -43,7 +43,7 @@ DEVICES = [
     ("mac", (1440, 900), 2, False, 8, 8, 1, "MacIntel"),
 ]
 BROWSERS = ["chromium", "firefox", "webkit"]
-IGNORE_REQ = ("googletagmanager", "google-analytics", "doubleclick", "calendly", "clarity.ms")
+IGNORE_REQ = ("googletagmanager", "google-analytics", "doubleclick", "calendly", "clarity.ms", "facebook", "_fbp")  # _fbp: Meta cannot set its cookie on a bare IP address
 
 # The first line is Google's own off switch, so test visits never reach the real GA4 numbers.
 OBSERVE = """
@@ -134,6 +134,8 @@ async def check(p, browser_name, dev, results):
     if platform:
         init += f"Object.defineProperty(navigator,'platform',{{get:()=>'{platform}'}});"
     await ctx.add_init_script(init)
+    # Same for the Meta Pixel: it loads, but its events stop here.
+    await ctx.route("**://www.facebook.com/**", lambda r: r.fulfill(status=204))
 
     for path in PAGES:
         row = {"browser": browser_name, "device": name, "page": path, "fail": [], "warn": []}

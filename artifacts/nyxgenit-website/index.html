@@ -54,6 +54,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-NST52NBN');</script>
 <!-- End Google Tag Manager -->
+    <!-- Meta Pixel Code -->
+    <script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+// Holds every event until the visitor accepts cookies. See setConsent in src/lib/analytics.ts
+if (window.nyxConsent !== 'granted') fbq('consent', 'revoke');
+fbq('init', '2258600024691328');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Nyxgen IT | Digital Growth Services, Software &amp; Lead Generation</title>
@@ -95,6 +111,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NST52NBN"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+    <!-- Meta Pixel (noscript): in the body, because an image is not valid inside the head -->
+    <noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2258600024691328&ev=PageView&noscript=1" /></noscript>
     <div id="nyx-boot" role="status" aria-live="polite" aria-label="Loading">
       <img class="nyx-boot-icon" src="/loader-icon.webp" width="64" height="64" alt="" />
       <div class="nyx-boot-label">Loading<i>.</i><i>.</i><i>.</i></div>

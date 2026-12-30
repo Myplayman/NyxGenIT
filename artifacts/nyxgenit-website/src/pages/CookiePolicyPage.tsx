@@ -17,7 +17,7 @@ export default function CookiePolicyPage() {
       />
       <Navbar />
       <main id="main">
-      <LegalHero title="Cookie Policy" updated="22 December 2026" />
+      <LegalHero title="Cookie Policy" updated="30 December 2026" />
 
       <section className="bg-black"><div className="nyx-legal mx-auto max-w-[1000px] px-5 md:px-10 py-16 md:py-24">
         <div className="space-y-10 text-foreground">
@@ -47,8 +47,8 @@ export default function CookiePolicyPage() {
                 },
                 {
                   type: "Advertising Cookies",
-                  purpose: "We use Google Ads to measure whether our adverts lead to visits and enquiries.",
-                  examples: "Google Ads (_gcl_au)",
+                  purpose: "We use Google Ads and the Meta Pixel (Facebook and Instagram) to measure whether our adverts lead to visits and enquiries.",
+                  examples: "Google Ads (_gcl_au), Meta Pixel (_fbp, _fbc)",
                   canOptOut: true,
                 },
                 {
@@ -82,6 +82,12 @@ export default function CookiePolicyPage() {
                 <strong className="text-foreground">Google Analytics and Google Ads:</strong>{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className="text-primary hover:underline">
                   policies.google.com/privacy
+                </a>
+              </li>
+              <li>
+                <strong className="text-foreground">Meta Pixel:</strong>{" "}
+                <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noreferrer" className="text-primary hover:underline">
+                  facebook.com/privacy/policy
                 </a>
               </li>
               <li>
