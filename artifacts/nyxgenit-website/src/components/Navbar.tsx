@@ -128,8 +128,8 @@ export function Navbar() {
     { key: "services", label: "Services", menu: "services" },
     { key: "about", label: "About", menu: "about" },
     { key: "case-studies", label: "Case studies", href: "/case-studies" },
-    { key: "blog", label: "Blog", href: "/blog" },
     { key: "seo-audit", label: "Free SEO audit", action: openSeoAudit },
+    { key: "blog", label: "Blog", href: "/blog" },
     { key: "team", label: "Our Team", href: "/#team" },
     { key: "contact", label: "Contact", href: "/contact" },
   ];
@@ -157,7 +157,8 @@ export function Navbar() {
               <BrandLockup size={38} />
             </Link>
 
-            <ul className="hidden lg:flex items-center">
+            {/* The left offsets put "Free SEO audit" on the bar's exact centre; measure again if the labels change. */}
+            <ul className="hidden lg:flex items-center relative lg:-left-5 xl:left-[-13.5px] 2xl:left-[-15px]">
               {items.map((item) => {
                 const active = isActive(item.key);
                 return (
