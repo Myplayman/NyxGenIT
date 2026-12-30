@@ -39,6 +39,14 @@ const locations = [
   { city: "Remote worldwide", role: "Strategy, engineering, CRM, marketing & AI, async-first" },
 ];
 
+/** Team photos in public/team: `<src>.webp` and a small `<src>-sm.webp`. The first one runs full width. */
+const teamPhotos = [
+  { src: "office-1", alt: "Six of the NyxGen team around the Christmas tree in the office" },
+  { src: "office-2", alt: "The team lined up in the office corridor, some in Santa hats" },
+  { src: "office-3", alt: "The team on both sides of the decorated Christmas tree" },
+  { src: "office-4", alt: "The team by the tree, one of them making peace signs" },
+];
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen w-full bg-black font-sans text-foreground">
@@ -52,8 +60,8 @@ export default function AboutPage() {
       <main id="main">
         <ServiceHero
           eyebrow="About Nyxgen IT"
-          title="A small team."
-          titleAccent="A high standard."
+          title="A quality team."
+          titleAccent="Work that proves it."
           subtitle="NyxGen Transitions, trading as Nyxgen IT: a senior team taking on fewer engagements and doing them properly. Founded in 2021 in Punjab, India; remote-first."
           ctaLabel="Talk to the team"
           scrollLabel="Our story"
@@ -90,8 +98,32 @@ export default function AboutPage() {
         </Chapter>
 
         <Chapter
-          id="where"
+          id="team-photos"
           n="04"
+          label="Our team"
+          title={["The people", { text: "behind NyxGen.", className: "text-foreground/62" }]}
+          intro="Christmas at the office, 2026."
+        >
+          <ul className="grid gap-4 sm:grid-cols-3 md:gap-6" data-reveal="stagger">
+            {teamPhotos.map((p, i) => (
+              <li key={p.src} className={i === 0 ? "sm:col-span-3" : ""}>
+                <img
+                  src={`/team/${p.src}-sm.webp`}
+                  srcSet={`/team/${p.src}-sm.webp ${i === 0 ? "800w" : "500w"}, /team/${p.src}.webp ${i === 0 ? "1800w" : "1000w"}`}
+                  sizes={i === 0 ? "94vw" : "(min-width: 640px) 31vw, 94vw"}
+                  alt={p.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className={`block w-full rounded-[var(--radius-xl)] object-cover ${i === 0 ? "aspect-[16/9]" : "aspect-[10/9]"}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </Chapter>
+
+        <Chapter
+          id="where"
+          n="05"
           label="Locations & credentials"
           title={["Where we sit,", { text: "what we hold.", className: "text-foreground/62" }]}
           layout="sticky"
@@ -110,7 +142,7 @@ export default function AboutPage() {
           </div>
         </Chapter>
 
-        <PageContact n="05" title="Want to work with a small team?" subtitle="Tell us what you're trying to achieve. A senior person will reply within one business day." word="Hello" />
+        <PageContact n="06" title="Want a quality team on your side?" subtitle="Tell us what you're trying to achieve. A senior person will reply within one business day." word="Hello" />
       </main>
       <Footer />
     </div>
